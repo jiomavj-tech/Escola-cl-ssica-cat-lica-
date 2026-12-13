@@ -356,6 +356,11 @@ body.v64-noscroll{overflow:hidden}
   background:transparent;border-style:dashed;color:var(--muted);
   font-weight:500;min-height:44px;font-size:.9rem;
 }
+#menu .menu-lista .menu-par{display:flex;gap:5px}
+#menu .menu-lista .menu-par button.menu-item{flex:1;width:auto}
+@media (max-height:620px){
+  #menu .menu-lista button.menu-item{min-height:40px}
+}
 @media (max-width:380px){
   #menu .menu-lista button.menu-item{min-height:44px;font-size:.95rem;padding:0 10px}
   #menu .menu-topo h2{font-size:1.14rem}
@@ -479,7 +484,7 @@ body.v64-noscroll{overflow:hidden}
 <nav class="menu-lista">
   <button class="menu-item destaque" onclick="abrirEstudoHoje()"><span class="mi">⭐</span>O que estudar hoje?</button>
   <button class="menu-item" onclick="abrirCursoLatim()"><span class="mi">🏛️</span>Curso de Latim</button>
-  <button class="menu-item" onclick="location.href='./eletrica/'"><span class="mi">⚡</span>Curso de Elétrica</button>
+  <div class="menu-par"><button class="menu-item" onclick="location.href='./latim/'"><span class="mi">📜</span>Latim novo</button><button class="menu-item" onclick="location.href='./eletrica/'"><span class="mi">⚡</span>Elétrica</button></div>
   <button class="menu-item" onclick="show('config')"><span class="mi">📝</span>Fazer avaliação</button>
   <button class="menu-item" onclick="abrirLeitura()"><span class="mi">📖</span>Ler a matéria</button>
   <button class="menu-item" onclick="abrirTreino()"><span class="mi">🎯</span>Treino livre</button>

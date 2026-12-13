@@ -71,6 +71,7 @@ python3 -m http.server 8000   # depois abra http://localhost:8000
 | `service-worker.js` | Cache offline. O `CACHE_NAME` precisa mudar a cada versão. |
 | `manifest.webmanifest` | Nome, cores e ícones da instalação na tela inicial. |
 | `icon-*.png` | Ícones do app. |
+| `latim/index.html` | Curso de Latim em lições curtas (formato da elétrica). **Gerado** por `node scripts/gerar-latim.mjs` a partir do `CURSO_LATIM` do `index.html` e do motor de `eletrica/index.html`: não edite à mão, rode o script de novo. |
 | `eletrica/index.html` | Curso de Elétrica "Faísca" (6 a 18 anos), app à parte aberto pelo botão ⚡ do menu. Progresso em `localStorage` (`faisca.*`), com cópia de segurança em arquivo na Área do pai. |
 | `sw.js` | **Não apague.** Resgata os aparelhos presos numa versão antiga — veja abaixo. |
 | `scripts/` | Publicação, verificação e testes — usados pelos workflows e à mão. |
