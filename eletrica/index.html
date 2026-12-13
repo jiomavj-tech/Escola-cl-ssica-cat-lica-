@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faísca: curso de elétrica · Academia Clássica Católica</title>
+<meta name="theme-color" content="#ff7a00">
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1117);--ink:light-dark(#15171d,#eef0f5);--mut:light-dark(#5b6270,#9aa3b2);
+--line:light-dark(#e4e7ee,#262b36);--card:light-dark(#f4f6fb,#171b24);
+--blue:#1f4fe0;--blue2:light-dark(#1a43c2,#3d6bff);--yel:#ffc21a;--cop:#c8642a;
+--ok:#14a35a;--okbg:light-dark(#e3f7ec,#0f2a1c);--bad:#e0383b;--badbg:light-dark(#fde8e8,#2e1416);
+--lock:light-dark(#cfd4de,#353b48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+a{color:var(--blue2);font-weight:700}
+svg{display:block}
+.ic{width:24px;height:24px;flex:none}
+#app{max-width:760px;margin:0 auto;min-height:100%;padding-bottom:96px}
+/* topo */
+.top{background:var(--blue);color:#fff;padding:14px max(16px,4vw) 18px;position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.who{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 0;border-radius:999px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--yel);color:#1a1a1a;display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif}
+.who b{font:700 18px "Baloo 2",sans-serif}
+.stats{display:flex;gap:6px}
+.st{display:flex;align-items:center;gap:4px;font:800 18px "Baloo 2",sans-serif;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px}
+.st .ic{width:20px;height:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;margin-top:12px}
+.hero h1{font-size:clamp(28px,6vw,40px)}
+.hero p{margin:6px 0 0;opacity:.9;font-size:16px}
+.goal{height:12px;background:rgba(255,255,255,.2);border-radius:99px;margin-top:10px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--yel);border-radius:99px;transition:width .6s}
+.lvl{font-size:14px;margin-top:8px;opacity:.95}
+/* trilha */
+.unit{padding:22px max(16px,4vw) 8px}
+.uban{border-radius:20px;padding:16px 18px;color:#fff;display:flex;gap:14px;align-items:center}
+.uban h2{font-size:24px}
+.uban p{margin:2px 0 0;font-size:15px;opacity:.95}
+.uban .ub{margin-left:auto;flex:none}
+.soon .uban{background:var(--lock)!important;color:var(--mut)}
+.path{display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 0 8px}
+.node{display:flex;flex-direction:column;align-items:center;gap:6px;width:150px}
+.nb{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#fff;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.nb .ic{width:34px;height:34px}
+.node.boss .nb{width:92px;height:92px}
+.node.lk .nb{background:var(--lock)!important;color:var(--mut);box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.node.cur .nb{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.node span{font-weight:700;font-size:15px;text-align:center;line-height:1.2}
+.node small{font-size:13px;color:var(--mut)}
+.mdot{position:absolute;right:-4px;top:-4px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--bg)}
+.mdot .ic{width:15px;height:15px}
+.stars{display:flex;gap:2px;color:var(--yel)}.stars .ic{width:16px;height:16px}
+.stars .off{color:var(--lock)}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:flex;max-width:760px;width:100%}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;font-size:13px;font-weight:700;color:var(--mut);position:relative}
+nav button[aria-current=page]{color:var(--blue2)}
+nav .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--bad);color:#fff;border-radius:99px;font-size:12px;padding:0 6px;line-height:18px}
+/* seções */
+.sec{padding:20px max(16px,4vw)}
+.sec h2{font-size:30px;margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
+.card h3{font-size:20px;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--blue2);color:#fff;font-weight:800;border-radius:16px;padding:12px 20px;box-shadow:0 4px 0 #0f2f8f;font-size:17px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0f2f8f}
+.btn.y{background:var(--yel);color:#1a1a1a;box-shadow:0 4px 0 #b88700}
+.btn.g{background:var(--ok);box-shadow:0 4px 0 #0b6b3a}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.red{background:var(--bad);box-shadow:0 4px 0 #8f1f21}
+.btn:disabled{background:var(--lock);color:var(--mut);box-shadow:none;cursor:default}
+.wide{width:100%}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.wait{background:light-dark(#fff4d1,#2e2508);color:light-dark(#8a6100,#ffd25a)}
+.note{font-size:15px;color:var(--mut)}
+details{background:var(--card);border-radius:14px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:800;min-height:28px}
+/* lição */
+.play{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;overflow:auto}
+.ph{display:flex;align-items:center;gap:12px;padding:12px max(16px,4vw);max-width:760px;width:100%;margin:0 auto}
+.prog{flex:1;height:16px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .4s}
+.pb{flex:1;max-width:760px;width:100%;margin:0 auto;padding:8px max(16px,4vw) 24px;display:flex;flex-direction:column;gap:16px}
+.pb h2{font-size:clamp(26px,5vw,34px)}
+.ideia{font-size:19px;line-height:1.6}
+.opts{display:grid;gap:12px}
+.opt{border:2px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;font-weight:700;font-size:18px;box-shadow:0 4px 0 var(--line);background:var(--bg)}
+.opt[aria-pressed=true]{border-color:var(--blue2);background:light-dark(#e8eeff,#16204a);box-shadow:0 4px 0 var(--blue2)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg);box-shadow:0 4px 0 var(--bad)}
+.vf{grid-template-columns:1fr 1fr}
+.foot{position:sticky;bottom:0;padding:14px max(16px,4vw) calc(14px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line);background:var(--bg)}
+.foot.ok{background:var(--okbg);border-color:transparent}.foot.bad{background:var(--badbg);border-color:transparent}
+.foot>div{max-width:760px;margin:0 auto}
+.fb h3{font-size:24px}.foot.ok h3{color:var(--ok)}.foot.bad h3{color:var(--bad)}
+.fb p{margin:4px 0 12px}
+.big{font:800 clamp(52px,12vw,80px)/1 "Baloo 2",sans-serif;color:var(--yel);-webkit-text-stroke:2px #b88700}
+.circ{max-width:340px;width:100%;margin:0 auto}
+.lamp-on .glow{opacity:1}.glow{opacity:0;transition:opacity .4s}
+/* conquistas */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.bdg{background:var(--card);border-radius:18px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bdg b{font-size:15px;line-height:1.2}.bdg small{font-size:13px;color:var(--mut);line-height:1.3}
+.bdg.off svg{filter:grayscale(1);opacity:.35}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.kpi div{background:var(--card);border-radius:16px;padding:12px 14px}
+.kpi b{display:block;font:800 32px/1 "Baloo 2",sans-serif}
+.kpi span{font-size:14px;color:var(--mut)}
+.week{display:grid;gap:6px}
+.wk{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px}
+.wk i{display:block;height:14px;border-radius:99px;background:var(--yel);min-width:2px}
+.lbar{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.lbar i{display:block;height:100%;background:var(--blue2)}
+/* modal */
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:30;padding:16px}
+.dlg>div{background:var(--bg);border-radius:22px;padding:22px;max-width:420px;width:100%}
+.dlg h3{font-size:26px;margin-bottom:6px}
+.pin{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.pin input{width:100%;text-align:center;font:800 28px "Baloo 2",sans-serif;letter-spacing:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:800;z-index:40;max-width:90vw;text-align:center}
+.sync{font-size:13px;color:var(--mut);text-align:center;padding:16px}
+ul.clean{padding-left:20px;margin:6px 0}ul.clean li{margin:4px 0}
+.leitor .ideia{font-size:24px}.leitor .opt{font-size:22px;padding:18px}.leitor .pb h2{font-size:30px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:480px){.hero{grid-template-columns:minmax(0,1fr) 110px}.stats .st{padding:4px 8px;font-size:16px}}
+</style>
+</head>
+<body>
+<div id="app"><div class="top"><div class="hero"><div><h1>Faísca</h1><p>Carregando o curso de elétrica…</p></div></div></div></div>
+<nav id="nav" aria-label="Menu"></nav>
+<div id="layer"></div>
+<script>
+{
+/* ================= CONTEÚDO =================
+   Cada curso é uma faixa etária. Para criar outra, copie a estrutura
+   de "eletrica-9-12" e mude o conteúdo. Pergunta:
+   ["mc", pergunta, [opções], índice certo, explicação]
+   ["vf", afirmação, true/false, explicação]
+   ["peca", pergunta, [[nome, conduz 1/0], ...], explicação]   */
+const PHET="https://phet.colorado.edu/pt_BR/simulations/circuit-construction-kit-dc";
+const CURSOS={
+"eletrica-6-8":{nome:"Elétrica 6 a 8 anos",faixa:"6 a 8 anos",leitor:true,unidades:[
+{n:1,t:"Luz e pilha",cor:"#e0a100",ins:{id:"k1",t:"Pequeno Eletricista"},licoes:[
+{id:"k1.1",t:"O que usa eletricidade?",ideia:"Lâmpada, televisão e brinquedo de pilha usam eletricidade. Eletricidade é uma energia que a gente não vê, mas que faz as coisas funcionarem. A tomada é só para adultos.",
+q:[["vf","A geladeira usa eletricidade.",true,"Ela fica ligada na tomada o tempo todo."],
+["mc","Qual destes usa pilha?",["Controle remoto","Bola","Livro"],0,"O controle remoto tem pilhas dentro."],
+["vf","Criança pode brincar com a tomada.",false,"Tomada é só para adultos."],
+["mc","Quem pode mexer na tomada?",["Só adulto","Qualquer criança"],0,"Só adulto."]],
+m:{t:"Caça às luzes",txt:"Andar pela casa com o pai e achar 5 coisas que acendem uma luz. Desenhar cada uma.",mat:"Papel e lápis de cor",seg:"Só olhar. Não tocar na tomada."}},
+{id:"k1.2",t:"A pilha tem dois lados",ideia:"A pilha tem um lado mais (+) e um lado menos (−). O lado mais tem um biquinho. Para o brinquedo funcionar, o mais e o menos ficam no lugar certo.",
+q:[["mc","Quantos lados a pilha tem?",["Um","Dois"],1,"Mais e menos."],
+["vf","O lado mais da pilha tem um biquinho.",true,"O biquinho é o lado +."],
+["mc","Pilha usada vai para:",["Ponto de coleta","Lixo da cozinha"],0,"Pilha não vai para o lixo comum."],
+["vf","Pode colocar a pilha na boca.",false,"Nunca. Pilha faz mal se engolida."]],
+m:{t:"Trocar a pilha",txt:"Com o pai, tirar as pilhas do controle remoto e colocar de volta, conferindo o desenho do + e do −.",mat:"Controle remoto com pilhas",seg:"Pilha com pó branco não se toca."}},
+{id:"k1.3",t:"O caminho da luz",ideia:"Para a lâmpada acender, a energia sai da pilha, passa pela lâmpada e volta para a pilha. É um caminho em roda, sem buraco.",
+q:[["peca","Falta um pedaço no caminho. Qual peça acende a lâmpada?",[["Clipe de metal",1],["Bala de goma",0],["Folha de papel",0]],"O metal deixa a energia passar."],
+["vf","Se o caminho tiver um buraco, a lâmpada acende.",false,"Com buraco, a energia não passa."],
+["peca","Qual peça fecha o caminho?",[["Palito de sorvete",0],["Moeda",1],["Borracha",0]],"A moeda é de metal."],
+["mc","A lâmpada acende com o caminho:",["Completo","Com buraco"],0,"Caminho completo, sem buraco."]],
+m:{t:"Massinha que acende",txt:"Fazer massinha de sal com o pai (farinha, água e sal). Fazer duas bolinhas separadas, espetar o LED com uma perna em cada bolinha e ligar as pilhas nas bolinhas. Juntar as bolinhas: o LED apaga! Separar de novo: acende.",mat:"Massinha de sal caseira, 4 pilhas AA no suporte, LED",seg:"O pai liga as pilhas. Lavar as mãos depois."}},
+{id:"k1.4",t:"Pequeno eletricista",boss:true,ideia:"Você já sabe: eletricidade faz as coisas funcionarem, a pilha tem mais e menos, a luz precisa de um caminho sem buraco e a tomada é só para adultos.",
+q:[["vf","A luz precisa de um caminho sem buraco.",true,"Caminho completo."],
+["mc","A pilha tem:",["Mais e menos","Só mais"],0,"Dois lados."],
+["peca","Qual peça fecha o caminho?",[["Chave de metal",1],["Pano",0],["Plástico",0]],"Metal conduz."],
+["vf","Tomada é brinquedo.",false,"Tomada é só para adultos."]],
+m:{t:"Interruptor de clipe",txt:"Com o pai, fazer um interruptor com 2 tachinhas, um clipe e papelão, e acender e apagar uma lâmpada de pilha 10 vezes.",mat:"2 pilhas AA, suporte, lâmpada 3 V com soquete, jacarés, 2 tachinhas, clipe, papelão",seg:"O pai espeta as tachinhas."}}
+]},
+{n:2,t:"Ímãs e energia",cor:"#1f4fe0",ins:{id:"k2",t:"Amigo do Ímã"},soon:true,licoes:[{id:"k2.1",t:"O que o ímã puxa"},{id:"k2.2",t:"Energia do sol"},{id:"k2.3",t:"Som com pilha"},{id:"k2.4",t:"Minha campainha",boss:true}]}
+]},
+"eletrica-9-12":{nome:"Elétrica 9 a 12 anos",faixa:"9 a 12 anos",unidades:[
+{n:1,t:"O que é eletricidade",cor:"#e0a100",ins:{id:"u1",t:"Caçador de Elétrons"},licoes:[
+{id:"1.1",t:"Elétrons que se mexem",ideia:"Tudo é feito de átomos, e dentro deles há partículas minúsculas chamadas elétrons. Em alguns materiais, como o cobre, os elétrons conseguem pular de átomo em átomo. Eletricidade é isso: elétrons andando todos juntos pelo mesmo caminho e levando energia.",
+q:[["mc","Como se chamam as partículas que andam no fio?",["Prótons","Elétrons","Bolinhas de cobre"],1,"Os elétrons são as partículas minúsculas que andam pelo fio."],
+["vf","Eletricidade é energia que se move.",true,"Os elétrons andando levam energia de um lugar para outro."],
+["mc","Qual metal é usado dentro dos fios de casa?",["Ferro","Cobre","Ouro"],1,"O cobre deixa os elétrons pularem com facilidade e custa bem menos que o ouro."],
+["mc","Em qual material os elétrons pulam fácil de átomo em átomo?",["Cobre","Plástico","Borracha"],0,"Nos metais, como o cobre, os elétrons andam fácil. Plástico e borracha seguram os elétrons."],
+["vf","Dá para ver um elétron com uma lupa.",false,"O elétron é pequeno demais. Nem o melhor microscópio mostra um elétron como uma bolinha."]],
+m:{t:"Caça ao fio",txt:"Andar pela casa e apontar 5 aparelhos que usam pilha e 5 que usam tomada, sem tocar na tomada. Anotar numa folha em duas colunas.",mat:"Folha e lápis",seg:"Só apontar. Nada de tocar em tomada ou fio."}},
+{id:"1.2",t:"Pilha: a bomba de elétrons",ideia:"Os elétrons só andam se alguém empurrar. A pilha é esse empurrão: tem um lado + e um lado −, e o empurrão se chama tensão, medida em volts (V). Uma pilha AA empurra com 1,5 V.",
+q:[["mc","Qual é a unidade da tensão?",["Volt","Metro","Litro"],0,"Tensão se mede em volts, com a letra V."],
+["mc","Quantos volts tem uma pilha AA?",["1,5 V","9 V","127 V"],0,"Está escrito no rótulo: 1,5 V. 127 V é a tomada, que não é brinquedo."],
+["mc","A pilha tem quantos lados (polos)?",["Um","Dois: + e −","Três"],1,"Todo polo + tem um polo − do outro lado."],
+["mc","O empurrão que a pilha dá nos elétrons se chama:",["Tensão","Corrente","Peso"],0,"Tensão é o empurrão. Corrente é o que anda, você vai ver na próxima lição."],
+["mc","Qual aparelho o eletricista usa para medir volts?",["Multímetro","Termômetro","Balança"],0,"O multímetro mede volts, amperes e outras coisas. O pai tem um."]],
+m:{t:"Detetive de rótulos",txt:"Achar 4 pilhas ou baterias na casa e anotar os volts escritos em cada uma. O pai mostra no multímetro (escala V CC) que a pilha nova marca perto de 1,5 V.",mat:"Pilhas da casa, multímetro do pai",seg:"Pilha com pó branco não se toca com a mão. Pilha de botão longe de criança menor."},sim:true},
+{id:"1.3",t:"Corrente: o rio de elétrons",ideia:"Pense numa mangueira. A tensão é a força da torneira; a corrente é quanta água passa por segundo. Corrente se mede em amperes (A). Mais tensão empurra mais corrente pelo mesmo caminho.",
+q:[["mc","Na mangueira, a corrente é parecida com:",["A força da torneira","A quantidade de água passando","A cor da mangueira"],1,"Corrente é quanto passa. A força da torneira é a tensão."],
+["mc","Corrente se mede em:",["Volts","Amperes","Quilos"],1,"Ampere, com a letra A."],
+["mc","Se a torneira empurra mais forte, passa mais ou menos água?",["Mais","Menos","A mesma"],0,"Mais tensão empurra mais corrente pelo mesmo caminho."],
+["mc","Na mangueira, a tensão é parecida com:",["A força da torneira","O comprimento","A cor"],0,"Tensão é o empurrão, como a força da torneira."],
+["vf","Corrente e tensão são a mesma coisa.",false,"Tensão empurra, corrente anda. São coisas diferentes que andam juntas."]],
+m:{t:"Garrafa furada",txt:"Com uma garrafa PET furada embaixo, comparar o jato com a garrafa cheia (mais “tensão”) e quase vazia. Desenhar a comparação com a pilha.",mat:"Garrafa PET, prego para furar (o pai fura), pia ou quintal",seg:"O pai faz o furo."},sim:true},
+{id:"1.4",t:"Eletricidade parada (estática)",boss:true,ideia:"Às vezes os elétrons não correm: eles se acumulam num lugar. Ao esfregar um balão no cabelo, elétrons passam para o balão. Cargas diferentes se atraem, cargas iguais se empurram. O raio é estática gigante.",
+q:[["mc","Esfregar o balão no cabelo passa o quê para o balão?",["Elétrons","Água","Ar"],0,"Os elétrons do cabelo passam para o balão."],
+["mc","Cargas diferentes se:",["Atraem","Empurram"],0,"Diferentes se atraem, iguais se empurram."],
+["mc","Qual fenômeno da natureza é eletricidade estática?",["Raio","Arco-íris","Vento"],0,"O raio é uma descarga de estática gigante entre a nuvem e o chão."],
+["mc","Cargas iguais se:",["Atraem","Empurram"],1,"Iguais se empurram. Por isso o cabelo arrepia: cada fio empurra o outro."],
+["mc","Por que o balão esfregado gruda na parede?",["Cargas diferentes se atraem","O balão tem cola","Porque é leve"],0,"O balão cheio de elétrons atrai as cargas da parede."]],
+m:{t:"Balão mágico",txt:"Esfregar o balão no cabelo e (1) levantar pedacinhos de papel, (2) entortar um fio fino de água da torneira, (3) grudar o balão na parede. Contar quantos segundos ele fica grudado.",mat:"Balão de festa, papel picado, torneira",seg:"Sem risco elétrico. Balão estourado vai para o lixo (risco de engasgo para menores)."}}
+]},
+{n:2,t:"Circuito fechado",cor:"#1f4fe0",ins:{id:"u2",t:"Mestre do Circuito"},licoes:[
+{id:"2.1",t:"O caminho de ida e volta",ideia:"Os elétrons saem de um polo da pilha, passam pela lâmpada e precisam voltar pelo outro polo. Se o caminho estiver completo, é um circuito fechado e a lâmpada acende. Se tiver um buraco, é circuito aberto e nada acontece.",
+q:[["mc","A lâmpada acende com o circuito:",["Aberto","Fechado"],1,"Fechado quer dizer caminho completo, sem buraco."],
+["mc","Quantos fios no mínimo ligam uma pilha a uma lâmpada?",["Um","Dois","Cinco"],1,"Um fio para ir e outro para voltar."],
+["mc","Se um fio solta, o que acontece com a lâmpada?",["Apaga","Fica mais forte","Continua igual"],0,"O caminho abriu, então a corrente para."],
+["peca","Falta um pedaço no caminho. Qual peça fecha o circuito e acende a lâmpada?",[["Clipe de metal",1],["Borracha",0],["Palito de madeira",0]],"O metal deixa os elétrons passarem. Borracha e madeira seca seguram."],
+["vf","Circuito aberto é quando o caminho tem um buraco.",true,"Aberto = caminho interrompido = lâmpada apagada."]],
+m:{t:"Primeira luz",txt:"Com 2 pilhas AA num suporte, 2 fios com garra jacaré e 1 lâmpada de 3 V no soquete: acender a lâmpada. Depois soltar um fio e explicar por que apagou.",mat:"2 pilhas AA, suporte, 2 garras jacaré, lâmpada 3 V com soquete E10",seg:"Nunca ligar os dois polos da pilha direto com um fio (curto-circuito)."},sim:true},
+{id:"2.2",t:"Interruptor de clipe",ideia:"Interruptor é uma ponte que a gente abre e fecha. Fechado, os elétrons passam; aberto, o caminho é cortado. O interruptor da parede faz exatamente isso.",
+q:[["mc","Interruptor ligado = circuito:",["Aberto","Fechado"],1,"Ligado fecha a ponte, a corrente passa."],
+["vf","O interruptor da parede faz o mesmo que o clipe.",true,"Os dois abrem e fecham o caminho da corrente."],
+["mc","Onde o interruptor pode ficar no circuito?",["Só perto da pilha","Em qualquer ponto do caminho","Dentro da lâmpada"],1,"Cortou o caminho em qualquer ponto, tudo para."],
+["peca","As duas tachinhas estão separadas. O que você encosta nelas para fechar a ponte?",[["Clipe de metal",1],["Pedaço de papel",0],["Fita de plástico",0]],"O clipe é de metal, então conduz. Papel e plástico não."],
+["mc","Interruptor desligado, a lâmpada:",["Apaga","Acende fraca","Pisca"],0,"Desligado abre o caminho, e sem caminho não há corrente."]],
+m:{t:"Interruptor de clipe",txt:"Montar um interruptor com 2 tachinhas num pedaço de papelão e um clipe de metal. Colocar no circuito da lição 2.1 e ligar e desligar a lâmpada 10 vezes.",mat:"2 tachinhas, 1 clipe, papelão, circuito da 2.1",seg:"O pai espeta as tachinhas no papelão."}},
+{id:"2.3",t:"LED tem lado certo",ideia:"O LED é uma lâmpada que só deixa a corrente passar num sentido. A perna comprida (+) vai para o lado + da pilha. O LED sempre precisa de um resistor junto, um “freio” que limita a corrente para ele não queimar.",
+pai:"LED azul ou branco tem tensão direta perto de 3 V e pode acender fraco ou não acender com 2 pilhas. Se acontecer, vira pergunta da missão. Com 3 pilhas (4,5 V) use 150 Ω.",
+q:[["mc","A perna comprida do LED vai no:",["+","−"],0,"Perna comprida no +, perna curta no −."],
+["mc","Para que serve o resistor?",["Deixar mais forte","Frear a corrente"],1,"O resistor é o freio que protege o LED."],
+["mc","LED invertido em 2 pilhas (3 V):",["Queima","Só não acende"],1,"Com 3 V ele só fica apagado. Desvira e acende."],
+["mc","Qual resistor usar com 2 pilhas AA e LED vermelho?",["100 Ω","Nenhum, liga direto"],0,"100 Ω deixa passar uns 10 mA, o bastante para acender sem queimar."],
+["vf","O LED deixa a corrente passar nos dois sentidos, igual à lâmpada.",false,"O LED é rua de mão única. A lâmpada acende de qualquer jeito."]],
+m:{t:"LED colorido",txt:"Montar pilhas AA (3 V) + resistor 100 Ω + LED vermelho. Testar o LED de um jeito e do outro. Trocar por LED verde e azul e ver se todos acendem com 3 V.",mat:"2 pilhas AA, resistor 100 Ω, LEDs vermelho, verde e azul, protoboard ou jacarés",seg:"LED sempre com resistor em série."},sim:true},
+{id:"2.4",t:"Lanterna de mesa",boss:true,ideia:"Uma lanterna é só pilha, interruptor, lâmpada e fios dentro de uma caixa. Agora você já sabe tudo isso.",
+q:[["mc","Quais são as 4 partes de uma lanterna?",["Pilha, interruptor, LED e fios","Pilha, motor, hélice e fios","Tomada, fio, LED e caixa"],0,"Pilha empurra, interruptor comanda, LED acende, fios fazem o caminho."],
+["mc","O LED precisa de qual peça junto?",["Resistor","Ímã","Motor"],0,"Sempre o resistor, o freio da corrente."],
+["mc","Por que a lanterna apaga quando a pilha acaba?",["A pilha perdeu o empurrão (tensão)","O LED cansou","Os fios encolheram"],0,"Pilha gasta empurra pouco, e sem empurrão a corrente não anda."],
+["mc","Com 3 pilhas (4,5 V) e LED branco, qual resistor a trilha usa?",["150 Ω","Nenhum","470 Ω"],0,"Com 4,5 V a trilha usa 150 Ω. O de 470 Ω é para a bateria de 9 V."],
+["vf","Na lanterna, o interruptor pode ficar em qualquer ponto do caminho.",true,"Em qualquer ponto ele abre o caminho inteiro."]],
+m:{t:"Lanterna de mesa",txt:"Dentro de um rolo de papel-toalha ou caixinha, montar pilhas + interruptor de clipe + resistor + LED branco (com 3 pilhas). Desenhar o esquema com os símbolos que o pai mostrar.",mat:"3 pilhas AA, suporte, interruptor de clipe, resistor 150 Ω, LED branco, rolo de papel-toalha",seg:"No fim, tirar as pilhas do suporte."}}
+]},
+{n:3,t:"Condutores e isolantes",cor:"#c8642a",ins:{id:"u3",t:"Detetive dos Materiais"},licoes:[
+{id:"3.1",t:"Quem deixa passar?",ideia:"Condutor é o material que deixa os elétrons passarem, como os metais. Isolante é o que segura os elétrons, como plástico, borracha, madeira seca e vidro.",
+q:[["mc","Metal é:",["Condutor","Isolante"],0,"Nos metais os elétrons andam fácil."],
+["mc","Qual destes é isolante?",["Borracha","Moeda","Clipe"],0,"Borracha segura os elétrons. Moeda e clipe são metal."],
+["mc","Uma colher de pau seca conduz?",["Sim","Não"],1,"Madeira seca é isolante."],
+["peca","Qual objeto fecha o circuito do testador e acende a lâmpada?",[["Chave de metal",1],["Tampa plástica",0],["Copo de vidro",0]],"A chave é de metal. Plástico e vidro são isolantes."],
+["vf","Papel-alumínio é condutor.",true,"Alumínio é metal, então conduz."]],
+m:{t:"Testador de condutividade",txt:"Pilhas + resistor 100 Ω + LED com dois fios soltos como pontas de prova. Testar 10 objetos (moeda, clipe, borracha, lápis, papel-alumínio, colher de pau, chave, tampa plástica, vidro, papel) e preencher a tabela acende / não acende.",mat:"2 pilhas AA, suporte, resistor 100 Ω, LED vermelho, 2 jacarés, 10 objetos",seg:"Só objetos soltos. Nada ligado na tomada."},sim:true},
+{id:"3.2",t:"A água conduz?",ideia:"Água bem pura quase não conduz. A água da torneira tem um pouco de sal dissolvido e conduz um pouco. Com mais sal, conduz bem mais. Por isso água e eletricidade da tomada nunca se misturam.",
+pai:"Na 3.2, com 9 V e 470 Ω a água da torneira deve acender o LED fraco ou nada; com sal, acende visível. Depende da água local: teste antes.",
+q:[["mc","O que faz a água conduzir mais?",["Gelo","Sal","Corante"],1,"O sal dissolvido ajuda a corrente a passar."],
+["vf","Mão molhada perto da tomada é perigoso.",true,"A água ajuda a corrente a passar pelo corpo."],
+["mc","Água pura conduz:",["Muito","Pouco"],1,"Água bem pura quase não conduz. O problema é que quase nenhuma água é pura."],
+["mc","Por que a água da torneira conduz um pouco?",["Tem um pouco de sal dissolvido","Porque é gelada","Porque sai do cano"],0,"Os sais minerais dissolvidos carregam a corrente."],
+["vf","Pode usar o secador de cabelo dentro da banheira.",false,"Nunca. A água leva a corrente da tomada para o corpo."]],
+m:{t:"Copo que acende",txt:"Com a bateria de 9 V + resistor 470 Ω + LED vermelho, mergulhar as duas pontas num copo de água da torneira (pontas a 1 cm). Depois adicionar sal, colher por colher, e observar o LED.",mat:"Bateria 9 V alcalina com clipe, resistor 470 Ω, LED vermelho, copo, sal",seg:"Bateria de 9 V longe de moedas e chaves no bolso (curto)."}},
+{id:"3.3",t:"Por que o fio tem capa",ideia:"O fio tem duas partes: o cobre no meio (condutor, por onde a corrente anda) e a capa de plástico por fora (isolante, que protege a gente e impede que dois fios se toquem).",
+q:[["mc","O que fica dentro do fio?",["Cobre","Plástico","Borracha"],0,"O cobre é o caminho da corrente."],
+["mc","Para que serve a capa?",["Isolar e proteger","Deixar bonito","Esquentar o fio"],0,"A capa é isolante: protege a gente e separa os fios."],
+["mc","Fio com a capa rasgada deve ser:",["Usado mesmo assim","Trocado"],1,"Capa rasgada deixa o cobre exposto. Troca."],
+["vf","A capa do fio é isolante.",true,"É de plástico, que segura os elétrons."],
+["mc","Por que o cabo flexível tem muitos fiozinhos?",["Para dobrar sem quebrar","Para conduzir menos","Para ficar mais pesado"],0,"Vários fios finos dobram melhor que um grosso."]],
+m:{t:"Raio X do fio",txt:"O pai descasca um pedaço de fio velho (fora da tomada) e mostra os fios de cobre por dentro. Contar quantos fiozinhos tem um cabo flexível. Fotografar ou desenhar o corte do fio.",mat:"Pedaço de fio velho, alicate do pai, lupa",seg:"O pai usa o alicate e o estilete."}},
+{id:"3.4",t:"Corpo humano e choque",boss:true,ideia:"O corpo também conduz um pouco, principalmente quando está molhado. Com 3 V ou 9 V o empurrão é tão fraco que quase nenhuma corrente passa pela pele seca. Na tomada o empurrão é de 127 V ou 220 V e a corrente pode chegar ao coração. Choque é quando a corrente passa pelo corpo.",
+pai:"Na 3.4, confirme com ele a tensão da tomada da casa (127 V ou 220 V).",
+q:[["mc","Por que a pilha de 1,5 V não dá choque?",["Porque o empurrão é fraco","Porque ela é pequena"],0,"O tamanho não importa. O que importa é o empurrão (tensão)."],
+["mc","Pele molhada conduz:",["Mais","Menos"],0,"Molhada, a pele deixa passar mais corrente."],
+["mc","Qual é a tensão da tomada em casa?",["1,5 V","127 V ou 220 V","9 V"],1,"Depende da cidade. O pai sabe qual é a da sua casa."],
+["vf","Choque é quando a corrente passa pelo corpo.",true,"Por isso o corpo nunca pode virar caminho da corrente da tomada."],
+["mc","Qual é a regra?",["Pilha eu posso testar, tomada nunca","Tomada pode, se estiver de chinelo","Fio desencapado pode tocar rapidinho"],0,"Pilha é para estudar. Tomada é só para adulto."]],
+m:{t:"Quanto o corpo conduz",txt:"O pai mede no multímetro (escala Ω) a resistência entre as duas mãos secas segurando as pontas, e depois com as mãos úmidas. Comparar os números. Fechar com a regra: “Pilha eu posso testar, tomada nunca”.",mat:"Multímetro do pai",seg:"Só o multímetro, nada ligado na rede."}}
+]},
+{n:4,t:"Série e paralelo",cor:"#0e8c8c",ins:{id:"u4",t:"Arquiteto da Casinha"},licoes:[
+{id:"4.1",t:"Lâmpadas em fila",ideia:"Em série, as lâmpadas ficam uma atrás da outra, num caminho só. O empurrão da pilha é dividido entre elas, então cada uma acende mais fraco. Se uma queima ou sai, o caminho abre e todas apagam.",
+q:[["mc","Em série existem quantos caminhos para a corrente?",["Um","Dois"],0,"Um caminho só, uma lâmpada atrás da outra."],
+["mc","Duas lâmpadas em série acendem:",["Mais forte que uma sozinha","Mais fraco que uma sozinha"],1,"O empurrão é dividido entre as duas."],
+["mc","Se tirar uma lâmpada em série, a outra:",["Continua acesa","Apaga"],1,"O caminho abriu."],
+["vf","Em série, o empurrão da pilha é dividido entre as lâmpadas.",true,"Cada uma recebe uma parte."],
+["mc","Pisca-pisca antigo apagava inteiro quando uma lâmpada queimava. Ele era ligado em:",["Série","Paralelo"],0,"Uma queimou, abriu o caminho de todas."]],
+m:{t:"Fila de lâmpadas",txt:"Com 2 pilhas AA e 2 lâmpadas de 3 V: acender uma sozinha, depois as duas em série. Comparar o brilho. Desenroscar uma e ver o que acontece com a outra.",mat:"2 pilhas AA, suporte, 2 lâmpadas 3 V com soquete, jacarés",seg:"Lâmpada acesa esquenta: esperar 1 minuto para desenroscar."},sim:true},
+{id:"4.2",t:"Lâmpadas lado a lado",ideia:"Em paralelo, cada lâmpada tem seu próprio caminho até a pilha. Cada uma recebe o empurrão inteiro e acende forte. Se uma sai, a outra continua acesa. A desvantagem: a pilha gasta mais rápido.",
+q:[["mc","Em paralelo, cada lâmpada recebe:",["Metade do empurrão","O empurrão inteiro"],1,"Cada uma tem o seu caminho direto na pilha."],
+["mc","Tirando uma lâmpada em paralelo, a outra apaga?",["Sim","Não"],1,"O caminho dela continua fechado."],
+["mc","Qual gasta a pilha mais rápido?",["Série","Paralelo"],1,"Em paralelo passa mais corrente no total."],
+["vf","Em paralelo, cada lâmpada tem seu próprio caminho até a pilha.",true,"É isso que define o paralelo."],
+["mc","Duas lâmpadas em paralelo brilham:",["Forte, como uma sozinha","Fraco, como em série"],0,"Cada uma recebe o empurrão inteiro."]],
+m:{t:"Lado a lado",txt:"Mesmas peças da 4.1, agora em paralelo. Comparar o brilho com a série e desenroscar uma lâmpada. Desenhar os dois esquemas lado a lado.",mat:"Peças da 4.1",seg:"Lâmpada acesa esquenta."},sim:true},
+{id:"4.3",t:"Pilhas em fila somam",ideia:"Pilhas também podem ficar em série: o + de uma encosta no − da próxima. Aí os empurrões se somam: 2 pilhas dão 3 V, 3 dão 4,5 V, 4 dão 6 V. Por isso o controle remoto usa 2 pilhas.",
+q:[["mc","Quantos volts têm 3 pilhas AA em série?",["3 V","4,5 V","6 V"],1,"1,5 + 1,5 + 1,5 = 4,5 V."],
+["mc","Em série, o + de uma pilha encosta no:",["+ da outra","− da outra"],1,"Mais com menos, em fila."],
+["mc","Quantas pilhas AA em série dão 6 V?",["Duas","Três","Quatro"],2,"4 × 1,5 V = 6 V."],
+["mc","Um controle remoto com 2 pilhas AA em série recebe:",["1,5 V","3 V","9 V"],1,"2 × 1,5 V = 3 V."],
+["vf","Ligar a lâmpada de 3 V em 4 pilhas (6 V) é seguro.",false,"Ela recebe o dobro do empurrão e queima."]],
+m:{t:"Tabela das pilhas",txt:"Com o multímetro em V CC, medir 1, 2, 3 e 4 pilhas no suporte e anotar numa tabela. Comparar a conta com a medida (pilha nova pode marcar um pouco acima de 1,5 V).",mat:"4 pilhas AA, suporte de 4, multímetro",seg:"Não ligar a lâmpada de 3 V em 4 pilhas: ela queima."}},
+{id:"4.4",t:"Casinha iluminada",boss:true,ideia:"A instalação da casa é toda em paralelo: por isso dá para apagar a luz da sala sem apagar a do quarto. Cada cômodo tem seu interruptor no próprio caminho.",
+pai:"Bônus da 4.4: primeira solda. Soldar o resistor direto na perna do LED, com o pai segurando a peça. Solda boa é brilhante e lisa; fosca e cheia de bolinhas é solda fria.",
+q:[["mc","A casa usa ligação em:",["Série","Paralelo"],1,"Cada cômodo tem o seu caminho."],
+["mc","Por que apagar a sala não apaga o quarto?",["Cada cômodo tem seu próprio caminho","A sala tem lâmpada mais fraca"],0,"Paralelo: caminhos separados."],
+["mc","O interruptor de cada cômodo fica:",["No caminho só daquele cômodo","No caminho de todos"],0,"Assim ele comanda só a luz dele."],
+["mc","Na casinha com 3 LEDs em 2 pilhas, cada LED precisa de:",["Seu resistor de 100 Ω","Nada"],0,"LED sempre com resistor."],
+["vf","Se um LED da casinha queimar, os outros apagam.",false,"Em paralelo, os outros continuam."]],
+m:{t:"Casinha iluminada",txt:"Numa caixa de sapato com 3 cômodos, colocar um LED com resistor de 100 Ω em cada cômodo, todos em paralelo nas 2 pilhas, e um interruptor de clipe para cada um. Teste final: ligar e desligar cada cômodo sem afetar os outros.",mat:"Caixa de sapato, 3 LEDs, 3 resistores 100 Ω, 2 pilhas AA, tachinhas e clipes",seg:"Se fizer o bônus de solda: óculos, ferro no suporte, o pai segura a peça."}}
+]},
+{n:5,t:"Segurança",cor:"#d6332f",ins:{id:"u5",t:"Guardião da Segurança"},licoes:[
+{id:"5.1",t:"Tomada não é brinquedo",ideia:"Tudo o que você aprendeu com pilhas vale para a casa, mas a tomada empurra 85 a 150 vezes mais forte (127 V ou 220 V contra 1,5 V). Por isso: nada de enfiar objetos, puxar o fio pelo cabo, mexer com mão molhada ou abrir aparelho ligado. Fio desencapado ou tomada quebrada: chamar um adulto.",
+q:[["mc","Quantas vezes 127 V é maior que 1,5 V?",["Cerca de 2","Cerca de 85","1.000"],1,"127 ÷ 1,5 ≈ 85."],
+["mc","Para tirar o plugue da tomada, puxa pelo:",["Fio","Plugue"],1,"Puxar pelo fio solta os fios por dentro."],
+["mc","Viu um fio desencapado. O que fazer?",["Não tocar e chamar um adulto","Enrolar fita sozinho","Tocar rápido para testar"],0,"Só adulto mexe."],
+["vf","Pode colocar um grampo na tomada só para testar.",false,"Nunca. Nada entra na tomada além do plugue."],
+["mc","Benjamim cheio de aparelhos é:",["Risco de esquentar","O jeito certo de ligar tudo"],0,"Muita corrente num ponto só esquenta."]],
+m:{t:"Inspetor de segurança",txt:"Percorrer a casa com o pai (só olhando) e anotar riscos: tomada sobrecarregada com benjamim, fio esmagado por móvel, aparelho perto de água. Fazer um cartaz com 5 regras e pendurar.",mat:"Folha, canetinhas",seg:"Só olhar. Não tocar em nada."}},
+{id:"5.2",t:"Pilhas: cuidar e descartar",ideia:"Pilha tem substâncias que fazem mal ao corpo e à natureza. Não se abre, não se joga no fogo, não se mistura nova com velha no mesmo aparelho e não vai para o lixo comum: vai para o ponto de coleta. Pilha de botão é perigosa se engolida.",
+pai:"Descarte de pilhas: Resolução CONAMA 401/2008.",
+q:[["mc","Pilha usada vai para:",["Lixo comum","Ponto de coleta"],1,"Supermercados e lojas de eletrônicos costumam ter."],
+["mc","Pode misturar pilha nova com velha no mesmo aparelho?",["Pode","Não pode"],1,"A velha força a nova e pode vazar."],
+["mc","Achou pó branco na pilha. Pode pegar com a mão?",["Sim","Não"],1,"É vazamento. Chama o pai."],
+["vf","Pilha de botão engolida é perigosa.",true,"Ela queima por dentro. Fica longe de criança menor."],
+["mc","Pilha jogada no fogo:",["Pode estourar","Carrega de novo"],0,"Nunca no fogo."]],
+m:{t:"Caixa de pilhas usadas",txt:"Montar uma caixinha de “pilhas usadas” em casa e descobrir com o pai onde fica o ponto de coleta mais perto. Medir no multímetro 3 pilhas velhas e separar as que ainda servem.",mat:"Caixinha, multímetro, pilhas velhas",seg:"Pilha com vazamento não se toca com a mão."}},
+{id:"5.3",t:"Curto-circuito e fusível",ideia:"Curto-circuito é quando a corrente acha um atalho sem nada no meio para frear. A corrente fica enorme e o fio esquenta. O fusível é um fio fininho de propósito: ele derrete primeiro e abre o circuito antes de o fio grosso esquentar. Em casa, o disjuntor faz esse papel sem queimar.",
+q:[["mc","No curto-circuito a corrente fica:",["Pequena","Enorme"],1,"Sem nada para frear, ela dispara."],
+["mc","O fusível queima para proteger:",["O fio e o aparelho","O interruptor","A tomada da vizinha"],0,"Ele se sacrifica para o fio não esquentar."],
+["mc","Na casa, quem faz o papel do fusível?",["O disjuntor","O interruptor","A tomada"],0,"O disjuntor desarma e depois volta, sem queimar."],
+["vf","Curto-circuito é quando a corrente acha um atalho sem nada para frear.",true,"Por isso nunca se liga um fio direto nos dois polos."],
+["mc","O fio esquentou no circuito de pilha. O que fazer?",["Soltar e avisar o pai","Segurar firme"],0,"Fio quente é sinal de curto."]],
+m:{t:"Fusível na lupa",txt:"Sem fazer curto: o pai mostra um fusível automotivo novo e um queimado e o filho encontra a diferença com lupa. Depois, com o pai, olhar o quadro de disjuntores fechado e ler as etiquetas de cada circuito.",mat:"Fusível novo e queimado, lupa",seg:"Quadro só olhando, fechado."}},
+{id:"5.4",t:"Diploma de eletricista júnior",boss:true,sorteio:10,ideia:"Revisão de tudo: tensão empurra, corrente anda, circuito precisa estar fechado, condutor deixa passar, isolante segura, série divide, paralelo dá a cada um o seu caminho, e tomada é só para adultos. O quiz tem 10 perguntas sorteadas de todas as lições. Passa com 7 de primeira.",
+q:[],
+m:{t:"Projeto livre e diploma",txt:"Escolher e desenhar um circuito (alarme de porta com clipe, semáforo de 3 LEDs, jogo de “não encoste no fio”) e montar com o pai. No fim, o pai entrega um diploma impresso.",mat:"O que o projeto pedir",seg:"Só pilhas. O pai confere antes de ligar."}}
+]},
+{n:6,t:"Automação 12/24 V",cor:"#3b3fb8",ins:{id:"u6",t:"Operador de Painel"},licoes:[
+{id:"6.1",t:"A fonte grande e o fusível",ideia:"A fonte é uma pilha gigante que nunca acaba: ela pega a energia da tomada e entrega 12 V ou 24 V. O lado da tomada é só do pai. O lado de 24 V é o nosso, e nele tem um fusível que corta tudo se alguém fizer um curto.",
+pai:"Unidade 6: fonte variável como padrão, limite de corrente ajustado antes de ligar a saída (0,5 A para sinaleiro e relé; 1 A para fita LED). Fontes fixas de até 10 A só com fusível de 1 A no positivo e borneira CA coberta. Relés e temporizadores só de bobina 24 Vcc (ou 12 Vcc); os de VCA ficam fora.",
+q:[["mc","Qual lado da fonte é do pai?",["O da tomada","O de 24 V"],0,"O lado da rede é só do pai. O de 24 V é a nossa bancada."],
+["mc","24 V são quantas pilhas AA em série?",["8","16","24"],1,"24 ÷ 1,5 = 16 pilhas."],
+["mc","O fusível serve para:",["Cortar a corrente se tiver curto","Aumentar a tensão","Guardar energia"],0,"Ele abre antes de o fio esquentar."],
+["vf","Uma fonte de 24 V e 10 A em curto pode derreter fio.",true,"O choque é fraco, mas o calor do curto é forte. Por isso o fusível."],
+["mc","Quem ajusta o limite de corrente da fonte?",["O pai","O aluno"],0,"O pai ajusta a corrente; o aluno mexe só no botão de tensão."]],
+m:{t:"Fita que acorda",txt:"O pai ajusta a fonte variável com limite de 1 A e liga 50 cm de fita LED de 12 V. O aluno gira a tensão devagar de 0 a 12 V e anota em que tensão a fita começa a acender e quando chega ao brilho total. Depois, com a fonte fixa desligada, achar os bornes + e − e o fusível.",mat:"Fonte variável, 50 cm de fita LED 12 V",seg:"Não passar de 12 V na fita de 12 V. Lado da tomada é só do pai."}},
+{id:"6.2",t:"Botão que liga, botão que corta",ideia:"Existem dois tipos de botão de painel. O normalmente aberto (NA) só deixa passar enquanto está apertado. O normalmente fechado (NF) deixa passar o tempo todo e corta quando é apertado. Na máquina, o botão de parar é NF.",
+pai:"Cores de botoeira: a NBR IEC 60204-1 prefere branco para partida e preto para parada, com verde e vermelho permitidos. A trilha usa verde/vermelho por serem mais intuitivas.",
+q:[["mc","Botão NA sem apertar:",["Passa corrente","Não passa"],1,"Normalmente aberto: caminho aberto até apertar."],
+["mc","Qual tipo serve para parar uma máquina?",["NA","NF"],1,"O NF corta quando apertado. E se o fio soltar, a máquina também para."],
+["mc","A campainha de casa é:",["NA","NF"],0,"Só toca enquanto aperta."],
+["vf","O botão NF deixa passar corrente enquanto não é apertado.",true,"Normalmente fechado."],
+["mc","Para descobrir NA e NF numa botoeira sem etiqueta, o multímetro fica em:",["Continuidade","Corrente 10 A","Tensão CA"],0,"Continuidade apita quando o contato está fechado."]],
+m:{t:"Tabela dos botões",txt:"Ligar o sinaleiro com uma botoeira NA e depois com uma NF. Anotar numa tabela: apertado/solto, aceso/apagado. Usar o multímetro em continuidade para descobrir qual contato é NA e qual é NF numa botoeira sem etiqueta.",mat:"Fonte 24 V com limite 0,5 A, botoeira NA, botoeira NF, sinaleiro 24 V, bornes",seg:"Montar com a fonte desligada. O pai liga."}},
+{id:"6.3",t:"Relé: o ímã que aperta botão",ideia:"O relé tem uma bobina, que vira ímã quando recebe corrente, e contatos, que o ímã puxa. Assim um botão pequeno comanda outro circuito sem tocar nele. O clique que se ouve é o contato mudando de lado.",
+pai:"Use relé com diodo de roda-livre na bobina (ou um 1N4007 invertido em paralelo) para não queimar contato da botoeira com o pico de desligamento.",
+q:[["mc","O que a bobina vira quando recebe corrente?",["Ímã","Lâmpada","Pilha"],0,"Corrente na bobina cria um ímã, igual ao eletroímã do prego."],
+["mc","O que faz o clique?",["O contato se mexendo","A bobina quebrando"],0,"É o contato mudando de lado."],
+["mc","Um relé deixa um circuito comandar outro?",["Sim","Não"],0,"O botão comanda a bobina; os contatos comandam a carga."],
+["vf","O contato NF do relé abre quando a bobina recebe corrente.",true,"O ímã puxa: o NF abre e o NA fecha."],
+["mc","Para que serve o diodo na bobina do relé?",["Proteger contra o pico ao desligar","Fazer o clique mais alto"],0,"Ao desligar, a bobina dá um pico de tensão; o diodo segura."]],
+m:{t:"Semáforo de duas cores",txt:"Botoeira NA → bobina do relé de 24 V. Contato NA do relé → sinaleiro verde. Contato NF do relé → sinaleiro vermelho. Apertar e ver as cores trocarem.",mat:"Fonte 24 V com limite 0,5 A, relé 24 Vcc com base e diodo, botoeira NA, sinaleiros verde e vermelho",seg:"Montar com a fonte desligada. O pai confere antes de ligar."}},
+{id:"6.4",t:"Liga e desliga com memória",boss:true,ideia:"Na fábrica, a máquina continua ligada depois que você solta o botão. O truque é o selo: um contato do próprio relé fica em paralelo com o botão de ligar e “segura” o relé. O botão de desligar (NF) fica em série e corta tudo.",
+q:[["mc","Por que a máquina não desliga ao soltar o botão de ligar?",["O contato do relé segura (selo)","O botão fica preso"],0,"O selo mantém a bobina energizada."],
+["mc","O botão de desligar fica:",["Em série","Em paralelo"],0,"Em série, ele corta o caminho de tudo."],
+["mc","Se faltar energia e voltar, a máquina:",["Liga sozinha","Não liga: precisa apertar LIGA de novo"],1,"O selo se perde. Isso é uma proteção."],
+["mc","O contato de selo fica em paralelo com:",["O botão LIGA","O botão DESLIGA","O sinaleiro"],0,"Ele faz o papel do botão LIGA depois que você solta."],
+["vf","Na partida com selo, o desligar tem prioridade.",true,"Mesmo com LIGA apertado, o DESLIGA corta."]],
+m:{t:"Partida com selo",txt:"Montar: botoeira NF (desliga) em série com botoeira NA (liga), contato NA do relé em paralelo com a botoeira NA, bobina no fim. Um sinaleiro mostra “máquina ligada”. Desenhar o diagrama de comando com o pai. Bônus: luz de escada com temporizador 24 Vcc (retardo no desligamento).",mat:"Fonte 24 V com limite 0,5 A, relé 24 Vcc, botoeiras NA e NF, sinaleiro, temporizador 24 Vcc (bônus)",seg:"O pai confere a fiação com o multímetro em continuidade antes de energizar."}}
+]},
+{n:7,t:"Lei de Ohm e motor CC",cor:"#0e8c8c",ins:{id:"u7",t:"Mestre do Motor"},licoes:[
+{id:"7.1",t:"Resistência: o freio da corrente",ideia:"Resistência é o quanto um material freia a corrente, medida em ohms (Ω). Fio de cobre tem resistência quase zero; um resistor tem um valor escolhido, mostrado pelas faixas coloridas.",
+pai:"Unidade 7: fonte variável com limite de corrente de 0,1 A nas lições 7.1 e 7.2 e de 1 A no motor.",
+q:[["mc","Resistência se mede em:",["Volts","Ohms","Amperes"],1,"Ohms, com o símbolo Ω."],
+["mc","Mais resistência deixa passar:",["Mais corrente","Menos corrente"],1,"É um freio maior."],
+["mc","1 kΩ são quantos ohms?",["10","100","1.000"],2,"k quer dizer mil."],
+["vf","O fio de cobre tem resistência quase zero.",true,"Por isso ele é o caminho da corrente."],
+["mc","O valor do resistor aparece:",["Nas faixas coloridas","No tamanho dele"],0,"Cada cor é um número."]],
+m:{t:"Ler as faixas",txt:"Medir no multímetro (escala Ω) 5 resistores diferentes e comparar com o valor das faixas usando uma tabela de código de cores. Medir também 1 m de fio e a fita LED desligada.",mat:"Multímetro, 5 resistores, 1 m de fio, fita LED",seg:"Resistência se mede com tudo desligado."}},
+{id:"7.2",t:"A regra que liga tudo: V = R × I",ideia:"Tensão, resistência e corrente andam juntas: tensão = resistência × corrente. Com um resistor de 1.000 Ω, cada 1 V a mais empurra 1 mA a mais. O triângulo com V no topo e R e I embaixo ajuda a lembrar: tampa o que quer achar.",
+pai:"Na 7.2, a 12 V o resistor de 1 kΩ dissipa 0,14 W, dentro do 1/4 W.",
+q:[["mc","Com 12 V num resistor de 1.000 Ω, passa:",["12 mA","1 A","120 mA"],0,"12 ÷ 1.000 = 0,012 A = 12 mA."],
+["mc","Se dobrar a tensão, a corrente:",["Cai pela metade","Dobra"],1,"No mesmo resistor, tensão e corrente andam juntas."],
+["mc","Qual fórmula acha a corrente?",["I = V ÷ R","I = V × R"],0,"Tampa o I no triângulo: sobra V sobre R."],
+["mc","Com 6 V no resistor de 1.000 Ω, passa:",["6 mA","60 mA","0,6 mA"],0,"6 ÷ 1.000 = 6 mA."],
+["vf","O gráfico de tensão por corrente num resistor dá uma reta.",true,"Porque a corrente cresce na mesma proporção da tensão."]],
+m:{t:"Gráfico da reta",txt:"Resistor de 1 kΩ na fonte variável, multímetro em mA em série. Ajustar 2, 4, 6, 8, 10 e 12 V e anotar a corrente numa tabela. Desenhar o gráfico tensão × corrente em papel quadriculado: tem que dar uma reta.",mat:"Fonte variável (limite 0,1 A), resistor 1 kΩ, multímetro, papel quadriculado",seg:"O pai ajusta o limite de corrente antes."}},
+{id:"7.3",t:"Motor CC: ímã que gira",ideia:"Dentro do motor tem ímãs e uma bobina. A corrente transforma a bobina em ímã, que é empurrado e puxado pelos ímãs fixos e gira. Mais tensão, mais rápido. Trocar + e − de lado faz o motor girar ao contrário.",
+pai:"Na 7.3, com o eixo travado a corrente sobe muito; o limite de 1 A da fonte é o que protege o motor e os fios.",
+q:[["mc","O que faz o motor girar?",["Ímãs","Água","Ar"],0,"A bobina vira ímã e é empurrada pelos ímãs fixos."],
+["mc","Como fazer o motor girar ao contrário?",["Inverter + e −","Usar mais pilhas","Bater no motor"],0,"Inverteu a polaridade, inverteu o giro."],
+["mc","Mais tensão deixa o motor:",["Mais rápido","Mais lento"],0,"Mais empurrão, mais velocidade."],
+["vf","Segurar o eixo do motor faz a corrente subir.",true,"Travado, o motor puxa muito mais corrente."],
+["mc","O que protege o motor travado na bancada?",["O limite de corrente da fonte","A cor do fio"],0,"Por isso o limite de 1 A."]],
+m:{t:"Disco que gira",txt:"Motor pequeno de 3 a 6 V com um disco de papelão colorido no eixo. Na fonte variável (limite de 1 A), subir de 1 V até 6 V e anotar a corrente; segurar o eixo de leve e ver a corrente subir. Inverter os fios e ver o disco girar ao contrário.",mat:"Motor 3–6 V, disco de papelão, fonte variável, multímetro",seg:"Limite de 1 A. Dedo longe do disco girando."}},
+{id:"7.4",t:"Portão que abre e fecha",boss:true,ideia:"O portão eletrônico é um motor que gira para um lado para abrir e para o outro para fechar. Dois relés fazem a troca de + e − que você fez com a mão na 7.3. Um relé não pode ligar junto com o outro: isso se chama intertravamento.",
+pai:"Na 7.4, com os dois relés acionados os dois polos do motor ficam no + e ele só para, sem curto na fonte. O intertravamento entra pelo ensino, como no comando de reversor de painel.",
+q:[["mc","Quantos relés fazem o motor girar nos dois sentidos?",["Um","Dois","Quatro"],1,"Um para cada sentido."],
+["mc","O que é intertravamento?",["Um relé bloqueia o outro para não ligarem juntos","Travar o portão com cadeado"],0,"Cada botão passa pelo NF do outro relé."],
+["mc","Qual destas máquinas gira nos dois sentidos?",["Vidro elétrico do carro","Lâmpada","Campainha"],0,"Sobe e desce: motor reversível."],
+["vf","No portão, o botão “abre” passa pelo contato NF do relé “fecha”.",true,"É assim que um bloqueia o outro."],
+["mc","Para abrir o portão, o relé A troca:",["O + e o − do motor","A cor do sinaleiro"],0,"Ele faz com relé o que você fez com a mão."]],
+m:{t:"Portão de papelão",txt:"Motor de 12 Vcc ligado aos comuns de dois relés 24 Vcc: em cada relé, NF no − e NA no + da fonte de 12 V (fonte variável, limite 1 A). Botoeira “abre” aciona o relé A e botoeira “fecha” aciona o relé B, cada uma passando pelo contato NF do outro relé. Montar um portão de papelão com barbante enrolado no eixo.",mat:"Motor 12 Vcc, 2 relés 24 Vcc, 2 botoeiras NA, fonte 24 V e fonte variável 12 V, papelão, barbante",seg:"O pai confere a fiação antes de ligar. Limite de 1 A."}}
+]}
+],
+projetos:[
+{n:1,lib:"2.1",t:"Acender a primeira luz",obj:"Acender um LED e uma lâmpada de lanterna com pilha e fio.",mat:"Suporte 2×AA, 2 pilhas AA, LED vermelho, resistor 100 Ω, lâmpada 2,5 V com soquete E10, jacarés",
+pas:["Fio vermelho do suporte numa ponta do resistor de 100 Ω.","Outra ponta do resistor na perna longa do LED; perna curta no fio preto.","Acendeu? Inverter o LED e ver que apaga: LED é rua de mão única.","Trocar o LED pela lâmpada e inverter: acende dos dois jeitos."],seg:"Nunca juntar os jacarés do suporte sem nada no meio (curto).",des:"Acender com uma pilha só (1,5 V). Por que o LED vermelho quase não acende e a lâmpada acende fraca?"},
+{n:2,lib:"3.1",t:"Caçador de condutores",obj:"Montar um testador de continuidade e classificar objetos da casa.",mat:"Circuito do projeto 1, 2 clipes como pontas de prova",
+pas:["Montar o circuito do LED e cortar o fio preto no meio, com um clipe em cada ponta.","Encostar os clipes em moeda, colher, lápis (grafite e madeira), papel-alumínio, borracha, água com sal, água pura.","Anotar numa tabela: acendeu / não acendeu."],seg:"Não testar tomada, fio de eletrodoméstico ou nada ligado na parede.",des:"O grafite do lápis acende o LED fraco. Por que existe “meio-condutor”?"},
+{n:3,lib:"2.4",t:"Lanterna de papelão",obj:"Construir uma lanterna com interruptor feito à mão.",mat:"Rolo de papel-toalha, papel-alumínio, clipe, 2 tachinhas, papelão, suporte 2×AA, LED branco, resistor 10 Ω, fita isolante",
+pas:["Espetar 2 tachinhas no papelão, a 3 cm; prender o clipe sob uma delas para girar e tocar a outra.","Pilha + → tachinha A; tachinha B → resistor → LED → pilha −.","Montar o LED na boca do rolo com um cone de papel-alumínio em volta.","Girar o clipe: liga e desliga."],seg:"O pai faz o furo no papelão com estilete.",des:"Fazer um botão de pressão com duas tiras de alumínio separadas por espuma."},
+{n:4,lib:"4.2",t:"Série x paralelo",obj:"Ver com os olhos a diferença entre série e paralelo.",mat:"2 lâmpadas 2,5 V com soquete, suporte 2×AA, jacarés",
+pas:["Série: pilha + → lâmpada A → lâmpada B → pilha −. Observar o brilho.","Desenroscar a A: a B apaga.","Paralelo: cada lâmpada direto nos dois polos. Observar o brilho.","Desenroscar a A: a B continua acesa."],seg:"Em paralelo a lâmpada esquenta: não tocar no bulbo por 1 minuto.",des:"Montar 2 LEDs em série com 3 V e explicar por que não acendem."},
+{n:5,lib:"5.4",t:"Luz de escada (three-way)",obj:"Acender e apagar a mesma lâmpada de dois lugares.",mat:"2 chaves alavanca SPDT, lâmpada 2,5 V, suporte 2×AA, jacarés",
+pas:["Pilha + → terminal do meio da chave A.","As duas pontas da chave A ligam nas duas pontas da chave B (os travessões).","Meio da chave B → lâmpada → pilha −.","Testar as 4 combinações e montar a tabela."],seg:"Sem risco novo. O interruptor real da casa só para olhar, com o disjuntor desligado.",des:"Controlar de 3 lugares com uma chave intermediária (DPDT)."},
+{n:6,lib:"5.4",t:"Campainha com botão",obj:"Fazer uma campainha que toca enquanto se aperta o botão.",mat:"Buzzer ativo 5 V, botão NA, suporte 2×AA",
+pas:["Pilha + → botão → perna + do buzzer.","Perna − do buzzer → pilha −.","Apertar: toca. Soltar: para.","Montar numa caixinha e colar na porta do quarto."],seg:"Buzzer ativo tem polaridade; invertido fica mudo.",des:"Pôr um LED com resistor 100 Ω em paralelo com o buzzer: campainha visual."},
+{n:7,lib:"5.4",t:"Eletroímã",obj:"Transformar um prego em ímã que liga e desliga.",mat:"Prego de ferro 10 cm, 5 m de fio esmaltado 26 AWG, lixa, botão, 1 pilha AA, clipes",
+pas:["Enrolar 50 voltas no prego, sempre no mesmo sentido.","Lixar 2 cm de cada ponta até o cobre brilhar.","Pilha + → botão → bobina → pilha −.","Apertar e pegar os clipes. Soltar: caem."],seg:"É quase um curto: no máximo 10 segundos apertado e 1 minuto de pausa. Só 1 pilha AA.",des:"Contar os clipes com 25, 50 e 100 voltas e fazer um gráfico."},
+{n:8,lib:"5.4",t:"Ventilador que inverte",obj:"Fazer um motor girar para um lado e para o outro com uma chave.",mat:"Motor DC 3–6 V, hélice, chave DPDT ON-OFF-ON, suporte 4×AA",
+pas:["Motor direto na pilha: gira. Inverter os fios: gira ao contrário.","Os 2 terminais do meio da chave vão ao motor.","Ligação em X: + numa ponta de cima e na de baixo do outro lado; − nas outras duas.","Cima: gira. Centro: para. Baixo: gira ao contrário."],seg:"Ligação errada pode fazer curto: o pai confere com o testador antes das pilhas. Dedo longe da hélice.",des:"Dois LEDs em antiparalelo com resistor 330 Ω mostram o sentido."},
+{n:9,lib:"5.4",t:"Detetive do multímetro",obj:"Medir tensão, resistência e corrente e comprovar V = R × I.",mat:"Multímetro simples, kit de resistores, suporte 4×AA, LED",
+pas:["Medir uma pilha nova e uma usada (20 V CC).","Medir 3 resistores (Ω) e comparar com o código de cores.","Pilha 6 V → resistor 330 Ω → LED. Medir a tensão no resistor.","Calcular I = V ÷ R e medir a corrente em série (200 mA)."],seg:"Multímetro só em circuito de pilha. Na escala de corrente, nunca encostar as pontas direto na pilha.",des:"Prever a corrente com um resistor de 1 kΩ antes de medir."},
+{n:10,lib:"5.4",t:"Alarme de porta",obj:"Alarme que toca quando a porta do quarto abre.",mat:"Sensor magnético de 3 fios (COM/NA/NF), buzzer, chave SPDT, suporte 2×AA",
+pas:["Com o multímetro, achar o fio que fecha com o COM quando o ímã se afasta.","Pilha + → chave “armar” → COM → fio achado → buzzer → pilha −.","Colar sensor no batente e ímã na porta, a menos de 1 cm.","Armar e abrir a porta."],seg:"Sem risco novo. Conferir na compra que o sensor tem 3 fios.",des:"A chave em série com o sensor é uma lógica E: montar a tabela verdade."},
+{n:11,lib:"5.4",t:"Luz noturna automática",obj:"LED que acende sozinho quando escurece.",mat:"Protoboard, jumpers, transistor BC547, LDR, trimpot 50 kΩ, resistores 1 kΩ e 330 Ω, LED branco, suporte 4×AA",
+pas:["Pilha + → trimpot → nó da base; nó da base → LDR → pilha −.","Nó da base → 1 kΩ → base do BC547.","Pilha + → 330 Ω → LED → coletor; emissor → pilha −.","Cobrir o LDR: o LED acende. Ajustar no trimpot."],seg:"Conferir a pinagem do BC547 antes de ligar.",des:"Trocar o LED pelo buzzer: alarme de gaveta."},
+{n:12,lib:"5.4",t:"Ventilador solar",obj:"Fazer o ventilador girar com o sol e medir a geração.",mat:"Mini placa solar 6 V 1 W, motor e hélice do projeto 8, multímetro",
+pas:["Ao sol, medir a tensão da placa sem nada ligado.","Ligar o motor e medir de novo: a tensão cai.","Medir na sombra, com nuvem e com a placa a 0°, 30° e 60°.","Sombrear metade da placa e ver o motor quase parar."],seg:"Nunca ligar a placa direto em pilha para carregar. Nunca olhar para o sol.",des:"Duas placas em série e em paralelo: medir e comparar com o projeto 4."},{n:13,lib:"6.4",n4:1,t:"Liga/desliga com selo",obj:"Acender uma luz com um toque em LIGA e apagar com um toque em DESLIGA.",mat:"Fonte 24 Vcc, relé 24 Vcc com 2 contatos e base, botoeira verde NA, botoeira vermelha NF, sinaleiros verde e vermelho, fusível 1 A",
+pas:["+24 V → fusível → DESLIGA (NF) → LIGA (NA) → A1 da bobina. A2 → 0 V.","Contato NA 1 do relé em paralelo com a botoeira LIGA (selo).","+24 V → contato NA 2 → sinaleiro verde; +24 V → contato NF 2 → sinaleiro vermelho.","Testar e desenhar o diagrama de comando."],seg:"O pai confere a fiação com o multímetro em continuidade antes de energizar.",des:"Sem o fio de selo, o que acontece? Depois pôr uma segunda LIGA em paralelo e uma segunda DESLIGA em série."},
+{n:14,lib:"6.4",n4:1,t:"Semáforo com temporizadores",obj:"Semáforo verde → amarelo → vermelho que muda sozinho.",mat:"Fonte variável 24 Vcc limitada a 0,5 A, relé K1 do projeto 13, 2 temporizadores 24 Vcc com retardo na energização, 3 sinaleiros 24 V",
+pas:["Montar o selo do projeto 13 (K1) e usar o segundo NA de K1 como linha de comando L.","L → A1 de T1 (10 s); L → NF de T1 (15-16) → verde.","L → NA de T1 (15-18) → A1 de T2 (3 s); NF de T2 → amarelo; NA de T2 → vermelho.","LIGA: verde 10 s, amarelo 3 s, vermelho até DESLIGA."],seg:"Conferir a tensão da bobina na etiqueta: temporizador de 24 Vca não serve em 24 Vcc. Conferir a numeração 15-16/15-18 no corpo do seu temporizador.",des:"Fazer o ciclo repetir sozinho com um terceiro temporizador."},
+{n:15,lib:"6.1",n4:1,t:"Fita de LED e potência",obj:"Ligar uma fita de LED, medir a corrente e calcular a potência.",mat:"Fonte 12 Vcc, 1 m de fita LED 12 V, dimmer PWM 12 V, multímetro, fusível 2 A",
+pas:["Medir a corrente de 1 m de fita (multímetro em série, escala 10 A).","Calcular P = V × I e comparar com a etiqueta (W/m).","Ligar o dimmer e medir em 3 posições."],seg:"Desenrolar a fita antes de ligar. Escala de 10 A só por até 10 segundos.",des:"Calcular quanto custa a fita ligada 8 horas por dia num mês, com a tarifa da conta de luz."},
+{n:16,lib:"6.1",n4:1,t:"Primeira solda",obj:"Cortar um pedaço de fita de LED, soldar os fios e usar no projeto 15.",mat:"Ferro de solda 30–40 W com suporte, estanho 0,8 mm, esponja, fio 2×0,5 mm², fita LED 12 V, termorretrátil, óculos",
+pas:["Treinar 10 emendas numa placa perfurada.","Cortar a fita só na linha marcada.","Estanhar pads e fios separados; encostar e reaquecer 2 segundos.","Isolar com termorretrátil, testar continuidade e ligar na fonte limitada em 0,5 A."],seg:"Ponta do ferro passa de 300 °C: sempre no suporte. Ventilar. Lavar as mãos. O pai segura o fio com pinça; o aluno nunca segura a peça com os dedos.",des:"Soldar fios num borne KRE para trocar fitas sem soldar de novo."}
+]},
+"eletrica-13-15":{nome:"Elétrica 13 a 15 anos",faixa:"13 a 15 anos",unidades:[
+{n:1,t:"Medir e calcular",cor:"#0e8c8c",ins:{id:"a1",t:"Mestre de Ohm"},licoes:[
+{id:"a1.1",t:"Tensão, corrente e resistência",ideia:"Tensão (V, em volts) é o empurrão. Corrente (I, em amperes) é o fluxo de cargas. Resistência (R, em ohms, Ω) é a dificuldade que o material oferece. O voltímetro mede em paralelo com o componente; o amperímetro entra em série, no caminho da corrente.",
+q:[["mc","A unidade de resistência é:",["Ohm (Ω)","Volt (V)","Ampere (A)"],0,"Resistência em ohms."],
+["mc","O voltímetro se liga:",["Em paralelo","Em série"],0,"Ele compara os dois lados do componente."],
+["mc","O amperímetro se liga:",["Em série","Em paralelo"],0,"A corrente tem que passar por dentro dele."],
+["vf","Resistência alta deixa passar mais corrente.",false,"Mais resistência, menos corrente."],
+["mc","Resistor marrom, preto, vermelho vale:",["1 kΩ","100 Ω","10 kΩ"],0,"1, 0 e ×100: 10 × 100 = 1.000 Ω."]],
+m:{t:"Três medidas",txt:"Com o multímetro, medir a tensão de uma pilha nova e de uma usada, a resistência de 3 resistores (comparando com o código de cores) e a corrente de um LED com resistor de 330 Ω em 6 V.",mat:"Multímetro, kit de resistores, 4 pilhas AA, LED",seg:"Multímetro só em circuito de pilha. Na escala de corrente, nunca encostar as pontas direto na pilha."},sim:true},
+{id:"a1.2",t:"Lei de Ohm",ideia:"A Lei de Ohm liga as três grandezas: V = R × I. Dá para virar a conta: I = V ÷ R e R = V ÷ I. Com ela você calcula o resistor certo para um LED antes de montar.",
+q:[["mc","Uma pilha de 9 V num resistor de 450 Ω. A corrente é:",["20 mA","2 A","200 mA"],0,"9 ÷ 450 = 0,02 A = 20 mA."],
+["mc","6 V num resistor de 300 Ω. A corrente é:",["20 mA","2 A","50 mA"],0,"6 ÷ 300 = 0,02 A."],
+["mc","LED vermelho (2 V) com fonte de 5 V e 15 mA. O resistor é:",["200 Ω","20 Ω","2 kΩ"],0,"Sobram 3 V: 3 ÷ 0,015 = 200 Ω."],
+["vf","Dobrando a tensão no mesmo resistor, a corrente dobra.",true,"I = V ÷ R: V dobra, I dobra."],
+["mc","Se R aumenta e V fica igual, a corrente:",["Diminui","Aumenta"],0,"I = V ÷ R."]],
+m:{t:"Prever e medir",txt:"Calcular a corrente de um LED com resistor de 1 kΩ em 6 V. Depois medir com o multímetro em série e comparar com a conta.",mat:"Multímetro, resistor 1 kΩ, LED, 4 pilhas AA, protoboard",seg:"Só pilhas."},sim:true},
+{id:"a1.3",t:"Potência e conta de luz",ideia:"Potência é energia por segundo: P = V × I, em watts (W). Energia é potência vezes tempo, em quilowatt-hora (kWh). É o kWh que aparece na conta de luz.",
+q:[["mc","Um aparelho de 12 V com 2 A tem potência de:",["24 W","6 W","14 W"],0,"12 × 2 = 24 W."],
+["mc","Lâmpada LED de 9 W ligada 10 h por dia durante 30 dias gasta:",["2,7 kWh","270 kWh","0,27 kWh"],0,"9 × 10 × 30 = 2.700 Wh = 2,7 kWh."],
+["mc","Chuveiro de 5.500 W, 15 minutos por dia, 30 dias:",["41,25 kWh","4,1 kWh","412 kWh"],0,"5,5 kW × 0,25 h × 30 = 41,25 kWh."],
+["vf","kWh é unidade de energia, não de potência.",true,"Potência é W; energia é W × tempo."],
+["mc","Onde se lê o consumo de energia da casa?",["No medidor da distribuidora","No disjuntor"],0,"O medidor soma os kWh."]],
+m:{t:"Detetive da conta de luz",txt:"Com o pai, ler a conta de luz: achar o consumo do mês em kWh e a tarifa. Calcular quanto custa o chuveiro da casa por mês. Ler o medidor dois dias seguidos e comparar.",mat:"Conta de luz, calculadora",seg:"Medidor e quadro só olhando."}},
+{id:"a1.4",t:"Medindo como eletricista",boss:true,ideia:"O eletricista mede antes de mexer. Ponta preta no COM; ponta vermelha na entrada certa para o que vai medir. Resistência só com o circuito desligado. A categoria CAT impressa no multímetro (IEC 61010-1) diz onde ele pode ser usado com segurança.",
+q:[["mc","A ponta preta do multímetro vai em:",["COM","10 A"],0,"COM é o comum."],
+["mc","Para medir uma pilha de 1,5 V, a escala é:",["20 V CC","200 mV","750 V CA"],0,"Pilha é CC, e 20 V cobre 1,5 V com folga."],
+["vf","Pode medir resistência com o circuito ligado.",false,"Resistência se mede sem energia, senão a leitura erra e o aparelho pode queimar."],
+["mc","A categoria CAT do multímetro indica:",["Onde ele aguenta sobretensões com segurança","A marca do aparelho"],0,"Multímetro simples não serve para a rede."],
+["mc","Na escala de corrente, encostar as pontas direto na pilha:",["Queima o fusível interno","Mede a tensão"],0,"O amperímetro é quase um curto."]],
+m:{t:"Relatório de medição",txt:"Montar um circuito de 6 V com 2 resistores em série, medir a tensão em cada um e a corrente, e escrever um relatório de uma página com tabela e conta da Lei de Ohm. O pai corrige.",mat:"Multímetro, 2 resistores, 4 pilhas AA",seg:"Só pilhas."}}
+]},
+{n:2,t:"Eletromagnetismo e motores",cor:"#3b3fb8",ins:{id:"a2",t:"Senhor do Campo"},soon:true,licoes:[{id:"a2.1",t:"Corrente cria ímã"},{id:"a2.2",t:"Relé e contator"},{id:"a2.3",t:"Motor CC"},{id:"a2.4",t:"Partida com selo",boss:true}]},
+{n:3,t:"Energia solar",cor:"#f08c00",ins:{id:"a3",t:"Sol na Mão"},soon:true,licoes:[{id:"a3.1",t:"Célula fotovoltaica"},{id:"a3.2",t:"Série e paralelo de placas"},{id:"a3.3",t:"Sombra e ângulo"},{id:"a3.4",t:"Mini sistema 12 V",boss:true}]}
+]},
+"eletrica-16-18":{nome:"Elétrica 16 a 18 anos",faixa:"16 a 18 anos",unidades:[
+{n:1,t:"Circuitos e proteção",cor:"#d6332f",ins:{id:"b1",t:"Projetista de Comando"},licoes:[
+{id:"b1.1",t:"Resistores em série e paralelo",ideia:"Em série, as resistências se somam: R = R1 + R2. Em paralelo, a resistência equivalente fica menor que a menor delas: 1/R = 1/R1 + 1/R2. Dois resistores iguais em paralelo dão a metade de um.",
+q:[["mc","Dois resistores de 100 Ω em série:",["200 Ω","50 Ω","100 Ω"],0,"Em série soma."],
+["mc","Dois resistores de 100 Ω em paralelo:",["50 Ω","200 Ω","100 Ω"],0,"Iguais em paralelo: metade."],
+["mc","Três resistores de 30 Ω em paralelo:",["10 Ω","90 Ω","30 Ω"],0,"30 ÷ 3 = 10 Ω."],
+["vf","Em paralelo, a resistência equivalente é menor que a menor resistência.",true,"Cada ramo abre mais um caminho."],
+["mc","1 kΩ em paralelo com 1 kΩ, em série com 500 Ω:",["1 kΩ","2,5 kΩ","500 Ω"],0,"500 + 500 = 1.000 Ω."]],
+m:{t:"Simular antes de montar",txt:"Montar no simulador Falstad (falstad.com/circuit) um divisor de tensão com 2 resistores em 12 V e prever a tensão no meio. Depois montar na protoboard com pilhas e medir.",mat:"Computador, protoboard, resistores, 4 pilhas AA, multímetro",seg:"Na bancada, só pilhas ou fonte limitada em 0,5 A."}},
+{id:"b1.2",t:"Potência e calor no fio",ideia:"O calor num condutor cresce com o quadrado da corrente: P = R × I². Dobrou a corrente, o calor fica 4 vezes maior. Por isso o fio é escolhido pela corrente, e o fusível ou disjuntor protege o fio contra sobrecorrente.",
+q:[["mc","Fonte de 24 V entregando 2 A fornece:",["48 W","12 W","26 W"],0,"24 × 2 = 48 W."],
+["mc","Dobrar a corrente no mesmo fio multiplica o calor por:",["2","4","8"],1,"P = R × I²: 2² = 4."],
+["vf","Para a mesma corrente, um fio mais fino esquenta mais.",true,"Fio fino tem mais resistência."],
+["mc","5 m de fita LED de 24 V com 14,4 W/m puxam:",["3 A","0,6 A","14,4 A"],0,"14,4 × 5 = 72 W; 72 ÷ 24 = 3 A."],
+["mc","O fusível protege principalmente:",["O condutor contra sobrecorrente","A tensão de cair"],0,"Ele abre antes de o fio aquecer demais."]],
+m:{t:"Dimensionar uma fita",txt:"Escolher uma fita LED de 24 V e calcular a corrente para 2 m e 5 m, o fusível de cada caso e a bitola de fio pela tabela do fabricante. O pai confere e depois monta a de 2 m com o aluno.",mat:"Fita LED 24 V, fonte 24 V, fusível, fio, multímetro",seg:"Fonte com fusível na saída. Lado da rede só o pai."}},
+{id:"b1.3",t:"Choque, DR e norma",ideia:"Disjuntor protege o fio, não a pessoa. Quem protege a pessoa contra choque é o dispositivo DR, que desarma quando percebe corrente fugindo para a terra, com sensibilidade de 30 mA nos circuitos exigidos pela NBR 5410. Trabalho profissional em instalação energizada exige habilitação e treinamento (NR-10).",
+q:[["mc","O DR detecta:",["Corrente de fuga para a terra","Sobretensão","Falta de fase"],0,"Ele compara a corrente que vai e a que volta."],
+["mc","Sensibilidade do DR para proteção de pessoas:",["30 mA","300 mA","10 A"],0,"30 mA é a usada para proteção contra choque."],
+["vf","O disjuntor comum protege a pessoa contra choque.",false,"Ele protege o condutor contra sobrecorrente."],
+["mc","Extrabaixa tensão de segurança (SELV) em corrente contínua vai até:",["120 V","220 V","12 V"],0,"NBR 5410: 50 V CA e 120 V CC."],
+["mc","Quem pode trabalhar em instalação energizada num serviço profissional?",["Profissional habilitado e treinado (NR-10)","Qualquer pessoa de luva"],0,"NR-10 exige qualificação e treinamento."]],
+m:{t:"Leitura do quadro",txt:"Com o pai, olhar o quadro de distribuição de casa fechado e identificar disjuntores, DR (botão de teste) e etiquetas dos circuitos. Fazer um diagrama unifilar à mão do que viu. O pai aperta o botão de teste do DR, se houver.",mat:"Papel, lanterna",seg:"Menor de idade só observa: quem abre o quadro e aperta o teste é o pai."}},
+{id:"b1.4",t:"Projeto de comando 24 V",boss:true,ideia:"Um comando bem projetado tem fusível no circuito de comando, botão de emergência NF em série com tudo, selo para manter ligado e intertravamento para impedir dois comandos que não podem ligar juntos, como girar o motor para os dois lados.",
+q:[["mc","O intertravamento entre dois relés impede:",["Que os dois liguem juntos","Que a fonte ligue"],0,"Um NF de cada relé no circuito do outro."],
+["mc","Três sinaleiros de 24 V e 1 W cada consomem:",["0,125 A","3 A","72 A"],0,"3 W ÷ 24 V = 0,125 A."],
+["mc","Fusível para um comando que consome 0,5 A:",["1 A","10 A","32 A"],0,"Um pouco acima do consumo, bem abaixo do que o fio aguenta."],
+["vf","Botão de emergência deve ser NF.",true,"Se o fio romper, a máquina para."],
+["mc","Relé com bobina de 24 Vcc ligado em 24 Vca:",["Pode vibrar e funcionar mal","Funciona igual"],0,"Confira sempre a tensão e o tipo da bobina."]],
+m:{t:"Reversão com intertravamento",txt:"Projetar no papel e simular no Falstad um comando de reversão (dois relés, intertravamento e selo). Depois montar com o pai em 24 Vcc, com sinaleiros no lugar do motor.",mat:"Fonte 24 V com limite 0,5 A ou fusível 1 A, 2 relés 24 Vcc, 3 botoeiras, 2 sinaleiros",seg:"Só 24 Vcc. O pai confere a fiação antes de energizar."}}
+]},
+{n:2,t:"Instalações (teoria)",cor:"#15171d",ins:{id:"b2",t:"Leitor de Norma"},soon:true,licoes:[{id:"b2.1",t:"Circuitos de uma casa"},{id:"b2.2",t:"Condutores e disjuntores"},{id:"b2.3",t:"Aterramento"},{id:"b2.4",t:"Projeto de um cômodo",boss:true}]},
+{n:3,t:"Automação e CLP",cor:"#1f4fe0",ins:{id:"b3",t:"Programador de CLP"},soon:true,licoes:[{id:"b3.1",t:"Sensores de 24 V"},{id:"b3.2",t:"Lógica ladder"},{id:"b3.3",t:"Temporizadores e contadores"},{id:"b3.4",t:"Esteira automática",boss:true}]}
+]}
+};
+const F220={n:"220",t:"Fase 220: rede elétrica com supervisão",cor:"#9a3412",f220:true,ins:{id:"f220",t:"Fase 220"},licoes:[
+{id:"f.1",t:"Como a energia chega em casa",ideia:"A energia chega da rua por fios. Em casa há a fase (o fio com tensão), o neutro (o fio de volta) e o terra (o fio de proteção, ligado ao chão). Entre fase e neutro há 127 V ou 220 V, conforme a cidade. Tudo passa pelo quadro de distribuição, onde ficam os disjuntores e o DR.",
+q:[["mc","Qual fio tem tensão em relação à terra?",["Fase","Neutro","Terra"],0,"A fase é o fio “vivo”."],
+["mc","O fio terra serve para:",["Levar a corrente de fuga para a terra e proteger a pessoa","Economizar energia"],0,"Ele dá um caminho seguro para a corrente de falha."],
+["vf","O neutro pode ser tocado com segurança com o circuito ligado.",false,"Numa falha o neutro pode ter tensão. Só se toca em fio desenergizado e testado."],
+["mc","Onde ficam os disjuntores e o DR?",["No quadro de distribuição","Na tomada"],0,"O quadro protege cada circuito."],
+["mc","Tensão entre fase e neutro em casa:",["127 V ou 220 V","24 V","12 V"],0,"Depende da cidade. O pai sabe a da casa."]],
+m:{t:"Do poste à tomada",txt:"Com o pai, desenhar o caminho da energia: poste, medidor, quadro, disjuntor do circuito e uma tomada. Marcar fase, neutro e terra.",mat:"Papel, lápis de cor",seg:"Só olhar. O quadro fica fechado."}},
+{id:"f.2",t:"Desligar antes de tocar",ideia:"Antes de tocar em qualquer fio da rede: 1) desligar o disjuntor do circuito; 2) travar e sinalizar para ninguém religar; 3) testar com detector ou multímetro que não há tensão; 4) só então trabalhar. Essa sequência vem da NR-10. Quem religa é sempre o pai.",
+pai:"Sequência de desenergização da NR-10 (item 10.5.1): seccionamento, impedimento de reenergização, constatação da ausência de tensão, aterramento temporário, proteção dos elementos energizados próximos e sinalização. Em casa, o mínimo é desligar, travar ou sinalizar, testar com instrumento CAT III adequado e só depois tocar.",
+q:[["mc","Primeiro passo antes de mexer na tomada:",["Desligar o disjuntor do circuito","Pôr luva e mexer ligado"],0,"Trabalho na Fase 220 é sempre desligado."],
+["mc","Por que travar e sinalizar o disjuntor?",["Para ninguém religar enquanto você trabalha","Para enfeitar o quadro"],0,"Alguém pode religar sem saber."],
+["vf","Desliguei o disjuntor, então não preciso testar.",false,"Pode ser o disjuntor errado. Sempre testar a ausência de tensão."],
+["mc","Para testar ausência de tensão em 220 V se usa:",["Multímetro CAT III ou detector adequado","Qualquer multímetro de brinquedo","O dedo"],0,"O instrumento precisa ser feito para a rede."],
+["mc","Quem religa o circuito na Fase 220?",["O pai","O aluno"],0,"Energizar é tarefa do pai."]],
+m:{t:"Ensaio da desenergização",txt:"O pai faz a sequência num circuito da casa (desliga, sinaliza, testa). O aluno lê cada passo em voz alta antes de o pai executar e marca na lista. O aluno não toca no quadro.",mat:"Multímetro CAT III do pai, etiqueta ou cadeado de bloqueio",seg:"Só o pai mexe no quadro e no instrumento."}},
+{id:"f.3",t:"Cores e bitolas",ideia:"Na instalação, cada fio tem sua cor: o neutro é azul-claro e o terra é verde-amarelo ou verde, como pede a NBR 5410. O fio também tem tamanho mínimo: 1,5 mm² para iluminação e 2,5 mm² para tomadas. A tomada brasileira de 10 A tem pinos de 4,0 mm; a de 20 A, de 4,8 mm.",
+pai:"NBR 5410: neutro azul-claro e PE verde-amarelo (item 6.1.5.3); seções mínimas de 1,5 mm² para iluminação e 2,5 mm² para tomadas (tabela 47). Tomadas e plugues: NBR 14136. Confira os itens na sua cópia da norma.",
+q:[["mc","A cor do neutro pela NBR 5410 é:",["Azul-claro","Vermelho","Preto"],0,"Azul-claro é reservado ao neutro."],
+["mc","A cor do fio de proteção (terra) é:",["Verde-amarelo ou verde","Azul-claro","Branco"],0,"Verde-amarelo é só do terra."],
+["mc","A seção mínima do fio para circuito de tomadas é:",["2,5 mm²","0,5 mm²","1,0 mm²"],0,"Tomada puxa mais corrente que iluminação."],
+["mc","A seção mínima para iluminação é:",["1,5 mm²","6 mm²","0,5 mm²"],0,"1,5 mm² é o mínimo para iluminação."],
+["mc","A tomada de 20 A no padrão brasileiro tem pino de:",["4,8 mm","4,0 mm"],0,"O pino mais grosso impede ligar um plugue de 20 A numa tomada de 10 A."]],
+m:{t:"Descascar sem ferir",txt:"Com fio solto (sem ligação nenhuma), descascar 5 pontas de fio de 2,5 mm² com o alicate desencapador sem cortar o cobre, e separar os fios por cor: fase, neutro e terra.",mat:"Sobras de fio 1,5 e 2,5 mm² nas cores, alicate desencapador, óculos",seg:"Fio solto, sem ligação. Óculos ao cortar."}},
+{id:"f.4",t:"Montar uma tomada",boss:true,ideia:"Agora junta tudo: uma tomada 2P+T montada numa tábua, com uma ponta de cabo sem plugue. Ela nunca é ligada na rede. O teste é com o multímetro em continuidade: cada borne até a ponta certa do cabo, e nenhum fio encostando no outro.",
+pai:"Opcional, só o pai: se quiser mostrar a tomada funcionando, o pai coloca um plugue 2P+T, confere de novo a continuidade e faz o teste ligado numa tomada protegida por DR, com o aluno só olhando.",
+q:[["mc","Na tomada 2P+T, o pino do meio é:",["Terra","Fase"],0,"O pino central é o de proteção."],
+["mc","Como se testa a tomada da tábua?",["Com o multímetro em continuidade","Ligando na rede"],0,"A tomada da tábua nunca vai para a rede."],
+["mc","Antes de ligar, o pai confere a montagem com o multímetro em:",["Continuidade","Corrente"],0,"Confere cada fio e que não há curto."],
+["vf","Parafuso frouxo na tomada pode esquentar e derreter.",true,"Mau contato gera calor."],
+["mc","No teste de continuidade, entre fase e neutro deve:",["Não apitar (sem curto)","Apitar"],0,"Se apitar, há um curto na montagem."]],
+m:{t:"Tomada na tábua",txt:"Montar numa tábua uma tomada sobreposta 2P+T de 10 A com uma ponta de cabo PP 3 × 1,5 mm², sem plugue, respeitando as cores. Testar com o multímetro em continuidade: cada borne até a ponta certa do cabo, e nenhum apito entre fase, neutro e terra. O pai confere o teste.",mat:"Tomada sobreposta 2P+T 10 A, 50 cm de cabo PP 3 × 1,5 mm², tábua, chave de fenda, alicate desencapador, multímetro",seg:"Sem plugue: a tábua nunca vai para a rede. Teste ligado, se houver, é opcional e só do pai."}}
+]};
+["eletrica-9-12","eletrica-13-15","eletrica-16-18"].forEach(k=>CURSOS[k].unidades.push(F220));
+const XP={q:10,qTreino:5,missao:30,chefao:100,projeto:50,desafio:20};
+const NIVEIS=[[0,"Aprendiz"],[600,"Ajudante"],[1400,"Montador"],[2400,"Eletricista Mirim"]];
+const APROVA=2/3; /* mesma regra do livro: 2 de 3 (no app, 4 de 5) */
+
+/* ================= ÍCONES ================= */
+const P={
+bolt:'<path fill="currentColor" d="M13.5 2 4 14h7l-1.5 8L20 10h-7z"/>',
+flame:'<path fill="currentColor" d="M12 2c.6 3.6 5.5 6 5.5 11.2A5.5 5.5 0 0 1 6.5 13c0-3 1.6-4.4 2.4-6.6.9 1.3 1.6 2.6 1.6 4.4C12 9 12.4 5.6 12 2z"/>',
+bulb:'<path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5z"/>',
+lock:'<path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/>',
+check:'<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/>',
+star:'<path fill="currentColor" d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/>',
+crown:'<path fill="currentColor" d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+tool:'<path fill="currentColor" d="M21 7.5a5.5 5.5 0 0 1-7.3 5.2l-7.3 7.3a2 2 0 1 1-2.9-2.9l7.3-7.3A5.5 5.5 0 0 1 17.5 2.5L14.5 5.5l1 3 3 1z"/>',
+map:'<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z M9 4v13.5 M15 6.5V20"/>',
+gym:'<path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
+medal:'<path fill="currentColor" d="M7 2h4l1 4 1-4h4l-3 7.2A6 6 0 1 1 9.9 9.2zM12 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>',
+dad:'<path fill="currentColor" d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 10c4.4 0 8 2.2 8 5v2H4v-2c0-2.8 3.6-5 8-5z"/>',
+sound:'<path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+x:'<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/>',
+atom:'<g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="2" fill="currentColor"/>',
+batt:'<path fill="currentColor" d="M9 2h6v2h2a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2zm2 7v3H8v2h3v3h2v-3h3v-2h-3V9z"/>',
+cal:'<path fill="currentColor" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zm-2 8v9h14v-9z"/>'
+};
+const ic=(n,c="ic")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||""}</svg>`;
+const hexBadge=(cor,icon,size=64)=>`<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="${cor}"/><path d="M32 9 52 20.5v23L32 55 12 43.5v-23z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/><g transform="translate(18 18) scale(1.17)" color="#fff">${P[icon]}</g></svg>`;
+
+/* ================= INSÍGNIAS ================= */
+const INS=[
+{id:"u1",t:"Caçador de Elétrons",d:"Capítulo 1: vencer o chefão, com o pai confirmando",cor:"#e0a100",i:"atom",ok:p=>unidadeOk(p,1)},
+{id:"u2",t:"Mestre do Circuito",d:"Capítulo 2: vencer o chefão, com o pai confirmando",cor:"#1f4fe0",i:"bulb",ok:p=>unidadeOk(p,2)},
+{id:"u3",t:"Detetive dos Materiais",d:"Capítulo 3: vencer o chefão, com o pai confirmando",cor:"#c8642a",i:"batt",ok:p=>unidadeOk(p,3)},
+{id:"u4",t:"Arquiteto da Casinha",d:"Capítulo 4: vencer o chefão, com o pai confirmando",cor:"#0e8c8c",i:"bulb",ok:p=>unidadeOk(p,4)},
+{id:"u5",t:"Guardião da Segurança",d:"Capítulo 5: diploma de eletricista júnior, com o pai confirmando",cor:"#d6332f",i:"lock",ok:p=>unidadeOk(p,5)},
+{id:"inventor",t:"Inventor",d:"Capítulo 6: projetos 5 a 12 confirmados pelo pai",cor:"#8a3d12",i:"tool",ok:p=>[5,6,7,8,9,10,11,12].every(n=>p.missoes["P"+n]?.st==="ok")},
+{id:"u6",t:"Operador de Painel",d:"Capítulo 7: vencer o chefão de automação, com o pai confirmando",cor:"#3b3fb8",i:"bolt",ok:p=>unidadeOk(p,6)},
+{id:"luz",t:"Primeira Luz",d:"Projeto 1 confirmado pelo pai",cor:"#ffb300",i:"bulb",ok:p=>p.missoes.P1?.st==="ok"},
+{id:"imas",t:"Senhor dos Ímãs",d:"Projeto 7, eletroímã, confirmado pelo pai",cor:"#6b7280",i:"atom",ok:p=>p.missoes.P7?.st==="ok"},
+{id:"multi",t:"Mestre do Multímetro",d:"Projeto 9, multímetro, confirmado pelo pai",cor:"#15171d",i:"batt",ok:p=>p.missoes.P9?.st==="ok"},
+{id:"sol",t:"Sol na Mão",d:"Projeto 12, energia solar, confirmado pelo pai",cor:"#f08c00",i:"star",ok:p=>p.missoes.P12?.st==="ok"},
+{id:"solda",t:"Mão de Solda",d:"Projeto 16, primeira solda, aprovado pelo pai",cor:"#9a3412",i:"flame",ok:p=>p.missoes.P16?.st==="ok"},
+{id:"seq7",t:"Sete Dias Seguidos",d:"Sequência de 7 dias",cor:"#e2470b",i:"flame",ok:p=>melhorSeq(p)>=7},
+/* extras só do app */
+{x:1,id:"u7",t:"Mestre do Motor",d:"Unidade 7: vencer o chefão do portão, com o pai confirmando",cor:"#0e8c8c",i:"gym",ok:p=>unidadeOk(p,7)},
+{x:1,id:"f220",t:"Fase 220",d:"Montar a tomada da Fase 220, com o pai confirmando",cor:"#9a3412",i:"bolt",ok:p=>{const l=p.licoes["f.4"];return !!(l?.aprovado&&p.missoes["f.4"]?.st==="ok")}},
+{x:1,id:"faisca",t:"Primeira faísca",d:"Termine sua primeira lição",cor:"#e0a100",i:"bolt",ok:p=>nFeitas(p)>=1},
+{x:1,id:"perfeito",t:"Sem um erro",d:"Acerte tudo de primeira numa lição",cor:"#14a35a",i:"star",ok:p=>Object.values(p.licoes).some(l=>l.melhor>=l.total&&l.total>0)},
+{x:1,id:"seq3",t:"Três dias ligado",d:"Sequência de 3 dias",cor:"#ff7a00",i:"flame",ok:p=>melhorSeq(p)>=3},
+{x:1,id:"ajuda3",t:"Ajudante do pai",d:"3 missões confirmadas pelo pai",cor:"#c8642a",i:"tool",ok:p=>nMissoes(p)>=3},
+{x:1,id:"treino3",t:"Cabeça fresca",d:"Complete 3 treinos",cor:"#0e8c8c",i:"gym",ok:p=>(p.treinos||0)>=3}
+];
+
+/* ================= ESTADO ================= */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hoje=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let perfis=LS.get("faisca.perfis")||{};
+let ativo=LS.get("faisca.ativo");
+let escolhendo=false, view="trilha", player=null, paiAberto=false, somOn=LS.get("faisca.som")!==false;
+let store={db:null,col:null,lido:false,modo:"local"};
+const novoPerfil=(nome,curso)=>({v:1,id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome,curso,criado:Date.now(),atualizado:Date.now(),xp:0,dias:{},licoes:{},missoes:{},erros:{},insignias:{},treinos:0,pin:pinConta(),liberar:false,meta:30});
+const P_=()=>perfis[ativo];
+const PROJ=p=>curso(p).projetos||[];
+const projLib=(p,pr)=>p.liberar||!!p.licoes[pr.lib]?.aprovado;
+function tarefa(p,id){if(id[0]==="P"){const d=id.endsWith("d");const pr=PROJ(p).find(x=>"P"+x.n===id.replace(/d$/,""));return pr&&{t:d?`Desafio do projeto ${pr.n}`:`Projeto ${pr.n}: ${pr.t}`,txt:d?pr.des:pr.obj,xp:d?XP.desafio:XP.projeto}}
+  const l=comConteudo(p).find(x=>x.id===id);return l&&{t:l.m.t,txt:l.m.txt,xp:l.boss?XP.chefao:XP.missao}}
+const qPorId=(p,qid)=>{const k=qid.lastIndexOf("-");const l=comConteudo(p).find(x=>x.id===qid.slice(0,k));return l?.q[+qid.slice(k+1)]};
+const saldo=p=>p.xp-(p.pedidos||[]).filter(x=>x.st!=="nao").reduce((a,x)=>a+x.custo,0);
+const pinConta=()=>Object.values(perfis).map(x=>x.pin).find(Boolean)||"";
+function setPinTodos(v){Object.values(perfis).forEach(x=>{x.pin=v;salvar(x)})}
+const curso=p=>CURSOS[p?.curso]||CURSOS["eletrica-9-12"];
+const todas=p=>curso(p).unidades.flatMap(u=>u.licoes.map(l=>({...l,u})));
+const comConteudo=p=>todas(p).filter(l=>l.q);
+const nFeitas=p=>Object.values(p.licoes).filter(l=>l.aprovado).length;
+const nMissoes=p=>Object.values(p.missoes).filter(m=>m.st==="ok").length;
+const unidadeOk=(p,n)=>{const u=curso(p).unidades.find(x=>x.n===n);if(!u||u.soon)return false;const b=u.licoes.find(l=>l.boss);return !!(p.licoes[b.id]?.aprovado&&p.missoes[b.id]?.st==="ok")};
+const nivel=xp=>{let i=0;NIVEIS.forEach((n,k)=>{if(xp>=n[0])i=k});return{i,nome:NIVEIS[i][1],de:NIVEIS[i][0],ate:NIVEIS[i+1]?.[0]??null}};
+const diaMenos=(k,n)=>{const [y,m,d]=k.split("-").map(Number);return hoje(new Date(y,m-1,d-n))};
+function seqDe(p,k){let s=0,folga=null;for(;;){if(p.dias[k]>0){s++;k=diaMenos(k,1);continue}
+  const ant=diaMenos(k,1);if(s>0&&p.dias[ant]>0&&(folga===null||difDias(k,folga)>=7)){folga=k;k=ant;continue}break}return s}
+const difDias=(a,b)=>{const t=x=>{const [y,m,d]=x.split("-").map(Number);return Date.UTC(y,m-1,d)};return Math.round(Math.abs(t(a)-t(b))/864e5)};
+function seqAtual(p){let k=hoje();if(!(p.dias[k]>0))k=diaMenos(k,1);return seqDe(p,k)}
+function melhorSeq(p){return Object.keys(p.dias).filter(k=>p.dias[k]>0).reduce((b,k)=>Math.max(b,seqDe(p,k)),0)}
+function liberada(p,id){const l=comConteudo(p);if(l.find(x=>x.id===id)?.u.f220&&!p.fase220)return false;if(p.liberar)return true;const i=l.findIndex(x=>x.id===id);if(i<0)return false;return i===0||!!p.licoes[l[i-1].id]?.aprovado}
+function ganhaXP(p,n){p.xp+=n;const k=hoje();p.dias[k]=(p.dias[k]||0)+n}
+function insList(p){const c=curso(p);if(c===CURSOS["eletrica-9-12"])return INS;
+  return c.unidades.map(u=>({id:u.ins.id,t:u.ins.t,d:`Unidade ${u.n}`+(u.soon?" (em breve)":": vencer o chefão, com o pai confirmando"),cor:u.cor,i:"medal",ok:p=>unidadeOk(p,u.n)})).concat(INS.filter(b=>b.id==="seq7"||b.x))}
+function checaInsignias(p){const novas=[];insList(p).forEach(b=>{if(!p.insignias[b.id]&&b.ok(p)){p.insignias[b.id]=Date.now();novas.push(b)}});return novas}
+
+/* ================= SALVAR ================= */
+let fila=Promise.resolve();const pend=new Set();
+function salvar(p){p.atualizado=Date.now();LS.set("faisca.perfis",perfis);pend.add(p.id);flush()}
+function flush(){if(!store.col||!store.lido)return;[...pend].forEach(id=>{pend.delete(id);const dados=JSON.parse(JSON.stringify(perfis[id]));fila=fila.then(()=>store.col.doc(id).set(dados)).then(()=>{store.modo="conta";syncMsg()}).catch(e=>{store.modo=e?.code==="quota_exceeded"?"cheio":"local";syncMsg()})})}
+function syncMsg(){const el=document.getElementById("sync");if(!el)return;const t=store.modo==="conta"?"Progresso salvo na sua conta: abre igual no celular e no tablet.":store.modo==="cheio"?"O armazenamento encheu. O progresso fica só neste aparelho.":"O progresso fica salvo só neste aparelho. Na Área do pai, use \u201cSalvar cópia\u201d de vez em quando para não perder.";el.innerHTML=esc(t)+'<br><a href="../" style="color:inherit;font-weight:700">\u2190 Academia Clássica Católica</a>'}
+async function iniciarStore(){
+  try{
+    if(!window.claude?.use)return;
+    const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+    const uid=db&&user?await user.id():null;
+    if(!db||!uid)return;
+    store.db=db;store.col=db.collection("data/users/"+uid);
+    const t=setTimeout(()=>{syncMsg()},10000);
+    store.col.onSnapshot(snap=>{
+      clearTimeout(t);
+      let mudou=false;
+      snap.docs.forEach(d=>{const r=d.data();if(!r||!r.id)return;const l=perfis[r.id];if(!l||(r.atualizado||0)>(l.atualizado||0)){perfis[r.id]=JSON.parse(JSON.stringify(r));mudou=true}else if((l.atualizado||0)>(r.atualizado||0)){pend.add(l.id)}});
+      if(!snap.metadata.fromCache){if(!store.lido){store.lido=true;Object.keys(perfis).forEach(id=>{if(!snap.docs.some(d=>d.id===id))pend.add(id)})}store.modo="conta";flush()}
+      if(mudou){LS.set("faisca.perfis",perfis);if(!perfis[ativo])ativo=Object.keys(perfis)[0];if(!store.vistoQuem&&Object.keys(perfis).length>1&&!player){escolhendo=true}store.vistoQuem=true;if(!player)render()}
+      syncMsg();
+    },()=>{clearTimeout(t);store.modo="local";syncMsg()});
+  }catch(e){}
+}
+
+/* ================= SOM E VOZ ================= */
+let actx=null;
+function bip(ok){if(!somOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const now=actx.currentTime;(ok?[660,880]:[300,220]).forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type=ok?"triangle":"sawtooth";g.gain.setValueAtTime(.0001,now+i*.12);g.gain.exponentialRampToValueAtTime(ok?.2:.08,now+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,now+i*.12+.18);o.connect(g).connect(actx.destination);o.start(now+i*.12);o.stop(now+i*.12+.2)})}catch(e){}}
+let tts=null;
+function vozAparelho(){const vs=window.speechSynthesis?.getVoices?.()||[];return vs.find(v=>/^pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))||null}
+window.speechSynthesis?.getVoices?.();
+async function falar(txt,btn){
+  if(window.claude?.use){try{tts=tts||await claude.use("tts");if(tts){await tts.speak(txt,{language:"pt-BR"});return}}catch(e){if(e?.code==="not_granted"){btn.hidden=true;return}}}
+  const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){btn.hidden=true;return}
+  ss.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="pt-BR";const v=vozAparelho();if(v)u.voice=v;u.rate=.95;ss.speak(u)}
+
+/* ================= DESENHOS ================= */
+function circuito(estado,label){ // estado: "on" | "off" | "gap"
+  const on=estado==="on";
+  return `<svg class="circ ${on?"lamp-on":""}" viewBox="0 0 320 190" role="img" aria-label="${esc(label||"Circuito com pilha e lâmpada")}">
+  <path d="M60 150 H20 V40 H140 M180 40 H300 V150 H200" fill="none" stroke="#c8642a" stroke-width="6" stroke-linecap="round"/>
+  ${estado==="gap"?`<path d="M100 150 H60 M200 150 H150" stroke="#c8642a" stroke-width="6" stroke-linecap="round"/><rect x="104" y="136" width="42" height="28" rx="6" fill="none" stroke="var(--mut)" stroke-width="3" stroke-dasharray="6 5"/><text x="125" y="181" text-anchor="middle" font-size="14" fill="var(--mut)" font-family="Nunito">?</text>`:`<path d="M60 150 H200" stroke="#c8642a" stroke-width="6" stroke-linecap="round"/>`}
+  <g transform="translate(70 128)"><rect width="0" height="0"/></g>
+  <circle class="glow" cx="160" cy="40" r="44" fill="#ffc21a" opacity=".35"/>
+  <circle cx="160" cy="40" r="20" fill="${on?"#ffe27a":"var(--card)"}" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M152 46 l4-10 4 8 4-8 4 10" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="150" y="58" width="20" height="10" rx="2" fill="var(--mut)"/>
+  <g transform="translate(206 128)"><rect width="78" height="44" rx="8" fill="#1f4fe0"/><rect x="78" y="14" width="8" height="16" rx="2" fill="#1f4fe0"/><rect x="0" width="26" height="44" rx="8" fill="#15171d"/><text x="52" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Nunito">3 V</text><text x="13" y="28" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">−</text></g>
+  </svg>`}
+function heroLamp(frac){const f=Math.max(0,Math.min(1,frac));return `<svg viewBox="0 0 150 150" aria-label="Lâmpada da meta do dia, ${Math.round(f*100)}% acesa" role="img">
+  <circle cx="75" cy="62" r="58" fill="#ffc21a" opacity="${(f*0.45).toFixed(2)}"/>
+  <circle cx="75" cy="62" r="40" fill="${f>=1?"#ffe27a":"rgba(255,255,255,.18)"}" stroke="#fff" stroke-width="4"/>
+  <path d="M75 102 V88 M62 60 l6 -14 7 12 7 -12 6 14" fill="none" stroke="${f>0?"#fff6c9":"#fff"}" stroke-width="${2+f*3}" stroke-linejoin="round"/>
+  <rect x="58" y="100" width="34" height="10" rx="3" fill="#dfe6ff"/><rect x="60" y="112" width="30" height="8" rx="3" fill="#b9c6f5"/><rect x="65" y="122" width="20" height="8" rx="4" fill="#8fa2e8"/>
+  </svg>`}
+
+/* ================= TELAS ================= */
+const app=document.getElementById("app"),nav=document.getElementById("nav"),layer=document.getElementById("layer");
+function topo(p){
+  const n=nivel(p.xp),meta=p.meta||30,hojeXP=p.dias[hoje()]||0,frac=hojeXP/meta;
+  return `<header class="top"><div class="bar">
+  <button class="who" data-a="perfis" aria-label="Trocar aluno"><span class="av">${esc(p.nome.slice(0,1).toUpperCase())}</span><b>${esc(p.nome)}</b></button>
+  <div class="stats"><span class="st" title="Sequência de dias">${ic("flame")}${seqAtual(p)}</span><span class="st" title="XP total">${ic("bolt")}${p.xp}</span></div></div>
+  <div class="hero"><div><h1>${frac>=1?"Lâmpada acesa!":"Acenda a lâmpada de hoje"}</h1><p>Meta do dia: ${Math.min(hojeXP,meta)} de ${meta} XP</p>
+  <div class="goal"><i style="width:${Math.min(100,frac*100)}%"></i></div>
+  <div class="lvl">Nível ${esc(n.nome)}${n.ate?` · faltam ${n.ate-p.xp} XP para ${esc(NIVEIS[n.i+1][1])}`:""}</div></div>${heroLamp(frac)}</div></header>`}
+function navHTML(p){const pend=Object.values(p.missoes).filter(m=>m.st==="pend").length;
+  const t=[["trilha","Trilha","map"],["missoes","Missões","tool"],["treino","Treino","gym"],["conquistas","Conquistas","medal"],["pai","Pai","dad"]];
+  return `<div>${t.map(([v,l,i])=>`<button data-v="${v}" ${view===v?'aria-current="page"':""}>${ic(i)}${l}${v==="missoes"&&pend?`<span class="badge">${pend}</span>`:""}</button>`).join("")}</div>`}
+function render(){
+  const p=P_();
+  if(!p){nav.innerHTML="";app.innerHTML=telaBoasVindas();return}
+  if(escolhendo){nav.innerHTML="";app.innerHTML=telaQuem();return}
+  nav.innerHTML=navHTML(p);
+  const corpo={trilha:telaTrilha,missoes:telaMissoes,treino:telaTreino,conquistas:telaConquistas,pai:telaPai}[view]||telaTrilha;
+  app.innerHTML=topo(p)+corpo(p)+`<p class="sync" id="sync"></p>`;syncMsg();
+}
+function telaQuem(){const ps=Object.values(perfis).sort((a,b)=>a.criado-b.criado);
+  return `<div class="top" style="padding-bottom:24px"><div class="hero"><div><h1>Quem vai estudar agora?</h1><p>Toque no seu nome.</p></div>${heroLamp(1)}</div></div>
+  <section class="sec"><div class="opts">${ps.map(x=>`<button class="opt row" data-usar="${x.id}" style="justify-content:flex-start;gap:14px"><span class="av" style="width:52px;height:52px;font-size:26px">${esc(x.nome.slice(0,1).toUpperCase())}</span><span style="flex:1"><b style="font:800 22px 'Baloo 2',sans-serif">${esc(x.nome)}</b><br><span class="note">${esc(nivel(x.xp).nome)} · ${x.xp} XP · ${seqAtual(x)} dias seguidos</span></span></button>`).join("")}</div>
+  <button class="btn y wide" data-a="novoPerfil" style="margin-top:16px">Adicionar aluno</button></section><p class="sync" id="sync"></p>`}
+function telaBoasVindas(){
+  return `<div class="top" style="padding-bottom:28px"><div class="hero"><div><h1>Faísca</h1><p>Curso de elétrica com lições curtas, pontos, insígnias e missões práticas com o pai.</p></div>${heroLamp(1)}</div></div>
+  <form class="sec" id="fNovo"><h2>Quem vai estudar?</h2><p class="lead">Cadastre o primeiro aluno. Depois é só tocar em “Adicionar aluno” para cadastrar irmãos: cada um tem o seu progresso.</p>
+  <label for="nNome"><b>Nome</b></label><input id="nNome" class="wide" maxlength="24" required autocomplete="off" style="margin:6px 0 14px">
+  <label for="nCurso"><b>Faixa de idade</b></label><select id="nCurso" class="wide" style="margin:6px 0 18px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${c.soon?"disabled":""} ${k==="eletrica-9-12"?"selected":""}>${esc(c.faixa)}${c.soon?" (em breve)":""}</option>`).join("")}</select>
+  <button class="btn y wide" type="submit">Começar</button></form>`}
+function telaTrilha(p){
+  return curso(p).unidades.map(u=>{
+    const feitas=u.licoes.filter(l=>p.licoes[l.id]?.aprovado).length;
+    return `<section class="unit ${u.soon?"soon":""}"><div class="uban" style="background:${u.cor}"><div><h2>${u.f220?"Fase 220":"Unidade "+u.n}</h2><p>${u.f220?(p.fase220?"Rede elétrica, sempre desligada e com o pai":"Trancada: só o pai libera, quando o aluno estiver pronto"):esc(u.t)}${u.soon?" · em breve":` · ${feitas} de ${u.licoes.length} lições`}</p></div><div class="ub">${hexBadge(p.insignias[u.ins.id]?u.cor:"rgba(255,255,255,.25)",u.n===1?"atom":"bulb",48)}</div></div>
+    <div class="path">${u.licoes.map((l,i)=>{
+      const st=p.licoes[l.id],ok=!u.soon&&l.q&&liberada(p,l.id),m=p.missoes[l.id];
+      const cur=ok&&!st?.aprovado;const off=[0,1,0,-1][i%4]*60;
+      const estrelas=st?Math.round(3*st.melhor/st.total):0;
+      return `<div class="node ${l.boss?"boss":""} ${ok?"":"lk"} ${cur?"cur":""}" style="transform:translateX(${off}px)">
+      <button class="nb" style="background:${u.cor}" data-l="${l.id}" ${ok?"":"disabled"} aria-label="Lição ${l.id}: ${esc(l.t)}${ok?"":" (bloqueada)"}">${ic(!ok?"lock":st?.aprovado?"check":l.boss?"crown":"bolt")}
+      ${ok&&m?`<span class="mdot" style="background:${m.st==="ok"?"var(--ok)":"var(--yel)"};color:${m.st==="ok"?"#fff":"#1a1a1a"}" title="${m.st==="ok"?"Missão confirmada":"Missão aguardando o pai"}">${ic(m.st==="ok"?"check":"tool")}</span>`:""}</button>
+      <span>${esc(l.t)}</span>${st?`<span class="stars">${[0,1,2].map(k=>`<span class="${k<estrelas?"":"off"}">${ic("star")}</span>`).join("")}</span>`:`<small>${l.boss?"Chefão":"Lição "+l.id.replace(/^[a-z]+\.?/,"")}</small>`}</div>`}).join("")}</div></section>`}).join("")}
+function telaMissoes(p){
+  const us=curso(p).unidades.filter(u=>!u.soon);
+  return `<section class="sec"><h2>Missões com o pai</h2><p class="lead">Mão na massa, sempre com o pai do lado. Depois de fazer, peça para ele confirmar com o código. Missão vale ${XP.missao} XP; missão de chefão vale ${XP.chefao} XP.</p>
+  ${us.map(u=>`<h3 style="font-size:22px;margin:18px 0 8px;color:${u.cor==="#15171d"?"var(--ink)":u.cor}">${u.f220?esc(u.t):`Unidade ${u.n}: ${esc(u.t)}`}</h3>${u.licoes.map(l=>{const m=p.missoes[l.id],lib=liberada(p,l.id);
+    return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(l.m.t)}</h3>${m?.st==="ok"?`<span class="chip ok">${ic("check","ic")} Confirmada</span>`:m?.st==="pend"?`<span class="chip wait">Esperando o pai</span>`:lib?`<span class="chip">A fazer</span>`:`<span class="chip">${ic("lock")} Bloqueada</span>`}</div>
+    <p style="margin:6px 0">${esc(l.m.txt)} <button class="btn ghost" data-a="ouvirTxt" data-txt="${esc(l.m.t+". "+l.m.txt)}" style="padding:4px 12px;min-height:36px" aria-label="Ouvir a missão">${ic("sound")}</button></p><p class="note"><b>Material:</b> ${esc(l.m.mat)}<br><b>Segurança:</b> ${esc(l.m.seg)}</p>
+    ${m?.nota?`<p class="note"><b>Recado do pai:</b> ${esc(m.nota)}</p>`:""}
+    ${lib&&m?.st!=="ok"?`<div class="row">${m?.st!=="pend"?`<button class="btn y" data-fiz="${l.id}">Fiz a missão</button>`:""}<button class="btn ghost" data-conf="${l.id}">${ic("dad")} Pai: confirmar</button></div>`:""}
+    ${l.sim?`<p class="note">Antes da bancada, dá para testar no <a href="${PHET}" target="_blank" rel="noopener">simulador PhET</a>.</p>`:""}</div>`}).join("")}`).join("")}
+  ${PROJ(p).length?`<h2 style="margin-top:28px">Projetos práticos (bônus)</h2><p class="lead">Montagens maiores, sempre com o pai. Projeto vale ${XP.projeto} XP e o desafio extra de cada um vale mais ${XP.desafio} XP.</p>
+  ${PROJ(p).map(pr=>{const id="P"+pr.n,m=p.missoes[id],md=p.missoes[id+"d"],lib=projLib(p,pr);const lt=todas(p).find(x=>x.id===pr.lib);
+  const bt=(k,st,rot)=>st?.st==="ok"?`<span class="chip ok">${ic("check")} ${rot} confirmado</span>`:`<div class="row">${st?.st!=="pend"?`<button class="btn y" data-fiz="${k}">Fiz o ${rot.toLowerCase()}</button>`:`<span class="chip wait">Esperando o pai</span>`}<button class="btn ghost" data-conf="${k}">${ic("dad")} Pai: confirmar</button></div>`;
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${pr.n}. ${esc(pr.t)}</h3>${pr.n4?`<span class="chip wait">24 V: só com o pai na bancada</span>`:""}${lib?"":`<span class="chip">${ic("lock")} Abre depois da lição ${pr.lib}</span>`}</div>
+  <p style="margin:6px 0">${esc(pr.obj)}</p>${lib?`<details><summary>Passo a passo</summary><ol>${pr.pas.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="note"><b>Material:</b> ${esc(pr.mat)}</p><button class="btn ghost" data-a="ouvirTxt" data-txt="${esc(pr.t+". "+pr.obj+" "+pr.pas.join(" "))}">${ic("sound")} Ouvir</button></details>
+  <p class="note"><b>Segurança:</b> ${esc(pr.seg)}</p>${bt(id,m,"Projeto")}
+  ${m?.st==="ok"?`<p style="margin:12px 0 6px"><b>Desafio extra:</b> ${esc(pr.des)}</p>${bt(id+"d",md,"Desafio")}`:""}`:""}</div>`}).join("")}`:""}</section>`}
+function telaTreino(p){
+  const feitas=comConteudo(p).filter(l=>p.licoes[l.id]?.aprovado);
+  const nErr=Object.values(p.erros).filter(n=>n>0).length;
+  return `<section class="sec"><h2>Treino</h2><p class="lead">Cinco perguntas das lições que você já fez. As que você errou antes aparecem mais. Cada acerto de primeira vale ${XP.qTreino} XP.</p>
+  ${feitas.length?`<div class="card"><h3>${nErr?`${nErr} pergunta${nErr>1?"s":""} para caprichar`:"Tudo em dia"}</h3><p class="note">Treinos feitos: ${p.treinos||0}</p><button class="btn y wide" data-a="treinar">Começar treino</button></div>`:`<div class="card"><h3>Ainda não tem o que treinar</h3><p>Termine a primeira lição da trilha e o treino abre aqui.</p><button class="btn" data-v="trilha">Ir para a trilha</button></div>`}
+  <div class="card"><h3>Simulador de circuitos</h3><p>Monte pilha, fio e lâmpada na tela antes de montar na bancada. Grátis e em português.</p><a href="${PHET}" target="_blank" rel="noopener">Abrir o PhET: Kit para Montar Circuito DC</a></div></section>`}
+function telaConquistas(p){
+  const n=nivel(p.xp),pc=n.ate?(p.xp-n.de)/(n.ate-n.de)*100:100;
+  const dias=[...Array(7)].map((_,i)=>diaMenos(hoje(),6-i)),mx=Math.max(p.meta||30,...dias.map(d=>p.dias[d]||0));
+  const nomes=["dom","seg","ter","qua","qui","sex","sáb"];
+  return `<section class="sec"><h2>Conquistas</h2>
+  <div class="card"><h3>Nível ${esc(n.nome)}</h3><div class="lbar"><i style="width:${pc}%"></i></div><p class="note">${n.ate?`${p.xp} de ${n.ate} XP para ${esc(NIVEIS[n.i+1][1])}`:"Nível máximo desta faixa"}</p></div>
+  <div class="kpi"><div><b>${p.xp}</b><span>XP total</span></div><div><b>${seqAtual(p)}</b><span>dias seguidos (recorde ${melhorSeq(p)})</span></div><div><b>${nFeitas(p)}</b><span>lições aprovadas</span></div><div><b>${nMissoes(p)}</b><span>missões confirmadas</span></div></div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Últimos 7 dias</h3><div class="week">${dias.map(d=>{const v=p.dias[d]||0;const [y,m,dd]=d.split("-").map(Number);return `<div class="wk"><span>${nomes[new Date(y,m-1,dd).getDay()]}</span><span><i style="width:${v/mx*100}%;${v>=(p.meta||30)?"":"opacity:.55"}"></i></span><b>${v}</b></div>`}).join("")}</div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Loja de prêmios</h3><div class="card"><p style="margin:0 0 8px"><b>Saldo: ${saldo(p)} XP</b> <span class="note">(gastar não baixa o seu nível)</span></p>
+  ${(p.premios||[]).length?(p.premios||[]).map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:6px 0"><span>${esc(x.t)} · <b>${x.custo} XP</b></span><button class="btn y" data-pedir="${x.id}" ${saldo(p)<x.custo?"disabled":""}>Pedir</button></div>`).join(""):`<p class="note">O pai ainda não colocou prêmios. Ele faz isso na Área do pai.</p>`}
+  ${(p.pedidos||[]).filter(x=>x.st==="pend").map(x=>`<p class="chip wait" style="margin-top:8px">Pedido: ${esc(x.t)}, esperando o pai</p>`).join(" ")}</div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Insígnias do curso</h3>${insList(p)===INS?`<p class="note">As mesmas 13 do livro.</p>`:""}<div class="bgrid">${insList(p).filter(b=>!b.x).map(b=>{const g=p.insignias[b.id];return `<div class="bdg ${g?"":"off"}">${hexBadge(b.cor,b.i,64)}<b>${esc(b.t)}</b><small>${esc(b.d)}</small></div>`}).join("")}</div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Extras do app</h3><div class="bgrid">${INS.filter(b=>b.x).map(b=>{const g=p.insignias[b.id];return `<div class="bdg ${g?"":"off"}">${hexBadge(b.cor,b.i,64)}<b>${esc(b.t)}</b><small>${esc(b.d)}</small></div>`}).join("")}</div></section>`}
+function telaPai(p){
+  if(!paiAberto)return `<section class="sec"><h2>Área do pai</h2><p class="lead">Confirmar missões, configurar o perfil e ver as regras de segurança. Protegida pelo código do pai.</p><button class="btn wide" data-a="abrirPai">${pinConta()?"Digitar código":"Criar código do pai"}</button></section>`;
+  const pend=Object.keys(p.missoes).filter(id=>p.missoes[id].st==="pend").map(id=>({id,...tarefa(p,id)})).filter(x=>x.t);
+  const ped=(p.pedidos||[]).filter(x=>x.st==="pend");
+  return `<section class="sec"><h2>Área do pai</h2>
+  <div class="card"><h3>Esperando confirmação</h3>${pend.length?pend.map(l=>`<div style="border-top:2px solid var(--line);padding-top:10px;margin-top:10px"><b>${esc(l.t)}</b><p class="note" style="margin:4px 0 8px">${esc(l.txt)}</p><input id="nota-${l.id}" class="wide" placeholder="Recado para o aluno (opcional)" maxlength="120" style="margin-bottom:8px"><div class="row"><button class="btn g" data-ok="${l.id}">${ic("check")} Confirmar (+${l.xp} XP)</button><button class="btn ghost" data-refaz="${l.id}">Pedir para refazer</button></div></div>`).join(""):`<p class="note">Nada pendente. Quando o aluno tocar em “Fiz”, aparece aqui.</p>`}</div>
+  <div class="card"><h3>Loja de prêmios</h3><p class="note">Você define os prêmios e o preço em XP. Gastar não baixa o nível: o nível conta todo o XP ganho.</p>
+  ${ped.map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:8px 0"><span><b>Pedido:</b> ${esc(x.t)} (${x.custo} XP)</span><span class="row"><button class="btn g" data-entrega="${x.id}">Entregue</button><button class="btn ghost" data-recusa="${x.id}">Recusar</button></span></div>`).join("")}
+  ${(p.premios||[]).map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:6px 0"><span>${esc(x.t)} · ${x.custo} XP</span><button class="btn ghost" data-tirapremio="${x.id}">Tirar</button></div>`).join("")}
+  <form id="fPremio" class="row" style="margin-top:10px"><input id="prT" placeholder="Prêmio (ex.: escolher o filme)" maxlength="40" required style="flex:2"><input id="prC" type="number" min="10" step="10" value="200" required style="flex:1;width:90px" aria-label="Preço em XP"><button class="btn y">Adicionar</button></form></div></div>
+  <div class="card"><h3>Perfil: ${esc(p.nome)}</h3>
+  <label for="cCurso"><b>Faixa de idade</b></label><select id="cCurso" class="wide" style="margin:6px 0 12px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${p.curso===k?"selected":""}>${esc(c.faixa)}</option>`).join("")}</select>
+  <label for="cMeta"><b>Meta diária</b></label><select id="cMeta" class="wide" style="margin:6px 0 12px">${[20,30,50,80].map(v=>`<option value="${v}" ${p.meta==v?"selected":""}>${v} XP por dia</option>`).join("")}</select>
+  ${curso(p).unidades.some(u=>u.f220)?`<div class="card" style="background:var(--bg);border:2px solid var(--line)"><b>Fase 220 (rede elétrica)</b><p class="note" style="margin:4px 0 8px">${p.fase220?`Liberada em ${new Date(p.fase220).toLocaleDateString("pt-BR")}. Toda prática é desligada; quem energiza é o pai.`:`Trancada. Libere só quando ${esc(p.nome)} estiver pronto: teoria primeiro, prática sempre desligada e com você.`}</p>${p.fase220?`<button class="btn ghost" data-a="tranca220">Trancar de novo</button>`:`<button class="btn" data-a="libera220">Liberar Fase 220</button>`}</div>`:""}
+  <label class="row" style="margin-bottom:12px"><input type="checkbox" id="cLib" ${p.liberar?"checked":""} style="width:24px;min-height:24px"> <span>Modo instrutor: liberar todas as lições (para o pai conferir antes)</span></label>
+  <div class="row"><button class="btn ghost" data-a="trocaPin">Trocar código</button><button class="btn ghost" data-a="som">${somOn?"Desligar som":"Ligar som"}</button><button class="btn red" data-a="zerar">Apagar progresso</button></div></div>
+  <div class="card"><h3>Perfis</h3>${Object.values(perfis).map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:6px 0"><span><b>${esc(x.nome)}</b> · ${esc(curso(x).faixa)} · ${x.xp} XP</span>${x.id===ativo?`<span class="chip ok">em uso</span>`:`<button class="btn ghost" data-usar="${x.id}">Usar</button>`}</div>`).join("")}<button class="btn y" data-a="novoPerfil" style="margin-top:10px">Adicionar aluno</button></div>
+  <div class="card"><h3>Regras fixas de segurança</h3><ul class="clean">
+  <li>Nada ligado à rede 127/220 V: tomada, extensão, carregador aberto.</li>
+  <li>Unidades 1 a 5: pilhas AA alcalinas (até 4 em série, 6 V) e bateria 9 V alcalina.</li>
+  <li>Nunca ligar os dois polos da pilha direto com um fio (curto-circuito).</li>
+  <li>LED sempre com resistor em série: 100 Ω com 3 V, 150 Ω com 4,5 V, 470 Ω com 9 V.</li>
+  <li>Nada de bateria de lítio ou de celular. Pilha com vazamento não se toca com a mão.</li>
+  <li>Unidade 6 (12/24 V): fonte com limite de corrente (0,5 A para sinaleiro e relé, 1 A para fita LED) ou fusível de 1 A na saída; borneira CA coberta; só o pai mexe no lado da rede.</li>
+  <li>No fim da missão, tirar as pilhas ou desligar a fonte.</li></ul>
+  <p class="note">Base: NBR 5410:2004 (extrabaixa tensão SELV até 50 V CA / 120 V CC) e IEC 62115 (brinquedos elétricos, até 24 V). Conferir o item exato na sua cópia da norma antes de citar para terceiros.</p></div>
+  <div class="card"><h3>Notas para o pai</h3>${comConteudo(p).filter(l=>l.pai).map(l=>`<p><b>${l.id}:</b> ${esc(l.pai)}</p>`).join("")}
+  <p class="note">Material das Unidades 1 e 2: 8 pilhas AA, suportes de 2 e 4 pilhas, 10 garras jacaré, protoboard, 3 lâmpadas 3 V com soquete E10, LEDs 5 mm (vermelho, verde, azul, branco), resistores 100 Ω e 150 Ω, tachinhas, clipes, papelão, rolo de papel-toalha, 2 balões, garrafa PET.</p></div>
+  <div class="card"><h3>Cópia de segurança</h3><p class="note">O progresso de todos os alunos fica guardado só neste aparelho. Se o navegador for limpo ou o celular for trocado, ele se perde. Salve uma cópia de vez em quando (por exemplo, uma vez por semana) e guarde o arquivo no Drive ou no WhatsApp. Para levar para outro aparelho, abra o curso lá e use Restaurar.</p>
+  <div class="row"><button class="btn y" data-a="backup">Salvar cópia</button><button class="btn ghost" data-a="restaurar">Restaurar cópia</button></div><input type="file" id="fRestaura" accept=".json,application/json" hidden></div>
+  <button class="btn ghost wide" data-a="fecharPai">Sair da área do pai</button></section>`}
+
+/* ================= LIÇÃO / QUIZ ================= */
+function abrirLicao(id){const p=P_();const l=comConteudo(p).find(x=>x.id===id);if(!l)return;
+  let qs;
+  if(l.sorteio){const pool=comConteudo(p).filter(x=>x.id!==id).flatMap(x=>x.q.map((q,i)=>({q,qid:x.id+"-"+i})));qs=pool.sort(()=>Math.random()-.5).slice(0,l.sorteio)}
+  else{qs=l.q.map((q,i)=>({q,qid:id+"-"+i}));
+    const rev=Object.keys(p.erros).filter(k=>p.erros[k]>0&&!k.startsWith(id+"-")).sort((a,b)=>p.erros[b]-p.erros[a]).slice(0,2).map(k=>({q:qPorId(p,k),qid:k,rev:true})).filter(x=>x.q);
+    qs=rev.concat(qs)}
+  player={modo:"licao",id,fase:"ideia",qs,ordem:qs.map((_,i)=>i),pos:0,feitas:0,primeira:{},tentou:{},sel:null,res:null,xp:0};drawPlayer()}
+function abrirTreino(){const p=P_();const pool=comConteudo(p).filter(l=>p.licoes[l.id]?.aprovado).flatMap(l=>l.q.map((q,i)=>({q,qid:l.id+"-"+i})));
+  if(!pool.length)return;const peso=x=>Math.random()+(p.erros[x.qid]||0);
+  const qs=pool.sort((a,b)=>peso(b)-peso(a)).slice(0,5);
+  player={modo:"treino",fase:"quiz",qs,ordem:qs.map((_,i)=>i),pos:0,feitas:0,primeira:{},tentou:{},sel:null,res:null,xp:0};drawPlayer()}
+function drawPlayer(){
+  if(!player){layer.innerHTML="";document.body.style.overflow="";return}
+  document.body.style.overflow="hidden";
+  const p=P_(),pl=player,total=pl.qs.filter(x=>!x.rev).length,totalTudo=pl.qs.length;
+  const l=pl.modo==="licao"?comConteudo(p).find(x=>x.id===pl.id):null;
+  let corpo="",foot="";
+  if(pl.fase==="ideia"){
+    corpo=`<p class="chip" style="align-self:flex-start;background:${l.u.cor};color:#fff">${l.u.f220?"Fase 220":"Unidade "+l.u.n} · ${l.boss?"Chefão":"Lição "+l.id.replace(/^[a-z]+\.?/,"")}</p><h2>${esc(l.t)}</h2>
+    ${l.u.n===2?circuito("on","Circuito fechado: pilha, fios e lâmpada acesa"):`<div style="color:${l.u.cor};display:grid;place-items:center">${hexBadge(l.u.cor,"atom",120)}</div>`}
+    <p class="ideia">${esc(l.ideia)}</p><button class="btn ${curso(p).leitor?"y":"ghost"}" data-a="ouvir" style="align-self:flex-start">${ic("sound")} Ouvir</button>
+    ${l.pai?`<details><summary>Nota para o pai</summary><p>${esc(l.pai)}</p></details>`:""}`;
+    foot=`<button class="btn y wide" data-a="quiz">Começar o quiz</button>`;
+  }else if(pl.fase==="quiz"){
+    const item=pl.qs[pl.ordem[pl.pos]],q=item.q,res=pl.res;
+    const marca=(i)=>res?(i===certo(q)?"ok":(i===pl.sel?"bad":"")):"";
+    corpo=`<div class="row">${item.rev?`<span class="chip wait">Revisão: você errou esta antes</span>`:""}<button class="btn ghost" data-a="ouvirQ" style="padding:6px 14px;margin-left:auto">${ic("sound")} Ouvir</button></div><h2 style="font-size:clamp(22px,4.5vw,28px)">${esc(q[1])}</h2>`;
+    if(q[0]==="peca"){const lig=res&&q[2][pl.sel]?.[1]===1;corpo+=circuito(lig?"on":"gap",lig?"Circuito fechado, lâmpada acesa":"Circuito com um pedaço faltando");
+      corpo+=`<div class="opts">${q[2].map((o,i)=>`<button class="opt ${marca(i)}" data-o="${i}" aria-pressed="${pl.sel===i}" ${res?"disabled":""}>${esc(o[0])}</button>`).join("")}</div>`}
+    else if(q[0]==="vf"){corpo+=`<div class="opts vf">${["Verdadeiro","Falso"].map((o,i)=>`<button class="opt ${marca(i)}" data-o="${i}" aria-pressed="${pl.sel===i}" ${res?"disabled":""} style="text-align:center">${o}</button>`).join("")}</div>`}
+    else corpo+=`<div class="opts">${q[2].map((o,i)=>`<button class="opt ${marca(i)}" data-o="${i}" aria-pressed="${pl.sel===i}" ${res?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
+    if(!res)foot=`<button class="btn g wide" data-a="verificar" ${pl.sel==null?"disabled":""}>Verificar</button>`;
+    else foot=`<div class="fb"><h3>${res==="ok"?"Isso aí!":"Quase!"}</h3><p>${res==="ok"?"":`Resposta certa: <b>${esc(textoCerto(q))}</b>. `}${esc(q[q[0]==="mc"?4:3])}${res==="bad"?" Essa pergunta volta no fim.":""}</p><button class="btn ${res==="ok"?"g":"red"} wide" data-a="seguir">Continuar</button></div>`;
+  }else{
+    const acertos=pl.qs.filter(x=>!x.rev&&pl.primeira[x.qid]).length;
+    const aprov=pl.modo==="treino"||acertos/total>=APROVA;
+    const m=l?p.missoes[l.id]:null;
+    corpo=`<div style="text-align:center;display:grid;gap:10px;justify-items:center;padding-top:10px">${hexBadge(aprov?"#14a35a":"#e0383b",aprov?"star":"bolt",96)}
+    <h2>${pl.modo==="treino"?"Treino completo!":aprov?"Lição completa!":"Falta pouco!"}</h2>
+    <div class="big">+${pl.xp} XP</div><p>Acertou de primeira <b>${acertos} de ${total}</b>.${pl.modo==="licao"&&!aprov?` Para liberar a próxima lição, acerte ${Math.ceil(APROVA*total)} de primeira. Tente de novo.`:""}</p>
+    ${(pl.novas||[]).map(b=>`<div class="card" style="display:flex;gap:12px;align-items:center;text-align:left;width:100%">${hexBadge(b.cor,b.i,56)}<div><b>Nova insígnia!</b><br>${esc(b.t)}</div></div>`).join("")}</div>
+    ${l&&aprov?`<div class="card" style="border:3px solid ${l.u.cor}"><p class="chip" style="background:${l.u.cor};color:#fff">Missão com o pai · ${l.boss?XP.chefao:XP.missao} XP</p><h3 style="margin-top:8px">${esc(l.m.t)}</h3><p>${esc(l.m.txt)}</p><p class="note"><b>Material:</b> ${esc(l.m.mat)}<br><b>Segurança:</b> ${esc(l.m.seg)}</p>
+    ${m?.st==="ok"?`<span class="chip ok">${ic("check")} Já confirmada</span>`:`<div class="row">${m?.st!=="pend"?`<button class="btn y" data-fiz="${l.id}">Fiz a missão</button>`:`<span class="chip wait">Esperando o pai</span>`}<button class="btn ghost" data-conf="${l.id}">${ic("dad")} Pai: confirmar</button></div>`}
+    ${l.sim?`<p class="note">Quer testar antes? <a href="${PHET}" target="_blank" rel="noopener">Simulador PhET</a></p>`:""}</div>`:""}`;
+    foot=`<div class="row">${l&&!aprov?`<button class="btn y" style="flex:1" data-a="denovo">Tentar de novo</button>`:""}<button class="btn ${l&&!aprov?"ghost":"g"}" style="flex:1" data-a="fim">Voltar para a trilha</button></div>`;
+  }
+  const pc=pl.fase==="ideia"?0:pl.fase==="fim"?100:pl.feitas/totalTudo*100;
+  layer.innerHTML=`<div class="play ${curso(p).leitor?"leitor":""}" role="dialog" aria-label="Lição"><div class="ph"><button data-a="sair" aria-label="Sair da lição">${ic("x")}</button><div class="prog"><i style="width:${pc}%"></i></div></div>
+  <div class="pb">${corpo}</div><div class="foot ${pl.res==="ok"&&pl.fase==="quiz"?"ok":pl.res==="bad"&&pl.fase==="quiz"?"bad":""}"><div>${foot}</div></div></div>`;
+}
+const certo=q=>q[0]==="vf"?(q[2]?0:1):q[0]==="peca"?q[2].findIndex(o=>o[1]===1):q[3];
+const textoCerto=q=>q[0]==="vf"?(q[2]?"Verdadeiro":"Falso"):q[0]==="peca"?q[2].find(o=>o[1]===1)[0]:q[2][q[3]];
+function verificar(){const pl=player,p=P_(),item=pl.qs[pl.ordem[pl.pos]],ok=pl.sel===certo(item.q);
+  pl.res=ok?"ok":"bad";bip(ok);
+  if(!(item.qid in pl.primeira)){pl.primeira[item.qid]=ok;if(ok){const g=pl.modo==="treino"?XP.qTreino:XP.q;pl.xp+=g}}
+  if(ok){pl.feitas++;if(p.erros[item.qid])p.erros[item.qid]=Math.max(0,p.erros[item.qid]-1)}
+  else{p.erros[item.qid]=(p.erros[item.qid]||0)+1;pl.ordem.push(pl.ordem[pl.pos])}
+  drawPlayer()}
+function seguir(){const pl=player;pl.pos++;pl.sel=null;pl.res=null;if(pl.pos>=pl.ordem.length)terminar();drawPlayer()}
+function terminar(){const pl=player,p=P_();pl.fase="fim";
+  const total=pl.qs.filter(x=>!x.rev).length,acertos=pl.qs.filter(x=>!x.rev&&pl.primeira[x.qid]).length;
+  if(pl.modo==="licao"){const s=p.licoes[pl.id]||{melhor:0,vezes:0};const aprov=acertos/total>=APROVA;
+    p.licoes[pl.id]={total,melhor:Math.max(s.melhor||0,acertos),vezes:(s.vezes||0)+1,aprovado:s.aprovado||aprov,em:Date.now()}}
+  else p.treinos=(p.treinos||0)+1;
+  ganhaXP(p,pl.xp);pl.novas=checaInsignias(p);salvar(p)}
+
+/* ================= MISSÕES E PAI ================= */
+function fizMissao(id){const p=P_();p.missoes[id]={st:"pend",em:Date.now()};salvar(p);toast("Agora chame o pai para confirmar!");refresh()}
+function confirmarMissao(id,nota){const p=P_();const tf=tarefa(p,id);if(!tf||p.missoes[id]?.st==="ok")return;
+  p.missoes[id]={st:"ok",em:Date.now(),nota:nota||""};ganhaXP(p,tf.xp);const novas=checaInsignias(p);salvar(p);bip(true);
+  toast(`Confirmado! +${tf.xp} XP${novas.length?" · Nova insígnia: "+novas.map(b=>b.t).join(", "):""}`);refresh()}
+function refresh(){if(player)drawPlayer();render()}
+function pedirPin(titulo,cb,forcaCriar){const criar=forcaCriar||!pinConta();
+  dialog(`<h3>${criar?"Criar código do pai":esc(titulo)}</h3><p class="note">${criar?"Escolha 4 números que só o pai sabe. O mesmo código vale para todos os alunos: confirmar missões, cadastrar aluno e abrir a área do pai.":"Digite o código do pai."}</p>
+  <form id="fPin"><div class="pin"><input id="pinIn" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required aria-label="Código de 4 números"></div><p id="pinErr" class="note" style="color:var(--bad);min-height:1.4em"></p>
+  <div class="row"><button type="button" class="btn ghost" data-a="fechaDlg" style="flex:1">Cancelar</button><button class="btn" style="flex:1">${criar?"Salvar":"Confirmar"}</button></div></form>`);
+  setTimeout(()=>document.getElementById("pinIn")?.focus(),50);
+  document.getElementById("fPin").onsubmit=e=>{e.preventDefault();const v=document.getElementById("pinIn").value;
+    if(!/^\d{4}$/.test(v)){document.getElementById("pinErr").textContent="São 4 números.";return}
+    if(criar){setPinTodos(v);fechaDlg();cb();return}
+    if(v!==pinConta()){document.getElementById("pinErr").textContent="Código errado.";bip(false);return}
+    fechaDlg();cb()}}
+function dialog(html){const d=document.createElement("div");d.className="dlg";d.id="dlg";d.innerHTML=`<div role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(d)}
+function fechaDlg(){document.getElementById("dlg")?.remove()}
+function confirma(txt,cb){dialog(`<h3>Tem certeza?</h3><p>${esc(txt)}</p><div class="row"><button class="btn ghost" data-a="fechaDlg" style="flex:1">Cancelar</button><button class="btn red" id="simDlg" style="flex:1">Sim</button></div>`);document.getElementById("simDlg").onclick=()=>{fechaDlg();cb()}}
+function formPerfil(){dialog(`<h3>Novo aluno</h3><form id="fP"><label for="pNome"><b>Nome</b></label><input id="pNome" class="wide" maxlength="24" required style="margin:6px 0 12px"><label for="pCurso"><b>Faixa de idade</b></label><select id="pCurso" class="wide" style="margin:6px 0 16px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${c.soon?"disabled":""} ${k==="eletrica-9-12"?"selected":""}>${esc(c.faixa)}${c.soon?" (em breve)":""}</option>`).join("")}</select><div class="row"><button type="button" class="btn ghost" data-a="fechaDlg" style="flex:1">Cancelar</button><button class="btn" style="flex:1">Criar</button></div></form>`);
+  document.getElementById("fP").onsubmit=e=>{e.preventDefault();const n=document.getElementById("pNome").value.trim();if(!n)return;const np=novoPerfil(n,document.getElementById("pCurso").value);perfis[np.id]=np;ativo=np.id;escolhendo=false;LS.set("faisca.ativo",ativo);salvar(np);fechaDlg();view="trilha";paiAberto=false;render()}}
+function escolherPerfil(){const ps=Object.values(perfis);dialog(`<h3>Quem está estudando?</h3>${ps.map(x=>`<button class="opt wide" data-usar="${x.id}" style="margin-bottom:10px">${esc(x.nome)} · ${x.xp} XP</button>`).join("")}<button class="btn ghost wide" data-a="fechaDlg">Fechar</button>`)}
+let tt;function toast(t){document.querySelector(".toast")?.remove();const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),3200)}
+
+/* ================= EVENTOS ================= */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,[data-v]");if(!b)return;const d=b.dataset;const p=P_();
+  if(d.v){view=d.v;render();window.scrollTo(0,0);return}
+  if(d.l){abrirLicao(d.l);return}
+  if(d.o!=null&&player&&!player.res){player.sel=+d.o;drawPlayer();return}
+  if(d.fiz){fizMissao(d.fiz);return}
+  if(d.conf){const id=d.conf;pedirPin("Confirmar missão",()=>confirmarMissao(id,""));return}
+  if(d.ok){const n=document.getElementById("nota-"+d.ok)?.value.trim();confirmarMissao(d.ok,n);return}
+  if(d.refaz){p.missoes[d.refaz]={st:"novo",em:Date.now()};salvar(p);render();return}
+  if(d.pedir){const pr=(p.premios||[]).find(x=>x.id===d.pedir);if(pr&&saldo(p)>=pr.custo){p.pedidos=(p.pedidos||[]).concat({id:"r"+Date.now().toString(36),t:pr.t,custo:pr.custo,st:"pend",em:Date.now()});salvar(p);toast("Pedido feito! Agora fale com o pai.");render()}return}
+  if(d.entrega||d.recusa){const x=(p.pedidos||[]).find(y=>y.id===(d.entrega||d.recusa));if(x){x.st=d.entrega?"ok":"nao";salvar(p);render()}return}
+  if(d.tirapremio){p.premios=(p.premios||[]).filter(x=>x.id!==d.tirapremio);salvar(p);render();return}
+  if(d.usar){escolhendo=false;ativo=d.usar;LS.set("faisca.ativo",ativo);fechaDlg();paiAberto=false;view="trilha";render();return}
+  switch(d.a){
+    case "quiz":player.fase="quiz";drawPlayer();break;
+    case "ouvir":{const l=comConteudo(p).find(x=>x.id===player.id);falar(l.t+". "+l.ideia,b);break}
+    case "ouvirQ":{const q=player.qs[player.ordem[player.pos]].q;const ops=q[0]==="vf"?"Verdadeiro ou falso?":q[0]==="peca"?"Opções: "+q[2].map(o=>o[0]).join(". "):"Opções: "+q[2].join(". ");falar(q[1]+" "+ops,b);break}
+    case "ouvirTxt":falar(b.dataset.txt,b);break;
+    case "verificar":if(player.sel!=null)verificar();break;
+    case "seguir":seguir();break;
+    case "sair":player=null;drawPlayer();render();break;
+    case "fim":player=null;drawPlayer();view="trilha";render();break;
+    case "denovo":abrirLicao(player.id);break;
+    case "treinar":abrirTreino();break;
+    case "abrirPai":pedirPin("Área do pai",()=>{paiAberto=true;render()});break;
+    case "fecharPai":paiAberto=false;view="trilha";render();break;
+    case "trocaPin":pedirPin("Código atual",()=>setTimeout(()=>pedirPin("",()=>toast("Código trocado"),true),60));break;
+    case "som":somOn=!somOn;LS.set("faisca.som",somOn);render();break;
+    case "zerar":confirma(`Apagar todo o progresso de ${p.nome}? XP, lições, missões e insígnias voltam para zero.`,()=>{const np=novoPerfil(p.nome,p.curso);np.id=p.id;np.criado=p.criado;perfis[p.id]=np;salvar(np);render();toast("Progresso apagado")});break;
+    case "libera220":confirma(`Liberar a Fase 220 para ${p.nome}? Você confirma que vai supervisionar toda prática, sempre com o circuito desligado, travado e testado, e que só você energiza.`,()=>{p.fase220=Date.now();salvar(p);render();toast("Fase 220 liberada")});break;
+    case "tranca220":p.fase220=0;salvar(p);render();break;
+    case "novoPerfil":pedirPin("Adicionar aluno",()=>setTimeout(formPerfil,60));break;
+    case "perfis":escolhendo=true;player=null;drawPlayer();paiAberto=false;render();window.scrollTo(0,0);break;
+    case "fechaDlg":fechaDlg();break;
+    case "backup":salvarCopia();break;
+    case "restaurar":document.getElementById("fRestaura")?.click();break;
+  }
+});
+function salvarCopia(){const dados={app:"faisca",versao:1,salvo:new Date().toISOString(),ativo,perfis};
+  const blob=new Blob([JSON.stringify(dados)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="faisca-copia-"+hoje()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast("Cópia salva em Downloads")}
+function restaurarCopia(arq){const r=new FileReader();r.onload=()=>{let d=null;try{d=JSON.parse(r.result)}catch(e){}
+  if(!d||d.app!=="faisca"||!d.perfis||typeof d.perfis!=="object"){toast("Este arquivo não é uma cópia do Faísca");return}
+  const ps=Object.values(d.perfis).filter(x=>x&&x.id&&x.nome);if(!ps.length){toast("A cópia não tem alunos");return}
+  confirma(`Restaurar a cópia de ${new Date(d.salvo||Date.now()).toLocaleDateString("pt-BR")} com ${ps.length} aluno${ps.length>1?"s":""} (${ps.map(x=>x.nome).join(", ")})? Os alunos com o mesmo cadastro ficam com o progresso da cópia.`,()=>{
+    ps.forEach(x=>{x.atualizado=Date.now();perfis[x.id]=x;salvar(x)});if(!perfis[ativo])ativo=ps[0].id;LS.set("faisca.ativo",ativo);render();toast("Cópia restaurada")})};r.readAsText(arq)}
+document.addEventListener("change",e=>{if(e.target.id==="fRestaura"){const f=e.target.files?.[0];e.target.value="";if(f)restaurarCopia(f);return}});
+document.addEventListener("change",e=>{const p=P_();if(!p)return;
+  if(e.target.id==="cCurso"){p.curso=e.target.value;salvar(p);toast("Faixa trocada. O progresso de cada faixa fica guardado.");render()}
+  if(e.target.id==="cMeta"){p.meta=+e.target.value;salvar(p);render()}
+  if(e.target.id==="cLib"){p.liberar=e.target.checked;salvar(p);render()}});
+document.addEventListener("submit",e=>{if(e.target.id==="fPremio"){e.preventDefault();const p=P_();const t=document.getElementById("prT").value.trim(),c=Math.max(10,+document.getElementById("prC").value||0);if(t){p.premios=(p.premios||[]).concat({id:"g"+Date.now().toString(36),t,custo:c});salvar(p);render()}return}
+  if(e.target.id!=="fNovo")return;e.preventDefault();
+  const n=document.getElementById("nNome").value.trim();if(!n)return;const np=novoPerfil(n,document.getElementById("nCurso").value);perfis[np.id]=np;ativo=np.id;LS.set("faisca.ativo",ativo);salvar(np);render()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("dlg"))fechaDlg()});
+
+/* ================= INÍCIO ================= */
+if(!perfis[ativo])ativo=Object.keys(perfis)[0]||null;
+escolhendo=Object.keys(perfis).length>1;
+window.claude?.hot?.snapshot?.(()=>({view,player,escolhendo}));
+const start=(h)=>{if(h&&h.view)view=h.view;if(h&&"escolhendo" in h)escolhendo=h.escolhendo;if(h&&h.player&&P_())player=h.player;render();drawPlayer()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+iniciarStore();
+}
+</script>
+</body>
+</html>
