@@ -540,9 +540,206 @@ q:[["mc","Na tomada 2P+T, o pino do meio é:",["Terra","Fase"],0,"O pino central
 m:{t:"Tomada na tábua",txt:"Montar numa tábua uma tomada sobreposta 2P+T de 10 A com uma ponta de cabo PP 3 × 1,5 mm², sem plugue, respeitando as cores. Testar com o multímetro em continuidade: cada borne até a ponta certa do cabo, e nenhum apito entre fase, neutro e terra. O pai confere o teste.",mat:"Tomada sobreposta 2P+T 10 A, 50 cm de cabo PP 3 × 1,5 mm², tábua, chave de fenda, alicate desencapador, multímetro",seg:"Sem plugue: a tábua nunca vai para a rede. Teste ligado, se houver, é opcional e só do pai."}}
 ]};
 ["eletrica-9-12","eletrica-13-15","eletrica-16-18"].forEach(k=>CURSOS[k].unidades.push(F220));
+/* ================= EXERCÍCIOS EXTRAS (9 a 12 anos e Fase 220) =================
+   Cada lição ganha 5 perguntas a mais, depois das 5 originais e mais difíceis
+   que elas: primeiro lembrar, depois aplicar, por fim resolver uma situação. */
+const EXTRA={
+"1.1":[
+["mc","O que os elétrons levam quando andam juntos pelo fio?",["Energia","Água","Ar"],0,"Eles levam energia da pilha até a lâmpada."],
+["vf","Na borracha, os elétrons pulam fácil de átomo em átomo, como no cobre.",false,"Na borracha eles ficam presos. Por isso ela é isolante."],
+["mc","Por que o fio de casa é de cobre e não de plástico?",["Porque no cobre os elétrons andam fácil","Porque o cobre é mais leve","Porque o cobre é mais barato"],0,"No cobre os elétrons se movem fácil. No plástico, não."],
+["mc","A lâmpada acende quase na hora em que você liga o interruptor porque:",["Os elétrons do fio inteiro começam a andar juntos","Um elétron corre muito rápido da pilha até a lâmpada","A lâmpada guarda energia"],0,"O fio já está cheio de elétrons: quando o empurrão chega, todos andam juntos, como água num cano já cheio."],
+["mc","Qual destes NÃO usa eletricidade para funcionar?",["Bicicleta comum","Ventilador","Celular"],0,"A bicicleta comum usa a força das pernas."]],
+"1.2":[
+["mc","Duas pilhas AA em série dão quantos volts?",["3 V","1,5 V","2 V"],0,"1,5 + 1,5 = 3 V."],
+["mc","A bateria quadradinha de 9 V empurra quantas vezes mais que uma pilha AA?",["6 vezes","2 vezes","9 vezes"],0,"9 ÷ 1,5 = 6."],
+["vf","Pilha AA grande e pilha AAA pequena têm a mesma tensão: 1,5 V.",true,"O tamanho muda quanto tempo ela dura, não o empurrão."],
+["mc","O multímetro mostrou 0,9 V numa pilha AA. Ela está:",["Fraca, quase acabando","Nova","Mais forte que o normal"],0,"Pilha AA nova tem cerca de 1,5 V. Com bem menos que isso, está acabando."],
+["mc","Para medir a tensão da pilha, as pontas do multímetro encostam:",["Uma no + e outra no −","As duas no +","As duas no −"],0,"A tensão é a diferença entre os dois polos."]],
+"1.3":[
+["mc","Na mangueira, o cano fino é parecido com:",["Uma resistência que freia a corrente","Mais tensão","Uma pilha nova"],0,"Cano fino deixa passar menos água: é o freio, a resistência."],
+["mc","Mesma lâmpada: com 1 pilha e depois com 2 pilhas em série. Com 2 pilhas a corrente:",["Aumenta","Diminui","Fica igual"],0,"Mais tensão empurra mais corrente pelo mesmo caminho."],
+["mc","1 A são quantos miliamperes (mA)?",["1.000 mA","100 mA","10 mA"],0,"Mili quer dizer milésimo: 1 A = 1.000 mA."],
+["vf","Sem tensão, não há corrente.",true,"Sem empurrão, os elétrons não andam."],
+["mc","Um LED usa uns 20 mA. Isso é:",["Pouca corrente","Muita corrente","Nenhuma corrente"],0,"20 mA é só 0,02 A. Um chuveiro usa centenas de vezes mais."]],
+"1.4":[
+["mc","Você esfrega o balão no cabelo e o cabelo fica em pé, puxado pelo balão. Por quê?",["Cabelo e balão ficaram com cargas diferentes","Cabelo e balão ficaram com cargas iguais","O balão ficou quente"],0,"Cargas diferentes se atraem."],
+["mc","Dois balões esfregados no mesmo cabelo, pendurados juntos:",["Se afastam","Grudam um no outro","Não mudam nada"],0,"Os dois ficaram com a mesma carga, e cargas iguais se empurram."],
+["vf","O choquinho na maçaneta depois de andar no carpete é eletricidade estática.",true,"Os elétrons acumulados no corpo pulam de uma vez para o metal."],
+["mc","Por que o choque da estática não machuca, mas o raio sim?",["O raio tem muitíssimo mais energia","A estática é outra coisa","O raio é mais lento"],0,"É o mesmo fenômeno, mas o raio carrega uma quantidade enorme de energia."],
+["mc","Na tempestade com raios, o lugar mais seguro é:",["Dentro de casa ou do carro fechado","Debaixo de uma árvore","No meio do campo aberto"],0,"A árvore e o campo aberto atraem o raio. Casa e carro fechado protegem."]],
+"2.1":[
+["vf","A lâmpada acende ligando só um fio do + da pilha até ela.",false,"Precisa do caminho de volta até o −."],
+["mc","Os dois fios estão ligados, mas a lâmpada não acende. Primeiro você confere:",["Se a pilha está boa e os contatos firmes","Se a lâmpada é colorida","Se o fio é comprido"],0,"Pilha fraca ou contato solto abrem o circuito."],
+["peca","A lâmpada não acende: tem uma borracha no caminho. Troque por:",[["Chave de fenda de metal",1],["Lápis de cor",0],["Tampinha de plástico",0]],"O metal fecha o caminho."],
+["mc","Ligar o + direto no − da pilha com um fio, sem lâmpada, é:",["Curto-circuito: o fio esquenta","Um jeito de economizar pilha","Um circuito normal"],0,"Sem nada para frear, a corrente fica enorme. Nunca faça isso."],
+["mc","Num circuito fechado, por onde a corrente passa?",["Por todo o caminho, inclusive dentro da pilha","Só pelo fio do +","Só pela lâmpada"],0,"O circuito é uma volta completa."]],
+"2.2":[
+["mc","O interruptor da parede está ligado e a lâmpada não acende. Pode ser:",["Lâmpada queimada","Interruptor ligado demais","Fio comprido"],0,"Lâmpada queimada abre o circuito por dentro."],
+["vf","O interruptor de clipe funciona igual se for de papelão.",false,"O papelão é isolante: a ponte precisa ser de metal."],
+["mc","Para a mesma lâmpada ser ligada por dois interruptores diferentes, em qualquer um, eles ficam:",["Em paralelo","Em série","Fora do circuito"],0,"Em paralelo, qualquer um que fechar deixa a corrente passar."],
+["mc","Dois interruptores em série. A lâmpada só acende quando:",["Os dois estão fechados","Qualquer um está fechado","Os dois estão abertos"],0,"Em série, um aberto já corta o caminho."],
+["peca","Faltou a ponte do interruptor. Qual peça usar?",[["Clipe de metal",1],["Fita adesiva",0],["Palito de picolé",0]],"O clipe é de metal e conduz."]],
+"2.3":[
+["mc","A perna curta do LED se chama:",["Catodo, o lado −","Anodo, o lado +","Resistor"],0,"Perna comprida é o anodo (+); a curta é o catodo (−)."],
+["mc","Com 9 V e LED, qual resistor a trilha usa?",["470 Ω","100 Ω","Nenhum"],0,"Com mais tensão, o freio precisa ser maior: 470 Ω."],
+["vf","O resistor pode ficar antes ou depois do LED, no mesmo caminho.",true,"Em série, a ordem não muda a corrente."],
+["mc","LED ligado direto em 3 pilhas, sem resistor, pode:",["Queimar","Brilhar menos","Mudar de cor"],0,"Sem freio, a corrente passa do limite do LED."],
+["mc","O LED não acende. Você confere primeiro:",["Se ele está virado do lado certo","Se o fio é vermelho","Se a pilha é nova de marca"],0,"LED invertido não deixa passar corrente."]],
+"2.4":[
+["mc","A lanterna acende fraquinho. O mais provável é:",["Pilha fraca","Interruptor novo","LED com resistor"],0,"Pilha gasta empurra menos."],
+["mc","Para a lanterna durar mais acesa, o melhor é usar:",["LED em vez de lâmpada comum","Lâmpada maior","Mais fio"],0,"O LED gasta bem menos para dar a mesma luz."],
+["vf","Se o LED da lanterna estiver ao contrário, ela não acende.",true,"O LED só conduz num sentido."],
+["mc","A lanterna só acende quando você aperta a caixa. Provavelmente:",["Tem um contato solto","A pilha é nova demais","O LED é branco"],0,"Contato solto abre e fecha o circuito sozinho."],
+["mc","Você trocou 2 pilhas por 3 na lanterna de LED. O que mudar?",["O resistor, de 100 Ω para 150 Ω","Nada","Tirar o resistor"],0,"Mais tensão pede um freio maior."]],
+"3.1":[
+["mc","Moeda, chave e clipe têm em comum:",["São de metal e conduzem","São isolantes","Não deixam a lâmpada acender"],0,"Todos são metais."],
+["peca","Qual destes acende a lâmpada do testador?",[["Colher de inox",1],["Régua de plástico",0],["Lápis de cera",0]],"Inox é metal."],
+["vf","A ponta do lápis de grafite conduz um pouco.",true,"O grafite conduz, mesmo sendo fraco: a lâmpada pode acender bem fraquinha."],
+["mc","O cabo da chave de fenda do eletricista é de:",["Plástico isolante","Cobre","Alumínio"],0,"O cabo isolante protege a mão."],
+["mc","Madeira molhada é:",["Mais condutora que a seca","Isolante perfeita","Igual ao cobre"],0,"A água com sais conduz. Por isso madeira molhada não é segura."]],
+"3.2":[
+["mc","No experimento, a lâmpada acendeu mais forte na água com:",["Muito sal","Pouco sal","Sem sal"],0,"Mais sal, mais condução."],
+["vf","Suor e água do banho conduzem, porque têm sais.",true,"Por isso corpo molhado leva mais choque."],
+["mc","Por que o banheiro tem regras mais fortes para tomadas?",["Por causa da água","Porque é pequeno","Porque tem espelho"],0,"Água perto da eletricidade aumenta o risco de choque."],
+["mc","O pai usa o DR na instalação para:",["Desligar sozinho se houver fuga de corrente pelo corpo","Deixar a luz mais forte","Economizar energia"],0,"O DR detecta a fuga e desliga muito rápido."],
+["mc","Derramou água num aparelho ligado na tomada. O que fazer?",["Chamar um adulto e não tocar","Secar com a mão","Desligar puxando o fio molhado"],0,"Só o adulto desliga, pelo disjuntor."]],
+"3.3":[
+["mc","Dois fios desencapados se encostam. Isso pode causar:",["Curto-circuito","Mais luz","Nada"],0,"A corrente pega o atalho e o fio esquenta."],
+["mc","Fio mais grosso aguenta:",["Mais corrente","Menos corrente","A mesma"],0,"Mais cobre, menos esquenta."],
+["vf","Fita isolante em fio rasgado da tomada é conserto definitivo.",false,"É só emergência: o certo é trocar o cabo, e quem faz é um adulto."],
+["mc","Por que não se dobra o fio sempre no mesmo lugar?",["O cobre quebra por dentro","A capa muda de cor","O fio fica mais curto"],0,"Dobrar muito quebra os fiozinhos e pode esquentar."],
+["mc","O fio de cobre de casa é quase todo coberto. Onde ele fica sem capa?",["Só na ponta, dentro do borne","No meio do caminho","Em lugar nenhum"],0,"Só a pontinha que entra no borne fica sem capa."]],
+"3.4":[
+["mc","Com a mão seca, a pele:",["Freia muito a corrente","Conduz igual ao cobre","Não conduz nada"],0,"A pele seca tem resistência alta; molhada, bem menor."],
+["vf","Com 9 V de bateria e mão seca, o choque é quase nada.",true,"O empurrão é fraco para vencer a pele seca."],
+["mc","Uma pessoa levou choque e está grudada no fio. O que fazer?",["Desligar a energia antes de tocar nela","Puxar pela mão","Jogar água"],0,"Quem encosta também leva choque. Desligue e chame ajuda."],
+["mc","Por que pássaro pousado num fio só não leva choque?",["A corrente não tem caminho pelo corpo dele","Pássaro é isolante","O fio está desligado"],0,"Encostando num fio só, não há outro ponto para a corrente sair."],
+["mc","Qual é a ordem segura antes de qualquer reparo na tomada?",["Adulto desliga o disjuntor e testa","Criança desliga e mexe","Mexe com luva de lã"],0,"Na rede, quem desliga e testa é sempre o adulto."]],
+"4.1":[
+["mc","Três lâmpadas iguais em série numa pilha de 4,5 V. Cada uma recebe:",["1,5 V","4,5 V","3 V"],0,"4,5 ÷ 3 = 1,5 V para cada uma."],
+["vf","Em série, a corrente é a mesma em todas as lâmpadas.",true,"Há um caminho só: a mesma corrente passa por todas."],
+["mc","Colocar mais lâmpadas em série, com a mesma pilha, deixa cada uma:",["Mais fraca","Mais forte","Igual"],0,"O empurrão se divide em mais partes."],
+["mc","Num pisca-pisca em série, uma lâmpada queimou. Como achar qual?",["Trocar uma por uma até acender","Ligar mais pilhas","Cortar o fio"],0,"Em série, a queimada abre o caminho de todas."],
+["mc","Qual é a vantagem da série?",["Usa um caminho só e divide a tensão","Cada lâmpada fica independente","Brilho máximo em todas"],0,"Serve para dividir tensão, como em fitas de LED."]],
+"4.2":[
+["vf","Em paralelo, todas as lâmpadas ficam com a mesma tensão.",true,"Cada uma está ligada direto na pilha."],
+["mc","Duas lâmpadas em paralelo puxam:",["O dobro da corrente de uma","Metade da corrente","A mesma corrente de uma"],0,"Cada uma puxa a sua, e a pilha entrega a soma."],
+["mc","Por que muitos aparelhos no benjamim é perigoso?",["Em paralelo, as correntes se somam no mesmo fio","Ficam em série","A tomada fica fria"],0,"A soma de correntes esquenta o fio e o benjamim."],
+["mc","Na sua casa, a TV e a geladeira estão:",["Em paralelo","Em série","Desligadas uma da outra pela pilha"],0,"Por isso cada uma funciona sozinha."],
+["mc","Três lâmpadas em paralelo e uma queima. As outras:",["Continuam acesas","Apagam todas","Ficam mais fracas"],0,"Cada uma tem o seu caminho."]],
+"4.3":[
+["mc","Quatro pilhas AA, mas uma foi colocada ao contrário. A tensão total fica:",["3 V","6 V","4,5 V"],0,"A invertida desconta: 1,5 + 1,5 + 1,5 − 1,5 = 3 V."],
+["mc","Duas pilhas AA em paralelo dão:",["1,5 V, mas duram mais","3 V","0 V"],0,"Em paralelo a tensão não soma; aumenta a duração."],
+["vf","No suporte de pilhas, o desenho mostra o lado certo de cada uma.",true,"O desenho segue a ligação em série do suporte."],
+["mc","Um brinquedo pede 4,5 V. Quantas pilhas AA em série?",["3","2","4"],0,"3 × 1,5 = 4,5 V."],
+["mc","O multímetro marca 4,5 V num suporte de 4 pilhas. Provavelmente:",["Uma das pilhas está gasta","Está tudo certo","As pilhas são novas demais"],0,"Quatro pilhas boas dariam cerca de 6 V. Se uma estivesse invertida, daria 3 V."]],
+"4.4":[
+["mc","Na casinha, a lâmpada da cozinha precisa acender sem as outras. Ela fica:",["Em paralelo, com seu interruptor","Em série com todas","Sem interruptor"],0,"Cada cômodo tem o seu caminho e o seu interruptor."],
+["vf","Na casa de verdade, cada tomada também fica em paralelo.",true,"Por isso todas têm a mesma tensão."],
+["mc","Quantos interruptores precisa uma casinha com 3 cômodos independentes?",["3","1","6"],0,"Um para cada cômodo."],
+["mc","Ao ligar os 3 LEDs da casinha juntos, a pilha:",["Entrega mais corrente e gasta mais rápido","Gasta mais devagar","Não muda"],0,"Em paralelo as correntes somam."],
+["mc","Um LED da casinha não acende e os outros sim. O defeito está:",["No caminho só daquele LED","Na pilha","Em todos os fios"],0,"Se a pilha estivesse ruim, todos falhariam."]],
+"5.1":[
+["vf","Protetor de tomada é bom em casa com crianças pequenas.",true,"Ele tampa os furos da tomada."],
+["mc","O aparelho começou a cheirar queimado. Primeiro:",["Avisar um adulto para desligar","Abrir para ver","Jogar água"],0,"Água e aparelho ligado nunca se misturam."],
+["mc","Extensão enrolada com muita coisa ligada pode:",["Esquentar","Gastar menos","Ficar mais segura"],0,"A corrente alta esquenta o fio enrolado."],
+["mc","Pipa perto de fio de poste:",["Nunca: o fio é de alta tensão","Pode, se estiver seco","Pode, se for de dia"],0,"A linha pode conduzir. Solte longe da rede."],
+["mc","220 V são quantas pilhas AA em série?",["Mais de 140","20","50"],0,"220 ÷ 1,5 ≈ 147 pilhas."]],
+"5.2":[
+["mc","Bateria de celular inchada:",["Não se usa e vai para a coleta","Pode carregar normalmente","Pode furar para desinchar"],0,"Bateria de lítio inchada pode pegar fogo."],
+["vf","Pilha recarregável comum também tem ponto de coleta.",true,"Todas as pilhas e baterias vão para a coleta."],
+["mc","Por que não deixar pilhas soltas no bolso com moedas?",["As moedas podem fazer curto","As pilhas ficam leves","As moedas descarregam"],0,"Metal encostando nos dois polos faz curto e esquenta."],
+["mc","O controle remoto vai ficar meses guardado. O melhor é:",["Tirar as pilhas","Deixar com pilhas novas","Molhar as pilhas"],0,"Pilha esquecida pode vazar e estragar o aparelho."],
+["mc","Uma criança pequena pode ter engolido uma pilha de botão. Fazer:",["Ir ao pronto-socorro na hora","Esperar sair","Dar água e esperar"],0,"Pilha de botão queima por dentro em poucas horas."]],
+"5.3":[
+["mc","O disjuntor caiu. Antes de religar, o adulto:",["Descobre e resolve a causa","Religa várias vezes","Coloca um disjuntor maior"],0,"O disjuntor caiu por um motivo: curto ou sobrecarga."],
+["vf","Trocar o fusível queimado por um maior resolve o problema.",false,"Fusível maior deixa o fio esquentar sem proteção."],
+["mc","Sobrecarga é:",["Corrente acima do que o fio aguenta","Tensão de pilha","Lâmpada apagada"],0,"Muitos aparelhos no mesmo circuito."],
+["mc","No circuito de pilha, a melhor proteção contra curto é:",["Um fusível pequeno em série","Mais pilhas","Fio desencapado"],0,"O fusível abre antes de o fio esquentar."],
+["mc","Onde o fusível fica no circuito?",["Em série, logo depois da fonte","Em paralelo com a lâmpada","Fora do circuito"],0,"Em série, toda a corrente passa por ele."]],
+"6.1":[
+["mc","Uma fonte de 24 V e 10 A sem fusível, em curto, pode:",["Esquentar e derreter o fio","Desligar a casa toda","Mudar a tensão"],0,"10 A num fio fino de bancada esquenta muito."],
+["vf","Na bancada, a gente regula a fonte com limite de 0,5 A para sinaleiro e relé.",true,"Corrente pequena: se errar, nada esquenta."],
+["mc","Fusível de 1 A queimou na saída de 24 V. Primeiro:",["Procurar o curto antes de trocar","Trocar por um de 10 A","Ligar sem fusível"],0,"Primeiro achar o defeito."],
+["mc","A fonte de 24 Vcc dá corrente:",["Contínua, sempre no mesmo sentido","Alternada, como a tomada","Nenhuma"],0,"Vcc = tensão contínua."],
+["mc","Para medir os 24 V da fonte, o multímetro fica em:",["V contínua (V⎓)","Ω (resistência)","A (corrente)"],0,"Tensão contínua."]],
+"6.2":[
+["mc","Botão NF de emergência com o fio rompido:",["A máquina para: é o mais seguro","A máquina não para mais","Nada muda"],0,"Fio rompido = mesmo que apertar o NF. Falha segura."],
+["vf","Botão de ligar costuma ser verde e NA.",true,"Ligar é NA; desligar e emergência são NF e vermelhos."],
+["mc","Botão NA sem apertar, no multímetro em continuidade:",["Não apita","Apita","Mostra 24 V"],0,"Contato aberto não tem continuidade."],
+["mc","Uma botoeira tem os contatos 1-2 e 3-4. Com o multímetro em continuidade, só o 3-4 apita sem apertar. Então:",["3-4 é NF e 1-2 é NA","3-4 é NA","Os dois são NA"],0,"Apita sem apertar = fechado = NF."],
+["mc","Por que o botão de parar não é NA?",["Se o fio rompesse, não daria para parar","Porque NA é mais caro","Porque NA é vermelho"],0,"O NF garante que a parada funciona mesmo com defeito no fio."]],
+"6.3":[
+["mc","Relé com bobina de 24 Vcc ligado em 12 V:",["Pode não puxar os contatos","Queima na hora","Funciona igual"],0,"Tensão baixa demais não cria ímã suficiente."],
+["vf","O contato do relé e a bobina ficam em circuitos separados.",true,"Por isso um circuito comanda o outro."],
+["mc","O contato COM do relé, sem corrente na bobina, fica ligado ao:",["NF","NA","Nenhum"],0,"Sem bobina, COM fica no NF."],
+["mc","O relé clica mas a lâmpada do contato não acende. Confira:",["O circuito do contato","Só a bobina","O botão de comando"],0,"Se clicou, a bobina funciona. O problema está do lado do contato."],
+["mc","O diodo na bobina fica:",["Ao contrário, em paralelo com a bobina","Em série com a bobina","No lugar do fusível"],0,"Ele absorve o pico quando a bobina desliga."]],
+"6.4":[
+["mc","Na partida com selo, se o botão de desligar estiver com mau contato, a máquina:",["Pode desligar sozinha","Liga mais rápido","Nunca desliga"],0,"O NF em série com o selo: qualquer abertura solta o relé."],
+["vf","O selo é um contato NA do próprio relé.",true,"Ele fecha quando o relé liga e segura a bobina."],
+["mc","Se o contato de selo estiver solto, ao soltar o botão de ligar:",["A máquina desliga","A máquina continua ligada","O fusível queima"],0,"Sem selo, não há memória."],
+["mc","Para pôr dois botões de desligar, em dois lugares, eles ficam:",["Em série","Em paralelo","No lugar do selo"],0,"Qualquer um que abrir corta tudo."],
+["mc","Para pôr dois botões de ligar, em dois lugares, eles ficam:",["Em paralelo","Em série","No lugar do desligar"],0,"Qualquer um que fechar liga."]],
+"7.1":[
+["mc","Resistor marrom, preto, vermelho:",["1.000 Ω","100 Ω","10 Ω"],0,"1, 0 e mais 2 zeros: 1.000 Ω."],
+["mc","Para medir um resistor, o multímetro fica em:",["Ω, com o resistor fora do circuito","V, com o circuito ligado","A, em série"],0,"Mede-se resistência sem energia."],
+["vf","4,7 kΩ são 4.700 Ω.",true,"k = mil."],
+["mc","Dois resistores de 100 Ω em série dão:",["200 Ω","50 Ω","100 Ω"],0,"Em série, as resistências somam."],
+["mc","Dois resistores de 100 Ω em paralelo dão:",["50 Ω","200 Ω","100 Ω"],0,"Dois iguais em paralelo dão a metade."]],
+"7.2":[
+["mc","Com 9 V e resistor de 1.000 Ω, a corrente é:",["9 mA","90 mA","1 mA"],0,"9 ÷ 1.000 = 0,009 A = 9 mA."],
+["mc","Passam 2 mA num resistor de 1.000 Ω. A tensão nele é:",["2 V","20 V","0,2 V"],0,"V = R × I = 1.000 × 0,002 = 2 V."],
+["mc","Qual fórmula acha a resistência?",["R = V ÷ I","R = V × I","R = I ÷ V"],0,"Tampa o R no triângulo: sobra V sobre I."],
+["mc","12 V e corrente de 12 mA. O resistor é de:",["1.000 Ω","100 Ω","12 Ω"],0,"12 ÷ 0,012 = 1.000 Ω."],
+["mc","Se dobrar a resistência e manter a tensão, a corrente:",["Cai pela metade","Dobra","Fica igual"],0,"Mais freio, menos corrente."]],
+"7.3":[
+["vf","O motor CC também tem resistência na bobina.",true,"Travado, só essa resistência pequena freia a corrente, e ela sobe."],
+["mc","Motor de 6 V ligado em 3 V:",["Gira mais devagar","Gira mais rápido","Gira ao contrário"],0,"Menos tensão, menos velocidade."],
+["mc","Motor travado e fonte sem limite: o que acontece com o tempo?",["A bobina esquenta","Ele esfria","Ele gira mais rápido"],0,"A corrente alta esquenta a bobina."],
+["mc","Um motor puxa 200 mA a 6 V. Em watts (P = V × I), isso é:",["1,2 W","12 W","0,2 W"],0,"6 × 0,2 = 1,2 W."],
+["mc","Para o motor girar mais devagar sem trocar a fonte, dá para colocar em série:",["Um resistor","Outra pilha","Um fio mais grosso"],0,"O resistor tira parte da tensão do motor."]],
+"7.4":[
+["mc","Se os dois relés do portão ligarem juntos, o que acontece?",["Curto na fonte","O portão para no meio","Nada"],0,"Os dois ligariam + e − no mesmo ponto: curto. Por isso o intertravamento."],
+["vf","O fim de curso desliga o motor quando o portão chega ao final.",true,"Ele é um botão NF que a própria peça aperta."],
+["mc","O fim de curso de abrir fica em série com:",["A bobina do relé que abre","A bobina do relé que fecha","O fusível só"],0,"Ele corta só o movimento que chegou no fim."],
+["mc","O portão abre mas não fecha. Primeiro você confere:",["O relé e o botão de fechar","A fonte","O motor"],0,"Se abre, a fonte e o motor funcionam."],
+["mc","Intertravamento por contato: o relé A tem na bobina um contato:",["NF do relé B","NA do relé B","NA do próprio A"],0,"Se B está ligado, o NF dele abre e A não liga."]],
+"f.1":[
+["mc","Na sua cidade a tomada é de 220 V. Isso é tensão entre:",["Fase e neutro (ou fase e fase)","Terra e terra","Neutro e terra"],0,"A tensão está entre a fase e o fio de volta."],
+["vf","O disjuntor protege o fio do circuito contra corrente alta.",true,"Curto ou sobrecarga fazem ele desarmar."],
+["mc","O DR protege principalmente:",["As pessoas, contra choque","As lâmpadas","O medidor"],0,"Ele desarma com fuga pequena de corrente (30 mA)."],
+["mc","O medidor da companhia de energia mede:",["Quanta energia a casa gastou","A cor dos fios","A tensão da pilha"],0,"Ele conta os quilowatts-hora."],
+["mc","Por que o chuveiro tem disjuntor só para ele?",["Puxa muita corrente","É pequeno","Fica perto da água fria"],0,"Aparelho de corrente alta ganha circuito próprio."]],
+"f.2":[
+["mc","O detector de tensão não acendeu no fio. Antes de confiar, o pai:",["Testa o detector num ponto com tensão","Confia direto","Toca para ver"],0,"Testar, medir, testar de novo: o detector pode estar ruim."],
+["vf","O cadeado no disjuntor impede que alguém religue sem saber.",true,"É o impedimento de reenergização da NR-10."],
+["mc","Qual é a ordem certa?",["Desligar, travar, testar, trabalhar","Testar, trabalhar, desligar","Trabalhar e depois desligar"],0,"Sequência da NR-10 adaptada para casa."],
+["mc","Quem pode tocar em fio da rede na Fase 220?",["Ninguém com o circuito ligado; só o pai energiza","O aluno com luva","Qualquer um se estiver seco"],0,"Prática sempre desligada."],
+["mc","Para que serve a placa \"Não ligue: pessoas trabalhando\"?",["Avisar todos que o circuito está em manutenção","Enfeitar o quadro","Medir tensão"],0,"Sinalizar é um dos passos da desenergização."]],
+"f.3":[
+["mc","Um fio azul-claro na instalação é o:",["Neutro","Terra","Sempre a fase"],0,"Azul-claro é reservado ao neutro (NBR 5410)."],
+["vf","O fio verde-amarelo pode ser usado como fase.",false,"Verde-amarelo é só para proteção (terra)."],
+["mc","Chuveiro de 220 V e 5.500 W puxa cerca de:",["25 A","2,5 A","250 A"],0,"I = P ÷ V = 5.500 ÷ 220 = 25 A."],
+["mc","Fio de 1,5 mm² numa tomada de 20 A:",["Está errado: tomada pede 2,5 mm² ou mais","Está certo","Tanto faz"],0,"Fio fino demais esquenta."],
+["mc","Plugue de 20 A entra em tomada de 10 A?",["Não: o pino é mais grosso","Entra, mas fica frouxo","Sim, é igual"],0,"Os pinos diferentes impedem ligar aparelho de 20 A em tomada de 10 A."]],
+"f.4":[
+["mc","O fio verde-amarelo vai no borne:",["Do meio, o terra","Da direita","Da esquerda"],0,"O pino do meio é o terra."],
+["vf","Fio com a ponta de cobre aparecendo para fora do borne está certo.",false,"Só a parte que entra no borne fica sem capa."],
+["mc","No teste de continuidade, o terra até o pino do meio deve:",["Apitar","Não apitar","Mostrar 220 V"],0,"Tem que haver ligação."],
+["mc","Para apertar o parafuso do borne, usa-se:",["Chave de fenda isolada do tamanho certo","Faca","Alicate de unha"],0,"Ferramenta certa não espana o parafuso."],
+["mc","Depois de montar, quem faz o teste ligado, se quiser?",["Só o pai, numa tomada com DR","O aluno","Ninguém confere"],0,"A tábua do aluno nunca vai para a rede."]]
+};
+(function(){const todas=[...CURSOS["eletrica-9-12"].unidades,F220];
+  /* embaralha as opções de forma fixa, para a certa não ficar sempre em primeiro */
+  let sem=7;const rnd=()=>(sem=(sem*9301+49297)%233280)/233280;
+  const mistura=q=>{if(q[0]==="mc"){const ok=q[2][q[3]];const o=q[2].slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}q[2]=o;q[3]=o.indexOf(ok)}
+    else if(q[0]==="peca"){const o=q[2].slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}q[2]=o}return q};
+  Object.entries(EXTRA).forEach(([id,qs])=>{for(const u of todas){const l=u.licoes.find(x=>x.id===id);if(l&&l.q){l.q.push(...qs.map(mistura));break}}})})();
 const XP={q:10,qTreino:5,missao:30,chefao:100,projeto:50,desafio:20};
 const NIVEIS=[[0,"Aprendiz"],[600,"Ajudante"],[1400,"Montador"],[2400,"Eletricista Mirim"]];
-const APROVA=2/3; /* mesma regra do livro: 2 de 3 (no app, 4 de 5) */
+const APROVA=2/3; /* mesma regra do livro: 2 de 3 (no app, 7 de 10) */
 
 /* ================= ÍCONES ================= */
 const P={
