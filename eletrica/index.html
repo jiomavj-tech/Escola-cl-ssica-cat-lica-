@@ -31,6 +31,7 @@ svg{display:block}
 /* topo */
 .top{background:var(--blue);color:#fff;padding:14px max(16px,4vw) 18px;position:relative;overflow:hidden}
 .bar{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.voltar{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-weight:800;text-decoration:none;flex:none}.voltar:hover{background:rgba(255,255,255,.28)}
 .who{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 0;border-radius:999px}
 .av{width:40px;height:40px;border-radius:50%;background:var(--yel);color:#1a1a1a;display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif}
 .who b{font:700 18px "Baloo 2",sans-serif}
@@ -505,7 +506,7 @@ m:{t:"Reversão com intertravamento",txt:"Projetar no papel e simular no Falstad
 {n:3,t:"Automação e CLP",cor:"#1f4fe0",ins:{id:"b3",t:"Programador de CLP"},soon:true,licoes:[{id:"b3.1",t:"Sensores de 24 V"},{id:"b3.2",t:"Lógica ladder"},{id:"b3.3",t:"Temporizadores e contadores"},{id:"b3.4",t:"Esteira automática",boss:true}]}
 ]}
 };
-const F220={n:"220",t:"Fase 220: rede elétrica com supervisão",cor:"#9a3412",f220:true,ins:{id:"f220",t:"Fase 220"},licoes:[
+const F220={n:"220",t:"Fase 220: rede elétrica com supervisão",cor:"#9a3412",f220:true,ins:{id:"f220",t:"Tomada Segura"},licoes:[
 {id:"f.1",t:"Como a energia chega em casa",ideia:"A energia chega da rua por fios. Em casa há a fase (o fio com tensão), o neutro (o fio de volta) e o terra (o fio de proteção, ligado ao chão). Entre fase e neutro há 127 V ou 220 V, conforme a cidade. Tudo passa pelo quadro de distribuição, onde ficam os disjuntores e o DR.",
 q:[["mc","Qual fio tem tensão em relação à terra?",["Fase","Neutro","Terra"],0,"A fase é o fio “vivo”."],
 ["mc","O fio terra serve para:",["Levar a corrente de fuga para a terra e proteger a pessoa","Economizar energia"],0,"Ele dá um caminho seguro para a corrente de falha."],
@@ -582,8 +583,8 @@ const INS=[
 {id:"solda",t:"Mão de Solda",d:"Projeto 16, primeira solda, aprovado pelo pai",cor:"#9a3412",i:"flame",ok:p=>p.missoes.P16?.st==="ok"},
 {id:"seq7",t:"Sete Dias Seguidos",d:"Sequência de 7 dias",cor:"#e2470b",i:"flame",ok:p=>melhorSeq(p)>=7},
 /* extras só do app */
-{x:1,id:"u7",t:"Mestre do Motor",d:"Unidade 7: vencer o chefão do portão, com o pai confirmando",cor:"#0e8c8c",i:"gym",ok:p=>unidadeOk(p,7)},
-{x:1,id:"f220",t:"Fase 220",d:"Montar a tomada da Fase 220, com o pai confirmando",cor:"#9a3412",i:"bolt",ok:p=>{const l=p.licoes["f.4"];return !!(l?.aprovado&&p.missoes["f.4"]?.st==="ok")}},
+{id:"u7",t:"Mestre do Motor",d:"Capítulo 8: vencer o chefão do portão, com o pai confirmando",cor:"#0e8c8c",i:"gym",ok:p=>unidadeOk(p,7)},
+{id:"f220",t:"Tomada Segura",d:"Fase 220: tomada na tábua com cores certas e continuidade sem curto, confirmada pelo pai",cor:"#9a3412",i:"bolt",ok:p=>{const l=p.licoes["f.4"];return !!(l?.aprovado&&p.missoes["f.4"]?.st==="ok")}},
 {x:1,id:"faisca",t:"Primeira faísca",d:"Termine sua primeira lição",cor:"#e0a100",i:"bolt",ok:p=>nFeitas(p)>=1},
 {x:1,id:"perfeito",t:"Sem um erro",d:"Acerte tudo de primeira numa lição",cor:"#14a35a",i:"star",ok:p=>Object.values(p.licoes).some(l=>l.melhor>=l.total&&l.total>0)},
 {x:1,id:"seq3",t:"Três dias ligado",d:"Sequência de 3 dias",cor:"#ff7a00",i:"flame",ok:p=>melhorSeq(p)>=3},
@@ -688,7 +689,7 @@ const app=document.getElementById("app"),nav=document.getElementById("nav"),laye
 function topo(p){
   const n=nivel(p.xp),meta=p.meta||30,hojeXP=p.dias[hoje()]||0,frac=hojeXP/meta;
   return `<header class="top"><div class="bar">
-  <button class="who" data-a="perfis" aria-label="Trocar aluno"><span class="av">${esc(p.nome.slice(0,1).toUpperCase())}</span><b>${esc(p.nome)}</b></button>
+  <a href="../" class="voltar" aria-label="Voltar ao menu da Academia">← Menu</a><button class="who" style="margin-right:auto" data-a="perfis" aria-label="Trocar aluno"><span class="av">${esc(p.nome.slice(0,1).toUpperCase())}</span><b>${esc(p.nome)}</b></button>
   <div class="stats"><span class="st" title="Sequência de dias">${ic("flame")}${seqAtual(p)}</span><span class="st" title="XP total">${ic("bolt")}${p.xp}</span></div></div>
   <div class="hero"><div><h1>${frac>=1?"Lâmpada acesa!":"Acenda a lâmpada de hoje"}</h1><p>Meta do dia: ${Math.min(hojeXP,meta)} de ${meta} XP</p>
   <div class="goal"><i style="width:${Math.min(100,frac*100)}%"></i></div>
@@ -705,11 +706,11 @@ function render(){
   app.innerHTML=topo(p)+corpo(p)+`<p class="sync" id="sync"></p>`;syncMsg();
 }
 function telaQuem(){const ps=Object.values(perfis).sort((a,b)=>a.criado-b.criado);
-  return `<div class="top" style="padding-bottom:24px"><div class="hero"><div><h1>Quem vai estudar agora?</h1><p>Toque no seu nome.</p></div>${heroLamp(1)}</div></div>
+  return `<div class="top" style="padding-bottom:24px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao menu da Academia">← Menu</a></div><div class="hero"><div><h1>Quem vai estudar agora?</h1><p>Toque no seu nome.</p></div>${heroLamp(1)}</div></div>
   <section class="sec"><div class="opts">${ps.map(x=>`<button class="opt row" data-usar="${x.id}" style="justify-content:flex-start;gap:14px"><span class="av" style="width:52px;height:52px;font-size:26px">${esc(x.nome.slice(0,1).toUpperCase())}</span><span style="flex:1"><b style="font:800 22px 'Baloo 2',sans-serif">${esc(x.nome)}</b><br><span class="note">${esc(nivel(x.xp).nome)} · ${x.xp} XP · ${seqAtual(x)} dias seguidos</span></span></button>`).join("")}</div>
   <button class="btn y wide" data-a="novoPerfil" style="margin-top:16px">Adicionar aluno</button></section><p class="sync" id="sync"></p>`}
 function telaBoasVindas(){
-  return `<div class="top" style="padding-bottom:28px"><div class="hero"><div><h1>Faísca</h1><p>Curso de elétrica com lições curtas, pontos, insígnias e missões práticas com o pai.</p></div>${heroLamp(1)}</div></div>
+  return `<div class="top" style="padding-bottom:28px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao menu da Academia">← Menu</a></div><div class="hero"><div><h1>Faísca</h1><p>Curso de elétrica com lições curtas, pontos, insígnias e missões práticas com o pai.</p></div>${heroLamp(1)}</div></div>
   <form class="sec" id="fNovo"><h2>Quem vai estudar?</h2><p class="lead">Cadastre o primeiro aluno. Depois é só tocar em “Adicionar aluno” para cadastrar irmãos: cada um tem o seu progresso.</p>
   <label for="nNome"><b>Nome</b></label><input id="nNome" class="wide" maxlength="24" required autocomplete="off" style="margin:6px 0 14px">
   <label for="nCurso"><b>Faixa de idade</b></label><select id="nCurso" class="wide" style="margin:6px 0 18px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${c.soon?"disabled":""} ${k==="eletrica-9-12"?"selected":""}>${esc(c.faixa)}${c.soon?" (em breve)":""}</option>`).join("")}</select>
@@ -759,7 +760,7 @@ function telaConquistas(p){
   <h3 style="font-size:22px;margin:22px 0 10px">Loja de prêmios</h3><div class="card"><p style="margin:0 0 8px"><b>Saldo: ${saldo(p)} XP</b> <span class="note">(gastar não baixa o seu nível)</span></p>
   ${(p.premios||[]).length?(p.premios||[]).map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:6px 0"><span>${esc(x.t)} · <b>${x.custo} XP</b></span><button class="btn y" data-pedir="${x.id}" ${saldo(p)<x.custo?"disabled":""}>Pedir</button></div>`).join(""):`<p class="note">O pai ainda não colocou prêmios. Ele faz isso na Área do pai.</p>`}
   ${(p.pedidos||[]).filter(x=>x.st==="pend").map(x=>`<p class="chip wait" style="margin-top:8px">Pedido: ${esc(x.t)}, esperando o pai</p>`).join(" ")}</div>
-  <h3 style="font-size:22px;margin:22px 0 10px">Insígnias do curso</h3>${insList(p)===INS?`<p class="note">As mesmas 13 do livro.</p>`:""}<div class="bgrid">${insList(p).filter(b=>!b.x).map(b=>{const g=p.insignias[b.id];return `<div class="bdg ${g?"":"off"}">${hexBadge(b.cor,b.i,64)}<b>${esc(b.t)}</b><small>${esc(b.d)}</small></div>`}).join("")}</div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Insígnias do curso</h3>${insList(p)===INS?`<p class="note">As mesmas 15 do livro.</p>`:""}<div class="bgrid">${insList(p).filter(b=>!b.x).map(b=>{const g=p.insignias[b.id];return `<div class="bdg ${g?"":"off"}">${hexBadge(b.cor,b.i,64)}<b>${esc(b.t)}</b><small>${esc(b.d)}</small></div>`}).join("")}</div>
   <h3 style="font-size:22px;margin:22px 0 10px">Extras do app</h3><div class="bgrid">${INS.filter(b=>b.x).map(b=>{const g=p.insignias[b.id];return `<div class="bdg ${g?"":"off"}">${hexBadge(b.cor,b.i,64)}<b>${esc(b.t)}</b><small>${esc(b.d)}</small></div>`}).join("")}</div></section>`}
 function telaPai(p){
   if(!paiAberto)return `<section class="sec"><h2>Área do pai</h2><p class="lead">Confirmar missões, configurar o perfil e ver as regras de segurança. Protegida pelo código do pai.</p><button class="btn wide" data-a="abrirPai">${pinConta()?"Digitar código":"Criar código do pai"}</button></section>`;
@@ -941,6 +942,16 @@ document.addEventListener("submit",e=>{if(e.target.id==="fPremio"){e.preventDefa
   const n=document.getElementById("nNome").value.trim();if(!n)return;const np=novoPerfil(n,document.getElementById("nCurso").value);perfis[np.id]=np;ativo=np.id;LS.set("faisca.ativo",ativo);salvar(np);render()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("dlg"))fechaDlg()});
 
+/* ================= VOLTAR DO CELULAR =================
+   O botão voltar do Android fecha a janela, a lição ou a aba aberta;
+   na trilha, volta para o menu da Academia. */
+try{history.replaceState({fx:0},"");history.pushState({fx:1},"")}catch(e){}
+addEventListener("popstate",()=>{let fez=true;
+  if(document.getElementById("dlg"))fechaDlg();
+  else if(player){player=null;drawPlayer();render()}
+  else if(view!=="trilha"||paiAberto){paiAberto=false;view="trilha";render();window.scrollTo(0,0)}
+  else fez=false;
+  if(fez)history.pushState({fx:1},"");else history.back()});
 /* ================= INÍCIO ================= */
 if(!perfis[ativo])ativo=Object.keys(perfis)[0]||null;
 escolhendo=Object.keys(perfis).length>1;
