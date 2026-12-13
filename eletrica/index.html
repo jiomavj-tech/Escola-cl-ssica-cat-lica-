@@ -738,7 +738,7 @@ const EXTRA={
     else if(q[0]==="peca"){const o=q[2].slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}q[2]=o}return q};
   Object.entries(EXTRA).forEach(([id,qs])=>{for(const u of todas){const l=u.licoes.find(x=>x.id===id);if(l&&l.q){l.q.push(...qs.map(mistura));break}}})})();
 const XP={q:10,qTreino:5,missao:30,chefao:100,projeto:50,desafio:20};
-const NIVEIS=[[0,"Aprendiz"],[600,"Ajudante"],[1400,"Montador"],[2400,"Eletricista Mirim"]];
+const NIVEIS=[[0,"Aprendiz"],[1200,"Ajudante"],[2800,"Montador"],[4800,"Eletricista Mirim"],[8000,"Técnico Júnior"],[12000,"Mestre da Bancada"]]; /* dobro do livro, porque a lição agora tem 10 perguntas; os dois últimos níveis são só do app */
 const APROVA=2/3; /* mesma regra do livro: 2 de 3 (no app, 7 de 10) */
 
 /* ================= ÍCONES ================= */
@@ -912,8 +912,20 @@ function telaBoasVindas(){
   <label for="nNome"><b>Nome</b></label><input id="nNome" class="wide" maxlength="24" required autocomplete="off" style="margin:6px 0 14px">
   <label for="nCurso"><b>Faixa de idade</b></label><select id="nCurso" class="wide" style="margin:6px 0 18px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${c.soon?"disabled":""} ${k==="eletrica-9-12"?"selected":""}>${esc(c.faixa)}${c.soon?" (em breve)":""}</option>`).join("")}</select>
   <button class="btn y wide" type="submit">Começar</button></form>`}
+/* ================= MODO DESAFIO =================
+   Quem fecha uma unidade inteira com 90% ou mais de acertos de primeira pode
+   abrir as lições da faixa seguinte. O progresso de cada faixa fica guardado.
+   A Fase 220 continua trancada pelo pai. */
+const PROX={"eletrica-6-8":"eletrica-9-12","eletrica-9-12":"eletrica-13-15","eletrica-13-15":"eletrica-16-18"};
+function voando(p){return curso(p).unidades.some(u=>!u.soon&&!u.f220&&u.licoes.every(l=>{const s=p.licoes[l.id];return s&&s.aprovado&&s.total&&s.melhor/s.total>=.9}))}
+function podeDesafio(p){const prox=PROX[p.curso];if(!prox||!CURSOS[prox]||CURSOS[prox].unidades.every(u=>u.soon))return null;return (voando(p)||(p.desafios||[]).includes(prox))?prox:null}
+function desafioHTML(p){const base=p.cursoBase&&CURSOS[p.cursoBase];const prox=podeDesafio(p);
+  let h="";
+  if(base)h+=`<section class="sec" style="padding-bottom:0"><div class="card" style="border:3px solid var(--yel)"><h3>🚀 Modo desafio: ${esc(curso(p).faixa)}</h3><p class="note" style="margin:6px 0 10px">Você está nas lições de uma faixa acima da sua. O que você fez em ${esc(base.faixa)} continua guardado.</p><button class="btn ghost" data-a="voltaFaixa">Voltar para ${esc(base.faixa)}</button></div></section>`;
+  if(prox)h+=`<section class="sec" style="padding-bottom:0"><div class="card" style="border:3px solid var(--yel)"><h3>🚀 Você está voando!</h3><p class="note" style="margin:6px 0 10px">Fechou uma unidade com 90% ou mais de acertos. Quer lições mais difíceis, da faixa de ${esc(CURSOS[prox].faixa)}? Dá para voltar quando quiser.</p><button class="btn y" data-a="desafio">Abrir o desafio</button></div></section>`;
+  return h}
 function telaTrilha(p){
-  return curso(p).unidades.map(u=>{
+  return desafioHTML(p)+curso(p).unidades.map(u=>{
     const feitas=u.licoes.filter(l=>p.licoes[l.id]?.aprovado).length;
     return `<section class="unit ${u.soon?"soon":""}"><div class="uban" style="background:${u.cor}"><div><h2>${u.f220?"Fase 220":"Unidade "+u.n}</h2><p>${u.f220?(p.fase220?"Rede elétrica, sempre desligada e com o pai":"Trancada: só o pai libera, quando o aluno estiver pronto"):esc(u.t)}${u.soon?" · em breve":` · ${feitas} de ${u.licoes.length} lições`}</p></div><div class="ub">${hexBadge(p.insignias[u.ins.id]?u.cor:"rgba(255,255,255,.25)",u.n===1?"atom":"bulb",48)}</div></div>
     <div class="path">${u.licoes.map((l,i)=>{
@@ -1119,6 +1131,8 @@ document.addEventListener("click",e=>{
     case "fechaDlg":fechaDlg();break;
     case "backup":salvarCopia();break;
     case "restaurar":document.getElementById("fRestaura")?.click();break;
+    case "desafio":{const prox=podeDesafio(p);if(!prox)break;p.desafios=[...new Set([...(p.desafios||[]),prox])];if(!p.cursoBase)p.cursoBase=p.curso;p.curso=prox;salvar(p);view="trilha";render();window.scrollTo(0,0);toast("Modo desafio aberto: "+CURSOS[prox].faixa);break}
+    case "voltaFaixa":if(p.cursoBase){p.curso=p.cursoBase;delete p.cursoBase;salvar(p);render();window.scrollTo(0,0)}break;
   }
 });
 function salvarCopia(){const dados={app:"faisca",versao:1,salvo:new Date().toISOString(),ativo,perfis};
@@ -1131,7 +1145,7 @@ function restaurarCopia(arq){const r=new FileReader();r.onload=()=>{let d=null;t
     ps.forEach(x=>{x.atualizado=Date.now();perfis[x.id]=x;salvar(x)});if(!perfis[ativo])ativo=ps[0].id;LS.set("faisca.ativo",ativo);render();toast("Cópia restaurada")})};r.readAsText(arq)}
 document.addEventListener("change",e=>{if(e.target.id==="fRestaura"){const f=e.target.files?.[0];e.target.value="";if(f)restaurarCopia(f);return}});
 document.addEventListener("change",e=>{const p=P_();if(!p)return;
-  if(e.target.id==="cCurso"){p.curso=e.target.value;salvar(p);toast("Faixa trocada. O progresso de cada faixa fica guardado.");render()}
+  if(e.target.id==="cCurso"){p.curso=e.target.value;delete p.cursoBase;salvar(p);toast("Faixa trocada. O progresso de cada faixa fica guardado.");render()}
   if(e.target.id==="cMeta"){p.meta=+e.target.value;salvar(p);render()}
   if(e.target.id==="cLib"){p.liberar=e.target.checked;salvar(p);render()}});
 document.addEventListener("submit",e=>{if(e.target.id==="fPremio"){e.preventDefault();const p=P_();const t=document.getElementById("prT").value.trim(),c=Math.max(10,+document.getElementById("prC").value||0);if(t){p.premios=(p.premios||[]).concat({id:"g"+Date.now().toString(36),t,custo:c});salvar(p);render()}return}
