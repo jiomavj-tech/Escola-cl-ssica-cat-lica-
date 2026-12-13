@@ -11,9 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e1117);--ink:light-dark(#15171d,#eef0f5);--mut:light-dark(#5b6270,#9aa3b2);
---line:light-dark(#e4e7ee,#262b36);--card:light-dark(#f4f6fb,#171b24);
---blue:#6f1d1b;--blue2:light-dark(#7a2420,#e8a08f);--yel:#ffc21a;--cop:#c8642a;
+--bg:light-dark(#fbf7f0,#140f0e);--ink:light-dark(#15171d,#eef0f5);--mut:light-dark(#5b6270,#9aa3b2);
+--line:light-dark(#e6dccb,#352a28);--card:light-dark(#f3ebde,#221a18);
+--blue:#6f1d1b;--blue2:light-dark(#7a2420,#e8a08f);--yel:#d4a72c;--cop:#c8642a;
 --ok:#14a35a;--okbg:light-dark(#e3f7ec,#0f2a1c);--bad:#e0383b;--badbg:light-dark(#fde8e8,#2e1416);
 --lock:light-dark(#cfd4de,#353b48)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -78,7 +78,7 @@ nav .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--bad);
 .card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
 .card h3{font-size:20px;margin-bottom:4px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--blue2);color:#fff;font-weight:800;border-radius:16px;padding:12px 20px;box-shadow:0 4px 0 #0f2f8f;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--blue2);color:#fff;font-weight:800;border-radius:16px;padding:12px 20px;box-shadow:0 4px 0 #4a1211;font-size:17px}
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0f2f8f}
 .btn.y{background:var(--yel);color:#1a1a1a;box-shadow:0 4px 0 #b88700}
 .btn.g{background:var(--ok);box-shadow:0 4px 0 #0b6b3a}
@@ -301,7 +301,7 @@ const app=document.getElementById("app"),nav=document.getElementById("nav"),laye
 function topo(p){
   const n=nivel(p.xp),meta=p.meta||30,hojeXP=p.dias[hoje()]||0,frac=hojeXP/meta;
   return `<header class="top"><div class="bar">
-  <a href="../" class="voltar" aria-label="Voltar ao menu da Academia">← Menu</a><button class="who" style="margin-right:auto" data-a="perfis" aria-label="Trocar aluno"><span class="av">${esc(p.nome.slice(0,1).toUpperCase())}</span><b>${esc(p.nome)}</b></button>
+  <a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a><button class="who" style="margin-right:auto" data-a="perfis" aria-label="Trocar aluno"><span class="av">${esc(p.nome.slice(0,1).toUpperCase())}</span><b>${esc(p.nome)}</b></button>
   <div class="stats"><span class="st" title="Sequência de dias">${ic("flame")}${seqAtual(p)}</span><span class="st" title="XP total">${ic("bolt")}${p.xp}</span></div></div>
   <div class="hero"><div><h1>${frac>=1?"Meta cumprida!":"Sua lição de hoje"}</h1><p>Meta do dia: ${Math.min(hojeXP,meta)} de ${meta} XP</p>
   <div class="goal"><i style="width:${Math.min(100,frac*100)}%"></i></div>
@@ -318,11 +318,11 @@ function render(){
   app.innerHTML=topo(p)+corpo(p)+`<p class="sync" id="sync"></p>`;syncMsg();
 }
 function telaQuem(){const ps=Object.values(perfis).sort((a,b)=>a.criado-b.criado);
-  return `<div class="top" style="padding-bottom:24px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao menu da Academia">← Menu</a></div><div class="hero"><div><h1>Quem vai estudar agora?</h1><p>Toque no seu nome.</p></div>${heroLamp(1)}</div></div>
+  return `<div class="top" style="padding-bottom:24px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a></div><div class="hero"><div><h1>Quem vai estudar agora?</h1><p>Toque no seu nome.</p></div>${heroLamp(1)}</div></div>
   <section class="sec"><div class="opts">${ps.map(x=>`<button class="opt row" data-usar="${x.id}" style="justify-content:flex-start;gap:14px"><span class="av" style="width:52px;height:52px;font-size:26px">${esc(x.nome.slice(0,1).toUpperCase())}</span><span style="flex:1"><b style="font:800 22px 'Baloo 2',sans-serif">${esc(x.nome)}</b><br><span class="note">${esc(nivel(x.xp).nome)} · ${x.xp} XP · ${seqAtual(x)} dias seguidos</span></span></button>`).join("")}</div>
   <button class="btn y wide" data-a="novoPerfil" style="margin-top:16px">Adicionar aluno</button></section><p class="sync" id="sync"></p>`}
 function telaBoasVindas(){
-  return `<div class="top" style="padding-bottom:28px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao menu da Academia">← Menu</a></div><div class="hero"><div><h1>Curso de Latim</h1><p>Lições curtas, pontos, insígnias e a leitura em voz alta de textos da Bíblia e da liturgia.</p></div>${heroLamp(1)}</div></div>
+  return `<div class="top" style="padding-bottom:28px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a></div><div class="hero"><div><h1>Curso de Latim</h1><p>Lições curtas, pontos, insígnias e a leitura em voz alta de textos da Bíblia e da liturgia.</p></div>${heroLamp(1)}</div></div>
   <form class="sec" id="fNovo"><h2>Quem vai estudar?</h2>${nomesConhecidos().length?`<p class="lead">Toque no seu nome para começar. Quem já estudou no Curso de Latim antigo continua de onde parou.</p><div class="opts" style="margin-bottom:22px">${nomesConhecidos().map(n=>`<button type="button" class="opt row" data-nome="${esc(n)}" style="justify-content:flex-start;gap:14px"><span class="av" style="width:48px;height:48px;font-size:24px">${esc(n.slice(0,1).toUpperCase())}</span><b style="font:800 22px \'Baloo 2\',sans-serif;flex:1;text-align:left">${esc(n)}</b><span aria-hidden="true">›</span></button>`).join("")}</div><h3 style="margin:0 0 8px">Ou cadastre um aluno novo</h3>`:`<p class="lead">Cadastre o primeiro aluno. Depois é só tocar em “Adicionar aluno” para cadastrar irmãos: cada um tem o seu progresso.</p>`}
   <label for="nNome"><b>Nome</b></label><input id="nNome" class="wide" maxlength="24" required autocomplete="off" style="margin:6px 0 14px">
   <label for="nCurso"><b>Faixa de idade</b></label><select id="nCurso" class="wide" style="margin:6px 0 18px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${c.soon?"disabled":""} ${k==="latim-1"?"selected":""}>${esc(c.faixa)}${c.soon?" (em breve)":""}</option>`).join("")}</select>

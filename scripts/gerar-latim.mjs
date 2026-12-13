@@ -91,6 +91,11 @@ troca(/<title>[^<]*<\/title>/, "<title>Curso de Latim · Academia Clássica Cat�
 troca('<meta name="theme-color" content="#ff7a00">', '<meta name="theme-color" content="#6f1d1b">');
 troca("<h1>Faísca</h1><p>Carregando o curso de elétrica…</p>", "<h1>Curso de Latim</h1><p>Carregando…</p>");
 troca("--blue:#1f4fe0;--blue2:light-dark(#1a43c2,#3d6bff)", "--blue:#6f1d1b;--blue2:light-dark(#7a2420,#e8a08f)");
+// Cores próprias do latim (vinho e dourado sobre pergaminho), para não parecer a elétrica
+troca("--yel:#ffc21a", "--yel:#d4a72c");
+troca("--bg:light-dark(#ffffff,#0e1117)", "--bg:light-dark(#fbf7f0,#140f0e)");
+troca("--line:light-dark(#e4e7ee,#262b36);--card:light-dark(#f4f6fb,#171b24)", "--line:light-dark(#e6dccb,#352a28);--card:light-dark(#f3ebde,#221a18)");
+troca("box-shadow:0 4px 0 #0f2f8f", "box-shadow:0 4px 0 #4a1211", true);
 troca("</style>", `.ideia.cl{font-size:18px}.cl table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em}.cl th,.cl td{border:2px solid var(--line);padding:6px 8px;text-align:left}.cl th{background:var(--card)}.cl h4{margin:1em 0 .3em}.cl .verso{font-size:1.35em;font-style:italic;text-align:center;padding:12px 6px;color:var(--blue2)}.cl details{margin:.6em 0}
 .txtq{font-size:20px;width:100%;padding:14px;border-width:3px}.txtq.ok{border-color:var(--ok);background:var(--okbg)}.txtq.bad{border-color:var(--bad);background:var(--badbg)}
 </style>`);

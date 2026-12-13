@@ -1244,7 +1244,7 @@ const app=document.getElementById("app"),nav=document.getElementById("nav"),laye
 function topo(p){
   const n=nivel(p.xp),meta=p.meta||30,hojeXP=p.dias[hoje()]||0,frac=hojeXP/meta;
   return `<header class="top"><div class="bar">
-  <a href="../" class="voltar" aria-label="Voltar ao menu da Academia">← Menu</a><button class="who" style="margin-right:auto" data-a="perfis" aria-label="Trocar aluno"><span class="av">${esc(p.nome.slice(0,1).toUpperCase())}</span><b>${esc(p.nome)}</b></button>
+  <a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a><button class="who" style="margin-right:auto" data-a="perfis" aria-label="Trocar aluno"><span class="av">${esc(p.nome.slice(0,1).toUpperCase())}</span><b>${esc(p.nome)}</b></button>
   <div class="stats"><span class="st" title="Sequência de dias">${ic("flame")}${seqAtual(p)}</span><span class="st" title="XP total">${ic("bolt")}${p.xp}</span></div></div>
   <div class="hero"><div><h1>${frac>=1?"Lâmpada acesa!":"Acenda a lâmpada de hoje"}</h1><p>Meta do dia: ${Math.min(hojeXP,meta)} de ${meta} XP</p>
   <div class="goal"><i style="width:${Math.min(100,frac*100)}%"></i></div>
@@ -1261,11 +1261,11 @@ function render(){
   app.innerHTML=topo(p)+corpo(p)+`<p class="sync" id="sync"></p>`;syncMsg();
 }
 function telaQuem(){const ps=Object.values(perfis).sort((a,b)=>a.criado-b.criado);
-  return `<div class="top" style="padding-bottom:24px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao menu da Academia">← Menu</a></div><div class="hero"><div><h1>Quem vai estudar agora?</h1><p>Toque no seu nome.</p></div>${heroLamp(1)}</div></div>
+  return `<div class="top" style="padding-bottom:24px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a></div><div class="hero"><div><h1>Quem vai estudar agora?</h1><p>Toque no seu nome.</p></div>${heroLamp(1)}</div></div>
   <section class="sec"><div class="opts">${ps.map(x=>`<button class="opt row" data-usar="${x.id}" style="justify-content:flex-start;gap:14px"><span class="av" style="width:52px;height:52px;font-size:26px">${esc(x.nome.slice(0,1).toUpperCase())}</span><span style="flex:1"><b style="font:800 22px 'Baloo 2',sans-serif">${esc(x.nome)}</b><br><span class="note">${esc(nivel(x.xp).nome)} · ${x.xp} XP · ${seqAtual(x)} dias seguidos</span></span></button>`).join("")}</div>
   <button class="btn y wide" data-a="novoPerfil" style="margin-top:16px">Adicionar aluno</button></section><p class="sync" id="sync"></p>`}
 function telaBoasVindas(){
-  return `<div class="top" style="padding-bottom:28px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao menu da Academia">← Menu</a></div><div class="hero"><div><h1>Faísca</h1><p>Curso de elétrica com lições curtas, pontos, insígnias e missões práticas com o pai.</p></div>${heroLamp(1)}</div></div>
+  return `<div class="top" style="padding-bottom:28px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a></div><div class="hero"><div><h1>Faísca</h1><p>Curso de elétrica com lições curtas, pontos, insígnias e missões práticas com o pai.</p></div>${heroLamp(1)}</div></div>
   <form class="sec" id="fNovo"><h2>Quem vai estudar?</h2><p class="lead">Cadastre o primeiro aluno. Depois é só tocar em “Adicionar aluno” para cadastrar irmãos: cada um tem o seu progresso.</p>
   <label for="nNome"><b>Nome</b></label><input id="nNome" class="wide" maxlength="24" required autocomplete="off" style="margin:6px 0 14px">
   <label for="nCurso"><b>Faixa de idade</b></label><select id="nCurso" class="wide" style="margin:6px 0 18px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${c.soon?"disabled":""} ${k==="eletrica-9-12"?"selected":""}>${esc(c.faixa)}${c.soon?" (em breve)":""}</option>`).join("")}</select>

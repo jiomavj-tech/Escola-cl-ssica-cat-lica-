@@ -5,7 +5,7 @@ Rode sobre o index.html copiado do artifact e depois gere o latim:
     python3 scripts/adaptar-eletrica.py eletrica/index.html && node scripts/gerar-latim.mjs
 
 Troca a voz, o aviso de salvamento e os links privados; põe a cópia de
-segurança, o botão "← Menu" e o voltar do Android. Só funciona sobre o
+segurança, o botão "← Início" e o voltar do Android. Só funciona sobre o
 arquivo original do artifact (não rode duas vezes no mesmo arquivo)."""
 import sys,re
 f=sys.argv[1]; s=open(f,encoding="utf-8").read()
@@ -46,7 +46,7 @@ document.addEventListener("change",e=>{if(e.target.id==="fRestaura"){const f=e.t
 document.addEventListener("change",e=>{const p=P_();if(!p)return;''')
 rep('.bar{display:flex;align-items:center;gap:10px;justify-content:space-between}',
     '.bar{display:flex;align-items:center;gap:10px;justify-content:space-between}\n.voltar{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-weight:800;text-decoration:none;flex:none}.voltar:hover{background:rgba(255,255,255,.28)}')
-VOLTA='<a href="../" class="voltar" aria-label="Voltar ao menu da Academia">← Menu</a>'
+VOLTA='<a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a>'
 rep('<header class="top"><div class="bar">\n  <button class="who"', '<header class="top"><div class="bar">\n  '+VOLTA+'<button class="who" style="margin-right:auto"')
 n=s.count('<div class="top" style="padding-bottom:'); assert n==2
 s=re.sub(r'(<div class="top" style="padding-bottom:\d+px">)', r'\1<div style="margin-bottom:10px">'+VOLTA+'</div>', s)
