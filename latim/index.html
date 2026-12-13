@@ -234,7 +234,7 @@ function seqDe(p,k){let s=0,folga=null;for(;;){if(p.dias[k]>0){s++;k=diaMenos(k,
 const difDias=(a,b)=>{const t=x=>{const [y,m,d]=x.split("-").map(Number);return Date.UTC(y,m-1,d)};return Math.round(Math.abs(t(a)-t(b))/864e5)};
 function seqAtual(p){let k=hoje();if(!(p.dias[k]>0))k=diaMenos(k,1);return seqDe(p,k)}
 function melhorSeq(p){return Object.keys(p.dias).filter(k=>p.dias[k]>0).reduce((b,k)=>Math.max(b,seqDe(p,k)),0)}
-function liberada(p,id){const l=comConteudo(p);if(l.find(x=>x.id===id)?.u.f220&&!p.fase220)return false;if(p.liberar)return true;const i=l.findIndex(x=>x.id===id);if(i<0)return false;return i===0||!!p.licoes[l[i-1].id]?.aprovado}
+function liberada(p,id){const l=comConteudo(p);const a=l.find(x=>x.id===id);if(!a)return false;if(a.u.f220&&!p.fase220)return false;if(p.liberar)return true;const g=l.filter(x=>!!x.u.f220===!!a.u.f220);const i=g.findIndex(x=>x.id===id);return i===0||!!p.licoes[g[i-1].id]?.aprovado} /* a Fase 220 tem sequência própria: o pai libera e ela começa na f.1 */
 function ganhaXP(p,n){p.xp+=n;const k=hoje();p.dias[k]=(p.dias[k]||0)+n}
 function insList(p){return INS}
 function checaInsignias(p){const novas=[];insList(p).forEach(b=>{if(!p.insignias[b.id]&&b.ok(p)){p.insignias[b.id]=Date.now();novas.push(b)}});return novas}

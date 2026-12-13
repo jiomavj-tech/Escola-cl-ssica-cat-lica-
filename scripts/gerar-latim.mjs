@@ -107,7 +107,7 @@ troca(/const INS=\[[\s\S]*?\n\];/, `const INS=CURSOS["latim-1"].unidades.map(u=>
 {x:1,id:"lector3",t:"Leitor em voz alta",d:"3 Lectiones confirmadas pelo pai ou professor",cor:"#6f1d1b",i:"tool",ok:p=>nMissoes(p)>=3},
 {x:1,id:"treino3",t:"Memória firme",d:"Complete 3 treinos",cor:"#0e8c8c",i:"gym",ok:p=>(p.treinos||0)>=3}]);`);
 troca(/function insList\(p\)\{[\s\S]*?\n(?=function checaInsignias)/, "function insList(p){return INS}\n");
-troca(/\$\{insList\(p\)===INS\?`<p class="note">As mesmas \d+ do livro\.<\/p>`:""\}/, "");
+troca(/\$\{insList\(p\)===INS\?`<p class="note">[^<]*<\/p>`:""\}/, "");
 troca('CURSOS["eletrica-9-12"]', 'CURSOS["latim-1"]', true);
 troca('k==="eletrica-9-12"', 'k==="latim-1"', true);
 
