@@ -107,7 +107,7 @@ troca(/const INS=\[[\s\S]*?\n\];/, `const INS=CURSOS["latim-1"].unidades.map(u=>
 {x:1,id:"lector3",t:"Leitor em voz alta",d:"3 Lectiones confirmadas pelo pai ou professor",cor:"#6f1d1b",i:"tool",ok:p=>nMissoes(p)>=3},
 {x:1,id:"treino3",t:"Memória firme",d:"Complete 3 treinos",cor:"#0e8c8c",i:"gym",ok:p=>(p.treinos||0)>=3}]);`);
 troca(/function insList\(p\)\{[\s\S]*?\n(?=function checaInsignias)/, "function insList(p){return INS}\n");
-troca('${insList(p)===INS?`<p class="note">As mesmas 13 do livro.</p>`:""}', "");
+troca(/\$\{insList\(p\)===INS\?`<p class="note">As mesmas \d+ do livro\.<\/p>`:""\}/, "");
 troca('CURSOS["eletrica-9-12"]', 'CURSOS["latim-1"]', true);
 troca('k==="eletrica-9-12"', 'k==="latim-1"', true);
 
@@ -136,7 +136,7 @@ troca("const np=novoPerfil(p.nome,p.curso);np.id=p.id;", "const np=novoPerfil0(p
 
 // ── Telas ─────────────────────────────────────────────────────────────────
 troca(/<h1>Faísca<\/h1><p>Curso de elétrica com lições curtas[^<]*<\/p>/, "<h1>Curso de Latim</h1><p>Lições curtas, pontos, insígnias e a leitura em voz alta de textos da Bíblia e da liturgia.</p>");
-troca(/(<label for="nNome"><b>Nome<\/b><\/label>)/, '$1${nomesConhecidos().length?`<p class="note" style="margin:4px 0">Já estudam aqui: ${nomesConhecidos().map(n=>`<button type="button" class="chip" data-nome="${esc(n)}" style="min-height:36px;margin:2px">${esc(n)}</button>`).join(" ")}</p>`:""}');
+troca(/<h2>Quem vai estudar\?<\/h2><p class="lead">Cadastre o primeiro aluno\.[^<]*<\/p>/, '<h2>Quem vai estudar?</h2>${nomesConhecidos().length?`<p class="lead">Toque no seu nome para começar. Quem já estudou no Curso de Latim antigo continua de onde parou.</p><div class="opts" style="margin-bottom:22px">${nomesConhecidos().map(n=>`<button type="button" class="opt row" data-nome="${esc(n)}" style="justify-content:flex-start;gap:14px"><span class="av" style="width:48px;height:48px;font-size:24px">${esc(n.slice(0,1).toUpperCase())}</span><b style="font:800 22px \\\'Baloo 2\\\',sans-serif;flex:1;text-align:left">${esc(n)}</b><span aria-hidden="true">›</span></button>`).join("")}</div><h3 style="margin:0 0 8px">Ou cadastre um aluno novo</h3>`:`<p class="lead">Cadastre o primeiro aluno. Depois é só tocar em “Adicionar aluno” para cadastrar irmãos: cada um tem o seu progresso.</p>`}');
 troca(/<input id="pNome"([^>]*)>/, '<input id="pNome"$1>${nomesConhecidos().length?`<p class="note" style="margin:0 0 10px">Já estudam aqui: ${nomesConhecidos().map(n=>`<button type="button" class="chip" data-nome="${esc(n)}" data-alvo="pNome" style="min-height:36px;margin:2px">${esc(n)}</button>`).join(" ")}</p>`:""}');
 troca('"Lâmpada acesa!":"Acenda a lâmpada de hoje"', '"Meta cumprida!":"Sua lição de hoje"');
 troca("Mão na massa, sempre com o pai do lado. Depois de fazer, peça para ele confirmar com o código.", "Ao fim de cada unidade, leia a Lectio em voz alta para o pai ou o professor. Depois, peça para ele confirmar com o código.");
@@ -177,7 +177,7 @@ troca('else corpo+=`<div class="opts">${q[2].map((o,i)=>`<button class="opt ${ma
 troca('const textoCerto=q=>q[0]==="vf"', 'const normResp=t=>String(t||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[.,;:!?¿¡"“”«»()\\[\\]]/g," ").replace(/\\s+/g," ").trim();\nconst aceita=(dado,ac)=>ac.some(a=>normResp(a)===normResp(dado));\nconst textoCerto=q=>q[0]==="txt"?q[2][0]:q[0]==="vf"');
 troca("ok=pl.sel===certo(item.q);", 'ok=item.q[0]==="txt"?aceita(pl.sel,item.q[2]):pl.sel===certo(item.q);');
 troca('document.addEventListener("keydown",e=>{', `document.addEventListener("input",e=>{if(e.target.id==="txtResp"&&player){player.sel=e.target.value.trim()||null;const v=document.querySelector('[data-a="verificar"]');if(v)v.disabled=!player.sel}});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-nome]");if(!b)return;const i=document.getElementById(b.dataset.alvo||"nNome");if(i){i.value=b.dataset.nome;i.focus()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-nome]");if(!b)return;const i=document.getElementById(b.dataset.alvo||"nNome");if(!i)return;i.value=b.dataset.nome;if(!b.dataset.alvo)document.getElementById("fNovo")?.requestSubmit();else i.focus()});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="txtResp"&&player&&player.sel&&!player.res){e.preventDefault();verificar();return}`);
 troca(/<a href="\.\.\/"([^>]*)>\\u2190 Academia Clássica Católica<\/a>/, '<a href="../"$1>\\u2190 Academia Clássica Católica</a>');
 
