@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "eletrica/**"
       - "manifest.webmanifest"
       - "service-worker.js"
       - "icon-*.png"
