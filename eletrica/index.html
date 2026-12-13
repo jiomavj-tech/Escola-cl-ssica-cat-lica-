@@ -529,13 +529,14 @@ q:[["mc","A cor do neutro pela NBR 5410 é:",["Azul-claro","Vermelho","Preto"],0
 ["mc","A seção mínima para iluminação é:",["1,5 mm²","6 mm²","0,5 mm²"],0,"1,5 mm² é o mínimo para iluminação."],
 ["mc","A tomada de 20 A no padrão brasileiro tem pino de:",["4,8 mm","4,0 mm"],0,"O pino mais grosso impede ligar um plugue de 20 A numa tomada de 10 A."]],
 m:{t:"Descascar sem ferir",txt:"Com fio solto (sem ligação nenhuma), descascar 5 pontas de fio de 2,5 mm² com o alicate desencapador sem cortar o cobre, e separar os fios por cor: fase, neutro e terra.",mat:"Sobras de fio 1,5 e 2,5 mm² nas cores, alicate desencapador, óculos",seg:"Fio solto, sem ligação. Óculos ao cortar."}},
-{id:"f.4",t:"Montar uma tomada",boss:true,ideia:"Agora junta tudo: uma tomada 2P+T montada numa tábua, ligada a um cabo com plugue. O plugue fica fora da tomada o tempo todo da montagem. O pai confere com o multímetro e faz o teste final ligado, numa tomada protegida por DR.",
+{id:"f.4",t:"Montar uma tomada",boss:true,ideia:"Agora junta tudo: uma tomada 2P+T montada numa tábua, com uma ponta de cabo sem plugue. Ela nunca é ligada na rede. O teste é com o multímetro em continuidade: cada borne até a ponta certa do cabo, e nenhum fio encostando no outro.",
+pai:"Opcional, só o pai: se quiser mostrar a tomada funcionando, o pai coloca um plugue 2P+T, confere de novo a continuidade e faz o teste ligado numa tomada protegida por DR, com o aluno só olhando.",
 q:[["mc","Na tomada 2P+T, o pino do meio é:",["Terra","Fase"],0,"O pino central é o de proteção."],
-["mc","Enquanto monta, o plugue do cabo fica:",["Fora da tomada","Ligado, para testar"],0,"Montagem é sempre desenergizada."],
+["mc","Como se testa a tomada da tábua?",["Com o multímetro em continuidade","Ligando na rede"],0,"A tomada da tábua nunca vai para a rede."],
 ["mc","Antes de ligar, o pai confere a montagem com o multímetro em:",["Continuidade","Corrente"],0,"Confere cada fio e que não há curto."],
 ["vf","Parafuso frouxo na tomada pode esquentar e derreter.",true,"Mau contato gera calor."],
-["mc","Quem faz o teste final energizado?",["O pai","O aluno sozinho"],0,"Sempre o pai."]],
-m:{t:"Tomada na tábua",txt:"Montar numa tábua uma tomada sobreposta 2P+T de 10 A com cabo PP 3 × 1,5 mm² e plugue 2P+T, respeitando as cores. O pai confere a continuidade de fase, neutro e terra e a ausência de curto. Depois o pai liga o plugue numa tomada com DR e testa com uma lâmpada.",mat:"Tomada sobreposta 2P+T 10 A, cabo PP 3 × 1,5 mm², plugue 2P+T 10 A, tábua, chave de fenda, alicate desencapador, multímetro",seg:"Plugue fora da tomada até o pai liberar. Teste final só pelo pai."}}
+["mc","No teste de continuidade, entre fase e neutro deve:",["Não apitar (sem curto)","Apitar"],0,"Se apitar, há um curto na montagem."]],
+m:{t:"Tomada na tábua",txt:"Montar numa tábua uma tomada sobreposta 2P+T de 10 A com uma ponta de cabo PP 3 × 1,5 mm², sem plugue, respeitando as cores. Testar com o multímetro em continuidade: cada borne até a ponta certa do cabo, e nenhum apito entre fase, neutro e terra. O pai confere o teste.",mat:"Tomada sobreposta 2P+T 10 A, 50 cm de cabo PP 3 × 1,5 mm², tábua, chave de fenda, alicate desencapador, multímetro",seg:"Sem plugue: a tábua nunca vai para a rede. Teste ligado, se houver, é opcional e só do pai."}}
 ]};
 ["eletrica-9-12","eletrica-13-15","eletrica-16-18"].forEach(k=>CURSOS[k].unidades.push(F220));
 const XP={q:10,qTreino:5,missao:30,chefao:100,projeto:50,desafio:20};
