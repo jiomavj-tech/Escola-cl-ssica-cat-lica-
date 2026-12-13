@@ -1,0 +1,151 @@
+#!/usr/bin/env node
+/**
+ * Gera mecanica/index.html e marcenaria/index.html: os cursos de Mecânica e de
+ * Marcenaria no mesmo formato do Curso de Elétrica.
+ *
+ * O "motor" (trilha, quiz, XP, sequência, insígnias, área do pai, cópia de
+ * segurança, modo desafio) vem de eletrica/index.html. O conteúdo vem de
+ * scripts/cursos/mecanica.mjs e scripts/cursos/marcenaria.mjs. Para mudar uma
+ * lição, edite o arquivo do curso e rode:
+ *
+ *   node scripts/gerar-oficina.mjs
+ *
+ * A trava da "Fase 220" da elétrica vira aqui a trava das ferramentas
+ * elétricas: as unidades marcadas com f220 só abrem quando o pai libera, por
+ * aluno, na Área do pai.
+ */
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const MOTOR = readFileSync(resolve(RAIZ, "eletrica/index.html"), "utf8");
+
+// Ícones (viewBox 24). Engrenagem calculada; árvore desenhada à mão.
+function engrenagem() {
+  const pts = [], n = 8;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * 2 * Math.PI, d = Math.PI / n;
+    [[a - d * 0.95, 7.6], [a - d * 0.55, 10.6], [a + d * 0.55, 10.6], [a + d * 0.95, 7.6]].forEach(([t, r]) => pts.push([12 + r * Math.cos(t), 12 + r * Math.sin(t)]));
+  }
+  const p = "M" + pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join("L") + "Z";
+  return `<path fill="currentColor" fill-rule="evenodd" d="${p}M12 8.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 1 0 0-6.8z"/>`;
+}
+const ICONE = {
+  mecanica: engrenagem(),
+  marcenaria: '<path fill="currentColor" d="M12 1.8 4.6 11.4h3.6L4.4 16.8h6.4V22h2.4v-5.2h6.4l-3.8-5.4h3.6z"/>',
+};
+
+const escH = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function gera(C, outro) {
+  let s = MOTOR;
+  function troca(de, para, todas = false) {
+    const n = typeof de === "string" ? s.split(de).length - 1 : (s.match(new RegExp(de.source, de.flags.includes("g") ? de.flags : de.flags + "g")) || []).length;
+    if (!n) throw new Error(`[${C.chave}] Trecho não encontrado no motor: ` + String(de).slice(0, 90));
+    if (n > 1 && !todas) throw new Error(`[${C.chave}] Trecho aparece ${n} vezes: ` + String(de).slice(0, 90));
+    s = todas && typeof de === "string" ? s.split(de).join(para) : s.replace(de, () => para);
+  }
+  const K = (f) => `${C.chave}-${f}`;
+  const cor = C.cores;
+
+  // ── Conteúdo ────────────────────────────────────────────────────────────
+  const CURSOS = {};
+  for (const [f, c] of Object.entries(C.cursos)) CURSOS[K(f)] = { nome: `${C.nome} ${c.faixa}`, ...c, projetos: C.projetos[f] || [] };
+  const faixas = Object.keys(C.cursos).map(K);
+  const PROX = Object.fromEntries(faixas.slice(0, -1).map((k, i) => [k, faixas[i + 1]]));
+
+  // ── Identidade ──────────────────────────────────────────────────────────
+  troca(/<title>[^<]*<\/title>/, `<title>${C.titulo} · Academia Clássica Católica</title>`);
+  troca('<meta name="theme-color" content="#ff7a00">', `<meta name="theme-color" content="${cor.pri}">`);
+  troca("<h1>Faísca</h1><p>Carregando o curso de elétrica…</p>", `<h1>${C.titulo}</h1><p>Carregando…</p>`);
+  troca("--blue:#1f4fe0;--blue2:light-dark(#1a43c2,#3d6bff)", `--blue:${cor.pri};--blue2:${cor.pri2}`);
+  troca("--yel:#ffc21a", `--yel:${cor.acc}`);
+  troca("--bg:light-dark(#ffffff,#0e1117)", `--bg:${cor.bg}`);
+  troca("--line:light-dark(#e4e7ee,#262b36);--card:light-dark(#f4f6fb,#171b24)", `--line:${cor.line};--card:${cor.card}`);
+  troca("box-shadow:0 4px 0 #0f2f8f", `box-shadow:0 4px 0 ${cor.sombra}`, true);
+
+  troca(/const PHET=[\s\S]*?(?=const XP=)/, `const PHET=${JSON.stringify(C.link.url)};
+/* Gerado por scripts/gerar-oficina.mjs a partir de scripts/cursos/${C.chave}.mjs. Não edite à mão. */
+const CURSOS=${JSON.stringify(CURSOS)};
+(function(){/* embaralha as opções de forma fixa, para a certa não ficar sempre em primeiro */
+  let sem=7;const rnd=()=>(sem=(sem*9301+49297)%233280)/233280;
+  const mistura=q=>{if(q[0]==="mc"){const ok=q[2][q[3]];const o=q[2].slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}q[2]=o;q[3]=o.indexOf(ok)}return q};
+  Object.values(CURSOS).forEach(c=>c.unidades.forEach(u=>u.licoes.forEach(l=>{if(l.q)l.q.forEach(mistura)})))})();
+`);
+  troca(/const NIVEIS=\[[^\n]*\];[^\n]*/, `const NIVEIS=${JSON.stringify(C.niveis)};`);
+
+  // Ícone do curso no lugar do raio (XP, trilha, insígnias) e na meta do dia
+  troca(`bolt:'<path fill="currentColor" d="M13.5 2 4 14h7l-1.5 8L20 10h-7z"/>'`, `bolt:'${ICONE[C.chave]}'`);
+  troca('u.n===1?"atom":"bulb",48)', '"bolt",48)');
+  troca(/\$\{l\.u\.n===2\?circuito\([\s\S]*?hexBadge\(l\.u\.cor,"atom",120\)\}<\/div>`\}/, '<div style="color:${l.u.cor};display:grid;place-items:center">${hexBadge(l.u.cor,"bolt",120)}</div>');
+  troca(/function heroLamp\(frac\)\{[\s\S]*?<\/svg>`\}/, `function heroLamp(frac){const f=Math.max(0,Math.min(1,frac));return \`<svg viewBox="0 0 150 150" aria-label="Meta do dia, \${Math.round(f*100)}% cumprida" role="img">
+  <circle cx="75" cy="75" r="62" fill="${cor.acc}" opacity="\${(f*0.45).toFixed(2)}"/>
+  <g transform="translate(15 15) scale(5)" color="\${f>=1?"#fff":"rgba(255,255,255,.35)"}">\${P.bolt}</g>
+  <g transform="translate(15 15) scale(5)" color="${cor.acc}" opacity="\${f>0&&f<1?(0.3+f*0.6).toFixed(2):0}">\${P.bolt}</g>
+  </svg>\`}`);
+  troca('"Lâmpada acesa!":"Acenda a lâmpada de hoje"', `${JSON.stringify(C.meta[0])}:${JSON.stringify(C.meta[1])}`);
+  troca(/<h1>Faísca<\/h1><p>Curso de elétrica com lições curtas[^<]*<\/p>/, `<h1>${C.titulo}</h1><p>${escH(C.subtitulo)}</p>`);
+
+  // ── Insígnias: uma por unidade + extras ──────────────────────────────────
+  troca(/const INS=\[[\s\S]*?\n\];/, `const INS=[
+{id:"seq7",t:"Sete Dias Seguidos",d:"Sequência de 7 dias",cor:"#e2470b",i:"flame",ok:p=>melhorSeq(p)>=7},
+{x:1,id:"primeira",t:"Primeira peça",d:"Termine sua primeira lição",cor:"${cor.acc}",i:"bolt",ok:p=>nFeitas(p)>=1},
+{x:1,id:"perfeito",t:"Sem um erro",d:"Acerte tudo de primeira numa lição",cor:"#14a35a",i:"star",ok:p=>Object.values(p.licoes).some(l=>l.melhor>=l.total&&l.total>0)},
+{x:1,id:"seq3",t:"Três dias na bancada",d:"Sequência de 3 dias",cor:"#ff7a00",i:"flame",ok:p=>melhorSeq(p)>=3},
+{x:1,id:"ajuda3",t:"Ajudante do pai",d:"3 missões confirmadas pelo pai",cor:"${cor.pri}",i:"tool",ok:p=>nMissoes(p)>=3},
+{x:1,id:"proj2",t:"Mão na massa",d:"2 projetos confirmados pelo pai",cor:"#8a3d12",i:"tool",ok:p=>Object.keys(p.missoes).filter(k=>/^P\\d+$/.test(k)&&p.missoes[k].st==="ok").length>=2},
+{x:1,id:"treino3",t:"Cabeça fresca",d:"Complete 3 treinos",cor:"#0e8c8c",i:"gym",ok:p=>(p.treinos||0)>=3}
+];`);
+  troca(/function insList\(p\)\{[\s\S]*?\n(?=function checaInsignias)/, `function insList(p){const c=curso(p);
+  return c.unidades.map(u=>({id:u.ins.id,t:u.ins.t,d:u.f220?"Ferramentas elétricas"+(u.soon?" (em breve)":": vencer o chefão, com o pai confirmando"):\`Unidade \${u.n}\`+(u.soon?" (em breve)":": vencer o chefão, com o pai confirmando"),cor:u.cor,i:u.f220?"lock":"medal",ok:p=>unidadeOk(p,u.n)})).concat(INS.filter(b=>!b.x))}
+`);
+  troca(/\$\{insList\(p\)===INS\?`<p class="note">[^<]*<\/p>`:""\}/, "");
+  troca('CURSOS["eletrica-9-12"]', `CURSOS["${K("9-12")}"]`, true);
+  troca('k==="eletrica-9-12"', `k==="${K("9-12")}"`, true);
+  troca(/const PROX=\{[^\n]*\};/, `const PROX=${JSON.stringify(PROX)};`);
+
+  // ── Armazenamento próprio; código do pai compartilhado com os outros cursos ─
+  troca('"faisca.', `"${C.chave}.`, true);
+  troca(`const pinConta=()=>Object.values(perfis).map(x=>x.pin).find(Boolean)||"";`,
+    `const pinConta=()=>Object.values(perfis).map(x=>x.pin).find(Boolean)||["faisca","latim","${outro}"].map(k=>Object.values(LS.get(k+".perfis")||{}).map(x=>x.pin).find(Boolean)).find(Boolean)||"";`);
+  troca('app:"faisca"', `app:"${C.chave}"`, true);
+  troca('d.app!=="faisca"', `d.app!=="${C.chave}"`);
+  troca('"faisca-copia-"', `"${C.chave}-copia-"`);
+  troca("cópia do Faísca", `cópia do ${C.titulo}`);
+
+  // ── Trava das ferramentas elétricas (no lugar da Fase 220) ───────────────
+  troca('${u.f220?"Fase 220":"Unidade "+u.n}', '${u.f220?"Ferramentas elétricas":"Unidade "+u.n}');
+  troca('${l.u.f220?"Fase 220":"Unidade "+l.u.n}', '${l.u.f220?"Ferramentas elétricas":"Unidade "+l.u.n}');
+  troca('(p.fase220?"Rede elétrica, sempre desligada e com o pai":"Trancada: só o pai libera, quando o aluno estiver pronto")', '(p.fase220?esc(u.t)+" · sempre com o pai":"Trancada: só o pai libera, quando o aluno estiver pronto")');
+  troca("<b>Fase 220 (rede elétrica)</b>", "<b>Ferramentas elétricas</b>");
+  troca("Toda prática é desligada; quem energiza é o pai.", "Toda prática é com você do lado, peça presa, óculos e protetor auricular.");
+  troca("teoria primeiro, prática sempre desligada e com você.", "teoria primeiro, depois a prática sempre com você. Serra de bancada, tupia, torno e esmeril de bancada ficam fora em todas as idades.");
+  troca(">Liberar Fase 220<", ">Liberar ferramentas elétricas<");
+  troca(/confirma\(`Liberar a Fase 220 para \$\{p\.nome\}\?[^`]*`/, "confirma(`Liberar as ferramentas elétricas para ${p.nome}? Você confirma que vai estar do lado em toda prática, com a peça presa, óculos e protetor auricular, e que a ferramenta fica guardada fora do alcance quando você não estiver.`");
+  troca('toast("Fase 220 liberada")', 'toast("Ferramentas elétricas liberadas")');
+  troca("24 V: só com o pai na bancada", "Só com o pai na bancada");
+
+  // ── Área do pai e treino ─────────────────────────────────────────────────
+  troca(/<div class="card"><h3>Simulador de circuitos<\/h3>[\s\S]*?<\/a><\/div>/, `<div class="card"><h3>${escH(C.link.t)}</h3><p>${escH(C.link.txt)}</p><a href="\${PHET}" target="_blank" rel="noopener">${escH(C.link.a)}</a></div>`);
+  troca(/<div class="card"><h3>Regras fixas de segurança<\/h3>[\s\S]*?(?=<div class="card"><h3>Notas para o pai<\/h3>)/,
+    `<div class="card"><h3>Regras fixas de segurança</h3><ul class="clean">\n${C.regras.map((r) => `  <li>${escH(r)}</li>`).join("\n")}</ul>\n  <p class="note">${escH(C.base)}</p></div>\n  `);
+  troca(/<p class="note">Material das Unidades 1 e 2:[^<]*<\/p>/, `<p class="note">${escH(C.material)}</p>`);
+
+  return s;
+}
+
+const cursos = {};
+for (const k of ["marcenaria", "mecanica"]) cursos[k] = (await import(pathToFileURL(resolve(RAIZ, `scripts/cursos/${k}.mjs`)).href)).default;
+for (const [k, C] of Object.entries(cursos)) {
+  const outro = k === "mecanica" ? "marcenaria" : "mecanica";
+  const html = gera(C, outro);
+  mkdirSync(resolve(RAIZ, k), { recursive: true });
+  writeFileSync(resolve(RAIZ, `${k}/index.html`), html);
+  const us = Object.values(C.cursos).flatMap((c) => c.unidades.filter((u) => !u.soon));
+  const ls = us.flatMap((u) => u.licoes);
+  const nq = ls.reduce((a, l) => a + l.q.length, 0);
+  const curtas = ls.filter((l) => l.q.length !== 10).map((l) => l.id);
+  if (curtas.length) throw new Error(`[${k}] lições sem 10 perguntas: ${curtas.join(", ")}`);
+  console.log(`${k}/index.html: ${Object.keys(C.cursos).length} faixas, ${us.length} unidades abertas, ${ls.length} lições, ${nq} perguntas, ${Object.values(C.projetos).flat().length} projetos.`);
+}

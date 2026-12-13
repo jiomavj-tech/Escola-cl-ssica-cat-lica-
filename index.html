@@ -371,7 +371,7 @@ body.v64-noscroll{overflow:hidden}
 #latimHub .menu-lista button.menu-item.principal{background:linear-gradient(180deg,#8a2a24,#6f1d1b);color:#fff7e6;border:0;border-radius:14px;box-shadow:0 4px 0 #4a1211;min-height:54px;font-size:1.06rem;margin-bottom:4px}
 #latimHub .menu-lista button.menu-item.principal small{margin-left:auto;background:#d4a72c;color:#3a2a06;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 #latimHub .menu-lista button.menu-item.principal:active{transform:translateY(3px);box-shadow:0 1px 0 #4a1211}
-/* tela inicial: dois cursos */
+/* tela inicial: quatro cursos */
 #menu{padding:0}
 #menu .home{min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px);display:flex;flex-direction:column;justify-content:center;gap:18px;padding:24px 18px 32px;max-width:520px;margin:0 auto;box-sizing:border-box}
 #menu .home-topo{text-align:center;margin-bottom:6px}
@@ -388,11 +388,22 @@ body.v64-noscroll{overflow:hidden}
 #menu .curso-btn.latim .cb-ic{background:#d4a72c}
 #menu .curso-btn.eletrica{background:linear-gradient(180deg,#2d5cf0,#1f4fe0);color:#fff;box-shadow:0 7px 0 #1536a3,0 12px 22px rgba(21,54,163,.28)}
 #menu .curso-btn.eletrica .cb-ic{background:#ffc21a}
+#menu .curso-btn.mecanica{background:linear-gradient(180deg,#4a5363,#3a4250);color:#fff;box-shadow:0 7px 0 #1f242c,0 12px 22px rgba(31,36,44,.28)}
+#menu .curso-btn.mecanica .cb-ic{background:#f07c1a}
+#menu .curso-btn.marcenaria{background:linear-gradient(180deg,#3a8150,#2e6b3f);color:#fff;box-shadow:0 7px 0 #1b4226,0 12px 22px rgba(27,66,38,.28)}
+#menu .curso-btn.marcenaria .cb-ic{background:#d08a43}
+/* quatro cursos em grade 2x2 */
+#menu .cursos{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+#menu .cursos .curso-btn{flex-direction:column;justify-content:center;text-align:center;gap:10px;padding:18px 10px 16px;min-height:150px}
+#menu .cursos .curso-btn .cb-tx{align-items:center;flex:0 0 auto}
+#menu .cursos .curso-btn b{font-size:1.3rem}
 #menu .curso-btn:active{transform:translateY(5px)}
+#menu .curso-btn.mecanica:active{box-shadow:0 2px 0 #1f242c,0 4px 10px rgba(31,36,44,.25)}
+#menu .curso-btn.marcenaria:active{box-shadow:0 2px 0 #1b4226,0 4px 10px rgba(27,66,38,.25)}
 #menu .curso-btn.latim:active{box-shadow:0 2px 0 #4a1211,0 4px 10px rgba(74,18,17,.25)}
 #menu .curso-btn.eletrica:active{box-shadow:0 2px 0 #1536a3,0 4px 10px rgba(21,54,163,.25)}
 #menu .curso-btn:focus-visible{outline:3px solid #d4a72c;outline-offset:3px}
-@media (max-height:620px){#menu .home{gap:14px;padding:16px 16px 22px}#menu .home-topo img{width:52px;height:52px}#menu .curso-btn{padding:16px}}
+@media (max-height:620px){#menu .home{gap:14px;padding:16px 16px 22px}#menu .home-topo img{width:52px;height:52px}#menu .curso-btn{padding:16px}#menu .cursos .curso-btn{min-height:128px;padding:12px 8px}#menu .cursos .curso-btn .cb-ic{width:52px;height:52px;flex-basis:52px;font-size:1.9rem}}
 </style>
 <style id="leituraCSS">
 #leCorpo{line-height:1.62}
@@ -509,16 +520,24 @@ body.v64-noscroll{overflow:hidden}
     <h1>Academia Clássica Católica</h1>
     <p>Escolha o curso</p>
   </div>
+  <div class="cursos">
   <button class="curso-btn latim" onclick="show('latimHub')">
     <span class="cb-ic">📜</span>
-    <span class="cb-tx"><b>Latim</b><small>10 a 14 anos · lições, leitura e revisão</small></span>
-    <span class="cb-seta">›</span>
+    <span class="cb-tx"><b>Latim</b><small>10 a 14 anos</small></span>
   </button>
   <button class="curso-btn eletrica" onclick="location.href='./eletrica/'">
     <span class="cb-ic">⚡</span>
-    <span class="cb-tx"><b>Elétrica</b><small>6 a 18 anos · do LED à instalação</small></span>
-    <span class="cb-seta">›</span>
+    <span class="cb-tx"><b>Elétrica</b><small>6 a 18 anos</small></span>
   </button>
+  <button class="curso-btn mecanica" onclick="location.href='./mecanica/'">
+    <span class="cb-ic">⚙️</span>
+    <span class="cb-tx"><b>Mecânica</b><small>6 a 18 anos</small></span>
+  </button>
+  <button class="curso-btn marcenaria" onclick="location.href='./marcenaria/'">
+    <span class="cb-ic">🪚</span>
+    <span class="cb-tx"><b>Marcenaria</b><small>6 a 18 anos</small></span>
+  </button>
+  </div>
 </div>
 </section>
 

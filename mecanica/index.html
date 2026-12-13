@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso de Mecânica · Academia Clássica Católica</title>
+<meta name="theme-color" content="#3a4250">
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f8fa,#0f1115);--ink:light-dark(#15171d,#eef0f5);--mut:light-dark(#5b6270,#9aa3b2);
+--line:light-dark(#e1e4ea,#2a2f38);--card:light-dark(#eff1f5,#181b22);
+--blue:#3a4250;--blue2:light-dark(#2f3642,#b7c0cf);--yel:#f07c1a;--cop:#c8642a;
+--ok:#14a35a;--okbg:light-dark(#e3f7ec,#0f2a1c);--bad:#e0383b;--badbg:light-dark(#fde8e8,#2e1416);
+--lock:light-dark(#cfd4de,#353b48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+a{color:var(--blue2);font-weight:700}
+svg{display:block}
+.ic{width:24px;height:24px;flex:none}
+#app{max-width:760px;margin:0 auto;min-height:100%;padding-bottom:96px}
+/* topo */
+.top{background:var(--blue);color:#fff;padding:14px max(16px,4vw) 18px;position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.voltar{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-weight:800;text-decoration:none;flex:none}.voltar:hover{background:rgba(255,255,255,.28)}
+.who{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 0;border-radius:999px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--yel);color:#1a1a1a;display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif}
+.who b{font:700 18px "Baloo 2",sans-serif}
+.stats{display:flex;gap:6px}
+.st{display:flex;align-items:center;gap:4px;font:800 18px "Baloo 2",sans-serif;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px}
+.st .ic{width:20px;height:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;margin-top:12px}
+.hero h1{font-size:clamp(28px,6vw,40px)}
+.hero p{margin:6px 0 0;opacity:.9;font-size:16px}
+.goal{height:12px;background:rgba(255,255,255,.2);border-radius:99px;margin-top:10px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--yel);border-radius:99px;transition:width .6s}
+.lvl{font-size:14px;margin-top:8px;opacity:.95}
+/* trilha */
+.unit{padding:22px max(16px,4vw) 8px}
+.uban{border-radius:20px;padding:16px 18px;color:#fff;display:flex;gap:14px;align-items:center}
+.uban h2{font-size:24px}
+.uban p{margin:2px 0 0;font-size:15px;opacity:.95}
+.uban .ub{margin-left:auto;flex:none}
+.soon .uban{background:var(--lock)!important;color:var(--mut)}
+.path{display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 0 8px}
+.node{display:flex;flex-direction:column;align-items:center;gap:6px;width:150px}
+.nb{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#fff;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.nb .ic{width:34px;height:34px}
+.node.boss .nb{width:92px;height:92px}
+.node.lk .nb{background:var(--lock)!important;color:var(--mut);box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.node.cur .nb{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.node span{font-weight:700;font-size:15px;text-align:center;line-height:1.2}
+.node small{font-size:13px;color:var(--mut)}
+.mdot{position:absolute;right:-4px;top:-4px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--bg)}
+.mdot .ic{width:15px;height:15px}
+.stars{display:flex;gap:2px;color:var(--yel)}.stars .ic{width:16px;height:16px}
+.stars .off{color:var(--lock)}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:flex;max-width:760px;width:100%}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;font-size:13px;font-weight:700;color:var(--mut);position:relative}
+nav button[aria-current=page]{color:var(--blue2)}
+nav .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--bad);color:#fff;border-radius:99px;font-size:12px;padding:0 6px;line-height:18px}
+/* seções */
+.sec{padding:20px max(16px,4vw)}
+.sec h2{font-size:30px;margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
+.card h3{font-size:20px;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--blue2);color:#fff;font-weight:800;border-radius:16px;padding:12px 20px;box-shadow:0 4px 0 #1f242c;font-size:17px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0f2f8f}
+.btn.y{background:var(--yel);color:#1a1a1a;box-shadow:0 4px 0 #b88700}
+.btn.g{background:var(--ok);box-shadow:0 4px 0 #0b6b3a}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.red{background:var(--bad);box-shadow:0 4px 0 #8f1f21}
+.btn:disabled{background:var(--lock);color:var(--mut);box-shadow:none;cursor:default}
+.wide{width:100%}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.wait{background:light-dark(#fff4d1,#2e2508);color:light-dark(#8a6100,#ffd25a)}
+.note{font-size:15px;color:var(--mut)}
+details{background:var(--card);border-radius:14px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:800;min-height:28px}
+/* lição */
+.play{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;overflow:auto}
+.ph{display:flex;align-items:center;gap:12px;padding:12px max(16px,4vw);max-width:760px;width:100%;margin:0 auto}
+.prog{flex:1;height:16px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .4s}
+.pb{flex:1;max-width:760px;width:100%;margin:0 auto;padding:8px max(16px,4vw) 24px;display:flex;flex-direction:column;gap:16px}
+.pb h2{font-size:clamp(26px,5vw,34px)}
+.ideia{font-size:19px;line-height:1.6}
+.opts{display:grid;gap:12px}
+.opt{border:2px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;font-weight:700;font-size:18px;box-shadow:0 4px 0 var(--line);background:var(--bg)}
+.opt[aria-pressed=true]{border-color:var(--blue2);background:light-dark(#e8eeff,#16204a);box-shadow:0 4px 0 var(--blue2)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg);box-shadow:0 4px 0 var(--bad)}
+.vf{grid-template-columns:1fr 1fr}
+.foot{position:sticky;bottom:0;padding:14px max(16px,4vw) calc(14px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line);background:var(--bg)}
+.foot.ok{background:var(--okbg);border-color:transparent}.foot.bad{background:var(--badbg);border-color:transparent}
+.foot>div{max-width:760px;margin:0 auto}
+.fb h3{font-size:24px}.foot.ok h3{color:var(--ok)}.foot.bad h3{color:var(--bad)}
+.fb p{margin:4px 0 12px}
+.big{font:800 clamp(52px,12vw,80px)/1 "Baloo 2",sans-serif;color:var(--yel);-webkit-text-stroke:2px #b88700}
+.circ{max-width:340px;width:100%;margin:0 auto}
+.lamp-on .glow{opacity:1}.glow{opacity:0;transition:opacity .4s}
+/* conquistas */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.bdg{background:var(--card);border-radius:18px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bdg b{font-size:15px;line-height:1.2}.bdg small{font-size:13px;color:var(--mut);line-height:1.3}
+.bdg.off svg{filter:grayscale(1);opacity:.35}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.kpi div{background:var(--card);border-radius:16px;padding:12px 14px}
+.kpi b{display:block;font:800 32px/1 "Baloo 2",sans-serif}
+.kpi span{font-size:14px;color:var(--mut)}
+.week{display:grid;gap:6px}
+.wk{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px}
+.wk i{display:block;height:14px;border-radius:99px;background:var(--yel);min-width:2px}
+.lbar{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.lbar i{display:block;height:100%;background:var(--blue2)}
+/* modal */
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:30;padding:16px}
+.dlg>div{background:var(--bg);border-radius:22px;padding:22px;max-width:420px;width:100%}
+.dlg h3{font-size:26px;margin-bottom:6px}
+.pin{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.pin input{width:100%;text-align:center;font:800 28px "Baloo 2",sans-serif;letter-spacing:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:800;z-index:40;max-width:90vw;text-align:center}
+.sync{font-size:13px;color:var(--mut);text-align:center;padding:16px}
+ul.clean{padding-left:20px;margin:6px 0}ul.clean li{margin:4px 0}
+.leitor .ideia{font-size:24px}.leitor .opt{font-size:22px;padding:18px}.leitor .pb h2{font-size:30px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:480px){.hero{grid-template-columns:minmax(0,1fr) 110px}.stats .st{padding:4px 8px;font-size:16px}}
+</style>
+</head>
+<body>
+<div id="app"><div class="top"><div class="hero"><div><h1>Curso de Mecânica</h1><p>Carregando…</p></div></div></div></div>
+<nav id="nav" aria-label="Menu"></nav>
+<div id="layer"></div>
+<script>
+{
+/* ================= CONTEÚDO =================
+   Cada curso é uma faixa etária. Para criar outra, copie a estrutura
+   de "eletrica-9-12" e mude o conteúdo. Pergunta:
+   ["mc", pergunta, [opções], índice certo, explicação]
+   ["vf", afirmação, true/false, explicação]
+   ["peca", pergunta, [[nome, conduz 1/0], ...], explicação]   */
+const PHET="https://phet.colorado.edu/pt_BR/simulations/balancing-act";
+/* Gerado por scripts/gerar-oficina.mjs a partir de scripts/cursos/mecanica.mjs. Não edite à mão. */
+const CURSOS={"mecanica-6-8":{"nome":"Mecânica 6 a 8 anos","faixa":"6 a 8 anos","leitor":true,"unidades":[{"n":1,"t":"Máquinas simples","cor":"#f07c1a","ins":{"id":"k1","t":"Pequeno Mecânico"},"licoes":[{"id":"k1.1","t":"Empurrar e puxar","ideia":"Força é empurrar ou puxar. Para mover uma coisa pesada a gente precisa de mais força. As máquinas ajudam a gente a fazer força: a roda, a rampa e a alavanca são máquinas simples.","q":[["mc","Força é:",["Empurrar ou puxar","Uma cor"],0,"Empurrar e puxar são forças."],["vf","Uma caixa pesada precisa de mais força para mover.",true,"Quanto mais pesada, mais força."],["mc","Abrir a porta é:",["Empurrar ou puxar","Cantar"],0,"É uma força."],["mc","Qual é mais fácil de levar?",["Mala com rodinha","Mala sem rodinha"],0,"A roda ajuda."],["vf","A roda é uma máquina simples.",true,"Ela facilita mover as coisas."],["mc","Chutar a bola é:",["Empurrar","Puxar"],0,"O pé empurra a bola."],["mc","No cabo de guerra, a gente:",["Puxa","Empurra"],0,"Puxa a corda."],["vf","Coisas leves precisam de mais força que coisas pesadas.",false,"Coisa leve precisa de pouca força."],["mc","Por que o carrinho do mercado tem rodas?",["Para levar peso com pouca força","Para enfeitar"],0,"A roda diminui o esforço."],["mc","Empurrar na grama ou no chão liso: onde a caixa anda mais fácil?",["No chão liso","Na grama"],0,"A grama segura mais a caixa."]],"m":{"t":"Empurra ou puxa?","txt":"Com o pai, achar 6 coisas na casa: 3 que a gente empurra e 3 que a gente puxa. Desenhar com setas.","mat":"Papel e lápis de cor","seg":"Nada de empurrar móvel pesado."}},{"id":"k1.2","t":"Rampa e alavanca","ideia":"Rampa é um chão inclinado: subir pela rampa cansa menos que subir reto. Alavanca é uma barra que gira num apoio, como a gangorra. Com o apoio perto da coisa pesada, fica fácil levantar.","q":[["mc","Gangorra é uma:",["Alavanca","Roda"],0,"Ela gira num apoio no meio."],["vf","Subir pela rampa cansa menos que subir reto.",true,"O caminho é maior, mas a força é menor."],["mc","O ponto onde a gangorra gira se chama:",["Apoio","Pedal"],0,"Também se chama fulcro."],["mc","Na gangorra, o pai pesado senta:",["Mais perto do meio","Mais longe do meio"],0,"Perto do meio, ele equilibra com a criança."],["vf","Rampa ajuda a subir a cadeira de rodas.",true,"Por isso prédios têm rampa."],["mc","Qual destes é uma alavanca?",["Abridor de garrafa","Bola"],0,"Ele gira apoiado na tampa."],["mc","Para levantar uma pedra com uma barra, o apoio fica:",["Perto da pedra","Longe da pedra"],0,"Com o apoio perto, a força fica menor."],["vf","Uma rampa mais deitada precisa de menos força para subir.",true,"Quanto mais deitada, mais fácil e mais comprida."],["mc","A tesoura tem:",["Duas alavancas juntas","Nenhuma alavanca"],0,"O parafuso do meio é o apoio."],["mc","Na gangorra de régua, 2 moedas de um lado e 1 do outro. Para equilibrar, a 1 moeda fica:",["Mais longe do apoio","Mais perto do apoio"],0,"Longe do apoio, ela faz mais efeito."]],"m":{"t":"Gangorra de régua","txt":"Pôr uma régua sobre um lápis e equilibrar moedas dos dois lados. Descobrir onde colocar 1 moeda para equilibrar 2.","mat":"Régua de 30 cm, lápis redondo, moedas","seg":"Moeda não vai na boca."}},{"id":"k1.3","t":"Rodas e engrenagens","ideia":"Engrenagem é uma roda com dentes. Quando uma gira, ela empurra a outra. Duas engrenagens encostadas giram para lados contrários. Na bicicleta, a corrente leva o giro do pedal até a roda.","q":[["mc","Engrenagem é uma roda com:",["Dentes","Pelo"],0,"Os dentes encaixam uns nos outros."],["vf","Duas engrenagens encostadas giram para o mesmo lado.",false,"Uma gira para um lado e a outra para o lado contrário."],["mc","Na bicicleta, o que leva o giro do pedal até a roda?",["A corrente","O banco"],0,"A corrente puxa a catraca da roda."],["mc","Onde tem engrenagem?",["Relógio de ponteiro","Copo"],0,"Por dentro do relógio há várias."],["vf","Dedo perto de engrenagem girando pode se machucar.",true,"A engrenagem puxa e prende."],["mc","A engrenagem grande gira:",["Mais devagar que a pequena","Mais rápido que a pequena"],0,"Ela tem mais dentes para dar a volta."],["mc","Na corrente da bicicleta, as duas engrenagens giram:",["Para o mesmo lado","Para lados contrários"],0,"Com corrente, giram para o mesmo lado."],["vf","A corrente da bicicleta gosta de óleo.",true,"Óleo faz ela girar macio e não enferrujar."],["mc","Três engrenagens em fila. A primeira gira para a direita. A terceira gira para:",["A direita","A esquerda"],0,"A do meio inverte, a terceira desinverte."],["mc","Por que a bicicleta tem proteção na corrente?",["Para a calça e o dedo não enroscarem","Para ficar bonita"],0,"Parte que gira precisa de proteção."]],"m":{"t":"Caça às engrenagens","txt":"Com o pai, olhar a bicicleta, um relógio de ponteiro ou um brinquedo aberto e contar as engrenagens. Girar o pedal da bicicleta devagar, com a bicicleta virada, e ver a corrente andar.","mat":"Bicicleta, relógio ou brinquedo velho","seg":"Só o pai gira o pedal. Dedo longe da corrente."}},{"id":"k1.4","t":"Minha máquina de levantar","boss":true,"ideia":"Agora junta tudo. Um carretel com barbante é uma roda que levanta peso. Uma rampa de livro ajuda o carrinho a subir. Uma alavanca levanta coisa pesada com pouca força. Você vai montar uma máquina de levantar com o pai.","q":[["mc","Rampa, alavanca e roda são:",["Máquinas simples","Brinquedos de pilha"],0,"Ajudam a fazer força."],["vf","O carretel com barbante pode levantar um copinho.",true,"É uma roda que enrola a corda."],["mc","Para levantar com menos força, a rampa deve ser:",["Mais deitada","Mais em pé"],0,"Mais deitada, menos força."],["mc","Na alavanca, o apoio perto da carga deixa a força:",["Menor","Maior"],0,"Por isso a barra ajuda."],["vf","Máquina simples não precisa de pilha.",true,"Ela usa a força da gente."],["mc","A polia é:",["Uma roda com canal para a corda","Um prego"],0,"A corda passa no canal."],["mc","O poço antigo tinha uma manivela que enrolava a corda. Isso é:",["Roda e eixo","Rampa"],0,"A manivela gira o eixo."],["vf","Ficar embaixo de uma coisa sendo levantada é seguro.",false,"Se cair, machuca. Nunca fica embaixo."],["mc","O copinho ficou pesado demais para o carretel. Uma ideia é:",["Usar uma manivela maior","Usar um barbante mais curto"],0,"Manivela maior, menos força."],["mc","Qual máquina simples tem no parafuso?",["Uma rampa enrolada","Uma gangorra"],0,"A rosca é uma rampa em volta do parafuso."]],"m":{"t":"Elevador de copinho","txt":"Montar com o pai um elevador: um lápis atravessado numa caixa de sapato, um carretel no lápis e um barbante com um copinho. Girar e levantar 10 moedas. Mostrar ao pai.","mat":"Caixa de sapato, lápis, carretel, barbante, copinho, moedas, fita adesiva","seg":"Furos na caixa só o pai faz. Nada de ficar embaixo do copinho."}}]},{"n":2,"t":"Ferramentas da caixa","cor":"#3a4250","ins":{"id":"k2","t":"Dono da Caixa"},"soon":true,"licoes":[{"id":"k2.1","t":"Chave de fenda e Phillips"},{"id":"k2.2","t":"Alicate"},{"id":"k2.3","t":"Martelo de borracha"},{"id":"k2.4","t":"Montar um brinquedo","boss":true}]},{"n":3,"t":"Minha bicicleta","cor":"#2f7d8a","ins":{"id":"k3","t":"Amigo da Bicicleta"},"soon":true,"licoes":[{"id":"k3.1","t":"Partes da bicicleta"},{"id":"k3.2","t":"Calibrar o pneu"},{"id":"k3.3","t":"Corrente limpa"},{"id":"k3.4","t":"Bicicleta pronta","boss":true}]},{"n":4,"t":"Molas e ímãs","cor":"#8a3d8a","ins":{"id":"k4","t":"Inventor de Brinquedos"},"soon":true,"licoes":[{"id":"k4.1","t":"A mola guarda força"},{"id":"k4.2","t":"Elástico e catapulta"},{"id":"k4.3","t":"Ímã puxa o ferro"},{"id":"k4.4","t":"Carrinho de elástico","boss":true}]}],"projetos":[{"n":1,"lib":"k1.2","n4":1,"t":"Catapulta de palitos","obj":"Montar uma catapulta de palitos de sorvete e elásticos e lançar bolinhas de papel num alvo.","mat":"8 palitos de sorvete, elásticos, tampinha de garrafa, cola quente aplicada pelo pai, bolinhas de papel","pas":["Empilhar 6 palitos e prender com elástico.","Prender 2 palitos em V na ponta.","Pôr a pilha entre os dois palitos.","O pai cola a tampinha.","Lançar e anotar a distância."],"seg":"Óculos. Só bolinha de papel. Nunca mirar em pessoa ou bicho.","des":"Mudar a pilha de lugar e ver se a bolinha vai mais longe."},{"n":2,"lib":"k1.4","n4":1,"t":"Carrinho de elástico","obj":"Fazer um carrinho de caixa de leite que anda com um elástico enrolado no eixo.","mat":"Caixa de leite, 4 tampinhas, 2 palitos de churrasco sem ponta, canudos, elástico, fita","pas":["O pai fura as tampinhas.","Passar os eixos nos canudos e colar os canudos na caixa.","Prender o elástico no eixo de trás.","Enrolar e soltar."],"seg":"O pai faz furos e corta as pontas dos palitos.","des":"Medir quantos passos o carrinho anda e tentar dobrar a distância."}]},"mecanica-9-12":{"nome":"Mecânica 9 a 12 anos","faixa":"9 a 12 anos","unidades":[{"n":1,"t":"Alavancas, polias e engrenagens","cor":"#f07c1a","ins":{"id":"j1","t":"Mestre das Máquinas Simples"},"licoes":[{"id":"j1.1","t":"Alavancas","ideia":"Toda alavanca tem um apoio, a força e a carga. A regra é: força × distância da força até o apoio = carga × distância da carga até o apoio. A tesoura tem o apoio no meio; o carrinho de mão tem a carga no meio; a pinça tem a força no meio.","q":[["mc","As três partes da alavanca são:",["Apoio, força e carga","Roda, eixo e corda"],0,"Toda alavanca tem as três."],["mc","Na tesoura, o apoio fica:",["No meio","Na ponta"],0,"É o parafuso."],["mc","No carrinho de mão, o que fica no meio?",["A carga","O apoio"],0,"O apoio é a roda, na ponta."],["mc","Na pinça, o que fica no meio?",["A força","A carga"],0,"Os dedos apertam no meio."],["vf","Quanto mais longe do apoio você empurra, menos força precisa.",true,"Por isso a chave de roda é comprida."],["mc","Gangorra: 30 kg a 1 m do apoio. Para equilibrar, 15 kg ficam a:",["2 m","1 m","0,5 m"],0,"30 × 1 = 15 × 2."],["mc","Uma barra com o apoio a 20 cm da pedra e você empurra a 1 m do apoio. A força fica:",["5 vezes menor que o peso","5 vezes maior"],0,"1 m ÷ 0,2 m = 5."],["vf","Na pinça a força é maior que a carga.",true,"A pinça troca força por precisão."],["mc","Por que é proibido pôr cano na chave para apertar parafuso?",["A força fica grande demais e quebra o parafuso ou a chave","Porque fica feio"],0,"A chave já tem o tamanho certo para o parafuso."],["mc","A maçaneta comprida abre a porta com menos força porque:",["É uma alavanca com braço maior","É mais pesada"],0,"Braço maior, menos força."]],"m":{"t":"Régua que pesa","txt":"Equilibrar a régua num lápis com 2 moedas a 5 cm do apoio. Descobrir a que distância vai 1 moeda do outro lado. Anotar e conferir com a regra força × distância.","mat":"Régua, lápis, moedas iguais, caderno","seg":"Mesa firme."}},{"id":"j1.2","t":"Polias e roldanas","ideia":"A polia fixa muda o lado da força: você puxa para baixo e a carga sobe. A polia móvel sobe junto com a carga e divide a força por 2, mas você puxa o dobro de corda. Juntando várias polias, faz-se uma talha.","q":[["mc","A polia fixa serve para:",["Mudar o lado da força","Dividir a força por 10"],0,"Puxa para baixo, a carga sobe."],["mc","A polia móvel:",["Divide a força por 2","Dobra a força"],0,"A carga fica pendurada em duas pernas de corda."],["vf","Com a polia móvel, você puxa o dobro de corda.",true,"Ganha na força, perde no caminho."],["mc","Uma carga de 20 kg numa polia móvel pede uma força como a de:",["10 kg","20 kg","40 kg"],0,"Metade, sem contar o atrito."],["mc","Para subir a carga 1 m com polia móvel, você puxa:",["2 m de corda","1 m de corda"],0,"O dobro."],["mc","Várias polias juntas formam:",["Uma talha","Uma engrenagem"],0,"A talha levanta motor de carro."],["vf","Talha com 4 pernas de corda divide a força por 4.",true,"Cada perna segura um quarto, sem contar o atrito."],["vf","Pode ficar embaixo da carga pendurada na talha.",false,"Se a corda soltar, cai em você."],["mc","O atrito nas polias faz a força real ser:",["Um pouco maior que a conta","Menor que a conta"],0,"Parte da força se perde."],["mc","Uma caixa d'água de 80 kg com talha de 4 pernas pede uma força como a de pelo menos:",["20 kg","80 kg","320 kg"],0,"80 ÷ 4 = 20, e um pouco mais por causa do atrito."]],"m":{"t":"Talha de carretel","txt":"Montar com o pai uma polia fixa e uma móvel com carretéis, arame e barbante, e levantar uma garrafa d'água de 500 mL. Medir com uma balança de cozinha de mola ou um elástico quanto estica em cada caso.","mat":"2 carretéis, arame, barbante, garrafa de 500 mL, cabo de vassoura entre 2 cadeiras, elástico ou dinamômetro","seg":"Carga pequena. Ninguém embaixo da garrafa."}},{"id":"j1.3","t":"Engrenagens","ideia":"Duas engrenagens trocam velocidade por força. Se a motora tem 10 dentes e a movida tem 30, a movida gira 3 vezes mais devagar e com 3 vezes mais força. Essa conta é a relação de transmissão: 30 ÷ 10 = 3. Engrenagens encostadas giram em sentidos contrários.","q":[["mc","A engrenagem que recebe o giro do motor se chama:",["Motora","Movida"],0,"Ela move a outra."],["mc","Motora de 10 dentes e movida de 20. A relação é:",["2","10","30"],0,"20 ÷ 10 = 2."],["mc","Nessa relação de 2, a movida gira:",["Na metade da velocidade","No dobro da velocidade"],0,"Ela tem o dobro de dentes."],["vf","A engrenagem que gira mais devagar tem mais força.",true,"Troca velocidade por força."],["mc","Motora de 12 dentes a 60 voltas por minuto, movida de 36 dentes. A movida dá:",["20 voltas por minuto","180","60"],0,"60 × 12 ÷ 36 = 20."],["mc","Uma engrenagem entre a motora e a movida (intermediária):",["Só muda o sentido, não a relação","Dobra a força"],0,"A relação depende só da primeira e da última."],["vf","Engrenagens com dentes de tamanhos diferentes engrenam bem.",false,"Os dentes precisam ser do mesmo tamanho (módulo)."],["mc","A parafusadeira gira devagar e com força porque tem:",["Engrenagens que reduzem a velocidade do motor","Um motor maior que o do carro"],0,"É uma redução."],["mc","Motora de 15 dentes, movida de 45. Para a movida dar 10 voltas, a motora dá:",["30 voltas","3 voltas","10 voltas"],0,"Relação 3: 10 × 3 = 30."],["mc","Por que as engrenagens das máquinas ficam com tampa?",["Para não pegar dedo, roupa ou cabelo","Para não fazer barulho"],0,"Parte móvel sem proteção é perigo. Está na NR-12."]],"m":{"t":"Conta-dentes","txt":"Com engrenagens de brinquedo ou de sucata, montar um par, contar os dentes, calcular a relação e conferir girando: quantas voltas a movida dá quando a motora dá 10?","mat":"Engrenagens de brinquedo ou de sucata (impressora velha, desmontada pelo pai), caderno","seg":"O pai desmonta o aparelho, que fica sem fio e sem pilha."}},{"id":"j1.4","t":"A bicicleta por dentro","boss":true,"ideia":"A bicicleta junta tudo: o pedal é uma alavanca, a coroa e a catraca são engrenagens ligadas pela corrente. Coroa de 44 dentes e catraca de 11: a roda dá 4 voltas por pedalada. Marcha leve é coroa pequena com catraca grande: sobe morro com pouca força, mas anda devagar.","q":[["mc","A engrenagem do pedal se chama:",["Coroa","Catraca"],0,"A catraca fica na roda de trás."],["mc","Coroa 44 e catraca 11: a roda dá por pedalada:",["4 voltas","11 voltas","1 volta"],0,"44 ÷ 11 = 4."],["mc","Para subir morro, a marcha boa é:",["Coroa pequena e catraca grande","Coroa grande e catraca pequena"],0,"É a marcha leve."],["vf","Na marcha pesada a bicicleta anda mais por pedalada.",true,"Mas precisa de mais força."],["mc","O pedal com braço mais comprido:",["Precisa de menos força","Precisa de mais força"],0,"É uma alavanca."],["mc","Coroa 32 e catraca 16: a roda dá por pedalada:",["2 voltas","16 voltas","0,5 volta"],0,"32 ÷ 16 = 2."],["mc","A roda tem 2 m de volta. Com coroa 44 e catraca 11, cada pedalada anda:",["8 m","2 m","44 m"],0,"4 voltas × 2 m."],["vf","Trocar a marcha parado, sem pedalar, é o jeito certo.",false,"O câmbio só troca com a corrente andando."],["mc","O pedal esquerdo desaperta girando:",["No sentido do relógio (rosca esquerda)","Contra o relógio, como todo parafuso"],0,"A rosca esquerda impede que ele se solte ao pedalar."],["mc","A corrente está estalando e pulando. A primeira coisa a conferir é:",["Se ela está limpa, lubrificada e esticada","A cor do quadro"],0,"Corrente suja ou gasta pula nos dentes."]],"m":{"t":"Raio-X da bicicleta","txt":"Com a bicicleta de cabeça para baixo e o pai girando o pedal, contar os dentes da coroa e de 2 catracas, calcular as relações e medir a volta da roda com barbante. Depois limpar e lubrificar a corrente com o pai.","mat":"Bicicleta, barbante, trena, pano, desengraxante, óleo de corrente, caderno","seg":"Dedo longe da corrente e dos raios. Só o pai gira o pedal."}}]},{"n":2,"t":"Parafusos e chaves","cor":"#3a4250","ins":{"id":"j2","t":"Chave Certa"},"soon":true,"licoes":[{"id":"j2.1","t":"Tipos de parafuso"},{"id":"j2.2","t":"Chave fixa, estrela e Allen"},{"id":"j2.3","t":"Rosca direita e esquerda"},{"id":"j2.4","t":"Montar e desmontar","boss":true}]},{"n":3,"t":"Serrar e limar metal","cor":"#2f7d8a","ins":{"id":"j3","t":"Ajustador Mirim"},"soon":true,"licoes":[{"id":"j3.1","t":"A morsa"},{"id":"j3.2","t":"Arco de serra"},{"id":"j3.3","t":"Lima e limagem"},{"id":"j3.4","t":"Peça ajustada","boss":true}]},{"n":4,"t":"Revisão da bicicleta","cor":"#8a3d8a","ins":{"id":"j4","t":"Mecânico de Bike"},"soon":true,"licoes":[{"id":"j4.1","t":"Freios"},{"id":"j4.2","t":"Pneu e câmara"},{"id":"j4.3","t":"Câmbio"},{"id":"j4.4","t":"Bicicleta revisada","boss":true}]}],"projetos":[{"n":3,"lib":"j1.2","n4":1,"t":"Guindaste com talha","obj":"Montar um guindaste de madeira ou papelão grosso com uma talha de 2 polias que levanta 500 g.","mat":"Ripas ou papelão grosso, 2 carretéis ou polias de varal, barbante, manivela de arame, garrafa de 500 mL","pas":["Montar a torre e o braço.","Instalar a polia fixa e a móvel.","Fazer a manivela.","Levantar a garrafa e medir a força com um elástico ou dinamômetro."],"seg":"Ninguém embaixo da carga. Pontas de arame dobradas.","des":"Colocar uma terceira polia e medir de novo."},{"n":4,"lib":"j1.4","n4":1,"t":"Bicicleta limpa e lubrificada","obj":"Limpar e lubrificar a corrente, calibrar os pneus e anotar as relações de todas as marchas.","mat":"Bicicleta, desengraxante, escova, pano, óleo de corrente, bomba com manômetro","pas":["Virar a bicicleta.","Limpar a corrente com o pai girando o pedal.","Lubrificar uma gota por elo e tirar o excesso.","Calibrar na pressão do pneu.","Fazer a tabela de relações."],"seg":"Dedo longe da corrente e dos raios. Só o pai gira o pedal.","des":"Calcular quantos metros a bicicleta anda por pedalada em cada marcha."}]},"mecanica-13-15":{"nome":"Mecânica 13 a 15 anos","faixa":"13 a 15 anos","unidades":[{"n":1,"t":"Medir e fixar","cor":"#f07c1a","ins":{"id":"a1","t":"Mestre do Paquímetro"},"licoes":[{"id":"a1.1","t":"Paquímetro","ideia":"O paquímetro mede por fora (bicos grandes), por dentro (orelhas) e profundidade (haste). O comum tem resolução de 0,05 mm: lê-se os milímetros na escala fixa até o zero do nônio e os centésimos no traço do nônio que coincide. 1 polegada = 25,4 mm.","pai":"Resoluções comuns: 0,1 mm, 0,05 mm e 0,02 mm (nônio) e 0,01 mm (digital). Guarde o paquímetro com os bicos levemente abertos e limpos.","q":[["mc","Para medir o diâmetro de fora de um eixo, usam-se:",["Os bicos grandes","As orelhas","A haste"],0,"Medida externa."],["mc","Para medir o furo por dentro, usam-se:",["As orelhas","Os bicos grandes"],0,"Medida interna."],["mc","A haste de trás mede:",["Profundidade","Diâmetro"],0,"Ela sai do fim da régua."],["mc","1 polegada tem:",["25,4 mm","10 mm","2,54 mm"],0,"Valor exato por definição."],["vf","Antes de medir, confere-se se o paquímetro fechado marca zero.",true,"Senão a medida sai com erro."],["mc","O zero do nônio passou do 12 mm e o traço 0,35 coincide. A medida é:",["12,35 mm","12,00 mm","35,12 mm"],0,"Milímetros na fixa + centésimos no nônio."],["mc","Um tubo de 3/4 de polegada tem cerca de:",["19,05 mm","34 mm","7,5 mm"],0,"0,75 × 25,4 = 19,05."],["vf","Apertar forte os bicos na peça deixa a medida mais certa.",false,"Aperto forte inclina o cursor e dá erro."],["mc","Para medir o diâmetro de um furo, o certo é:",["Medir em várias posições e ficar com a maior leitura no diâmetro","Medir uma vez em qualquer lugar"],0,"Na corda, a medida sai menor que o diâmetro."],["mc","Um eixo deve ter 25,00 mm com tolerância de ± 0,05. Você mediu 24,90. Ele está:",["Fora: abaixo do mínimo de 24,95","Dentro da tolerância"],0,"O mínimo é 25,00 − 0,05 = 24,95."]],"m":{"t":"Laudo de medição","txt":"Medir com o paquímetro 5 peças (parafuso, porca, rolamento, moeda, tubo) por fora, por dentro e a profundidade, e preencher uma tabela. O pai confere 2 medidas.","mat":"Paquímetro 150 mm, peças da caixa, caderno","seg":"Bicos do paquímetro são pontudos: não brincar."}},{"id":"a1.2","t":"Roscas e parafusos","ideia":"Parafuso métrico se escreve M8 × 1,25: 8 mm de diâmetro e passo de 1,25 mm (distância entre um fio e outro da rosca). M6 tem passo 1,0; M8, 1,25; M10, 1,5; M12, 1,75. A classe 8.8 quer dizer 800 MPa de resistência. A rosca direita aperta no sentido do relógio.","pai":"Passos de rosca métrica grossa conforme ISO 261/262; classes de resistência conforme ISO 898-1. Chaves usuais: M6 → 10 mm, M8 → 13 mm, M10 → 16 ou 17 mm (ISO/DIN), M12 → 18 ou 19 mm.","q":[["mc","M8 quer dizer:",["Rosca métrica de 8 mm de diâmetro","8 voltas de rosca"],0,"M é métrica."],["mc","Passo da rosca é:",["A distância entre um fio e outro","O comprimento do parafuso"],0,"Mede-se com o pente de rosca."],["mc","O passo normal (grosso) do M8 é:",["1,25 mm","1,0 mm","2,0 mm"],0,"M8 × 1,25."],["vf","Rosca direita aperta girando no sentido do relógio.",true,"É a mais comum."],["mc","O pente de rosca serve para:",["Descobrir o passo da rosca","Cortar rosca"],0,"Encaixa-se a lâmina que bate certinho."],["mc","A chave comum para o parafuso M8 é a de:",["13 mm","8 mm","19 mm"],0,"Mede-se a cabeça, não a rosca."],["mc","Classe 8.8 tem resistência à tração de:",["800 MPa","88 MPa","8 MPa"],0,"O primeiro 8 × 100."],["mc","E o segundo 8 em 8.8 quer dizer que ele escoa (deforma para sempre) a:",["80% de 800, ou 640 MPa","8 MPa"],0,"0,8 × 800 = 640."],["vf","Porca M8 × 1,0 entra no parafuso M8 × 1,25.",false,"Passos diferentes: estraga a rosca."],["mc","Um parafuso M10 × 1,5 dá quantas voltas para avançar 15 mm?",["10","15","1,5"],0,"15 ÷ 1,5 = 10."]],"m":{"t":"Identificar parafusos","txt":"Separar 6 parafusos de uma lata de sucata e, com o paquímetro e o pente de rosca, descobrir o diâmetro, o passo e a chave de cada um. Anotar numa etiqueta.","mat":"Parafusos variados, paquímetro, pente de rosca métrico, jogo de chaves, etiquetas","seg":"Óculos se for limpar com escova de aço."}},{"id":"a1.3","t":"Chaves e torque","ideia":"Torque é a força vezes o braço: 100 N de força a 0,2 m do parafuso dão 20 N·m. Use a chave certa: a estrela segura melhor que a fixa; alicate não é chave. Puxe a chave para você, não empurre. O torquímetro aperta no valor do manual.","q":[["mc","Torque é:",["Força vezes braço","Só a força"],0,"Por isso a chave comprida aperta mais."],["mc","A unidade de torque é:",["N·m (newton-metro)","mm","kg"],0,"Força em newtons vezes metros."],["mc","Qual chave segura melhor a porca e não espana?",["Estrela","Fixa (boca)"],0,"A estrela abraça os 6 lados."],["vf","Alicate é bom para apertar porca.",false,"Ele espana a porca. Use a chave certa."],["mc","100 N a 0,3 m dão:",["30 N·m","300 N·m","3 N·m"],0,"100 × 0,3."],["mc","Por que puxar a chave em vez de empurrar?",["Se ela escapar, a mão não bate no metal","Porque dá mais força"],0,"Empurrar e escapar machuca os dedos."],["mc","O torquímetro serve para:",["Apertar no valor certo do manual","Soltar parafuso enferrujado"],0,"Ele não é alavanca para soltar."],["vf","Aperto demais pode esticar ou quebrar o parafuso.",true,"Cada parafuso tem o seu torque."],["mc","Na roda do carro, os parafusos se apertam:",["Em cruz (estrela), em duas passadas","Um do lado do outro, com força máxima"],0,"Assim a roda assenta por igual."],["mc","O manual pede 40 N·m e sua chave tem 0,25 m. A força no fim da chave é de:",["160 N","10 N","40 N"],0,"40 ÷ 0,25 = 160 N, uns 16 kg."]],"m":{"t":"Aperto em cruz","txt":"Numa tampa com 4 ou 6 parafusos (sucata ou bancada), apertar em cruz em duas passadas com o torquímetro no valor que o pai escolher. Explicar ao pai por que a ordem importa.","mat":"Peça com flange e parafusos, chave estrela, torquímetro, morsa","seg":"Peça presa na morsa. Puxar a chave, não empurrar."}},{"id":"a1.4","t":"Revisão com laudo","boss":true,"ideia":"O chefão junta medir, identificar parafusos e apertar no torque. Você faz a revisão de um conjunto da bicicleta ou de uma máquina da casa, parada, e escreve um laudo: o que mediu, o que apertou, com que torque, e o que precisa trocar.","q":[["mc","Antes de mexer na máquina:",["Desligar, tirar da tomada e esperar parar","Mexer com ela girando devagar"],0,"Máquina só se mexe parada e sem energia."],["mc","O laudo tem:",["O que foi medido, apertado e o que precisa trocar","Só a data"],0,"É o registro do serviço."],["vf","Parafuso espanado volta ao lugar com mais aperto.",false,"Espanado se troca."],["mc","Um parafuso de 12,9 mm de diâmetro medido no paquímetro é provavelmente um:",["M12 ou 1/2 polegada; confere-se o passo","M13"],0,"1/2 pol = 12,7 mm. O passo tira a dúvida."],["mc","O passo medido é 1,75 mm. O parafuso é:",["M12","M8","M6"],0,"M12 × 1,75."],["mc","O manual pede 8 N·m para um parafuso pequeno. Você:",["Usa o torquímetro pequeno, na escala certa","Aperta forte com a chave grande"],0,"Parafuso pequeno espana fácil."],["vf","A porca com trava de náilon deve ser trocada quando perde o aperto.",true,"O náilon gasta a cada uso."],["mc","A abraçadeira do guidão pede 5 N·m com chave Allen. Com braço de 0,1 m, a força é de:",["50 N","5 N","500 N"],0,"5 ÷ 0,1 = 50 N."],["mc","Você achou uma rachadura no quadro da bicicleta. O laudo diz:",["Não usar até o pai ou um mecânico avaliar","Apertar mais os parafusos"],0,"Rachadura em peça de esforço é perigo."],["mc","Por que escrever o laudo em vez de só fazer?",["Para saber depois o que foi feito e quando refazer","Não serve para nada"],0,"A manutenção é planejada pelos registros."]],"m":{"t":"Revisão da bicicleta com laudo","txt":"Revisar a bicicleta parada: medir e anotar os parafusos de guidão, mesa, canote e rodas, apertar com torquímetro nos valores do fabricante (ou nos que o pai indicar), conferir freios e corrente e entregar ao pai um laudo de uma página.","mat":"Bicicleta, chaves Allen, torquímetro pequeno, paquímetro, caderno","seg":"Bicicleta presa no suporte ou virada. Teste de freio só depois que o pai conferir."}}]},{"n":2,"t":"Ajustagem","cor":"#3a4250","ins":{"id":"a2","t":"Ajustador"},"soon":true,"licoes":[{"id":"a2.1","t":"Traçagem"},{"id":"a2.2","t":"Serrar e limar no esquadro"},{"id":"a2.3","t":"Furar e roscar com macho"},{"id":"a2.4","t":"Peça com rosca","boss":true}]},{"n":3,"t":"Motor a combustão","cor":"#2f7d8a","ins":{"id":"a3","t":"Motor por Dentro"},"soon":true,"licoes":[{"id":"a3.1","t":"Os 4 tempos"},{"id":"a3.2","t":"Partes do motor"},{"id":"a3.3","t":"Óleo e filtro"},{"id":"a3.4","t":"Motor de cortador aberto (com o pai)","boss":true}]},{"n":"F","t":"Ferramentas elétricas 1: furadeira e micro retífica","cor":"#9a3412","f220":true,"soon":true,"ins":{"id":"af","t":"Ferramenta Elétrica Segura"},"licoes":[{"id":"af.1","t":"Antes de ligar: EPI e peça presa"},{"id":"af.2","t":"Furadeira a bateria em metal"},{"id":"af.3","t":"Micro retífica: cortar e polir"},{"id":"af.4","t":"Morsa e velocidade"},{"id":"af.5","t":"Peça furada e polida","boss":true}]}],"projetos":[{"n":5,"lib":"a1.2","n4":1,"t":"Organizador de parafusos","obj":"Montar um organizador com etiquetas de rosca, passo e chave para todos os parafusos da oficina.","mat":"Caixa organizadora, etiquetas, paquímetro, pente de rosca, chaves","pas":["Separar por diâmetro.","Medir o passo.","Etiquetar com M, passo e chave.","Fazer uma tabela na tampa."],"seg":"Óculos para limpar parafusos com escova.","des":"Separar também os de polegada (UNC e BSW) e anotar a diferença."},{"n":6,"lib":"a1.4","n4":1,"t":"Suporte de bicicleta na parede","obj":"Projetar e montar um suporte de parede para a bicicleta, com parafusos e buchas dimensionados.","mat":"Ganchos ou suporte pronto, buchas 10, parafusos, nível, trena","pas":["Medir a bicicleta e o lugar.","Calcular a carga.","Escolher bucha e parafuso.","Marcar no nível.","O pai fura e você aperta."],"seg":"Conferir canos e fios antes de furar. Furadeira só com a liberação.","des":"Pendurar com a bicicleta e medir se o suporte cedeu depois de uma semana."}]},"mecanica-16-18":{"nome":"Mecânica 16 a 18 anos","faixa":"16 a 18 anos","unidades":[{"n":1,"t":"Elementos de máquinas","cor":"#f07c1a","ins":{"id":"s1","t":"Mecânico Industrial Júnior"},"licoes":[{"id":"s1.1","t":"Rolamentos","ideia":"O rolamento troca atrito de escorregar por atrito de rolar. O rígido de esferas aguenta carga radial e um pouco de axial; o de rolos cônicos aguenta as duas, muito. No código 6205, os dois últimos números × 5 dão o furo: 25 mm. Na montagem, a força vai no anel que tem interferência, nunca pelas esferas.","pai":"Código e dimensões conforme catálogo do fabricante (ISO 15 para as dimensões de contorno): 6205 = 25 × 52 × 15 mm; 608 = 8 × 22 × 7 mm. Para furos 00 a 03: 10, 12, 15 e 17 mm.","q":[["mc","O rolamento troca atrito de:",["Escorregar por rolar","Rolar por escorregar"],0,"Rolar gasta muito menos energia."],["mc","O rolamento rígido de esferas aguenta principalmente carga:",["Radial","Só axial"],0,"Radial é a carga perpendicular ao eixo."],["mc","No rolamento 6205, o furo é de:",["25 mm","5 mm","62 mm"],0,"05 × 5 = 25."],["mc","E no 6203?",["17 mm","15 mm","3 mm"],0,"00 = 10, 01 = 12, 02 = 15, 03 = 17."],["mc","O rolamento de skate, 608, tem furo de:",["8 mm","40 mm"],0,"Abaixo de 10 mm, o último número é o próprio furo."],["vf","Martelar o anel externo para montar o rolamento no eixo é o certo.",false,"A força passaria pelas esferas e marcaria as pistas."],["mc","Para montar no eixo um rolamento com interferência, a força vai:",["No anel interno, com bucha ou prensa","No anel externo"],0,"Força no anel que está sendo ajustado."],["mc","Sufixo 2RS no rolamento quer dizer:",["Vedação de borracha nos dois lados","Dois rolamentos"],0,"Z ou 2Z é blindagem metálica."],["mc","Uma roda que recebe carga para baixo e empurrão de lado, forte, pede:",["Rolos cônicos aos pares","Uma bucha de náilon"],0,"Cônicos aguentam radial e axial juntos."],["mc","Rolamento chiando e esquentando depois da troca. Causas prováveis:",["Montagem com pancada, desalinhamento ou excesso de graxa","Cor da graxa"],0,"Confere montagem, alinhamento e quantidade de graxa."]],"m":{"t":"Rolamento do skate","txt":"Tirar os rolamentos 608 de uma roda de skate com o eixo e uma alavanca de plástico, limpar, ver se gira liso, lubrificar e montar com a força no anel certo. Medir com o paquímetro e conferir 8 × 22 × 7.","mat":"Skate ou roda, rolamentos 608, paquímetro, pano, óleo fino ou graxa, chave de 13 mm","seg":"Óculos. Solvente só com o pai, ao ar livre."}},{"id":"s1.2","t":"Correias e correntes","ideia":"Na transmissão por correia vale: rotação × diâmetro da motora = rotação × diâmetro da movida. Motor a 1.750 rpm com polia de 100 mm e movida de 200 mm: a movida gira a 875 rpm. Correia frouxa patina; esticada demais aquece o rolamento. Polias alinhadas, e sempre com proteção, como pede a NR-12.","pai":"Tensão de correia em V: regra prática de flecha de cerca de 1,6 mm por 100 mm de vão com a força indicada no catálogo do fabricante (Gates, Continental, Optibelt). NR-12: transmissões de força acessíveis precisam de proteção fixa.","q":[["mc","Na transmissão por correia, a polia menor gira:",["Mais rápido","Mais devagar"],0,"Ela dá mais voltas para a correia andar o mesmo."],["mc","Motor 1.750 rpm, polia 100 mm; movida 200 mm. A movida gira a:",["875 rpm","3.500 rpm","1.750 rpm"],0,"1.750 × 100 ÷ 200."],["vf","Correia frouxa patina e esquenta.",true,"Ela escorrega na polia."],["vf","Esticar bem a correia, o máximo possível, é o ideal.",false,"Força demais carrega os rolamentos."],["mc","Regra prática da flecha da correia em V:",["Cerca de 1,6 mm por 100 mm de vão","10 cm em qualquer vão"],0,"Confere-se a força no catálogo."],["mc","Vão de 500 mm. A flecha fica em torno de:",["8 mm","1,6 mm","50 mm"],0,"5 × 1,6 = 8 mm."],["mc","Polias desalinhadas causam:",["Desgaste lateral e a correia salta","Mais força"],0,"Alinha-se com régua ou laser."],["mc","A proteção da correia é exigida porque:",["Ela puxa dedo, mão e roupa no ponto onde entra na polia","Para não sujar"],0,"O ponto de esmagamento é onde a correia entra na polia. NR-12."],["mc","Na corrente de rolos, para trocar só a corrente gasta:",["Troca-se também a engrenagem se os dentes estiverem gastos","Nunca se troca a engrenagem"],0,"Corrente nova em dente gasto pula e gasta rápido."],["mc","Você quer 600 rpm na movida com motor de 1.800 rpm e polia motora de 80 mm. A movida tem:",["240 mm","80 mm","120 mm"],0,"1.800 × 80 ÷ 600 = 240."]],"m":{"t":"Cálculo e inspeção","txt":"Achar na casa ou na oficina uma transmissão por correia (máquina de lavar, tanquinho, motor de portão), com tudo desligado da tomada e com o pai. Medir os diâmetros das polias, calcular a rotação da movida e conferir a flecha. Escrever o resultado.","mat":"Trena, régua, paquímetro, caderno","seg":"Máquina fora da tomada e parada. Só o pai tira a proteção."}},{"id":"s1.3","t":"Lubrificação","ideia":"Lubrificar põe uma película entre as peças para não gastar e não esquentar. Óleo para rotação alta e caixas fechadas; graxa para mancais onde o óleo escorreria. A graxa mais comum é NLGI 2. Viscosidade do óleo é indicada como ISO VG: VG 68 é mais grosso que VG 32. Graxa demais também aquece.","q":[["mc","Lubrificar serve para:",["Reduzir atrito, desgaste e calor","Deixar a peça mais pesada"],0,"A película separa as superfícies."],["mc","Onde o óleo escorreria, usa-se:",["Graxa","Água"],0,"A graxa fica no lugar."],["mc","A consistência de graxa mais comum é:",["NLGI 2","NLGI 6"],0,"Parece manteiga."],["mc","ISO VG 68 em relação a VG 32 é:",["Mais viscoso (mais grosso)","Mais fino"],0,"Número maior, mais viscoso a 40 °C."],["vf","Encher o rolamento de graxa até não caber mais é o ideal.",false,"Graxa demais bate, aquece e vaza."],["mc","Graxas de tipos diferentes misturadas podem:",["Ficar incompatíveis e perder a função","Ficar melhores"],0,"Sabões diferentes podem não se misturar."],["mc","O plano de lubrificação diz:",["Onde, com o quê, quanto e de quanto em quanto tempo","Só a marca do óleo"],0,"É a base da manutenção preventiva."],["vf","Lubrificar a máquina em movimento, com a mão perto das partes que giram, é seguro.",false,"Só parada, com energia bloqueada, ou com pontos de lubrificação externos."],["mc","Antes de aplicar graxa no bico (graxeira), limpa-se o bico porque:",["A sujeira entraria junto e gastaria o rolamento","Para brilhar"],0,"Graxa suja vira lixa."],["mc","Óleo usado de motor vai:",["Para coleta de óleo usado (rerrefino)","Para o ralo ou a terra"],0,"Descarte errado contamina água e solo. Resolução Conama 362/2005."]],"m":{"t":"Plano de lubrificação","txt":"Escolher 3 coisas da casa que pedem lubrificação (bicicleta, dobradiça, cortador de grama, portão) e montar uma tabela: ponto, lubrificante, quantidade, intervalo. Fazer uma delas com o pai.","mat":"Caderno, óleo de corrente, graxa, pincel, pano","seg":"Máquina parada e fora da tomada. Luva nitrílica com graxa."}},{"id":"s1.4","t":"Manutenção de um conjunto","boss":true,"ideia":"O chefão é uma manutenção de verdade num conjunto motor, correia e mancal (ou num motor de portão ou tanquinho), sempre com o pai. Antes de tudo, a energia é bloqueada e testada. Depois: inspecionar, medir, trocar ou lubrificar, montar, alinhar e registrar.","pai":"Manutenção com a máquina parada e energia bloqueada, com dispositivo de bloqueio e etiqueta, e teste de ausência de tensão: NR-12 (manutenção) e NR-10 (desenergização). O bloqueio e o teste elétrico ficam com o pai.","q":[["mc","Primeiro passo da manutenção:",["Desligar, bloquear com cadeado e etiqueta e testar","Abrir a tampa com o motor ligado"],0,"Energia bloqueada antes de qualquer coisa."],["mc","Por que pôr cadeado no disjuntor ou na chave?",["Para ninguém religar enquanto você trabalha","Para enfeitar"],0,"Bloqueio evita partida por engano."],["vf","Desligou o botão do painel, então não precisa testar.",false,"Pode haver outra fonte ou o botão errado. Sempre testar."],["mc","A ordem certa é:",["Bloquear, inspecionar, trocar, montar, alinhar, testar, registrar","Trocar, bloquear, testar"],0,"Bloqueio vem primeiro e registro no fim."],["mc","Para tirar a polia presa no eixo, usa-se:",["Saca-polia","Martelo direto na polia"],0,"O saca-polia puxa sem danificar."],["mc","O mancal tem rolamento 6205 com vedação 2RS. O item no laudo é:",["6205-2RS, 25 × 52 × 15 mm","Rolamento grande"],0,"Código completo evita compra errada."],["mc","Depois de trocar a correia, confere-se:",["Alinhamento e tensão, e a proteção de volta no lugar","Só a cor"],0,"Sem proteção, a máquina não liga."],["vf","Quem religa a máquina depois do serviço é quem colocou o cadeado.",true,"Cada um tira o seu cadeado."],["mc","Motor a 1.720 rpm, polia de 75 mm; movida de 300 mm. A movida gira a:",["430 rpm","6.880 rpm","172 rpm"],0,"1.720 × 75 ÷ 300 = 430."],["mc","No teste final, a máquina vibra muito. O que conferir primeiro?",["Fixação, alinhamento das polias e tensão da correia","A pintura"],0,"Vibração vem de folga, desalinhamento ou desbalanceamento."]],"m":{"t":"Ordem de serviço completa","txt":"Com o pai, fazer a manutenção de um conjunto com correia (tanquinho, motor de portão ou bancada): bloqueio feito e testado pelo pai, inspeção, medidas, troca ou lubrificação, montagem, alinhamento e teste. Escrever a ordem de serviço com peças, medidas e tempo gasto.","mat":"Chaves, saca-polia, paquímetro, régua para alinhamento, graxa, cadeado e etiqueta de bloqueio, multímetro do pai","seg":"Bloqueio e teste elétrico só o pai. Proteção de volta antes de religar. Aluno longe da máquina na partida."}}]},{"n":2,"t":"Hidráulica e pneumática","cor":"#3a4250","ins":{"id":"s2","t":"Força do Ar e do Óleo"},"soon":true,"licoes":[{"id":"s2.1","t":"Pressão e força"},{"id":"s2.2","t":"Cilindros e válvulas"},{"id":"s2.3","t":"Esquemas"},{"id":"s2.4","t":"Circuito pneumático na bancada (24 Vcc)","boss":true}]},{"n":3,"t":"Manutenção industrial","cor":"#2f7d8a","ins":{"id":"s3","t":"Manutentor"},"soon":true,"licoes":[{"id":"s3.1","t":"Corretiva, preventiva, preditiva"},{"id":"s3.2","t":"Vibração e temperatura"},{"id":"s3.3","t":"Alinhamento de eixos"},{"id":"s3.4","t":"Plano de manutenção","boss":true}]},{"n":"F","t":"Ferramentas elétricas 2: esmerilhadeira e furadeira de bancada","cor":"#9a3412","f220":true,"soon":true,"ins":{"id":"sf","t":"Ferramenta Elétrica Segura"},"licoes":[{"id":"sf.1","t":"Ruído, faíscas e proteção"},{"id":"sf.2","t":"Esmerilhadeira angular: disco certo"},{"id":"sf.3","t":"Furadeira de bancada: peça presa"},{"id":"sf.4","t":"Cortar e furar perfil"},{"id":"sf.5","t":"Suporte de perfil soldado pelo pai","boss":true}]}],"projetos":[{"n":7,"lib":"s1.1","n4":1,"t":"Troca de rolamento de roda","obj":"Trocar os rolamentos de uma roda (carrinho de mão, patinete ou bicicleta) com a ferramenta certa e registrar o serviço.","mat":"Roda, rolamentos novos com o código certo, extrator ou bucha, prensa manual ou morsa com buchas, graxa","pas":["Ler o código e comprar o certo.","Extrair sem bater nas esferas.","Limpar o alojamento.","Montar com a força no anel certo.","Testar e registrar."],"seg":"Óculos. Morsa firme. Nada de martelo direto no rolamento.","des":"Medir a folga da roda antes e depois."},{"n":8,"lib":"s1.4","n4":1,"t":"Plano de manutenção da casa","obj":"Fazer um plano de manutenção preventiva das máquinas da casa: bicicleta, portão, máquina de lavar, cortador de grama.","mat":"Manuais das máquinas, planilha ou caderno","pas":["Listar as máquinas.","Ler os manuais.","Montar a tabela: item, tarefa, intervalo, quem faz.","Apresentar ao pai.","Executar a primeira rodada."],"seg":"Tarefas elétricas e com combustível ficam com o pai.","des":"Somar o custo anual de peças e lubrificantes."}]}};
+(function(){/* embaralha as opções de forma fixa, para a certa não ficar sempre em primeiro */
+  let sem=7;const rnd=()=>(sem=(sem*9301+49297)%233280)/233280;
+  const mistura=q=>{if(q[0]==="mc"){const ok=q[2][q[3]];const o=q[2].slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}q[2]=o;q[3]=o.indexOf(ok)}return q};
+  Object.values(CURSOS).forEach(c=>c.unidades.forEach(u=>u.licoes.forEach(l=>{if(l.q)l.q.forEach(mistura)})))})();
+const XP={q:10,qTreino:5,missao:30,chefao:100,projeto:50,desafio:20};
+const NIVEIS=[[0,"Aprendiz"],[1200,"Ajudante"],[2800,"Montador"],[4800,"Mecânico Mirim"],[8000,"Mecânico Júnior"],[12000,"Mestre da Bancada"]];
+const APROVA=2/3; /* mesma regra do livro: 2 de 3 (no app, 7 de 10) */
+
+/* ================= ÍCONES ================= */
+const P={
+bolt:'<path fill="currentColor" fill-rule="evenodd" d="M19.08 9.23L22.35 9.73L22.35 14.27L19.08 14.77L18.96 15.05L20.93 17.71L17.71 20.93L15.05 18.96L14.77 19.08L14.27 22.35L9.73 22.35L9.23 19.08L8.95 18.96L6.29 20.93L3.07 17.71L5.04 15.05L4.92 14.77L1.65 14.27L1.65 9.73L4.92 9.23L5.04 8.95L3.07 6.29L6.29 3.07L8.95 5.04L9.23 4.92L9.73 1.65L14.27 1.65L14.77 4.92L15.05 5.04L17.71 3.07L20.93 6.29L18.96 8.95ZM12 8.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 1 0 0-6.8z"/>',
+flame:'<path fill="currentColor" d="M12 2c.6 3.6 5.5 6 5.5 11.2A5.5 5.5 0 0 1 6.5 13c0-3 1.6-4.4 2.4-6.6.9 1.3 1.6 2.6 1.6 4.4C12 9 12.4 5.6 12 2z"/>',
+bulb:'<path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5z"/>',
+lock:'<path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/>',
+check:'<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/>',
+star:'<path fill="currentColor" d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/>',
+crown:'<path fill="currentColor" d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+tool:'<path fill="currentColor" d="M21 7.5a5.5 5.5 0 0 1-7.3 5.2l-7.3 7.3a2 2 0 1 1-2.9-2.9l7.3-7.3A5.5 5.5 0 0 1 17.5 2.5L14.5 5.5l1 3 3 1z"/>',
+map:'<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z M9 4v13.5 M15 6.5V20"/>',
+gym:'<path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
+medal:'<path fill="currentColor" d="M7 2h4l1 4 1-4h4l-3 7.2A6 6 0 1 1 9.9 9.2zM12 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>',
+dad:'<path fill="currentColor" d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 10c4.4 0 8 2.2 8 5v2H4v-2c0-2.8 3.6-5 8-5z"/>',
+sound:'<path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+x:'<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/>',
+atom:'<g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="2" fill="currentColor"/>',
+batt:'<path fill="currentColor" d="M9 2h6v2h2a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2zm2 7v3H8v2h3v3h2v-3h3v-2h-3V9z"/>',
+cal:'<path fill="currentColor" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zm-2 8v9h14v-9z"/>'
+};
+const ic=(n,c="ic")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||""}</svg>`;
+const hexBadge=(cor,icon,size=64)=>`<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="${cor}"/><path d="M32 9 52 20.5v23L32 55 12 43.5v-23z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/><g transform="translate(18 18) scale(1.17)" color="#fff">${P[icon]}</g></svg>`;
+
+/* ================= INSÍGNIAS ================= */
+const INS=[
+{id:"seq7",t:"Sete Dias Seguidos",d:"Sequência de 7 dias",cor:"#e2470b",i:"flame",ok:p=>melhorSeq(p)>=7},
+{x:1,id:"primeira",t:"Primeira peça",d:"Termine sua primeira lição",cor:"#f07c1a",i:"bolt",ok:p=>nFeitas(p)>=1},
+{x:1,id:"perfeito",t:"Sem um erro",d:"Acerte tudo de primeira numa lição",cor:"#14a35a",i:"star",ok:p=>Object.values(p.licoes).some(l=>l.melhor>=l.total&&l.total>0)},
+{x:1,id:"seq3",t:"Três dias na bancada",d:"Sequência de 3 dias",cor:"#ff7a00",i:"flame",ok:p=>melhorSeq(p)>=3},
+{x:1,id:"ajuda3",t:"Ajudante do pai",d:"3 missões confirmadas pelo pai",cor:"#3a4250",i:"tool",ok:p=>nMissoes(p)>=3},
+{x:1,id:"proj2",t:"Mão na massa",d:"2 projetos confirmados pelo pai",cor:"#8a3d12",i:"tool",ok:p=>Object.keys(p.missoes).filter(k=>/^P\d+$/.test(k)&&p.missoes[k].st==="ok").length>=2},
+{x:1,id:"treino3",t:"Cabeça fresca",d:"Complete 3 treinos",cor:"#0e8c8c",i:"gym",ok:p=>(p.treinos||0)>=3}
+];
+
+/* ================= ESTADO ================= */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hoje=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let perfis=LS.get("mecanica.perfis")||{};
+let ativo=LS.get("mecanica.ativo");
+let escolhendo=false, view="trilha", player=null, paiAberto=false, somOn=LS.get("mecanica.som")!==false;
+let store={db:null,col:null,lido:false,modo:"local"};
+const novoPerfil=(nome,curso)=>({v:1,id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome,curso,criado:Date.now(),atualizado:Date.now(),xp:0,dias:{},licoes:{},missoes:{},erros:{},insignias:{},treinos:0,pin:pinConta(),liberar:false,meta:30});
+const P_=()=>perfis[ativo];
+const PROJ=p=>curso(p).projetos||[];
+const projLib=(p,pr)=>p.liberar||!!p.licoes[pr.lib]?.aprovado;
+function tarefa(p,id){if(id[0]==="P"){const d=id.endsWith("d");const pr=PROJ(p).find(x=>"P"+x.n===id.replace(/d$/,""));return pr&&{t:d?`Desafio do projeto ${pr.n}`:`Projeto ${pr.n}: ${pr.t}`,txt:d?pr.des:pr.obj,xp:d?XP.desafio:XP.projeto}}
+  const l=comConteudo(p).find(x=>x.id===id);return l&&{t:l.m.t,txt:l.m.txt,xp:l.boss?XP.chefao:XP.missao}}
+const qPorId=(p,qid)=>{const k=qid.lastIndexOf("-");const l=comConteudo(p).find(x=>x.id===qid.slice(0,k));return l?.q[+qid.slice(k+1)]};
+const saldo=p=>p.xp-(p.pedidos||[]).filter(x=>x.st!=="nao").reduce((a,x)=>a+x.custo,0);
+const pinConta=()=>Object.values(perfis).map(x=>x.pin).find(Boolean)||["faisca","latim","marcenaria"].map(k=>Object.values(LS.get(k+".perfis")||{}).map(x=>x.pin).find(Boolean)).find(Boolean)||"";
+function setPinTodos(v){Object.values(perfis).forEach(x=>{x.pin=v;salvar(x)})}
+const curso=p=>CURSOS[p?.curso]||CURSOS["mecanica-9-12"];
+const todas=p=>curso(p).unidades.flatMap(u=>u.licoes.map(l=>({...l,u})));
+const comConteudo=p=>todas(p).filter(l=>l.q);
+const nFeitas=p=>Object.values(p.licoes).filter(l=>l.aprovado).length;
+const nMissoes=p=>Object.values(p.missoes).filter(m=>m.st==="ok").length;
+const unidadeOk=(p,n)=>{const u=curso(p).unidades.find(x=>x.n===n);if(!u||u.soon)return false;const b=u.licoes.find(l=>l.boss);return !!(p.licoes[b.id]?.aprovado&&p.missoes[b.id]?.st==="ok")};
+const nivel=xp=>{let i=0;NIVEIS.forEach((n,k)=>{if(xp>=n[0])i=k});return{i,nome:NIVEIS[i][1],de:NIVEIS[i][0],ate:NIVEIS[i+1]?.[0]??null}};
+const diaMenos=(k,n)=>{const [y,m,d]=k.split("-").map(Number);return hoje(new Date(y,m-1,d-n))};
+function seqDe(p,k){let s=0,folga=null;for(;;){if(p.dias[k]>0){s++;k=diaMenos(k,1);continue}
+  const ant=diaMenos(k,1);if(s>0&&p.dias[ant]>0&&(folga===null||difDias(k,folga)>=7)){folga=k;k=ant;continue}break}return s}
+const difDias=(a,b)=>{const t=x=>{const [y,m,d]=x.split("-").map(Number);return Date.UTC(y,m-1,d)};return Math.round(Math.abs(t(a)-t(b))/864e5)};
+function seqAtual(p){let k=hoje();if(!(p.dias[k]>0))k=diaMenos(k,1);return seqDe(p,k)}
+function melhorSeq(p){return Object.keys(p.dias).filter(k=>p.dias[k]>0).reduce((b,k)=>Math.max(b,seqDe(p,k)),0)}
+function liberada(p,id){const l=comConteudo(p);const a=l.find(x=>x.id===id);if(!a)return false;if(a.u.f220&&!p.fase220)return false;if(p.liberar)return true;const g=l.filter(x=>!!x.u.f220===!!a.u.f220);const i=g.findIndex(x=>x.id===id);return i===0||!!p.licoes[g[i-1].id]?.aprovado} /* a Fase 220 tem sequência própria: o pai libera e ela começa na f.1 */
+function ganhaXP(p,n){p.xp+=n;const k=hoje();p.dias[k]=(p.dias[k]||0)+n}
+function insList(p){const c=curso(p);
+  return c.unidades.map(u=>({id:u.ins.id,t:u.ins.t,d:u.f220?"Ferramentas elétricas"+(u.soon?" (em breve)":": vencer o chefão, com o pai confirmando"):`Unidade ${u.n}`+(u.soon?" (em breve)":": vencer o chefão, com o pai confirmando"),cor:u.cor,i:u.f220?"lock":"medal",ok:p=>unidadeOk(p,u.n)})).concat(INS.filter(b=>!b.x))}
+function checaInsignias(p){const novas=[];insList(p).forEach(b=>{if(!p.insignias[b.id]&&b.ok(p)){p.insignias[b.id]=Date.now();novas.push(b)}});return novas}
+
+/* ================= SALVAR ================= */
+let fila=Promise.resolve();const pend=new Set();
+function salvar(p){p.atualizado=Date.now();LS.set("mecanica.perfis",perfis);pend.add(p.id);flush()}
+function flush(){if(!store.col||!store.lido)return;[...pend].forEach(id=>{pend.delete(id);const dados=JSON.parse(JSON.stringify(perfis[id]));fila=fila.then(()=>store.col.doc(id).set(dados)).then(()=>{store.modo="conta";syncMsg()}).catch(e=>{store.modo=e?.code==="quota_exceeded"?"cheio":"local";syncMsg()})})}
+function syncMsg(){const el=document.getElementById("sync");if(!el)return;const t=store.modo==="conta"?"Progresso salvo na sua conta: abre igual no celular e no tablet.":store.modo==="cheio"?"O armazenamento encheu. O progresso fica só neste aparelho.":"O progresso fica salvo só neste aparelho. Na Área do pai, use \u201cSalvar cópia\u201d de vez em quando para não perder.";el.innerHTML=esc(t)+'<br><a href="../" style="color:inherit;font-weight:700">\u2190 Academia Clássica Católica</a>'}
+async function iniciarStore(){
+  try{
+    if(!window.claude?.use)return;
+    const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+    const uid=db&&user?await user.id():null;
+    if(!db||!uid)return;
+    store.db=db;store.col=db.collection("data/users/"+uid);
+    const t=setTimeout(()=>{syncMsg()},10000);
+    store.col.onSnapshot(snap=>{
+      clearTimeout(t);
+      let mudou=false;
+      snap.docs.forEach(d=>{const r=d.data();if(!r||!r.id)return;const l=perfis[r.id];if(!l||(r.atualizado||0)>(l.atualizado||0)){perfis[r.id]=JSON.parse(JSON.stringify(r));mudou=true}else if((l.atualizado||0)>(r.atualizado||0)){pend.add(l.id)}});
+      if(!snap.metadata.fromCache){if(!store.lido){store.lido=true;Object.keys(perfis).forEach(id=>{if(!snap.docs.some(d=>d.id===id))pend.add(id)})}store.modo="conta";flush()}
+      if(mudou){LS.set("mecanica.perfis",perfis);if(!perfis[ativo])ativo=Object.keys(perfis)[0];if(!store.vistoQuem&&Object.keys(perfis).length>1&&!player){escolhendo=true}store.vistoQuem=true;if(!player)render()}
+      syncMsg();
+    },()=>{clearTimeout(t);store.modo="local";syncMsg()});
+  }catch(e){}
+}
+
+/* ================= SOM E VOZ ================= */
+let actx=null;
+function bip(ok){if(!somOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const now=actx.currentTime;(ok?[660,880]:[300,220]).forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type=ok?"triangle":"sawtooth";g.gain.setValueAtTime(.0001,now+i*.12);g.gain.exponentialRampToValueAtTime(ok?.2:.08,now+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,now+i*.12+.18);o.connect(g).connect(actx.destination);o.start(now+i*.12);o.stop(now+i*.12+.2)})}catch(e){}}
+let tts=null;
+function vozAparelho(){const vs=window.speechSynthesis?.getVoices?.()||[];return vs.find(v=>/^pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))||null}
+window.speechSynthesis?.getVoices?.();
+async function falar(txt,btn){
+  if(window.claude?.use){try{tts=tts||await claude.use("tts");if(tts){await tts.speak(txt,{language:"pt-BR"});return}}catch(e){if(e?.code==="not_granted"){btn.hidden=true;return}}}
+  const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){btn.hidden=true;return}
+  ss.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="pt-BR";const v=vozAparelho();if(v)u.voice=v;u.rate=.95;ss.speak(u)}
+
+/* ================= DESENHOS ================= */
+function circuito(estado,label){ // estado: "on" | "off" | "gap"
+  const on=estado==="on";
+  return `<svg class="circ ${on?"lamp-on":""}" viewBox="0 0 320 190" role="img" aria-label="${esc(label||"Circuito com pilha e lâmpada")}">
+  <path d="M60 150 H20 V40 H140 M180 40 H300 V150 H200" fill="none" stroke="#c8642a" stroke-width="6" stroke-linecap="round"/>
+  ${estado==="gap"?`<path d="M100 150 H60 M200 150 H150" stroke="#c8642a" stroke-width="6" stroke-linecap="round"/><rect x="104" y="136" width="42" height="28" rx="6" fill="none" stroke="var(--mut)" stroke-width="3" stroke-dasharray="6 5"/><text x="125" y="181" text-anchor="middle" font-size="14" fill="var(--mut)" font-family="Nunito">?</text>`:`<path d="M60 150 H200" stroke="#c8642a" stroke-width="6" stroke-linecap="round"/>`}
+  <g transform="translate(70 128)"><rect width="0" height="0"/></g>
+  <circle class="glow" cx="160" cy="40" r="44" fill="#ffc21a" opacity=".35"/>
+  <circle cx="160" cy="40" r="20" fill="${on?"#ffe27a":"var(--card)"}" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M152 46 l4-10 4 8 4-8 4 10" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="150" y="58" width="20" height="10" rx="2" fill="var(--mut)"/>
+  <g transform="translate(206 128)"><rect width="78" height="44" rx="8" fill="#1f4fe0"/><rect x="78" y="14" width="8" height="16" rx="2" fill="#1f4fe0"/><rect x="0" width="26" height="44" rx="8" fill="#15171d"/><text x="52" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Nunito">3 V</text><text x="13" y="28" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">−</text></g>
+  </svg>`}
+function heroLamp(frac){const f=Math.max(0,Math.min(1,frac));return `<svg viewBox="0 0 150 150" aria-label="Meta do dia, ${Math.round(f*100)}% cumprida" role="img">
+  <circle cx="75" cy="75" r="62" fill="#f07c1a" opacity="${(f*0.45).toFixed(2)}"/>
+  <g transform="translate(15 15) scale(5)" color="${f>=1?"#fff":"rgba(255,255,255,.35)"}">${P.bolt}</g>
+  <g transform="translate(15 15) scale(5)" color="#f07c1a" opacity="${f>0&&f<1?(0.3+f*0.6).toFixed(2):0}">${P.bolt}</g>
+  </svg>`}
+
+/* ================= TELAS ================= */
+const app=document.getElementById("app"),nav=document.getElementById("nav"),layer=document.getElementById("layer");
+function topo(p){
+  const n=nivel(p.xp),meta=p.meta||30,hojeXP=p.dias[hoje()]||0,frac=hojeXP/meta;
+  return `<header class="top"><div class="bar">
+  <a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a><button class="who" style="margin-right:auto" data-a="perfis" aria-label="Trocar aluno"><span class="av">${esc(p.nome.slice(0,1).toUpperCase())}</span><b>${esc(p.nome)}</b></button>
+  <div class="stats"><span class="st" title="Sequência de dias">${ic("flame")}${seqAtual(p)}</span><span class="st" title="XP total">${ic("bolt")}${p.xp}</span></div></div>
+  <div class="hero"><div><h1>${frac>=1?"Meta cumprida!":"Gire a engrenagem de hoje"}</h1><p>Meta do dia: ${Math.min(hojeXP,meta)} de ${meta} XP</p>
+  <div class="goal"><i style="width:${Math.min(100,frac*100)}%"></i></div>
+  <div class="lvl">Nível ${esc(n.nome)}${n.ate?` · faltam ${n.ate-p.xp} XP para ${esc(NIVEIS[n.i+1][1])}`:""}</div></div>${heroLamp(frac)}</div></header>`}
+function navHTML(p){const pend=Object.values(p.missoes).filter(m=>m.st==="pend").length;
+  const t=[["trilha","Trilha","map"],["missoes","Missões","tool"],["treino","Treino","gym"],["conquistas","Conquistas","medal"],["pai","Pai","dad"]];
+  return `<div>${t.map(([v,l,i])=>`<button data-v="${v}" ${view===v?'aria-current="page"':""}>${ic(i)}${l}${v==="missoes"&&pend?`<span class="badge">${pend}</span>`:""}</button>`).join("")}</div>`}
+function render(){
+  const p=P_();
+  if(!p){nav.innerHTML="";app.innerHTML=telaBoasVindas();return}
+  if(escolhendo){nav.innerHTML="";app.innerHTML=telaQuem();return}
+  nav.innerHTML=navHTML(p);
+  const corpo={trilha:telaTrilha,missoes:telaMissoes,treino:telaTreino,conquistas:telaConquistas,pai:telaPai}[view]||telaTrilha;
+  app.innerHTML=topo(p)+corpo(p)+`<p class="sync" id="sync"></p>`;syncMsg();
+}
+function telaQuem(){const ps=Object.values(perfis).sort((a,b)=>a.criado-b.criado);
+  return `<div class="top" style="padding-bottom:24px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a></div><div class="hero"><div><h1>Quem vai estudar agora?</h1><p>Toque no seu nome.</p></div>${heroLamp(1)}</div></div>
+  <section class="sec"><div class="opts">${ps.map(x=>`<button class="opt row" data-usar="${x.id}" style="justify-content:flex-start;gap:14px"><span class="av" style="width:52px;height:52px;font-size:26px">${esc(x.nome.slice(0,1).toUpperCase())}</span><span style="flex:1"><b style="font:800 22px 'Baloo 2',sans-serif">${esc(x.nome)}</b><br><span class="note">${esc(nivel(x.xp).nome)} · ${x.xp} XP · ${seqAtual(x)} dias seguidos</span></span></button>`).join("")}</div>
+  <button class="btn y wide" data-a="novoPerfil" style="margin-top:16px">Adicionar aluno</button></section><p class="sync" id="sync"></p>`}
+function telaBoasVindas(){
+  return `<div class="top" style="padding-bottom:28px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a></div><div class="hero"><div><h1>Curso de Mecânica</h1><p>Alavancas, engrenagens, parafusos e máquinas, com pontos, insígnias e projetos na bancada com o pai.</p></div>${heroLamp(1)}</div></div>
+  <form class="sec" id="fNovo"><h2>Quem vai estudar?</h2><p class="lead">Cadastre o primeiro aluno. Depois é só tocar em “Adicionar aluno” para cadastrar irmãos: cada um tem o seu progresso.</p>
+  <label for="nNome"><b>Nome</b></label><input id="nNome" class="wide" maxlength="24" required autocomplete="off" style="margin:6px 0 14px">
+  <label for="nCurso"><b>Faixa de idade</b></label><select id="nCurso" class="wide" style="margin:6px 0 18px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${c.soon?"disabled":""} ${k==="mecanica-9-12"?"selected":""}>${esc(c.faixa)}${c.soon?" (em breve)":""}</option>`).join("")}</select>
+  <button class="btn y wide" type="submit">Começar</button></form>`}
+/* ================= MODO DESAFIO =================
+   Quem fecha uma unidade inteira com 90% ou mais de acertos de primeira pode
+   abrir as lições da faixa seguinte. O progresso de cada faixa fica guardado.
+   A Fase 220 continua trancada pelo pai. */
+const PROX={"mecanica-6-8":"mecanica-9-12","mecanica-9-12":"mecanica-13-15","mecanica-13-15":"mecanica-16-18"};
+function voando(p){return curso(p).unidades.some(u=>!u.soon&&!u.f220&&u.licoes.every(l=>{const s=p.licoes[l.id];return s&&s.aprovado&&s.total&&s.melhor/s.total>=.9}))}
+function podeDesafio(p){const prox=PROX[p.curso];if(!prox||!CURSOS[prox]||CURSOS[prox].unidades.every(u=>u.soon))return null;return (voando(p)||(p.desafios||[]).includes(prox))?prox:null}
+function desafioHTML(p){const base=p.cursoBase&&CURSOS[p.cursoBase];const prox=podeDesafio(p);
+  let h="";
+  if(base)h+=`<section class="sec" style="padding-bottom:0"><div class="card" style="border:3px solid var(--yel)"><h3>🚀 Modo desafio: ${esc(curso(p).faixa)}</h3><p class="note" style="margin:6px 0 10px">Você está nas lições de uma faixa acima da sua. O que você fez em ${esc(base.faixa)} continua guardado.</p><button class="btn ghost" data-a="voltaFaixa">Voltar para ${esc(base.faixa)}</button></div></section>`;
+  if(prox)h+=`<section class="sec" style="padding-bottom:0"><div class="card" style="border:3px solid var(--yel)"><h3>🚀 Você está voando!</h3><p class="note" style="margin:6px 0 10px">Fechou uma unidade com 90% ou mais de acertos. Quer lições mais difíceis, da faixa de ${esc(CURSOS[prox].faixa)}? Dá para voltar quando quiser.</p><button class="btn y" data-a="desafio">Abrir o desafio</button></div></section>`;
+  return h}
+function telaTrilha(p){
+  return desafioHTML(p)+curso(p).unidades.map(u=>{
+    const feitas=u.licoes.filter(l=>p.licoes[l.id]?.aprovado).length;
+    return `<section class="unit ${u.soon?"soon":""}"><div class="uban" style="background:${u.cor}"><div><h2>${u.f220?"Ferramentas elétricas":"Unidade "+u.n}</h2><p>${u.f220?(p.fase220?esc(u.t)+" · sempre com o pai":"Trancada: só o pai libera, quando o aluno estiver pronto"):esc(u.t)}${u.soon?" · em breve":` · ${feitas} de ${u.licoes.length} lições`}</p></div><div class="ub">${hexBadge(p.insignias[u.ins.id]?u.cor:"rgba(255,255,255,.25)","bolt",48)}</div></div>
+    <div class="path">${u.licoes.map((l,i)=>{
+      const st=p.licoes[l.id],ok=!u.soon&&l.q&&liberada(p,l.id),m=p.missoes[l.id];
+      const cur=ok&&!st?.aprovado;const off=[0,1,0,-1][i%4]*60;
+      const estrelas=st?Math.round(3*st.melhor/st.total):0;
+      return `<div class="node ${l.boss?"boss":""} ${ok?"":"lk"} ${cur?"cur":""}" style="transform:translateX(${off}px)">
+      <button class="nb" style="background:${u.cor}" data-l="${l.id}" ${ok?"":"disabled"} aria-label="Lição ${l.id}: ${esc(l.t)}${ok?"":" (bloqueada)"}">${ic(!ok?"lock":st?.aprovado?"check":l.boss?"crown":"bolt")}
+      ${ok&&m?`<span class="mdot" style="background:${m.st==="ok"?"var(--ok)":"var(--yel)"};color:${m.st==="ok"?"#fff":"#1a1a1a"}" title="${m.st==="ok"?"Missão confirmada":"Missão aguardando o pai"}">${ic(m.st==="ok"?"check":"tool")}</span>`:""}</button>
+      <span>${esc(l.t)}</span>${st?`<span class="stars">${[0,1,2].map(k=>`<span class="${k<estrelas?"":"off"}">${ic("star")}</span>`).join("")}</span>`:`<small>${l.boss?"Chefão":"Lição "+l.id.replace(/^[a-z]+\.?/,"")}</small>`}</div>`}).join("")}</div></section>`}).join("")}
+function telaMissoes(p){
+  const us=curso(p).unidades.filter(u=>!u.soon);
+  return `<section class="sec"><h2>Missões com o pai</h2><p class="lead">Mão na massa, sempre com o pai do lado. Depois de fazer, peça para ele confirmar com o código. Missão vale ${XP.missao} XP; missão de chefão vale ${XP.chefao} XP.</p>
+  ${us.map(u=>`<h3 style="font-size:22px;margin:18px 0 8px;color:${u.cor==="#15171d"?"var(--ink)":u.cor}">${u.f220?esc(u.t):`Unidade ${u.n}: ${esc(u.t)}`}</h3>${u.licoes.map(l=>{const m=p.missoes[l.id],lib=liberada(p,l.id);
+    return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(l.m.t)}</h3>${m?.st==="ok"?`<span class="chip ok">${ic("check","ic")} Confirmada</span>`:m?.st==="pend"?`<span class="chip wait">Esperando o pai</span>`:lib?`<span class="chip">A fazer</span>`:`<span class="chip">${ic("lock")} Bloqueada</span>`}</div>
+    <p style="margin:6px 0">${esc(l.m.txt)} <button class="btn ghost" data-a="ouvirTxt" data-txt="${esc(l.m.t+". "+l.m.txt)}" style="padding:4px 12px;min-height:36px" aria-label="Ouvir a missão">${ic("sound")}</button></p><p class="note"><b>Material:</b> ${esc(l.m.mat)}<br><b>Segurança:</b> ${esc(l.m.seg)}</p>
+    ${m?.nota?`<p class="note"><b>Recado do pai:</b> ${esc(m.nota)}</p>`:""}
+    ${lib&&m?.st!=="ok"?`<div class="row">${m?.st!=="pend"?`<button class="btn y" data-fiz="${l.id}">Fiz a missão</button>`:""}<button class="btn ghost" data-conf="${l.id}">${ic("dad")} Pai: confirmar</button></div>`:""}
+    ${l.sim?`<p class="note">Antes da bancada, dá para testar no <a href="${PHET}" target="_blank" rel="noopener">simulador PhET</a>.</p>`:""}</div>`}).join("")}`).join("")}
+  ${PROJ(p).length?`<h2 style="margin-top:28px">Projetos práticos (bônus)</h2><p class="lead">Montagens maiores, sempre com o pai. Projeto vale ${XP.projeto} XP e o desafio extra de cada um vale mais ${XP.desafio} XP.</p>
+  ${PROJ(p).map(pr=>{const id="P"+pr.n,m=p.missoes[id],md=p.missoes[id+"d"],lib=projLib(p,pr);const lt=todas(p).find(x=>x.id===pr.lib);
+  const bt=(k,st,rot)=>st?.st==="ok"?`<span class="chip ok">${ic("check")} ${rot} confirmado</span>`:`<div class="row">${st?.st!=="pend"?`<button class="btn y" data-fiz="${k}">Fiz o ${rot.toLowerCase()}</button>`:`<span class="chip wait">Esperando o pai</span>`}<button class="btn ghost" data-conf="${k}">${ic("dad")} Pai: confirmar</button></div>`;
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${pr.n}. ${esc(pr.t)}</h3>${pr.n4?`<span class="chip wait">Só com o pai na bancada</span>`:""}${lib?"":`<span class="chip">${ic("lock")} Abre depois da lição ${pr.lib}</span>`}</div>
+  <p style="margin:6px 0">${esc(pr.obj)}</p>${lib?`<details><summary>Passo a passo</summary><ol>${pr.pas.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="note"><b>Material:</b> ${esc(pr.mat)}</p><button class="btn ghost" data-a="ouvirTxt" data-txt="${esc(pr.t+". "+pr.obj+" "+pr.pas.join(" "))}">${ic("sound")} Ouvir</button></details>
+  <p class="note"><b>Segurança:</b> ${esc(pr.seg)}</p>${bt(id,m,"Projeto")}
+  ${m?.st==="ok"?`<p style="margin:12px 0 6px"><b>Desafio extra:</b> ${esc(pr.des)}</p>${bt(id+"d",md,"Desafio")}`:""}`:""}</div>`}).join("")}`:""}</section>`}
+function telaTreino(p){
+  const feitas=comConteudo(p).filter(l=>p.licoes[l.id]?.aprovado);
+  const nErr=Object.values(p.erros).filter(n=>n>0).length;
+  return `<section class="sec"><h2>Treino</h2><p class="lead">Cinco perguntas das lições que você já fez. As que você errou antes aparecem mais. Cada acerto de primeira vale ${XP.qTreino} XP.</p>
+  ${feitas.length?`<div class="card"><h3>${nErr?`${nErr} pergunta${nErr>1?"s":""} para caprichar`:"Tudo em dia"}</h3><p class="note">Treinos feitos: ${p.treinos||0}</p><button class="btn y wide" data-a="treinar">Começar treino</button></div>`:`<div class="card"><h3>Ainda não tem o que treinar</h3><p>Termine a primeira lição da trilha e o treino abre aqui.</p><button class="btn" data-v="trilha">Ir para a trilha</button></div>`}
+  <div class="card"><h3>Simulador de alavanca</h3><p>Equilibre a gangorra com pesos na tela antes de montar na bancada. Grátis e em português.</p><a href="${PHET}" target="_blank" rel="noopener">Abrir o PhET: Equilibrando</a></div></section>`}
+function telaConquistas(p){
+  const n=nivel(p.xp),pc=n.ate?(p.xp-n.de)/(n.ate-n.de)*100:100;
+  const dias=[...Array(7)].map((_,i)=>diaMenos(hoje(),6-i)),mx=Math.max(p.meta||30,...dias.map(d=>p.dias[d]||0));
+  const nomes=["dom","seg","ter","qua","qui","sex","sáb"];
+  return `<section class="sec"><h2>Conquistas</h2>
+  <div class="card"><h3>Nível ${esc(n.nome)}</h3><div class="lbar"><i style="width:${pc}%"></i></div><p class="note">${n.ate?`${p.xp} de ${n.ate} XP para ${esc(NIVEIS[n.i+1][1])}`:"Nível máximo desta faixa"}</p></div>
+  <div class="kpi"><div><b>${p.xp}</b><span>XP total</span></div><div><b>${seqAtual(p)}</b><span>dias seguidos (recorde ${melhorSeq(p)})</span></div><div><b>${nFeitas(p)}</b><span>lições aprovadas</span></div><div><b>${nMissoes(p)}</b><span>missões confirmadas</span></div></div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Últimos 7 dias</h3><div class="week">${dias.map(d=>{const v=p.dias[d]||0;const [y,m,dd]=d.split("-").map(Number);return `<div class="wk"><span>${nomes[new Date(y,m-1,dd).getDay()]}</span><span><i style="width:${v/mx*100}%;${v>=(p.meta||30)?"":"opacity:.55"}"></i></span><b>${v}</b></div>`}).join("")}</div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Loja de prêmios</h3><div class="card"><p style="margin:0 0 8px"><b>Saldo: ${saldo(p)} XP</b> <span class="note">(gastar não baixa o seu nível)</span></p>
+  ${(p.premios||[]).length?(p.premios||[]).map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:6px 0"><span>${esc(x.t)} · <b>${x.custo} XP</b></span><button class="btn y" data-pedir="${x.id}" ${saldo(p)<x.custo?"disabled":""}>Pedir</button></div>`).join(""):`<p class="note">O pai ainda não colocou prêmios. Ele faz isso na Área do pai.</p>`}
+  ${(p.pedidos||[]).filter(x=>x.st==="pend").map(x=>`<p class="chip wait" style="margin-top:8px">Pedido: ${esc(x.t)}, esperando o pai</p>`).join(" ")}</div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Insígnias do curso</h3><div class="bgrid">${insList(p).filter(b=>!b.x).map(b=>{const g=p.insignias[b.id];return `<div class="bdg ${g?"":"off"}">${hexBadge(b.cor,b.i,64)}<b>${esc(b.t)}</b><small>${esc(b.d)}</small></div>`}).join("")}</div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Extras do app</h3><div class="bgrid">${INS.filter(b=>b.x).map(b=>{const g=p.insignias[b.id];return `<div class="bdg ${g?"":"off"}">${hexBadge(b.cor,b.i,64)}<b>${esc(b.t)}</b><small>${esc(b.d)}</small></div>`}).join("")}</div></section>`}
+function telaPai(p){
+  if(!paiAberto)return `<section class="sec"><h2>Área do pai</h2><p class="lead">Confirmar missões, configurar o perfil e ver as regras de segurança. Protegida pelo código do pai.</p><button class="btn wide" data-a="abrirPai">${pinConta()?"Digitar código":"Criar código do pai"}</button></section>`;
+  const pend=Object.keys(p.missoes).filter(id=>p.missoes[id].st==="pend").map(id=>({id,...tarefa(p,id)})).filter(x=>x.t);
+  const ped=(p.pedidos||[]).filter(x=>x.st==="pend");
+  return `<section class="sec"><h2>Área do pai</h2>
+  <div class="card"><h3>Esperando confirmação</h3>${pend.length?pend.map(l=>`<div style="border-top:2px solid var(--line);padding-top:10px;margin-top:10px"><b>${esc(l.t)}</b><p class="note" style="margin:4px 0 8px">${esc(l.txt)}</p><input id="nota-${l.id}" class="wide" placeholder="Recado para o aluno (opcional)" maxlength="120" style="margin-bottom:8px"><div class="row"><button class="btn g" data-ok="${l.id}">${ic("check")} Confirmar (+${l.xp} XP)</button><button class="btn ghost" data-refaz="${l.id}">Pedir para refazer</button></div></div>`).join(""):`<p class="note">Nada pendente. Quando o aluno tocar em “Fiz”, aparece aqui.</p>`}</div>
+  <div class="card"><h3>Loja de prêmios</h3><p class="note">Você define os prêmios e o preço em XP. Gastar não baixa o nível: o nível conta todo o XP ganho.</p>
+  ${ped.map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:8px 0"><span><b>Pedido:</b> ${esc(x.t)} (${x.custo} XP)</span><span class="row"><button class="btn g" data-entrega="${x.id}">Entregue</button><button class="btn ghost" data-recusa="${x.id}">Recusar</button></span></div>`).join("")}
+  ${(p.premios||[]).map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:6px 0"><span>${esc(x.t)} · ${x.custo} XP</span><button class="btn ghost" data-tirapremio="${x.id}">Tirar</button></div>`).join("")}
+  <form id="fPremio" class="row" style="margin-top:10px"><input id="prT" placeholder="Prêmio (ex.: escolher o filme)" maxlength="40" required style="flex:2"><input id="prC" type="number" min="10" step="10" value="200" required style="flex:1;width:90px" aria-label="Preço em XP"><button class="btn y">Adicionar</button></form></div></div>
+  <div class="card"><h3>Perfil: ${esc(p.nome)}</h3>
+  <label for="cCurso"><b>Faixa de idade</b></label><select id="cCurso" class="wide" style="margin:6px 0 12px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${p.curso===k?"selected":""}>${esc(c.faixa)}</option>`).join("")}</select>
+  <label for="cMeta"><b>Meta diária</b></label><select id="cMeta" class="wide" style="margin:6px 0 12px">${[20,30,50,80].map(v=>`<option value="${v}" ${p.meta==v?"selected":""}>${v} XP por dia</option>`).join("")}</select>
+  ${curso(p).unidades.some(u=>u.f220)?`<div class="card" style="background:var(--bg);border:2px solid var(--line)"><b>Ferramentas elétricas</b><p class="note" style="margin:4px 0 8px">${p.fase220?`Liberada em ${new Date(p.fase220).toLocaleDateString("pt-BR")}. Toda prática é com você do lado, peça presa, óculos e protetor auricular.`:`Trancada. Libere só quando ${esc(p.nome)} estiver pronto: teoria primeiro, depois a prática sempre com você. Serra de bancada, tupia, torno e esmeril de bancada ficam fora em todas as idades.`}</p>${p.fase220?`<button class="btn ghost" data-a="tranca220">Trancar de novo</button>`:`<button class="btn" data-a="libera220">Liberar ferramentas elétricas</button>`}</div>`:""}
+  <label class="row" style="margin-bottom:12px"><input type="checkbox" id="cLib" ${p.liberar?"checked":""} style="width:24px;min-height:24px"> <span>Modo instrutor: liberar todas as lições (para o pai conferir antes)</span></label>
+  <div class="row"><button class="btn ghost" data-a="trocaPin">Trocar código</button><button class="btn ghost" data-a="som">${somOn?"Desligar som":"Ligar som"}</button><button class="btn red" data-a="zerar">Apagar progresso</button></div></div>
+  <div class="card"><h3>Perfis</h3>${Object.values(perfis).map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:6px 0"><span><b>${esc(x.nome)}</b> · ${esc(curso(x).faixa)} · ${x.xp} XP</span>${x.id===ativo?`<span class="chip ok">em uso</span>`:`<button class="btn ghost" data-usar="${x.id}">Usar</button>`}</div>`).join("")}<button class="btn y" data-a="novoPerfil" style="margin-top:10px">Adicionar aluno</button></div>
+  <div class="card"><h3>Regras fixas de segurança</h3><ul class="clean">
+  <li>Óculos de proteção em toda tarefa com mola, martelo, lima, serra ou ar comprimido. Óculos com CA, como pede a NR-6.</li>
+  <li>Cabelo preso, sem pulseira, anel ou cordão, e manga curta ou justa perto de qualquer coisa que gira. Luva nunca perto de peça girando: ela enrosca e puxa a mão.</li>
+  <li>Máquina só se mexe parada: motor desligado, chave fora, roda da bicicleta parada. Na manutenção, energia bloqueada, como pede a NR-12.</li>
+  <li>Peça presa na morsa para limar, serrar ou furar. A chave certa para cada parafuso; alicate não é chave.</li>
+  <li>6 a 12 anos: ferramentas manuais (chaves, alicate, arco de serra, lima) com o pai do lado.</li>
+  <li>13 a 18 anos: ferramentas elétricas só depois que o pai libera na Área do pai, uma faixa por vez, sempre com ele presente.</li>
+  <li>Nunca, em nenhuma idade: torno, fresadora, esmeril de bancada e prensa. Só aparecem como teoria e demonstração feita pelo pai.</li>
+  <li>Nada de carro levantado só no macaco: cavalete sempre. Combustível, solvente e bateria de carro ficam com o pai.</li></ul>
+  <p class="note">Base: NR-12 (máquinas: proteções em partes móveis e manutenção com energia bloqueada, usada aqui como referência para casa), NR-6 (EPI com Certificado de Aprovação), NR-15 Anexo 1 (ruído) e o Decreto 6.481/2008, Lista TIP, que proíbe menores de 18 anos em trabalho com tornos, prensas e máquinas de usinagem. Ele vale para trabalho, não para casa, mas serve de régua. Catálogos de fabricante (rolamentos, correias, parafusos) mandam nos valores. Conferir o item exato na sua cópia da norma antes de citar para terceiros.</p></div>
+  <div class="card"><h3>Notas para o pai</h3>${comConteudo(p).filter(l=>l.pai).map(l=>`<p><b>${l.id}:</b> ${esc(l.pai)}</p>`).join("")}
+  <p class="note">Material das Unidades 1: óculos de proteção, régua de 30 cm, lápis, moedas, copinhos e barbante, carretel, 2 engrenagens de brinquedo ou de sucata, jogo de chaves combinadas 8 a 17 mm, chaves Allen, chave de fenda e Phillips, alicate universal, morsa de bancada, paquímetro 150 mm, pente de rosca, parafusos e porcas M6, M8 e M10, rolamento 608 de skate, graxa, a bicicleta da casa.</p></div>
+  <div class="card"><h3>Cópia de segurança</h3><p class="note">O progresso de todos os alunos fica guardado só neste aparelho. Se o navegador for limpo ou o celular for trocado, ele se perde. Salve uma cópia de vez em quando (por exemplo, uma vez por semana) e guarde o arquivo no Drive ou no WhatsApp. Para levar para outro aparelho, abra o curso lá e use Restaurar.</p>
+  <div class="row"><button class="btn y" data-a="backup">Salvar cópia</button><button class="btn ghost" data-a="restaurar">Restaurar cópia</button></div><input type="file" id="fRestaura" accept=".json,application/json" hidden></div>
+  <button class="btn ghost wide" data-a="fecharPai">Sair da área do pai</button></section>`}
+
+/* ================= LIÇÃO / QUIZ ================= */
+function abrirLicao(id){const p=P_();const l=comConteudo(p).find(x=>x.id===id);if(!l)return;
+  let qs;
+  if(l.sorteio){const pool=comConteudo(p).filter(x=>x.id!==id).flatMap(x=>x.q.map((q,i)=>({q,qid:x.id+"-"+i})));qs=pool.sort(()=>Math.random()-.5).slice(0,l.sorteio)}
+  else{qs=l.q.map((q,i)=>({q,qid:id+"-"+i}));
+    const rev=Object.keys(p.erros).filter(k=>p.erros[k]>0&&!k.startsWith(id+"-")).sort((a,b)=>p.erros[b]-p.erros[a]).slice(0,2).map(k=>({q:qPorId(p,k),qid:k,rev:true})).filter(x=>x.q);
+    qs=rev.concat(qs)}
+  player={modo:"licao",id,fase:"ideia",qs,ordem:qs.map((_,i)=>i),pos:0,feitas:0,primeira:{},tentou:{},sel:null,res:null,xp:0};drawPlayer()}
+function abrirTreino(){const p=P_();const pool=comConteudo(p).filter(l=>p.licoes[l.id]?.aprovado).flatMap(l=>l.q.map((q,i)=>({q,qid:l.id+"-"+i})));
+  if(!pool.length)return;const peso=x=>Math.random()+(p.erros[x.qid]||0);
+  const qs=pool.sort((a,b)=>peso(b)-peso(a)).slice(0,5);
+  player={modo:"treino",fase:"quiz",qs,ordem:qs.map((_,i)=>i),pos:0,feitas:0,primeira:{},tentou:{},sel:null,res:null,xp:0};drawPlayer()}
+function drawPlayer(){
+  if(!player){layer.innerHTML="";document.body.style.overflow="";return}
+  document.body.style.overflow="hidden";
+  const p=P_(),pl=player,total=pl.qs.filter(x=>!x.rev).length,totalTudo=pl.qs.length;
+  const l=pl.modo==="licao"?comConteudo(p).find(x=>x.id===pl.id):null;
+  let corpo="",foot="";
+  if(pl.fase==="ideia"){
+    corpo=`<p class="chip" style="align-self:flex-start;background:${l.u.cor};color:#fff">${l.u.f220?"Ferramentas elétricas":"Unidade "+l.u.n} · ${l.boss?"Chefão":"Lição "+l.id.replace(/^[a-z]+\.?/,"")}</p><h2>${esc(l.t)}</h2>
+    <div style="color:${l.u.cor};display:grid;place-items:center">${hexBadge(l.u.cor,"bolt",120)}</div>
+    <p class="ideia">${esc(l.ideia)}</p><button class="btn ${curso(p).leitor?"y":"ghost"}" data-a="ouvir" style="align-self:flex-start">${ic("sound")} Ouvir</button>
+    ${l.pai?`<details><summary>Nota para o pai</summary><p>${esc(l.pai)}</p></details>`:""}`;
+    foot=`<button class="btn y wide" data-a="quiz">Começar o quiz</button>`;
+  }else if(pl.fase==="quiz"){
+    const item=pl.qs[pl.ordem[pl.pos]],q=item.q,res=pl.res;
+    const marca=(i)=>res?(i===certo(q)?"ok":(i===pl.sel?"bad":"")):"";
+    corpo=`<div class="row">${item.rev?`<span class="chip wait">Revisão: você errou esta antes</span>`:""}<button class="btn ghost" data-a="ouvirQ" style="padding:6px 14px;margin-left:auto">${ic("sound")} Ouvir</button></div><h2 style="font-size:clamp(22px,4.5vw,28px)">${esc(q[1])}</h2>`;
+    if(q[0]==="peca"){const lig=res&&q[2][pl.sel]?.[1]===1;corpo+=circuito(lig?"on":"gap",lig?"Circuito fechado, lâmpada acesa":"Circuito com um pedaço faltando");
+      corpo+=`<div class="opts">${q[2].map((o,i)=>`<button class="opt ${marca(i)}" data-o="${i}" aria-pressed="${pl.sel===i}" ${res?"disabled":""}>${esc(o[0])}</button>`).join("")}</div>`}
+    else if(q[0]==="vf"){corpo+=`<div class="opts vf">${["Verdadeiro","Falso"].map((o,i)=>`<button class="opt ${marca(i)}" data-o="${i}" aria-pressed="${pl.sel===i}" ${res?"disabled":""} style="text-align:center">${o}</button>`).join("")}</div>`}
+    else corpo+=`<div class="opts">${q[2].map((o,i)=>`<button class="opt ${marca(i)}" data-o="${i}" aria-pressed="${pl.sel===i}" ${res?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
+    if(!res)foot=`<button class="btn g wide" data-a="verificar" ${pl.sel==null?"disabled":""}>Verificar</button>`;
+    else foot=`<div class="fb"><h3>${res==="ok"?"Isso aí!":"Quase!"}</h3><p>${res==="ok"?"":`Resposta certa: <b>${esc(textoCerto(q))}</b>. `}${esc(q[q[0]==="mc"?4:3])}${res==="bad"?" Essa pergunta volta no fim.":""}</p><button class="btn ${res==="ok"?"g":"red"} wide" data-a="seguir">Continuar</button></div>`;
+  }else{
+    const acertos=pl.qs.filter(x=>!x.rev&&pl.primeira[x.qid]).length;
+    const aprov=pl.modo==="treino"||acertos/total>=APROVA;
+    const m=l?p.missoes[l.id]:null;
+    corpo=`<div style="text-align:center;display:grid;gap:10px;justify-items:center;padding-top:10px">${hexBadge(aprov?"#14a35a":"#e0383b",aprov?"star":"bolt",96)}
+    <h2>${pl.modo==="treino"?"Treino completo!":aprov?"Lição completa!":"Falta pouco!"}</h2>
+    <div class="big">+${pl.xp} XP</div><p>Acertou de primeira <b>${acertos} de ${total}</b>.${pl.modo==="licao"&&!aprov?` Para liberar a próxima lição, acerte ${Math.ceil(APROVA*total)} de primeira. Tente de novo.`:""}</p>
+    ${(pl.novas||[]).map(b=>`<div class="card" style="display:flex;gap:12px;align-items:center;text-align:left;width:100%">${hexBadge(b.cor,b.i,56)}<div><b>Nova insígnia!</b><br>${esc(b.t)}</div></div>`).join("")}</div>
+    ${l&&aprov?`<div class="card" style="border:3px solid ${l.u.cor}"><p class="chip" style="background:${l.u.cor};color:#fff">Missão com o pai · ${l.boss?XP.chefao:XP.missao} XP</p><h3 style="margin-top:8px">${esc(l.m.t)}</h3><p>${esc(l.m.txt)}</p><p class="note"><b>Material:</b> ${esc(l.m.mat)}<br><b>Segurança:</b> ${esc(l.m.seg)}</p>
+    ${m?.st==="ok"?`<span class="chip ok">${ic("check")} Já confirmada</span>`:`<div class="row">${m?.st!=="pend"?`<button class="btn y" data-fiz="${l.id}">Fiz a missão</button>`:`<span class="chip wait">Esperando o pai</span>`}<button class="btn ghost" data-conf="${l.id}">${ic("dad")} Pai: confirmar</button></div>`}
+    ${l.sim?`<p class="note">Quer testar antes? <a href="${PHET}" target="_blank" rel="noopener">Simulador PhET</a></p>`:""}</div>`:""}`;
+    foot=`<div class="row">${l&&!aprov?`<button class="btn y" style="flex:1" data-a="denovo">Tentar de novo</button>`:""}<button class="btn ${l&&!aprov?"ghost":"g"}" style="flex:1" data-a="fim">Voltar para a trilha</button></div>`;
+  }
+  const pc=pl.fase==="ideia"?0:pl.fase==="fim"?100:pl.feitas/totalTudo*100;
+  layer.innerHTML=`<div class="play ${curso(p).leitor?"leitor":""}" role="dialog" aria-label="Lição"><div class="ph"><button data-a="sair" aria-label="Sair da lição">${ic("x")}</button><div class="prog"><i style="width:${pc}%"></i></div></div>
+  <div class="pb">${corpo}</div><div class="foot ${pl.res==="ok"&&pl.fase==="quiz"?"ok":pl.res==="bad"&&pl.fase==="quiz"?"bad":""}"><div>${foot}</div></div></div>`;
+}
+const certo=q=>q[0]==="vf"?(q[2]?0:1):q[0]==="peca"?q[2].findIndex(o=>o[1]===1):q[3];
+const textoCerto=q=>q[0]==="vf"?(q[2]?"Verdadeiro":"Falso"):q[0]==="peca"?q[2].find(o=>o[1]===1)[0]:q[2][q[3]];
+function verificar(){const pl=player,p=P_(),item=pl.qs[pl.ordem[pl.pos]],ok=pl.sel===certo(item.q);
+  pl.res=ok?"ok":"bad";bip(ok);
+  if(!(item.qid in pl.primeira)){pl.primeira[item.qid]=ok;if(ok){const g=pl.modo==="treino"?XP.qTreino:XP.q;pl.xp+=g}}
+  if(ok){pl.feitas++;if(p.erros[item.qid])p.erros[item.qid]=Math.max(0,p.erros[item.qid]-1)}
+  else{p.erros[item.qid]=(p.erros[item.qid]||0)+1;pl.ordem.push(pl.ordem[pl.pos])}
+  drawPlayer()}
+function seguir(){const pl=player;pl.pos++;pl.sel=null;pl.res=null;if(pl.pos>=pl.ordem.length)terminar();drawPlayer()}
+function terminar(){const pl=player,p=P_();pl.fase="fim";
+  const total=pl.qs.filter(x=>!x.rev).length,acertos=pl.qs.filter(x=>!x.rev&&pl.primeira[x.qid]).length;
+  if(pl.modo==="licao"){const s=p.licoes[pl.id]||{melhor:0,vezes:0};const aprov=acertos/total>=APROVA;
+    p.licoes[pl.id]={total,melhor:Math.max(s.melhor||0,acertos),vezes:(s.vezes||0)+1,aprovado:s.aprovado||aprov,em:Date.now()}}
+  else p.treinos=(p.treinos||0)+1;
+  ganhaXP(p,pl.xp);pl.novas=checaInsignias(p);salvar(p)}
+
+/* ================= MISSÕES E PAI ================= */
+function fizMissao(id){const p=P_();p.missoes[id]={st:"pend",em:Date.now()};salvar(p);toast("Agora chame o pai para confirmar!");refresh()}
+function confirmarMissao(id,nota){const p=P_();const tf=tarefa(p,id);if(!tf||p.missoes[id]?.st==="ok")return;
+  p.missoes[id]={st:"ok",em:Date.now(),nota:nota||""};ganhaXP(p,tf.xp);const novas=checaInsignias(p);salvar(p);bip(true);
+  toast(`Confirmado! +${tf.xp} XP${novas.length?" · Nova insígnia: "+novas.map(b=>b.t).join(", "):""}`);refresh()}
+function refresh(){if(player)drawPlayer();render()}
+function pedirPin(titulo,cb,forcaCriar){const criar=forcaCriar||!pinConta();
+  dialog(`<h3>${criar?"Criar código do pai":esc(titulo)}</h3><p class="note">${criar?"Escolha 4 números que só o pai sabe. O mesmo código vale para todos os alunos: confirmar missões, cadastrar aluno e abrir a área do pai.":"Digite o código do pai."}</p>
+  <form id="fPin"><div class="pin"><input id="pinIn" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required aria-label="Código de 4 números"></div><p id="pinErr" class="note" style="color:var(--bad);min-height:1.4em"></p>
+  <div class="row"><button type="button" class="btn ghost" data-a="fechaDlg" style="flex:1">Cancelar</button><button class="btn" style="flex:1">${criar?"Salvar":"Confirmar"}</button></div></form>`);
+  setTimeout(()=>document.getElementById("pinIn")?.focus(),50);
+  document.getElementById("fPin").onsubmit=e=>{e.preventDefault();const v=document.getElementById("pinIn").value;
+    if(!/^\d{4}$/.test(v)){document.getElementById("pinErr").textContent="São 4 números.";return}
+    if(criar){setPinTodos(v);fechaDlg();cb();return}
+    if(v!==pinConta()){document.getElementById("pinErr").textContent="Código errado.";bip(false);return}
+    fechaDlg();cb()}}
+function dialog(html){const d=document.createElement("div");d.className="dlg";d.id="dlg";d.innerHTML=`<div role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(d)}
+function fechaDlg(){document.getElementById("dlg")?.remove()}
+function confirma(txt,cb){dialog(`<h3>Tem certeza?</h3><p>${esc(txt)}</p><div class="row"><button class="btn ghost" data-a="fechaDlg" style="flex:1">Cancelar</button><button class="btn red" id="simDlg" style="flex:1">Sim</button></div>`);document.getElementById("simDlg").onclick=()=>{fechaDlg();cb()}}
+function formPerfil(){dialog(`<h3>Novo aluno</h3><form id="fP"><label for="pNome"><b>Nome</b></label><input id="pNome" class="wide" maxlength="24" required style="margin:6px 0 12px"><label for="pCurso"><b>Faixa de idade</b></label><select id="pCurso" class="wide" style="margin:6px 0 16px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${c.soon?"disabled":""} ${k==="mecanica-9-12"?"selected":""}>${esc(c.faixa)}${c.soon?" (em breve)":""}</option>`).join("")}</select><div class="row"><button type="button" class="btn ghost" data-a="fechaDlg" style="flex:1">Cancelar</button><button class="btn" style="flex:1">Criar</button></div></form>`);
+  document.getElementById("fP").onsubmit=e=>{e.preventDefault();const n=document.getElementById("pNome").value.trim();if(!n)return;const np=novoPerfil(n,document.getElementById("pCurso").value);perfis[np.id]=np;ativo=np.id;escolhendo=false;LS.set("mecanica.ativo",ativo);salvar(np);fechaDlg();view="trilha";paiAberto=false;render()}}
+function escolherPerfil(){const ps=Object.values(perfis);dialog(`<h3>Quem está estudando?</h3>${ps.map(x=>`<button class="opt wide" data-usar="${x.id}" style="margin-bottom:10px">${esc(x.nome)} · ${x.xp} XP</button>`).join("")}<button class="btn ghost wide" data-a="fechaDlg">Fechar</button>`)}
+let tt;function toast(t){document.querySelector(".toast")?.remove();const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),3200)}
+
+/* ================= EVENTOS ================= */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,[data-v]");if(!b)return;const d=b.dataset;const p=P_();
+  if(d.v){view=d.v;render();window.scrollTo(0,0);return}
+  if(d.l){abrirLicao(d.l);return}
+  if(d.o!=null&&player&&!player.res){player.sel=+d.o;drawPlayer();return}
+  if(d.fiz){fizMissao(d.fiz);return}
+  if(d.conf){const id=d.conf;pedirPin("Confirmar missão",()=>confirmarMissao(id,""));return}
+  if(d.ok){const n=document.getElementById("nota-"+d.ok)?.value.trim();confirmarMissao(d.ok,n);return}
+  if(d.refaz){p.missoes[d.refaz]={st:"novo",em:Date.now()};salvar(p);render();return}
+  if(d.pedir){const pr=(p.premios||[]).find(x=>x.id===d.pedir);if(pr&&saldo(p)>=pr.custo){p.pedidos=(p.pedidos||[]).concat({id:"r"+Date.now().toString(36),t:pr.t,custo:pr.custo,st:"pend",em:Date.now()});salvar(p);toast("Pedido feito! Agora fale com o pai.");render()}return}
+  if(d.entrega||d.recusa){const x=(p.pedidos||[]).find(y=>y.id===(d.entrega||d.recusa));if(x){x.st=d.entrega?"ok":"nao";salvar(p);render()}return}
+  if(d.tirapremio){p.premios=(p.premios||[]).filter(x=>x.id!==d.tirapremio);salvar(p);render();return}
+  if(d.usar){escolhendo=false;ativo=d.usar;LS.set("mecanica.ativo",ativo);fechaDlg();paiAberto=false;view="trilha";render();return}
+  switch(d.a){
+    case "quiz":player.fase="quiz";drawPlayer();break;
+    case "ouvir":{const l=comConteudo(p).find(x=>x.id===player.id);falar(l.t+". "+l.ideia,b);break}
+    case "ouvirQ":{const q=player.qs[player.ordem[player.pos]].q;const ops=q[0]==="vf"?"Verdadeiro ou falso?":q[0]==="peca"?"Opções: "+q[2].map(o=>o[0]).join(". "):"Opções: "+q[2].join(". ");falar(q[1]+" "+ops,b);break}
+    case "ouvirTxt":falar(b.dataset.txt,b);break;
+    case "verificar":if(player.sel!=null)verificar();break;
+    case "seguir":seguir();break;
+    case "sair":player=null;drawPlayer();render();break;
+    case "fim":player=null;drawPlayer();view="trilha";render();break;
+    case "denovo":abrirLicao(player.id);break;
+    case "treinar":abrirTreino();break;
+    case "abrirPai":pedirPin("Área do pai",()=>{paiAberto=true;render()});break;
+    case "fecharPai":paiAberto=false;view="trilha";render();break;
+    case "trocaPin":pedirPin("Código atual",()=>setTimeout(()=>pedirPin("",()=>toast("Código trocado"),true),60));break;
+    case "som":somOn=!somOn;LS.set("mecanica.som",somOn);render();break;
+    case "zerar":confirma(`Apagar todo o progresso de ${p.nome}? XP, lições, missões e insígnias voltam para zero.`,()=>{const np=novoPerfil(p.nome,p.curso);np.id=p.id;np.criado=p.criado;perfis[p.id]=np;salvar(np);render();toast("Progresso apagado")});break;
+    case "libera220":confirma(`Liberar as ferramentas elétricas para ${p.nome}? Você confirma que vai estar do lado em toda prática, com a peça presa, óculos e protetor auricular, e que a ferramenta fica guardada fora do alcance quando você não estiver.`,()=>{p.fase220=Date.now();salvar(p);render();toast("Ferramentas elétricas liberadas")});break;
+    case "tranca220":p.fase220=0;salvar(p);render();break;
+    case "novoPerfil":pedirPin("Adicionar aluno",()=>setTimeout(formPerfil,60));break;
+    case "perfis":escolhendo=true;player=null;drawPlayer();paiAberto=false;render();window.scrollTo(0,0);break;
+    case "fechaDlg":fechaDlg();break;
+    case "backup":salvarCopia();break;
+    case "restaurar":document.getElementById("fRestaura")?.click();break;
+    case "desafio":{const prox=podeDesafio(p);if(!prox)break;p.desafios=[...new Set([...(p.desafios||[]),prox])];if(!p.cursoBase)p.cursoBase=p.curso;p.curso=prox;salvar(p);view="trilha";render();window.scrollTo(0,0);toast("Modo desafio aberto: "+CURSOS[prox].faixa);break}
+    case "voltaFaixa":if(p.cursoBase){p.curso=p.cursoBase;delete p.cursoBase;salvar(p);render();window.scrollTo(0,0)}break;
+  }
+});
+function salvarCopia(){const dados={app:"mecanica",versao:1,salvo:new Date().toISOString(),ativo,perfis};
+  const blob=new Blob([JSON.stringify(dados)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="mecanica-copia-"+hoje()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast("Cópia salva em Downloads")}
+function restaurarCopia(arq){const r=new FileReader();r.onload=()=>{let d=null;try{d=JSON.parse(r.result)}catch(e){}
+  if(!d||d.app!=="mecanica"||!d.perfis||typeof d.perfis!=="object"){toast("Este arquivo não é uma cópia do Curso de Mecânica");return}
+  const ps=Object.values(d.perfis).filter(x=>x&&x.id&&x.nome);if(!ps.length){toast("A cópia não tem alunos");return}
+  confirma(`Restaurar a cópia de ${new Date(d.salvo||Date.now()).toLocaleDateString("pt-BR")} com ${ps.length} aluno${ps.length>1?"s":""} (${ps.map(x=>x.nome).join(", ")})? Os alunos com o mesmo cadastro ficam com o progresso da cópia.`,()=>{
+    ps.forEach(x=>{x.atualizado=Date.now();perfis[x.id]=x;salvar(x)});if(!perfis[ativo])ativo=ps[0].id;LS.set("mecanica.ativo",ativo);render();toast("Cópia restaurada")})};r.readAsText(arq)}
+document.addEventListener("change",e=>{if(e.target.id==="fRestaura"){const f=e.target.files?.[0];e.target.value="";if(f)restaurarCopia(f);return}});
+document.addEventListener("change",e=>{const p=P_();if(!p)return;
+  if(e.target.id==="cCurso"){p.curso=e.target.value;delete p.cursoBase;salvar(p);toast("Faixa trocada. O progresso de cada faixa fica guardado.");render()}
+  if(e.target.id==="cMeta"){p.meta=+e.target.value;salvar(p);render()}
+  if(e.target.id==="cLib"){p.liberar=e.target.checked;salvar(p);render()}});
+document.addEventListener("submit",e=>{if(e.target.id==="fPremio"){e.preventDefault();const p=P_();const t=document.getElementById("prT").value.trim(),c=Math.max(10,+document.getElementById("prC").value||0);if(t){p.premios=(p.premios||[]).concat({id:"g"+Date.now().toString(36),t,custo:c});salvar(p);render()}return}
+  if(e.target.id!=="fNovo")return;e.preventDefault();
+  const n=document.getElementById("nNome").value.trim();if(!n)return;const np=novoPerfil(n,document.getElementById("nCurso").value);perfis[np.id]=np;ativo=np.id;LS.set("mecanica.ativo",ativo);salvar(np);render()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("dlg"))fechaDlg()});
+
+/* ================= VOLTAR DO CELULAR =================
+   O botão voltar do Android fecha a janela, a lição ou a aba aberta;
+   na trilha, volta para o menu da Academia. */
+try{history.replaceState({fx:0},"");history.pushState({fx:1},"")}catch(e){}
+addEventListener("popstate",()=>{let fez=true;
+  if(document.getElementById("dlg"))fechaDlg();
+  else if(player){player=null;drawPlayer();render()}
+  else if(view!=="trilha"||paiAberto){paiAberto=false;view="trilha";render();window.scrollTo(0,0)}
+  else fez=false;
+  if(fez)history.pushState({fx:1},"");else history.back()});
+/* ================= INÍCIO ================= */
+if(!perfis[ativo])ativo=Object.keys(perfis)[0]||null;
+escolhendo=Object.keys(perfis).length>1;
+window.claude?.hot?.snapshot?.(()=>({view,player,escolhendo}));
+const start=(h)=>{if(h&&h.view)view=h.view;if(h&&"escolhendo" in h)escolhendo=h.escolhendo;if(h&&h.player&&P_())player=h.player;render();drawPlayer()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+iniciarStore();
+}
+</script>
+</body>
+</html>
