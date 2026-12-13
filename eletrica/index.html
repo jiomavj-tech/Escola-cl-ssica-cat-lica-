@@ -468,8 +468,106 @@ q:[["mc","A ponta preta do multímetro vai em:",["COM","10 A"],0,"COM é o comum
 ["mc","Na escala de corrente, encostar as pontas direto na pilha:",["Queima o fusível interno","Mede a tensão"],0,"O amperímetro é quase um curto."]],
 m:{t:"Relatório de medição",txt:"Montar um circuito de 6 V com 2 resistores em série, medir a tensão em cada um e a corrente, e escrever um relatório de uma página com tabela e conta da Lei de Ohm. O pai corrige.",mat:"Multímetro, 2 resistores, 4 pilhas AA",seg:"Só pilhas."}}
 ]},
-{n:2,t:"Eletromagnetismo e motores",cor:"#3b3fb8",ins:{id:"a2",t:"Senhor do Campo"},soon:true,licoes:[{id:"a2.1",t:"Corrente cria ímã"},{id:"a2.2",t:"Relé e contator"},{id:"a2.3",t:"Motor CC"},{id:"a2.4",t:"Partida com selo",boss:true}]},
-{n:3,t:"Energia solar",cor:"#f08c00",ins:{id:"a3",t:"Sol na Mão"},soon:true,licoes:[{id:"a3.1",t:"Célula fotovoltaica"},{id:"a3.2",t:"Série e paralelo de placas"},{id:"a3.3",t:"Sombra e ângulo"},{id:"a3.4",t:"Mini sistema 12 V",boss:true}]}
+{n:2,t:"Eletromagnetismo e motores",cor:"#3b3fb8",ins:{id:"a2",t:"Senhor do Campo"},licoes:[
+{id:"a2.1",t:"Corrente cria ímã",ideia:"Todo fio com corrente cria um campo magnético em volta dele. Enrolando o fio numa bobina, os campos de cada volta se somam. Com um núcleo de ferro dentro, o campo fica muito mais forte: é o eletroímã. Desligou a corrente, o ímã some. Mais voltas ou mais corrente dão um ímã mais forte.",
+q:[["mc","O que aparece em volta de um fio com corrente?",["Um campo magnético","Uma luz","Calor só"],0,"Foi o que Oersted viu em 1820: a bússola mexe perto do fio."],
+["vf","O eletroímã continua ímã depois que a corrente é desligada.",false,"Com núcleo de ferro doce, o magnetismo some quase todo."],
+["mc","O núcleo de ferro dentro da bobina serve para:",["Concentrar e fortalecer o campo","Isolar o fio","Diminuir a corrente"],0,"O ferro conduz o campo muito melhor que o ar."],
+["mc","Para deixar o eletroímã mais forte, sem mudar a pilha:",["Dar mais voltas na bobina","Usar fio de plástico","Tirar o núcleo"],0,"O campo cresce com o número de voltas vezes a corrente."],
+["mc","Uma bússola perto do fio com corrente:",["Se mexe","Fica parada","Desmagnetiza"],0,"O campo do fio empurra a agulha."],
+["mc","Invertendo a pilha do eletroímã, o que muda?",["Os polos norte e sul trocam","Ele para de funcionar","Fica mais forte"],0,"O sentido da corrente define os polos."],
+["mc","Eletroímã de 6 V puxando 1 A por muito tempo:",["Esquenta: a energia vira calor no fio","Fica gelado","Gasta menos que um LED"],0,"6 V × 1 A = 6 W virando calor na bobina."],
+["mc","Onde há eletroímã em casa?",["Na campainha e no motor do ventilador","Na lâmpada LED","No fio da tomada"],0,"Campainha, relés, motores e alto-falantes usam bobinas."],
+["vf","A bobina de 200 voltas com 0,5 A tem a mesma força magnética que uma de 100 voltas com 1 A.",true,"O que conta é voltas × corrente: 100 nos dois casos."],
+["mc","Por que o fio da bobina é esmaltado?",["O esmalte isola uma volta da outra","Para ficar bonito","Para conduzir melhor"],0,"Sem isolamento, as voltas se tocam e viram curto."]],
+m:{t:"Eletroímã de prego",txt:"Enrolar 50 voltas de fio esmaltado num prego grande, raspar as pontas e ligar em 2 pilhas AA por poucos segundos. Contar quantos clipes ele levanta. Repetir com 100 voltas e anotar a diferença.",mat:"Prego grande de ferro, 3 m de fio esmaltado 0,3 a 0,5 mm, lixa, 2 pilhas AA com suporte, clipes",seg:"Ligar só por poucos segundos: o fio esquenta. Nunca na tomada."}},
+{id:"a2.2",t:"Relé e contator",ideia:"O relé é um eletroímã que puxa contatos. A bobina é o lado de comando, com pouca corrente; os contatos são o lado de força, que pode ter mais corrente. O contator é um relé grande, feito para ligar motores: tem contatos principais de força e contatos auxiliares de comando. Sempre confira a tensão da bobina (ex.: 24 Vcc) e a corrente que os contatos aguentam.",
+q:[["mc","No relé, a bobina fica no circuito de:",["Comando","Força"],0,"A bobina recebe o sinal pequeno que manda."],
+["mc","Contator é:",["Um relé grande para motores","Um tipo de fusível","Um fio grosso"],0,"Ele chaveia cargas de força."],
+["vf","Os contatos auxiliares do contator servem para comando e sinalização.",true,"Selo, intertravamento e lâmpadas de sinalização."],
+["mc","Relé com bobina de 12 Vcc e contato de 10 A. Ele pode:",["Ser comandado por 12 Vcc e ligar uma carga de até 10 A","Ligar em 220 V na bobina","Ligar carga de 50 A"],0,"Bobina e contato têm especificações separadas."],
+["mc","O diodo em paralelo com a bobina CC serve para:",["Absorver o pico de tensão ao desligar","Aumentar a força","Medir a corrente"],0,"A bobina devolve energia ao desligar; o diodo dá caminho para ela."],
+["mc","Contato NA e NF no mesmo relé, com bobina desligada:",["NA aberto, NF fechado","Os dois fechados","Os dois abertos"],0,"Normalmente = sem bobina."],
+["mc","Um relé de 5 V comandado por um Arduino precisa de transistor porque:",["A saída do Arduino dá pouca corrente","O Arduino é de 220 V","O relé não tem bobina"],0,"A bobina puxa mais corrente do que o pino aguenta."],
+["mc","O contator \"colou\" e o motor não desliga. Isso mostra a importância de:",["Ter proteção e parada de emergência independentes","Usar relé menor","Tirar o fusível"],0,"Na indústria, a parada de segurança não pode depender de um só contato."],
+["vf","Ligar uma bobina de 24 Vca em 24 Vcc funciona igual.",false,"A corrente em CC pode ficar alta e esquentar a bobina. Use a tensão e o tipo certos."],
+["mc","Para saber a corrente da bobina de 24 V com 480 Ω:",["50 mA","5 A","0,5 mA"],0,"I = V ÷ R = 24 ÷ 480 = 0,05 A."]],
+m:{t:"Relé comandando lâmpada",txt:"Com o pai, montar em 12 V: botão NA comandando a bobina de um relé, e o contato NA do relé ligando um sinaleiro. Medir a resistência da bobina (desligada) e calcular a corrente dela.",mat:"Fonte 12 V com limite 0,5 A ou fusível 1 A, relé 12 Vcc com diodo, botão NA, sinaleiro 12 V, multímetro",seg:"Só 12 Vcc, com limite de corrente. O lado da tomada da fonte é só do pai."}},
+{id:"a2.3",t:"Motor CC",ideia:"No motor CC, a corrente passa pela bobina do rotor, que vira ímã e é empurrada pelos ímãs fixos. O comutador e as escovas invertem a corrente a cada meia volta, para ele continuar girando. A velocidade sobe com a tensão; a força (torque) sobe com a corrente. Travado, o motor puxa a corrente máxima, chamada corrente de partida.",
+q:[["mc","O que gira dentro do motor CC?",["O rotor, com a bobina","Os ímãs fixos","As escovas"],0,"Os ímãs ficam fixos na carcaça (estator)."],
+["mc","Para que servem o comutador e as escovas?",["Inverter a corrente na bobina a cada meia volta","Medir a velocidade","Esfriar o motor"],0,"Sem a inversão, o rotor pararia preso."],
+["mc","Para inverter o sentido de giro:",["Inverter a polaridade","Trocar o motor de lugar","Aumentar a tensão"],0,"Troca o sentido da corrente."],
+["vf","Mais tensão deixa o motor CC mais rápido.",true,"A velocidade acompanha a tensão."],
+["mc","Motor travado puxa:",["A maior corrente","Nenhuma corrente","A menor corrente"],0,"Sem girar, não há força contraeletromotriz para frear a corrente."],
+["mc","Motor de 12 V com 1,5 A girando livre. A potência elétrica é:",["18 W","8 W","13,5 W"],0,"P = V × I = 12 × 1,5."],
+["mc","Para controlar a velocidade sem desperdiçar energia num resistor, usa-se:",["PWM: liga e desliga muito rápido","Fio mais fino","Pilha fraca"],0,"O PWM muda a média da tensão."],
+["mc","Uma bobina de rotor com 2 Ω, ligada em 12 V e travada, puxa cerca de:",["6 A","0,6 A","24 A"],0,"I = 12 ÷ 2 = 6 A. Por isso a fonte precisa de limite ou fusível."],
+["vf","O motor CC também funciona como gerador se alguém girar o eixo.",true,"Girando, ele gera tensão nos terminais."],
+["mc","As faíscas nas escovas de um motor CC velho indicam:",["Desgaste das escovas ou do comutador","Motor novo","Falta de ímã"],0,"Escovas gastas faiscam e chiam."]],
+m:{t:"Motor que vira gerador",txt:"Ligar um motorzinho em 3 V e medir a corrente girando livre e segurando o eixo de leve. Depois, sem pilha, ligar o multímetro em V e girar o eixo com a mão, rápido, enrolando um barbante no eixo e puxando: anotar a tensão gerada.",mat:"Motorzinho CC 3 a 6 V, 2 pilhas AA, multímetro",seg:"Segurar o eixo só de leve e por pouco tempo: travado, ele esquenta."}},
+{id:"a2.4",t:"Partida com selo",boss:true,ideia:"Na indústria, o motor é ligado por um contator comandado por dois botões: liga (NA, verde) e desliga (NF, vermelho). Ao apertar o liga, a bobina energiza e o contato auxiliar NA do próprio contator fecha em paralelo com o botão: é o selo, que mantém o motor ligado ao soltar. O desliga, em série, corta tudo. Se a energia cair, o selo abre e o motor não volta sozinho: isso é segurança.",
+q:[["mc","O contato de selo fica:",["Em paralelo com o botão liga","Em série com o desliga","No lugar do fusível"],0,"Ele faz o mesmo papel do botão depois que ele é solto."],
+["mc","O botão desliga é:",["NF, em série","NA, em paralelo"],0,"NF em série corta a bobina."],
+["vf","Depois de faltar energia, a partida com selo religa o motor sozinha.",false,"O selo abre na falta de energia: é preciso apertar o liga de novo."],
+["mc","Por que isso é segurança?",["O motor não volta de surpresa com alguém mexendo na máquina","Economiza energia","Deixa o motor mais forte"],0,"Religamento automático pode machucar quem está na máquina."],
+["mc","Ao apertar o liga, o motor liga, mas desliga ao soltar. O defeito provável:",["Selo não fecha","Desliga travado","Fusível bom"],0,"Sem selo, não há memória."],
+["mc","Para comandar de dois lugares, os botões liga ficam:",["Em paralelo","Em série"],0,"Qualquer um liga."],
+["mc","E os botões desliga de dois lugares ficam:",["Em série","Em paralelo"],0,"Qualquer um desliga."],
+["mc","Onde entra o relé térmico (proteção de sobrecarga) no comando?",["Contato NF em série com a bobina","Em paralelo com o liga","Em série com o sinaleiro só"],0,"Na sobrecarga, o NF abre e desliga o contator."],
+["mc","Para uma lâmpada verde indicar \"motor ligado\", ela é ligada por:",["Um contato auxiliar NA do contator","O botão desliga","O fusível"],0,"O auxiliar NA fecha quando o contator liga."],
+["vf","No diagrama de comando, a bobina do contator costuma ser marcada A1 e A2.",true,"É a marcação padrão dos terminais da bobina."]],
+m:{t:"Painel de partida em 24 V",txt:"Montar com o pai, em 24 Vcc, uma partida com selo: botão liga NA, desliga NF, relé ou contator com bobina 24 Vcc, contato de selo e sinaleiro verde de ligado. Simular a falta de energia desligando a fonte e mostrar que não religa sozinho.",mat:"Fonte 24 V com limite 0,5 A ou fusível 1 A, relé ou contator 24 Vcc, botoeiras NA e NF, sinaleiro 24 V, bornes, fios",seg:"Só 24 Vcc, sinaleiro no lugar do motor. Lado da tomada só do pai."}}
+]},
+{n:3,t:"Energia solar",cor:"#f08c00",ins:{id:"a3",t:"Sol na Mão"},licoes:[
+{id:"a3.1",t:"Célula fotovoltaica",ideia:"A célula fotovoltaica é feita de silício. A luz arranca elétrons e cria uma tensão de uns 0,5 a 0,6 V por célula, com corrente que cresce com a luz. Uma placa junta várias células em série para ter mais tensão. A placa fala em Voc (tensão sem carga), Isc (corrente em curto), e Vmp e Imp, o ponto de máxima potência.",
+q:[["mc","Uma célula de silício gera cerca de:",["0,5 a 0,6 V","12 V","220 V"],0,"Por isso as placas juntam dezenas de células em série."],
+["mc","Mais luz na célula aumenta principalmente:",["A corrente","A cor da placa","O peso"],0,"A corrente é quase proporcional à luz; a tensão muda pouco."],
+["vf","A placa solar gera corrente contínua.",true,"Para a tomada, é preciso um inversor."],
+["mc","Voc é:",["A tensão da placa sem carga","A corrente máxima","A potência"],0,"Open circuit: circuito aberto."],
+["mc","Isc é:",["A corrente com os terminais em curto","A tensão máxima","A temperatura"],0,"Short circuit: curto."],
+["mc","Placa de 36 células com 0,5 V cada, em série, dá em Vmp:",["18 V","36 V","0,5 V"],0,"36 × 0,5 = 18 V: é a placa \"de 12 V\" que carrega bateria de 12 V."],
+["mc","Placa com Vmp 18 V e Imp 5,5 A tem potência de pico de cerca de:",["99 W","23,5 W","9,9 W"],0,"P = 18 × 5,5 = 99 W, uma placa de 100 W."],
+["vf","No calor, a tensão da placa cai um pouco.",true,"Célula quente perde tensão; placa fria rende mais."],
+["mc","Para medir o Isc de uma placa pequena com o multímetro:",["Escala de 10 A, pontas nos terminais por poucos segundos","Escala de Ω","Escala de 200 mV"],0,"A placa limita a própria corrente, então o curto rápido é seguro nela. Numa bateria, nunca."],
+["mc","A eficiência típica de uma placa de silício comercial hoje é:",["Cerca de 20%","Cerca de 90%","Cerca de 2%"],0,"Só uma parte da luz vira eletricidade."]],
+m:{t:"Medindo o sol",txt:"Com uma placa pequena (5 a 10 W), medir a tensão sem carga (Voc) e a corrente em curto (Isc) no sol, na sombra e com nuvem. Anotar numa tabela e explicar o que mudou mais.",mat:"Placa solar 5 a 10 W, multímetro",seg:"Medir Isc só na placa, nunca numa bateria. Placa grande no telhado é só com o pai."},sim:false},
+{id:"a3.2",t:"Série e paralelo de placas",ideia:"Placas em série somam a tensão e mantêm a corrente. Em paralelo, somam a corrente e mantêm a tensão. Ligar em série ou paralelo depende do que o controlador ou inversor aceita. Placas diferentes juntas são um problema: na série, a mais fraca limita a corrente de todas.",
+q:[["mc","Duas placas de 18 V e 5 A em série dão:",["36 V e 5 A","18 V e 10 A","36 V e 10 A"],0,"Série soma a tensão."],
+["mc","As mesmas duas em paralelo dão:",["18 V e 10 A","36 V e 5 A","9 V e 5 A"],0,"Paralelo soma a corrente."],
+["vf","A potência total é a mesma em série ou em paralelo.",true,"36 × 5 = 18 × 10 = 180 W."],
+["mc","Na série, o + de uma placa liga no:",["− da outra","+ da outra"],0,"Igual às pilhas."],
+["mc","Uma placa de 5 A e outra de 3 A em série. A corrente da série fica perto de:",["3 A","8 A","5 A"],0,"A mais fraca limita a série."],
+["mc","Por que muitas instalações ligam as placas em série?",["Tensão maior perde menos no fio","É mais bonito","Precisa de menos placas"],0,"Mesma potência com menos corrente: perdas no fio = R × I²."],
+["mc","Dez placas com Voc 45 V em série dão Voc total de:",["450 V","45 V","4,5 V"],0,"Por isso a string de telhado é perigosa: é alta tensão CC."],
+["vf","A tensão CC de uma string de telhado pode dar choque grave mesmo com o inversor desligado, se houver sol.",true,"A placa gera sempre que há luz."],
+["mc","Para baixar a corrente no cabo pela metade, mantendo a potência, você:",["Dobra a tensão (mais placas em série)","Dobra a corrente","Usa cabo mais fino"],0,"P = V × I."],
+["mc","O controlador de carga aceita até 25 V na entrada. Duas placas de Voc 22 V:",["Devem ficar em paralelo","Podem ficar em série","Não servem"],0,"Em série dariam 44 V e queimariam o controlador."]],
+m:{t:"Duas placas, duas ligações",txt:"Com duas placas pequenas iguais, medir Voc e Isc de cada uma, depois ligadas em série e em paralelo. Conferir as somas com a teoria.",mat:"2 placas solares pequenas iguais (5 a 10 W), jacarés, multímetro",seg:"Só placas pequenas, longe de baterias."}},
+{id:"a3.3",t:"Sombra e ângulo",ideia:"Sombra numa só célula derruba a corrente da série inteira. Por isso a placa tem diodos de bypass, que desviam a corrente em volta do trecho sombreado. No Brasil (hemisfério sul), a placa rende mais virada para o norte, inclinada mais ou menos igual à latitude do lugar. Em Santa Catarina, isso dá algo como 25 a 30 graus.",
+q:[["mc","No Brasil, a placa fica virada para o:",["Norte","Sul","Leste só"],0,"No hemisfério sul, o sol passa pelo lado norte do céu."],
+["mc","Uma boa inclinação é próxima da:",["Latitude do lugar","Altura da casa","Idade da placa"],0,"Regra prática para o ano todo."],
+["vf","Uma folha cobrindo uma célula pode derrubar muito a potência da placa.",true,"As células em série dependem da pior."],
+["mc","O diodo de bypass serve para:",["Desviar a corrente da parte sombreada","Aumentar a tensão","Proteger contra raio"],0,"Ele salta o grupo de células com sombra."],
+["mc","Sem diodo de bypass, a célula sombreada pode:",["Esquentar e criar um ponto quente","Gerar mais","Ficar gelada"],0,"O hot spot pode estragar a célula."],
+["mc","O melhor horário para a placa gerar o máximo é perto do:",["Meio-dia solar","Nascer do sol","Pôr do sol"],0,"O sol está mais alto e atravessa menos atmosfera."],
+["mc","Uma placa deitada (0°) em Santa Catarina:",["Gera menos e acumula sujeira","Gera mais","Não gera nada"],0,"Pouca inclinação também deixa a chuva não limpar."],
+["vf","Sujeira e poeira não mudam nada na geração.",false,"Sujeira tira luz das células."],
+["mc","Para achar a sombra de uma árvore no inverno, você olha a placa:",["Ao meio-dia de junho, quando o sol está mais baixo","Só no verão","À noite"],0,"No inverno o sol é baixo e a sombra fica comprida."],
+["mc","Em Florianópolis (latitude cerca de 27° S), a inclinação ótima aproximada é:",["Cerca de 27°","Cerca de 60°","0°"],0,"Perto da latitude."]],
+m:{t:"Caçador do melhor ângulo",txt:"Com a placa pequena e o multímetro em corrente (Isc), medir com a placa deitada, a 30° para o norte, a 30° para o sul e a 60°. Depois cobrir uma célula com papel e medir de novo. Fazer um gráfico.",mat:"Placa solar pequena, transferidor ou app de inclinação, bússola, multímetro, papel",seg:"Só placa pequena."}},
+{id:"a3.4",t:"Mini sistema 12 V",boss:true,ideia:"Um sistema isolado (off-grid) tem placa, controlador de carga, bateria e a carga, como uma fita LED de 12 V. O controlador não deixa a bateria sobrecarregar nem descarregar demais. A regra dos fabricantes: liga primeiro a bateria no controlador, depois a placa, depois a carga; para desligar, o contrário. Sempre com fusível perto do positivo da bateria.",
+q:[["mc","Quem protege a bateria de sobrecarga?",["O controlador de carga","A placa","O fio"],0,"Ele corta ou reduz a carga quando a bateria enche."],
+["mc","O fusível da bateria fica:",["No positivo, perto da bateria","No meio da placa","Só na carga"],0,"Protege o cabo inteiro contra curto."],
+["mc","Ordem usual de ligação no controlador:",["Bateria, depois placa, depois carga","Placa, depois bateria","Carga primeiro"],0,"O controlador reconhece a tensão do sistema pela bateria."],
+["vf","Uma bateria de 12 V em curto pode dar centenas de amperes.",true,"Por isso o fusível e as ferramentas isoladas."],
+["mc","Fita LED de 24 W em 12 V puxa:",["2 A","0,5 A","24 A"],0,"I = P ÷ V = 24 ÷ 12."],
+["mc","Bateria de 12 V e 7 Ah tem energia de cerca de:",["84 Wh","7 Wh","840 Wh"],0,"12 × 7 = 84 Wh."],
+["mc","Usando só metade da bateria para ela durar mais, a fita de 24 W acende por cerca de:",["1,75 h","3,5 h","10 h"],0,"Metade de 84 Wh = 42 Wh; 42 ÷ 24 = 1,75 h."],
+["mc","Uma placa de 20 W com 5 h de sol forte por dia gera cerca de:",["100 Wh por dia","20 Wh por dia","5 Wh por dia"],0,"20 × 5 = 100 Wh, menos perdas."],
+["mc","Para desligar o sistema com segurança, a ordem é:",["Carga, placa e por último a bateria","Bateria primeiro","Tanto faz"],0,"O contrário da ligação."],
+["vf","No sistema de 12 V, o fio da bateria até o controlador precisa ser mais grosso que o de um LED, por causa da corrente maior.",true,"Corrente alta pede seção maior para não esquentar."]],
+m:{t:"Luz solar no quarto",txt:"Montar com o pai um sistema 12 V: placa de 10 a 20 W, controlador de carga PWM, bateria selada 12 V 7 Ah com fusível de 5 A no positivo, e uma fita LED de 12 V. Medir a tensão da bateria de manhã e à noite durante 3 dias e anotar.",mat:"Placa 10 a 20 W, controlador de carga PWM 12 V, bateria selada 12 V 7 Ah, porta-fusível com fusível 5 A, fita LED 12 V curta, cabos 1,5 mm², multímetro",seg:"Bateria só com o pai: nunca encostar ferramenta nos dois polos. Fusível sempre colocado por último, perto da bateria. Nada ligado à tomada."}}
+]}
 ]},
 "eletrica-16-18":{nome:"Elétrica 16 a 18 anos",faixa:"16 a 18 anos",unidades:[
 {n:1,t:"Circuitos e proteção",cor:"#d6332f",ins:{id:"b1",t:"Projetista de Comando"},licoes:[
@@ -544,6 +642,30 @@ m:{t:"Tomada na tábua",txt:"Montar numa tábua uma tomada sobreposta 2P+T de 10
    Cada lição ganha 5 perguntas a mais, depois das 5 originais e mais difíceis
    que elas: primeiro lembrar, depois aplicar, por fim resolver uma situação. */
 const EXTRA={
+"a1.1":[
+["mc","Para medir a corrente de um LED, o multímetro:",["Entra no lugar de um fio, em série","Fica encostado nas pernas do LED","Fica na pilha"],0,"A corrente tem que passar por dentro do amperímetro."],
+["mc","1,5 kΩ são:",["1.500 Ω","150 Ω","15.000 Ω"],0,"k = mil."],
+["vf","Medir tensão com o multímetro na escala de corrente pode queimar o fusível dele.",true,"Na escala de corrente ele é quase um curto."],
+["mc","Resistor amarelo, violeta, marrom vale:",["470 Ω","47 Ω","4,7 kΩ"],0,"4, 7 e ×10: 470 Ω."],
+["mc","Um fio de cobre mais longo tem resistência:",["Maior","Menor","Igual"],0,"A resistência cresce com o comprimento e cai com a seção."]],
+"a1.2":[
+["mc","Passam 30 mA num resistor de 200 Ω. A tensão nele é:",["6 V","0,6 V","60 V"],0,"V = 200 × 0,03 = 6 V."],
+["mc","LED azul (3 V) em 9 V com 20 mA. O resistor é:",["300 Ω","450 Ω","150 Ω"],0,"Sobram 6 V: 6 ÷ 0,02 = 300 Ω."],
+["mc","O valor comercial mais próximo acima de 300 Ω é:",["330 Ω","290 Ω","3,3 kΩ"],0,"Arredonda-se para cima: a corrente fica um pouco menor e o LED fica seguro."],
+["mc","Dois resistores de 1 kΩ em série com 6 V. A tensão em cada um:",["3 V","6 V","1,5 V"],0,"Iguais em série dividem a tensão ao meio: é o divisor de tensão."],
+["vf","No divisor de tensão, o resistor maior fica com a maior parte da tensão.",true,"Mesma corrente: V = R × I é maior onde R é maior."]],
+"a1.3":[
+["mc","Um carregador de 5 V e 2 A tem potência de:",["10 W","2,5 W","7 W"],0,"5 × 2 = 10 W."],
+["mc","Tarifa de R$ 0,90 por kWh. O chuveiro que gasta 41,25 kWh custa por mês:",["Cerca de R$ 37","Cerca de R$ 3,70","Cerca de R$ 370"],0,"41,25 × 0,9 ≈ R$ 37,13."],
+["mc","Trocar uma lâmpada de 60 W por LED de 9 W, acesa 5 h por dia, economiza por mês:",["Cerca de 7,7 kWh","Cerca de 77 kWh","Cerca de 0,8 kWh"],0,"51 W × 5 h × 30 = 7.650 Wh."],
+["vf","Aparelho em modo de espera (standby) também gasta energia.",true,"Pouco, mas o dia inteiro."],
+["mc","Potência de um resistor de 100 Ω com 0,1 A:",["1 W","10 W","0,1 W"],0,"P = R × I² = 100 × 0,01 = 1 W. Precisa de resistor de 2 W para não esquentar demais."]],
+"a1.4":[
+["mc","O multímetro marca \"OL\" na escala de resistência. Significa:",["Resistência acima da escala ou circuito aberto","Zero ohm","Pilha fraca"],0,"Over limit: passou da escala."],
+["mc","Para testar se um fusível está bom, a escala é:",["Continuidade","Corrente","750 V CA"],0,"Fusível bom apita."],
+["vf","Um multímetro CAT II pode ser usado no quadro de entrada de energia.",false,"O quadro de entrada pede CAT III ou CAT IV, e esse trabalho é do pai."],
+["mc","Mediu 5,6 V num resistor de 2,2 kΩ. A corrente é:",["Cerca de 2,5 mA","Cerca de 25 mA","Cerca de 0,25 mA"],0,"5,6 ÷ 2.200 ≈ 0,0025 A."],
+["mc","Medindo corrente acima de 200 mA, a ponta vermelha vai em:",["10 A (ou 20 A)","VΩ","COM"],0,"A entrada de alta corrente tem fusível próprio."]],
 "1.1":[
 ["mc","O que os elétrons levam quando andam juntos pelo fio?",["Energia","Água","Ar"],0,"Eles levam energia da pilha até a lâmpada."],
 ["vf","Na borracha, os elétrons pulam fácil de átomo em átomo, como no cobre.",false,"Na borracha eles ficam presos. Por isso ela é isolante."],
@@ -731,12 +853,14 @@ const EXTRA={
 ["mc","Para apertar o parafuso do borne, usa-se:",["Chave de fenda isolada do tamanho certo","Faca","Alicate de unha"],0,"Ferramenta certa não espana o parafuso."],
 ["mc","Depois de montar, quem faz o teste ligado, se quiser?",["Só o pai, numa tomada com DR","O aluno","Ninguém confere"],0,"A tábua do aluno nunca vai para a rede."]]
 };
-(function(){const todas=[...CURSOS["eletrica-9-12"].unidades,F220];
+(function(){const todas=[...CURSOS["eletrica-9-12"].unidades,...CURSOS["eletrica-13-15"].unidades,F220];
   /* embaralha as opções de forma fixa, para a certa não ficar sempre em primeiro */
   let sem=7;const rnd=()=>(sem=(sem*9301+49297)%233280)/233280;
   const mistura=q=>{if(q[0]==="mc"){const ok=q[2][q[3]];const o=q[2].slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}q[2]=o;q[3]=o.indexOf(ok)}
     else if(q[0]==="peca"){const o=q[2].slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}q[2]=o}return q};
-  Object.entries(EXTRA).forEach(([id,qs])=>{for(const u of todas){const l=u.licoes.find(x=>x.id===id);if(l&&l.q){l.q.push(...qs.map(mistura));break}}})})();
+  Object.entries(EXTRA).forEach(([id,qs])=>{for(const u of todas){const l=u.licoes.find(x=>x.id===id);if(l&&l.q){l.q.push(...qs);break}}});
+  /* todas as perguntas de todas as faixas, para a certa não ficar sempre na mesma posição */
+  const vistas=new Set();Object.values(CURSOS).forEach(c=>c.unidades.forEach(u=>u.licoes.forEach(l=>{if(l.q&&!vistas.has(l)){vistas.add(l);l.q.forEach(mistura)}})))})();
 const XP={q:10,qTreino:5,missao:30,chefao:100,projeto:50,desafio:20};
 const NIVEIS=[[0,"Aprendiz"],[1200,"Ajudante"],[2800,"Montador"],[4800,"Eletricista Mirim"],[8000,"Técnico Júnior"],[12000,"Mestre da Bancada"]]; /* dobro do livro, porque a lição agora tem 10 perguntas; os dois últimos níveis são só do app */
 const APROVA=2/3; /* mesma regra do livro: 2 de 3 (no app, 7 de 10) */
