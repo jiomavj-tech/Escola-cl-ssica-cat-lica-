@@ -14,7 +14,7 @@
  * elétricas: as unidades marcadas com f220 só abrem quando o pai libera, por
  * aluno, na Área do pai.
  */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -136,7 +136,21 @@ const CURSOS=${JSON.stringify(CURSOS)};
 }
 
 const cursos = {};
-for (const k of ["marcenaria", "mecanica"]) cursos[k] = (await import(pathToFileURL(resolve(RAIZ, `scripts/cursos/${k}.mjs`)).href)).default;
+const carrega = async (arq) => (await import(pathToFileURL(resolve(RAIZ, `scripts/cursos/${arq}`)).href)).default;
+for (const k of ["marcenaria", "mecanica"]) {
+  const C = (cursos[k] = await carrega(`${k}.mjs`));
+  // Unidades escritas depois ficam em <curso>-u<N>.mjs e substituem a unidade "em breve" de mesmo número.
+  const extras = readdirSync(resolve(RAIZ, "scripts/cursos")).filter((f) => new RegExp(`^${k}-u\\d+\\.mjs$`).test(f)).sort();
+  for (const f of extras) {
+    const X = await carrega(f);
+    for (const [faixa, u] of Object.entries(X.unidades || {})) {
+      const lista = C.cursos[faixa].unidades, i = lista.findIndex((x) => x.n === u.n);
+      if (i < 0) throw new Error(`${f}: a faixa ${faixa} não tem unidade ${u.n}`);
+      lista[i] = u;
+    }
+    for (const [faixa, ps] of Object.entries(X.projetos || {})) C.projetos[faixa] = [...(C.projetos[faixa] || []), ...ps];
+  }
+}
 for (const [k, C] of Object.entries(cursos)) {
   const outro = k === "mecanica" ? "marcenaria" : "mecanica";
   const html = gera(C, outro);
