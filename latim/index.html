@@ -267,13 +267,26 @@ async function iniciarStore(){
 let actx=null;
 function bip(ok){if(!somOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const now=actx.currentTime;(ok?[660,880]:[300,220]).forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type=ok?"triangle":"sawtooth";g.gain.setValueAtTime(.0001,now+i*.12);g.gain.exponentialRampToValueAtTime(ok?.2:.08,now+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,now+i*.12+.18);o.connect(g).connect(actx.destination);o.start(now+i*.12);o.stop(now+i*.12+.2)})}catch(e){}}
 let tts=null;
-function vozAparelho(){const vs=window.speechSynthesis?.getVoices?.()||[];return vs.find(v=>/^pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))||null}
+/* Voz: no Claude usa a voz do Claude; no site escolhe a voz mais natural do aparelho
+   (Natural, Neural, Premium, Aprimorada, Google...). O pai pode trocar a voz e a velocidade. */
+const VOZ_BOA=/natural|neural|online|premium|enhanced|aprimorad|melhorad|siri/i;
+function notaVoz(v,lang){const l=(v.lang||"").replace("_","-").toLowerCase(),q=lang.toLowerCase();let n;
+  if(l===q)n=100;else if(l.slice(0,2)===q.slice(0,2))n=50;else return -1;
+  if(VOZ_BOA.test(v.name))n+=40;if(/google/i.test(v.name))n+=30;
+  if(/francisca|thalita|luciana|antonio|felipe|fernanda|alice|camila|vitória|vitoria/i.test(v.name))n+=10;
+  if(/eloquence|compact|espeak|maria|daniel/i.test(v.name))n-=10;return n}
+function vozesLang(lang){const vs=window.speechSynthesis?.getVoices?.()||[];return vs.map(v=>[notaVoz(v,lang),v]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
+function melhorVoz(lang="pt-BR"){const vs=vozesLang(lang);if(lang==="pt-BR"){const n=LS.get("voz.nome");const e=n&&vs.find(v=>v.name===n);if(e)return e}return vs[0]||null}
+function vozAparelho(){return melhorVoz("pt-BR")}
+function opcoesVoz(){const vs=vozesLang("pt-BR");if(!vs.length)return '<option value="">Nenhuma voz em português neste aparelho</option>';const at=melhorVoz()?.name;
+  return vs.map((v,i)=>`<option value="${esc(v.name)}" ${v.name===at?"selected":""}>${esc(v.name)}${i===0?" (recomendada)":""}</option>`).join("")}
+function dicaVoz(){const u=navigator.userAgent;return /iPhone|iPad|Mac/i.test(u)?"No iPhone, a voz fica bem melhor baixando a Luciana Aprimorada: Ajustes > Acessibilidade > Conteúdo Falado > Vozes > Português (Brasil).":/Android/i.test(u)?"No Android, instale ou atualize os Serviços de fala do Google e escolha a voz em Configurações > Acessibilidade > Conversão de texto em voz.":"No computador, o navegador Edge tem vozes naturais (Francisca, Thalita, Antonio)."}
 window.speechSynthesis?.getVoices?.();
+window.speechSynthesis?.addEventListener?.("voiceschanged",()=>{if(typeof view!=="undefined"&&view==="pai"&&paiAberto&&!document.getElementById("dlg"))render()});
 async function falar(txt,btn,lang="pt-BR"){
   if(window.claude?.use&&lang==="pt-BR"){try{tts=tts||await claude.use("tts");if(tts){await tts.speak(txt,{language:lang});return}}catch(e){if(e?.code==="not_granted"){btn.hidden=true;return}}}
   const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){btn.hidden=true;return}
-  const vs=ss.getVoices?.()||[],pre=lang.slice(0,2);const v=vs.find(x=>x.lang.replace("_","-")===lang)||vs.find(x=>x.lang.startsWith(pre))||vozAparelho();
-  ss.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=v?.lang||lang;if(v)u.voice=v;u.rate=lang==="pt-BR"?.95:.85;ss.speak(u)}
+  ss.cancel();const v=melhorVoz(lang);const u=new SpeechSynthesisUtterance(txt);u.lang=v?.lang||lang;if(v)u.voice=v;u.rate=(+LS.get("voz.vel")||1)*(lang==="pt-BR"?.95:.85);ss.speak(u)}
 
 /* ================= DESENHOS ================= */
 function circuito(estado,label){ // estado: "on" | "off" | "gap"
@@ -406,6 +419,10 @@ function telaPai(p){
   <div class="card"><h3>Como funciona</h3><ul class="clean"><li>Cada unidade tem 5 lições: palavras novas, gramática, exercícios de escrever, frases e a Lectio, que é o chefão.</li><li>A próxima lição abre com 80% de acertos de primeira, a mesma regra do latim antigo.</li><li>Na Lectio, o aluno lê o texto em voz alta para você. Você confirma com o código e ele ganha ${XP.chefao} XP e a insígnia da unidade.</li><li>O botão “Ouvir em latim” usa a voz italiana do aparelho, a mais próxima da pronúncia eclesiástica. Se o aparelho não tiver essa voz, ele lê com a voz que tiver.</li><li>O código do pai é o mesmo do Curso de Elétrica quando os dois estão no mesmo aparelho.</li></ul></div>
   <div class="card"><h3>Cópia de segurança</h3><p class="note">O progresso de todos os alunos fica guardado só neste aparelho. Se o navegador for limpo ou o celular for trocado, ele se perde. Salve uma cópia de vez em quando (por exemplo, uma vez por semana) e guarde o arquivo no Drive ou no WhatsApp. Para levar para outro aparelho, abra o curso lá e use Restaurar.</p>
   <div class="row"><button class="btn y" data-a="backup">Salvar cópia</button><button class="btn ghost" data-a="restaurar">Restaurar cópia</button></div><input type="file" id="fRestaura" accept=".json,application/json" hidden></div>
+<div class="card"><h3>Voz do app</h3><p class="note">O app escolhe sozinho a voz mais natural deste aparelho. Se quiser, troque aqui e toque em Testar.</p>
+  <label for="selVoz"><b>Voz</b></label><select id="selVoz" class="wide" style="margin:6px 0 10px">${opcoesVoz()}</select>
+  <label for="selVel"><b>Velocidade</b></label><select id="selVel" class="wide" style="margin:6px 0 12px">${[[.85,"Mais devagar"],[1,"Normal"],[1.15,"Mais rápida"]].map(([v,t])=>`<option value="${v}" ${(+LS.get("voz.vel")||1)===v?"selected":""}>${t}</option>`).join("")}</select>
+  <button class="btn ghost" data-a="testarVoz">Testar voz</button><p class="note" style="margin-top:10px">${esc(dicaVoz())}</p></div>
   <button class="btn ghost wide" data-a="fecharPai">Sair da área do pai</button></section>`}
 
 /* ================= LIÇÃO / QUIZ ================= */
@@ -540,6 +557,7 @@ document.addEventListener("click",e=>{
     case "fechaDlg":fechaDlg();break;
     case "backup":salvarCopia();break;
     case "restaurar":document.getElementById("fRestaura")?.click();break;
+    case "testarVoz":falar("Olá! Esta é a voz do curso.",b);break;
     case "desafio":{const prox=podeDesafio(p);if(!prox)break;p.desafios=[...new Set([...(p.desafios||[]),prox])];if(!p.cursoBase)p.cursoBase=p.curso;p.curso=prox;salvar(p);view="trilha";render();window.scrollTo(0,0);toast("Modo desafio aberto: "+CURSOS[prox].faixa);break}
     case "voltaFaixa":if(p.cursoBase){p.curso=p.cursoBase;delete p.cursoBase;salvar(p);render();window.scrollTo(0,0)}break;
   }
@@ -552,7 +570,9 @@ function restaurarCopia(arq){const r=new FileReader();r.onload=()=>{let d=null;t
   const ps=Object.values(d.perfis).filter(x=>x&&x.id&&x.nome);if(!ps.length){toast("A cópia não tem alunos");return}
   confirma(`Restaurar a cópia de ${new Date(d.salvo||Date.now()).toLocaleDateString("pt-BR")} com ${ps.length} aluno${ps.length>1?"s":""} (${ps.map(x=>x.nome).join(", ")})? Os alunos com o mesmo cadastro ficam com o progresso da cópia.`,()=>{
     ps.forEach(x=>{x.atualizado=Date.now();perfis[x.id]=x;salvar(x)});if(!perfis[ativo])ativo=ps[0].id;LS.set("latim.ativo",ativo);render();toast("Cópia restaurada")})};r.readAsText(arq)}
-document.addEventListener("change",e=>{if(e.target.id==="fRestaura"){const f=e.target.files?.[0];e.target.value="";if(f)restaurarCopia(f);return}});
+document.addEventListener("change",e=>{if(e.target.id==="fRestaura"){const f=e.target.files?.[0];e.target.value="";if(f)restaurarCopia(f);return}
+  if(e.target.id==="selVoz"){LS.set("voz.nome",e.target.value);falar("Esta é a nova voz.",e.target);return}
+  if(e.target.id==="selVel"){LS.set("voz.vel",+e.target.value);falar("Esta é a nova velocidade.",e.target);return}});
 document.addEventListener("change",e=>{const p=P_();if(!p)return;
   if(e.target.id==="cCurso"){p.curso=e.target.value;delete p.cursoBase;salvar(p);toast("Faixa trocada. O progresso de cada faixa fica guardado.");render()}
   if(e.target.id==="cMeta"){p.meta=+e.target.value;salvar(p);render()}

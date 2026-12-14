@@ -169,11 +169,7 @@ troca('["missoes","Missões","tool"]', '["missoes","Leituras","tool"]');
 troca(/\$\{l\.u\.n===2\?circuito\([\s\S]*?hexBadge\(l\.u\.cor,"atom",120\)\}<\/div>`\}/, "");
 troca('<p class="ideia">${esc(l.ideia)}</p><button class="btn ${curso(p).leitor?"y":"ghost"}" data-a="ouvir" style="align-self:flex-start">${ic("sound")} Ouvir</button>',
   '${l.html?`<div class="ideia cl">${l.html}</div>`:`<p class="ideia">${esc(l.ideia)}</p>`}<div class="row"><button class="btn ghost" data-a="ouvir">${ic("sound")} Ouvir</button>${l.lat?`<button class="btn y" data-a="ouvirLat">${ic("sound")} Ouvir em latim</button>`:""}</div>');
-troca(/async function falar\(txt,btn\)\{[\s\S]*?ss\.speak\(u\)\}/, `async function falar(txt,btn,lang="pt-BR"){
-  if(window.claude?.use&&lang==="pt-BR"){try{tts=tts||await claude.use("tts");if(tts){await tts.speak(txt,{language:lang});return}}catch(e){if(e?.code==="not_granted"){btn.hidden=true;return}}}
-  const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){btn.hidden=true;return}
-  const vs=ss.getVoices?.()||[],pre=lang.slice(0,2);const v=vs.find(x=>x.lang.replace("_","-")===lang)||vs.find(x=>x.lang.startsWith(pre))||vozAparelho();
-  ss.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=v?.lang||lang;if(v)u.voice=v;u.rate=lang==="pt-BR"?.95:.85;ss.speak(u)}`);
+// falar(txt,btn,lang) já vem do motor da elétrica, com a melhor voz do aparelho para cada idioma
 troca('case "ouvirTxt":falar(b.dataset.txt,b);break;', `case "ouvirTxt":falar(b.dataset.txt,b);break;
     case "ouvirLat":{const l=comConteudo(p).find(x=>x.id===player.id);falar(l.lat,b,"it-IT");break}`);
 troca('const ops=q[0]==="vf"?"Verdadeiro ou falso?":', 'const ops=q[0]==="txt"?"Escreva a resposta.":q[0]==="vf"?"Verdadeiro ou falso?":');
