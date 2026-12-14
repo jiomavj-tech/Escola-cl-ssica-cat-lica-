@@ -91,6 +91,11 @@ troca(/<title>[^<]*<\/title>/, "<title>Curso de Latim · Academia Clássica Cat�
 troca('<meta name="theme-color" content="#ff7a00">', '<meta name="theme-color" content="#6f1d1b">');
 troca("<h1>Faísca</h1><p>Carregando o curso de elétrica…</p>", "<h1>Curso de Latim</h1><p>Carregando…</p>");
 troca("--blue:#1f4fe0;--blue2:light-dark(#1a43c2,#3d6bff)", "--blue:#6f1d1b;--blue2:light-dark(#7a2420,#e8a08f)");
+// Cores próprias do latim (vinho e dourado sobre pergaminho), para não parecer a elétrica
+troca("--yel:#ffc21a", "--yel:#d4a72c");
+troca("--bg:light-dark(#ffffff,#0e1117)", "--bg:light-dark(#fbf7f0,#140f0e)");
+troca("--line:light-dark(#e4e7ee,#262b36);--card:light-dark(#f4f6fb,#171b24)", "--line:light-dark(#e6dccb,#352a28);--card:light-dark(#f3ebde,#221a18)");
+troca("box-shadow:0 4px 0 #0f2f8f", "box-shadow:0 4px 0 #4a1211", true);
 troca("</style>", `.ideia.cl{font-size:18px}.cl table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em}.cl th,.cl td{border:2px solid var(--line);padding:6px 8px;text-align:left}.cl th{background:var(--card)}.cl h4{margin:1em 0 .3em}.cl .verso{font-size:1.35em;font-style:italic;text-align:center;padding:12px 6px;color:var(--blue2)}.cl details{margin:.6em 0}
 .txtq{font-size:20px;width:100%;padding:14px;border-width:3px}.txtq.ok{border-color:var(--ok);background:var(--okbg)}.txtq.bad{border-color:var(--bad);background:var(--badbg)}
 </style>`);
@@ -107,7 +112,7 @@ troca(/const INS=\[[\s\S]*?\n\];/, `const INS=CURSOS["latim-1"].unidades.map(u=>
 {x:1,id:"lector3",t:"Leitor em voz alta",d:"3 Lectiones confirmadas pelo pai ou professor",cor:"#6f1d1b",i:"tool",ok:p=>nMissoes(p)>=3},
 {x:1,id:"treino3",t:"Memória firme",d:"Complete 3 treinos",cor:"#0e8c8c",i:"gym",ok:p=>(p.treinos||0)>=3}]);`);
 troca(/function insList\(p\)\{[\s\S]*?\n(?=function checaInsignias)/, "function insList(p){return INS}\n");
-troca(/\$\{insList\(p\)===INS\?`<p class="note">As mesmas \d+ do livro\.<\/p>`:""\}/, "");
+troca(/\$\{insList\(p\)===INS\?`<p class="note">[^<]*<\/p>`:""\}/, "");
 troca('CURSOS["eletrica-9-12"]', 'CURSOS["latim-1"]', true);
 troca('k==="eletrica-9-12"', 'k==="latim-1"', true);
 
@@ -164,11 +169,7 @@ troca('["missoes","Missões","tool"]', '["missoes","Leituras","tool"]');
 troca(/\$\{l\.u\.n===2\?circuito\([\s\S]*?hexBadge\(l\.u\.cor,"atom",120\)\}<\/div>`\}/, "");
 troca('<p class="ideia">${esc(l.ideia)}</p><button class="btn ${curso(p).leitor?"y":"ghost"}" data-a="ouvir" style="align-self:flex-start">${ic("sound")} Ouvir</button>',
   '${l.html?`<div class="ideia cl">${l.html}</div>`:`<p class="ideia">${esc(l.ideia)}</p>`}<div class="row"><button class="btn ghost" data-a="ouvir">${ic("sound")} Ouvir</button>${l.lat?`<button class="btn y" data-a="ouvirLat">${ic("sound")} Ouvir em latim</button>`:""}</div>');
-troca(/async function falar\(txt,btn\)\{[\s\S]*?ss\.speak\(u\)\}/, `async function falar(txt,btn,lang="pt-BR"){
-  if(window.claude?.use&&lang==="pt-BR"){try{tts=tts||await claude.use("tts");if(tts){await tts.speak(txt,{language:lang});return}}catch(e){if(e?.code==="not_granted"){btn.hidden=true;return}}}
-  const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){btn.hidden=true;return}
-  const vs=ss.getVoices?.()||[],pre=lang.slice(0,2);const v=vs.find(x=>x.lang.replace("_","-")===lang)||vs.find(x=>x.lang.startsWith(pre))||vozAparelho();
-  ss.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=v?.lang||lang;if(v)u.voice=v;u.rate=lang==="pt-BR"?.95:.85;ss.speak(u)}`);
+// falar(txt,btn,lang) já vem do motor da elétrica, com a melhor voz do aparelho para cada idioma
 troca('case "ouvirTxt":falar(b.dataset.txt,b);break;', `case "ouvirTxt":falar(b.dataset.txt,b);break;
     case "ouvirLat":{const l=comConteudo(p).find(x=>x.id===player.id);falar(l.lat,b,"it-IT");break}`);
 troca('const ops=q[0]==="vf"?"Verdadeiro ou falso?":', 'const ops=q[0]==="txt"?"Escreva a resposta.":q[0]==="vf"?"Verdadeiro ou falso?":');

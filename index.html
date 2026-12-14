@@ -334,37 +334,65 @@ body.v64-noscroll{overflow:hidden}
 <link rel="apple-touch-icon" href="./icon-192.png">
 
 <style id="menuCompactoCSS">
-#menu{padding:10px 10px 6px}
-#menu .menu-topo{margin:0 0 8px}
-#menu .menu-topo h2{margin:0;font-size:1.16rem;color:var(--wine);line-height:1.18}
-#menu .menu-topo p{display:none}
-#menu .menu-lista{display:flex;flex-direction:column;gap:5px}
-#menu .menu-lista button.menu-item{
+#latimHub{padding:10px 10px 6px}
+#latimHub .menu-topo{margin:0 0 8px}
+#latimHub .menu-topo h2{margin:0;font-size:1.16rem;color:var(--wine);line-height:1.18}
+#latimHub .menu-topo p{display:none}
+#latimHub .menu-lista{display:flex;flex-direction:column;gap:5px}
+#latimHub .menu-lista button.menu-item{
   display:flex;align-items:center;gap:10px;
   width:100%;margin:0;min-height:46px;padding:0 12px;
   background:var(--card);color:var(--text);
   border:1px solid var(--line);border-radius:11px;
   font:inherit;font-size:1rem;font-weight:600;text-align:left;line-height:1.2;
 }
-#menu .menu-lista button.menu-item .mi{
+#latimHub .menu-lista button.menu-item .mi{
   font-size:1.2em;width:1.45em;flex:0 0 auto;text-align:center;line-height:1;
 }
-#menu .menu-lista button.menu-item.destaque{
+#latimHub .menu-lista button.menu-item.destaque{
   border:2px solid var(--gold);background:var(--soft);
 }
-#menu .menu-lista button.menu-item.sutil{
+#latimHub .menu-lista button.menu-item.sutil{
   background:transparent;border-style:dashed;color:var(--muted);
   font-weight:500;min-height:44px;font-size:.9rem;
 }
-#menu .menu-lista .menu-par{display:flex;gap:5px}
-#menu .menu-lista .menu-par button.menu-item{flex:1;width:auto}
+#latimHub .menu-lista .menu-par{display:flex;gap:5px}
+#latimHub .menu-lista .menu-par button.menu-item{flex:1;width:auto}
 @media (max-height:620px){
-  #menu .menu-lista button.menu-item{min-height:40px}
+  #latimHub .menu-lista button.menu-item{min-height:40px}
 }
 @media (max-width:380px){
-  #menu .menu-lista button.menu-item{min-height:44px;font-size:.95rem;padding:0 10px}
-  #menu .menu-topo h2{font-size:1.14rem}
+  #latimHub .menu-lista button.menu-item{min-height:44px;font-size:.95rem;padding:0 10px}
+  #latimHub .menu-topo h2{font-size:1.14rem}
 }
+#latimHub .menu-topo{display:flex;align-items:center;gap:12px}
+#latimHub .menu-topo h2{flex:1;white-space:nowrap}
+#latimHub .voltar-inicio{width:auto;flex:0 0 auto;margin:0;padding:6px 12px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--wine);font:inherit;font-weight:700;font-size:.9rem}
+#latimHub .menu-lista button.menu-item.principal{background:linear-gradient(180deg,#8a2a24,#6f1d1b);color:#fff7e6;border:0;border-radius:14px;box-shadow:0 4px 0 #4a1211;min-height:54px;font-size:1.06rem;margin-bottom:4px}
+#latimHub .menu-lista button.menu-item.principal small{margin-left:auto;background:#d4a72c;color:#3a2a06;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+#latimHub .menu-lista button.menu-item.principal:active{transform:translateY(3px);box-shadow:0 1px 0 #4a1211}
+/* tela inicial: dois cursos */
+#menu{padding:0}
+#menu .home{min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px);display:flex;flex-direction:column;justify-content:center;gap:18px;padding:24px 18px 32px;max-width:520px;margin:0 auto;box-sizing:border-box}
+#menu .home-topo{text-align:center;margin-bottom:6px}
+#menu .home-topo img{border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+#menu .home-topo h1{margin:10px 0 4px;font-size:1.45rem;line-height:1.2;color:var(--wine)}
+#menu .home-topo p{margin:0;color:var(--muted);font-size:1rem}
+#menu .curso-btn{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:20px 18px;border:0;border-radius:22px;font:inherit;text-align:left;cursor:pointer;transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
+#menu .curso-btn .cb-ic{font-size:2.3rem;width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;border-radius:18px;background:rgba(255,255,255,.18)}
+#menu .curso-btn .cb-tx{display:flex;flex-direction:column;gap:3px;flex:1}
+#menu .curso-btn b{font-size:1.5rem;line-height:1.1}
+#menu .curso-btn small{font-size:.9rem;opacity:.9;line-height:1.25}
+#menu .curso-btn .cb-seta{font-size:2.2rem;line-height:1;opacity:.85}
+#menu .curso-btn.latim{background:linear-gradient(180deg,#8a2a24,#6f1d1b);color:#fff7e6;box-shadow:0 7px 0 #4a1211,0 12px 22px rgba(74,18,17,.28)}
+#menu .curso-btn.latim .cb-ic{background:#d4a72c}
+#menu .curso-btn.eletrica{background:linear-gradient(180deg,#2d5cf0,#1f4fe0);color:#fff;box-shadow:0 7px 0 #1536a3,0 12px 22px rgba(21,54,163,.28)}
+#menu .curso-btn.eletrica .cb-ic{background:#ffc21a}
+#menu .curso-btn:active{transform:translateY(5px)}
+#menu .curso-btn.latim:active{box-shadow:0 2px 0 #4a1211,0 4px 10px rgba(74,18,17,.25)}
+#menu .curso-btn.eletrica:active{box-shadow:0 2px 0 #1536a3,0 4px 10px rgba(21,54,163,.25)}
+#menu .curso-btn:focus-visible{outline:3px solid #d4a72c;outline-offset:3px}
+@media (max-height:620px){#menu .home{gap:14px;padding:16px 16px 22px}#menu .home-topo img{width:52px;height:52px}#menu .curso-btn{padding:16px}}
 </style>
 <style id="leituraCSS">
 #leCorpo{line-height:1.62}
@@ -475,16 +503,34 @@ body.v64-noscroll{overflow:hidden}
 <main>
 
 <section id="menu">
-
-<div class="menu-topo">
-  <h2>Academia Clássica Católica</h2>
-  <p>Lembrar · compreender · raciocinar · explicar · revisar</p>
+<div class="home">
+  <div class="home-topo">
+    <img src="./icon-192.png" alt="" width="64" height="64">
+    <h1>Academia Clássica Católica</h1>
+    <p>Escolha o curso</p>
+  </div>
+  <button class="curso-btn latim" onclick="show('latimHub')">
+    <span class="cb-ic">📜</span>
+    <span class="cb-tx"><b>Latim</b><small>10 a 14 anos · lições, leitura e revisão</small></span>
+    <span class="cb-seta">›</span>
+  </button>
+  <button class="curso-btn eletrica" onclick="location.href='./eletrica/'">
+    <span class="cb-ic">⚡</span>
+    <span class="cb-tx"><b>Elétrica</b><small>6 a 18 anos · do LED à instalação</small></span>
+    <span class="cb-seta">›</span>
+  </button>
 </div>
+</section>
 
+<section id="latimHub">
+<div class="menu-topo">
+  <button class="voltar-inicio" onclick="show('menu')">← Início</button>
+  <h2>📜 Latim</h2>
+</div>
 <nav class="menu-lista">
+  <button class="menu-item principal" onclick="location.href='./latim/'"><span class="mi">📜</span>Lições de Latim<small>novo</small></button>
   <button class="menu-item destaque" onclick="abrirEstudoHoje()"><span class="mi">⭐</span>O que estudar hoje?</button>
-  <button class="menu-item" onclick="abrirCursoLatim()"><span class="mi">🏛️</span>Curso de Latim</button>
-  <div class="menu-par"><button class="menu-item" onclick="location.href='./latim/'"><span class="mi">📜</span>Latim novo</button><button class="menu-item" onclick="location.href='./eletrica/'"><span class="mi">⚡</span>Elétrica</button></div>
+  <button class="menu-item" onclick="abrirCursoLatim()"><span class="mi">🏛️</span>Curso de Latim (antigo)</button>
   <button class="menu-item" onclick="show('config')"><span class="mi">📝</span>Fazer avaliação</button>
   <button class="menu-item" onclick="abrirLeitura()"><span class="mi">📖</span>Ler a matéria</button>
   <button class="menu-item" onclick="abrirTreino()"><span class="mi">🎯</span>Treino livre</button>
@@ -2630,7 +2676,7 @@ function marcarHoje(i){
  montarPlanoHoje();
 }
 
-function home(){show('menu')}
+function home(){show('latimHub')} /* as telas do latim voltam para o menu do latim; o Início fica em show('menu') */
 </script>
 <section id="filosofiaAberta" style="display:none">
 <div class="mobile-topbar"><button class="gray" onclick="home()">← Voltar</button></div>
