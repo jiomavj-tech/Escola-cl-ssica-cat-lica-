@@ -140,7 +140,7 @@ const carrega = async (arq) => (await import(pathToFileURL(resolve(RAIZ, `script
 for (const k of ["marcenaria", "mecanica"]) {
   const C = (cursos[k] = await carrega(`${k}.mjs`));
   // Unidades escritas depois ficam em <curso>-u<N>.mjs e substituem a unidade "em breve" de mesmo número.
-  const extras = readdirSync(resolve(RAIZ, "scripts/cursos")).filter((f) => new RegExp(`^${k}-u\\d+\\.mjs$`).test(f)).sort();
+  const extras = readdirSync(resolve(RAIZ, "scripts/cursos")).filter((f) => new RegExp(`^${k}-u\\w+\\.mjs$`).test(f)).sort();
   for (const f of extras) {
     const X = await carrega(f);
     for (const [faixa, u] of Object.entries(X.unidades || {})) {
