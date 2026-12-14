@@ -12,6 +12,8 @@ on:
       - "index.html"
       - "eletrica/**"
       - "latim/**"
+      - "mecanica/**"
+      - "marcenaria/**"
       - "manifest.webmanifest"
       - "service-worker.js"
       - "icon-*.png"
