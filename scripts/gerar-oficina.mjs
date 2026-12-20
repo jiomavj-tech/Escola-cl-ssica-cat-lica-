@@ -74,6 +74,10 @@ const CURSOS=${JSON.stringify(CURSOS)};
   Object.values(CURSOS).forEach(c=>c.unidades.forEach(u=>u.licoes.forEach(l=>{if(l.q)l.q.forEach(mistura)})))})();
 `);
   troca(/const NIVEIS=\[[^\n]*\];[^\n]*/, `const NIVEIS=${JSON.stringify(C.niveis)};`);
+  // Nota mínima: 7 de 10 até 8 anos (lições k), 8 de 10 a partir dos 9 anos. A elétrica continua com 7 de 10.
+  troca("const APROVA=2/3;", 'const APROVA=2/3;const aprovaDe=id=>/^k/.test(String(id||""))?APROVA:0.8;');
+  troca("acertos/total>=APROVA", "acertos/total>=aprovaDe(pl.id)", true);
+  troca("Math.ceil(APROVA*total)", "Math.ceil(aprovaDe(pl.id)*total)");
 
   // Ícone do curso no lugar do raio (XP, trilha, insígnias) e na meta do dia
   troca(`bolt:'<path fill="currentColor" d="M13.5 2 4 14h7l-1.5 8L20 10h-7z"/>'`, `bolt:'${ICONE[C.chave]}'`);
