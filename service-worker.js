@@ -1,5 +1,5 @@
 
-const CACHE_NAME="academia-classica-v121";
+const CACHE_NAME="academia-classica-v122";
 const APP_SHELL=[
   "./","./index.html","./manifest.webmanifest","./version.json",
   "./icon-192.png","./icon-512.png","./icon-maskable-512.png"
