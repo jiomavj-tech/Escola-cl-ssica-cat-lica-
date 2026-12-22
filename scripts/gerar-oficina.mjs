@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Gera mecanica/index.html e marcenaria/index.html: os cursos de Mecânica e de
- * Marcenaria no mesmo formato do Curso de Elétrica.
+ * Gera os cursos de oficina (Mecânica, Marcenaria, Metrologia e Desenho
+ * técnico), cada um em <chave>/index.html, no mesmo formato do Curso de Elétrica.
  *
  * O "motor" (trilha, quiz, XP, sequência, insígnias, área do pai, cópia de
  * segurança, modo desafio) vem de eletrica/index.html. O conteúdo vem de
@@ -34,11 +34,15 @@ function engrenagem() {
 const ICONE = {
   mecanica: engrenagem(),
   marcenaria: '<path fill="currentColor" d="M12 1.8 4.6 11.4h3.6L4.4 16.8h6.4V22h2.4v-5.2h6.4l-3.8-5.4h3.6z"/>',
+  // Régua com marcas de milímetro e centímetro
+  metrologia: '<path fill="currentColor" fill-rule="evenodd" d="M1.5 8h21v8h-21zM4 8v3.2h1.2V8zM7.2 8v2h1.2V8zM10.4 8v3.2h1.2V8zM13.6 8v2h1.2V8zM16.8 8v3.2H18V8zM20 8v2h1.2V8z"/>',
+  // Esquadro de desenho
+  desenho: '<path fill="currentColor" fill-rule="evenodd" d="M3 2.5 21.5 21H3zM6 9.8V18h8.2z"/>',
 };
 
 const escH = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-function gera(C, outro) {
+function gera(C, outros) {
   let s = MOTOR;
   function troca(de, para, todas = false) {
     const n = typeof de === "string" ? s.split(de).length - 1 : (s.match(new RegExp(de.source, de.flags.includes("g") ? de.flags : de.flags + "g")) || []).length;
@@ -52,7 +56,8 @@ function gera(C, outro) {
   // ── Conteúdo ────────────────────────────────────────────────────────────
   const CURSOS = {};
   for (const [f, c] of Object.entries(C.cursos)) CURSOS[K(f)] = { nome: `${C.nome} ${c.faixa}`, ...c, projetos: C.projetos[f] || [] };
-  const faixas = Object.keys(C.cursos).map(K);
+  // Faixas "em breve" não entram na sugestão de subir de faixa.
+  const faixas = Object.keys(C.cursos).filter((f) => !C.cursos[f].soon).map(K);
   const PROX = Object.fromEntries(faixas.slice(0, -1).map((k, i) => [k, faixas[i + 1]]));
 
   // ── Identidade ──────────────────────────────────────────────────────────
@@ -68,6 +73,8 @@ function gera(C, outro) {
   troca(/const PHET=[\s\S]*?(?=const XP=)/, `const PHET=${JSON.stringify(C.link.url)};
 /* Gerado por scripts/gerar-oficina.mjs a partir de scripts/cursos/${C.chave}.mjs. Não edite à mão. */
 const CURSOS=${JSON.stringify(CURSOS)};
+/* Faixa já marcada ao criar o aluno: a do link (?faixa=9-12) ou a da idade escolhida na tela inicial. */
+const FAIXA_SUG=(function(){const ok=k=>CURSOS[k]&&!CURSOS[k].soon;try{const q=new URLSearchParams(location.search).get("faixa");if(q&&ok("${C.chave}-"+q))return "${C.chave}-"+q;const id=parseInt(localStorage.getItem("escolaCatolica.idade"),10);if(id){const f=Object.keys(CURSOS).find(k=>{const m=/(\\d+)-(\\d+)$/.exec(k);return m&&id>=+m[1]&&id<=+m[2]&&ok(k)});if(f)return f}}catch(e){}return "${K("9-12")}"})();
 (function(){/* embaralha as opções de forma fixa, para a certa não ficar sempre em primeiro */
   let sem=7;const rnd=()=>(sem=(sem*9301+49297)%233280)/233280;
   const mistura=q=>{if(q[0]==="mc"){const ok=q[2][q[3]];const o=q[2].slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}q[2]=o;q[3]=o.indexOf(ok)}return q};
@@ -106,13 +113,13 @@ const CURSOS=${JSON.stringify(CURSOS)};
 `);
   troca(/\$\{insList\(p\)===INS\?`<p class="note">[^<]*<\/p>`:""\}/, "");
   troca('CURSOS["eletrica-9-12"]', `CURSOS["${K("9-12")}"]`, true);
-  troca('k==="eletrica-9-12"', `k==="${K("9-12")}"`, true);
+  troca('k==="eletrica-9-12"', "k===FAIXA_SUG", true);
   troca(/const PROX=\{[^\n]*\};/, `const PROX=${JSON.stringify(PROX)};`);
 
   // ── Armazenamento próprio; código do pai compartilhado com os outros cursos ─
   troca('"faisca.', `"${C.chave}.`, true);
   troca(`const pinConta=()=>Object.values(perfis).map(x=>x.pin).find(Boolean)||"";`,
-    `const pinConta=()=>Object.values(perfis).map(x=>x.pin).find(Boolean)||["faisca","latim","${outro}"].map(k=>Object.values(LS.get(k+".perfis")||{}).map(x=>x.pin).find(Boolean)).find(Boolean)||"";`);
+    `const pinConta=()=>Object.values(perfis).map(x=>x.pin).find(Boolean)||${JSON.stringify(["faisca", "latim", ...outros])}.map(k=>Object.values(LS.get(k+".perfis")||{}).map(x=>x.pin).find(Boolean)).find(Boolean)||"";`);
   troca('app:"faisca"', `app:"${C.chave}"`, true);
   troca('d.app!=="faisca"', `d.app!=="${C.chave}"`);
   troca('"faisca-copia-"', `"${C.chave}-copia-"`);
@@ -141,7 +148,9 @@ const CURSOS=${JSON.stringify(CURSOS)};
 
 const cursos = {};
 const carrega = async (arq) => (await import(pathToFileURL(resolve(RAIZ, `scripts/cursos/${arq}`)).href)).default;
-for (const k of ["marcenaria", "mecanica"]) {
+// Todo scripts/cursos/<chave>.mjs vira um curso; <chave>-u<N>.mjs são unidades extras dele.
+const CHAVES = readdirSync(resolve(RAIZ, "scripts/cursos")).filter((f) => /^[a-z]+\.mjs$/.test(f)).map((f) => f.replace(/\.mjs$/, "")).sort();
+for (const k of CHAVES) {
   const C = (cursos[k] = await carrega(`${k}.mjs`));
   // Unidades escritas depois ficam em <curso>-u<N>.mjs e substituem a unidade "em breve" de mesmo número.
   const extras = readdirSync(resolve(RAIZ, "scripts/cursos")).filter((f) => new RegExp(`^${k}-u\\w+\\.mjs$`).test(f)).sort();
@@ -156,8 +165,7 @@ for (const k of ["marcenaria", "mecanica"]) {
   }
 }
 for (const [k, C] of Object.entries(cursos)) {
-  const outro = k === "mecanica" ? "marcenaria" : "mecanica";
-  const html = gera(C, outro);
+  const html = gera(C, CHAVES.filter((x) => x !== k));
   mkdirSync(resolve(RAIZ, k), { recursive: true });
   writeFileSync(resolve(RAIZ, `${k}/index.html`), html);
   const us = Object.values(C.cursos).flatMap((c) => c.unidades.filter((u) => !u.soon));

@@ -392,7 +392,23 @@ body.v64-noscroll{overflow:hidden}
 #menu .curso-btn.mecanica .cb-ic{background:#f07c1a}
 #menu .curso-btn.marcenaria{background:linear-gradient(180deg,#3a8150,#2e6b3f);color:#fff;box-shadow:0 7px 0 #1b4226,0 12px 22px rgba(27,66,38,.28)}
 #menu .curso-btn.marcenaria .cb-ic{background:#d08a43}
-/* quatro cursos em grade 2x2 */
+#menu .curso-btn.metrologia{background:linear-gradient(180deg,#14877e,#0f766e);color:#fff;box-shadow:0 7px 0 #0a4f4a,0 12px 22px rgba(10,79,74,.28)}
+#menu .curso-btn.metrologia .cb-ic{background:#f59e0b}
+#menu .curso-btn.desenho{background:linear-gradient(180deg,#2a4aa8,#1e3a8a);color:#fff;box-shadow:0 7px 0 #172554,0 12px 22px rgba(23,37,84,.28)}
+#menu .curso-btn.desenho .cb-ic{background:#e11d48}
+#menu .curso-btn.fora{opacity:.55}
+/* escolha da idade na tela inicial */
+#menu .idade{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 12px 10px;text-align:center}
+#menu .idade p{margin:0 0 8px;font-weight:700;color:var(--wine)}
+#menu .idade .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#menu .idade button{min-width:44px;min-height:44px;margin:0;padding:0 8px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}
+#menu .idade button[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+#menu .idade .trocar{min-width:0;min-height:36px;border:0;background:none;text-decoration:underline;font-weight:600;font-size:.9rem;color:var(--muted)}
+#latimHub details.mais{margin-top:8px}
+#latimHub details.mais summary{cursor:pointer;padding:12px 6px;font-weight:700;color:var(--muted);list-style:none}
+#latimHub details.mais summary::-webkit-details-marker{display:none}
+#latimHub details.mais .menu-lista{margin-top:4px}
+/* cursos em grade 2x2 */
 #menu .cursos{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
 #menu .cursos .curso-btn{flex-direction:column;justify-content:center;text-align:center;gap:10px;padding:18px 10px 16px;min-height:150px}
 #menu .cursos .curso-btn .cb-tx{align-items:center;flex:0 0 auto}
@@ -518,27 +534,83 @@ body.v64-noscroll{overflow:hidden}
   <div class="home-topo">
     <img src="./icon-192.png" alt="" width="64" height="64">
     <h1>Academia Clássica Católica</h1>
-    <p>Escolha o curso</p>
+    <p id="homeOla">Escolha o curso</p>
+  </div>
+  <div class="idade" id="homeIdade">
+    <p id="homeIdadePerg">Quantos anos você tem?</p>
+    <div class="chips" id="homeIdadeChips"></div>
   </div>
   <div class="cursos">
-  <button class="curso-btn latim" onclick="show('latimHub')">
+  <button class="curso-btn latim" data-curso="latim" onclick="show('latimHub')">
     <span class="cb-ic">📜</span>
     <span class="cb-tx"><b>Latim</b><small>10 a 14 anos</small></span>
   </button>
-  <button class="curso-btn eletrica" onclick="location.href='./eletrica/'">
+  <button class="curso-btn eletrica" data-curso="eletrica" onclick="abrirCurso('eletrica')">
     <span class="cb-ic">⚡</span>
     <span class="cb-tx"><b>Elétrica</b><small>6 a 18 anos</small></span>
   </button>
-  <button class="curso-btn mecanica" onclick="location.href='./mecanica/'">
+  <button class="curso-btn mecanica" data-curso="mecanica" onclick="abrirCurso('mecanica')">
     <span class="cb-ic">⚙️</span>
     <span class="cb-tx"><b>Mecânica</b><small>6 a 18 anos</small></span>
   </button>
-  <button class="curso-btn marcenaria" onclick="location.href='./marcenaria/'">
+  <button class="curso-btn marcenaria" data-curso="marcenaria" onclick="abrirCurso('marcenaria')">
     <span class="cb-ic">🪚</span>
     <span class="cb-tx"><b>Marcenaria</b><small>6 a 18 anos</small></span>
   </button>
+  <button class="curso-btn metrologia" data-curso="metrologia" onclick="abrirCurso('metrologia')">
+    <span class="cb-ic">📏</span>
+    <span class="cb-tx"><b>Metrologia</b><small>9 a 12 anos</small></span>
+  </button>
+  <button class="curso-btn desenho" data-curso="desenho" onclick="abrirCurso('desenho')">
+    <span class="cb-ic">📐</span>
+    <span class="cb-tx"><b>Desenho técnico</b><small>9 a 12 anos</small></span>
+  </button>
   </div>
 </div>
+<script>
+/* Tela inicial: a criança escolhe a idade uma vez; cada curso mostra a faixa
+   dela e já abre com essa faixa marcada (?faixa=). A idade fica no aparelho. */
+const HOME_CURSOS={
+  latim:{faixas:[[10,14]],aberto:[[10,14]]},
+  eletrica:{faixas:[[6,8],[9,12],[13,15],[16,18]],aberto:[[6,8],[9,12],[13,15],[16,18]]},
+  mecanica:{faixas:[[6,8],[9,12],[13,15],[16,18]],aberto:[[6,8],[9,12],[13,15],[16,18]]},
+  marcenaria:{faixas:[[6,8],[9,12],[13,15],[16,18]],aberto:[[6,8],[9,12],[13,15],[16,18]]},
+  metrologia:{faixas:[[9,12],[13,15],[16,18]],aberto:[[9,12]]},
+  desenho:{faixas:[[9,12],[13,15],[16,18]],aberto:[[9,12]]}
+};
+const IDADE_KEY="escolaCatolica.idade";
+function idadeLer(){const n=parseInt(localStorage.getItem(IDADE_KEY),10);return n>=6&&n<=18?n:0}
+function faixaDe(chave,id){const c=HOME_CURSOS[chave];if(!c||!id)return null;return c.aberto.find(([a,b])=>id>=a&&id<=b)||null}
+function abrirCurso(chave){const f=faixaDe(chave,idadeLer());location.href="./"+chave+"/"+(f?"?faixa="+f[0]+"-"+f[1]:"")}
+function homeIdade(n){try{n?localStorage.setItem(IDADE_KEY,String(n)):localStorage.removeItem(IDADE_KEY)}catch(e){}homePintar()}
+function homePintar(){
+  const id=idadeLer(),chips=document.getElementById("homeIdadeChips"),perg=document.getElementById("homeIdadePerg");
+  if(!chips)return;
+  if(id){
+    perg.textContent="Cursos para quem tem "+id+" anos";
+    chips.innerHTML='<button type="button" class="trocar" onclick="homeIdade(0)">Trocar a idade</button>';
+  }else{
+    perg.textContent="Quantos anos você tem?";
+    let h="";for(let n=6;n<=18;n++)h+='<button type="button" aria-pressed="false" onclick="homeIdade('+n+')">'+n+'</button>';
+    chips.innerHTML=h;
+  }
+  document.getElementById("homeOla").textContent=id?"Toque no curso para continuar":"Escolha a sua idade e depois o curso";
+  document.querySelectorAll("#menu .curso-btn[data-curso]").forEach(b=>{
+    const c=HOME_CURSOS[b.dataset.curso],sm=b.querySelector("small");
+    const tudo=c.aberto.map(([a,z])=>a+" a "+z).join(", ");
+    const menor=c.aberto[0][0],maior=c.aberto[c.aberto.length-1][1];
+    let txt=c.aberto.length>1?menor+" a "+maior+" anos":tudo+" anos",fora=false;
+    if(id){
+      const f=faixaDe(b.dataset.curso,id);
+      if(f)txt="Sua faixa: "+f[0]+" a "+f[1]+" anos";
+      else if(id<menor){txt="A partir de "+menor+" anos";fora=true}
+      else{txt="Comece pela base ("+tudo+")"+(c.faixas.length>c.aberto.length?" · sua faixa em breve":"")}
+    }
+    sm.textContent=txt;b.classList.toggle("fora",fora);
+  });
+}
+homePintar();
+</script>
 </section>
 
 <section id="latimHub">
@@ -548,16 +620,21 @@ body.v64-noscroll{overflow:hidden}
 </div>
 <nav class="menu-lista">
   <button class="menu-item principal" onclick="location.href='./latim/'"><span class="mi">📜</span>Lições de Latim<small>novo</small></button>
-  <button class="menu-item destaque" onclick="abrirEstudoHoje()"><span class="mi">⭐</span>O que estudar hoje?</button>
-  <button class="menu-item" onclick="abrirCursoLatim()"><span class="mi">🏛️</span>Curso de Latim (antigo)</button>
+  <button class="menu-item destaque" onclick="abrirRevisaoEspacada()"><span class="mi">🧠</span>Revisar hoje</button>
   <button class="menu-item" onclick="show('config')"><span class="mi">📝</span>Fazer avaliação</button>
+</nav>
+<details class="mais">
+<summary>▸ Mais opções (para o pai e para treinar)</summary>
+<nav class="menu-lista">
+  <button class="menu-item" onclick="abrirEstudoHoje()"><span class="mi">⭐</span>O que estudar hoje?</button>
   <button class="menu-item" onclick="abrirLeitura()"><span class="mi">📖</span>Ler a matéria</button>
   <button class="menu-item" onclick="abrirTreino()"><span class="mi">🎯</span>Treino livre</button>
   <button class="menu-item" onclick="review()"><span class="mi">🔁</span>Recuperar erros</button>
-  <button class="menu-item" onclick="abrirRevisaoEspacada()"><span class="mi">🧠</span>Revisar hoje</button>
   <button class="menu-item" onclick="abrirDiagnosticoCentral()"><span class="mi">🧭</span>Ver diagnóstico</button>
+  <button class="menu-item" onclick="abrirCursoLatim()"><span class="mi">🏛️</span>Curso de Latim (antigo)</button>
   <button class="menu-item sutil" onclick="show('ferramentasAvancadas')"><span class="mi">⚙️</span>Ferramentas de formação</button>
 </nav>
+</details>
 </section>
 
 

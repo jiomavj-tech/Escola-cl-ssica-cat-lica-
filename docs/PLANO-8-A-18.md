@@ -1,0 +1,89 @@
+# Plano: Academia Clássica Católica de 8 a 18 anos
+
+Escrito em 22/12/2026, sobre a versão V118. Este arquivo é o mapa: o que o app tem hoje, o que falta para cobrir de 8 a 18 anos em todas as matérias, e em que ordem fazer, um pull request por vez, cada um aprovado pelo pai antes de ir para o `main`.
+
+## 1. O que existe hoje (V118)
+
+| Curso | Faixas abertas | Situação |
+| --- | --- | --- |
+| Elétrica | 6 a 18 | Completo, menos 2 unidades "em breve" (6 a 8: Ímãs e som; 16 a 18: Automação e CLP). |
+| Mecânica | 6 a 18 | Completo. De 13 a 18, 238 das 340 perguntas têm só 2 opções: dá para passar no chute. |
+| Marcenaria | 6 a 18 | Completo. De 13 a 18, 233 das 340 perguntas têm só 2 opções. |
+| Latim (novo) | 10 a 14 | 10 de 22 unidades prontas; 12 "em breve". Sem faixa de 15 a 18. |
+| Latim (antigo) e ferramentas | sem faixa | Banco com 106 perguntas, leitura, treino, revisão espaçada, diagnóstico. |
+| Matemática | sem faixa | Só 40 perguntas, em 4 temas (prova dos nove, fatoração, MMC, MDC). |
+| Português, História, Geografia, Ciências, Filosofia, Retórica, Dialética, Artes | sem faixa | 695 perguntas no banco, **escondidas** (`MATERIAS_ATIVAS` só liga Latim e Matemática). |
+| Metrologia, Desenho técnico | — | Não existiam. Entram neste pull request (9 a 12 anos). |
+
+Problemas de uso que a criança sente:
+
+1. A tela inicial não pergunta a idade, e cada curso pede a faixa de novo no cadastro.
+2. O menu de Latim tinha 10 botões, com dois cursos de Latim ("novo" e "antigo") lado a lado.
+3. As matérias da escola estão escondidas e não têm trilha por idade.
+4. Cada curso tem o seu cadastro de aluno: o filho é cadastrado 5 vezes.
+5. As provas de 13 a 18 de Mecânica e Marcenaria são fáceis de chutar.
+
+## 2. Princípios de uso (UX) para criança de 8 anos em diante
+
+- **Uma decisão por tela.** Idade uma vez na tela inicial; depois só "qual curso".
+- **Botões grandes, poucos e com rótulo.** No máximo 3 botões principais por tela; o resto em "Mais opções", que é do pai.
+- **O app escolhe a faixa.** A faixa de idade vem marcada; o pai muda se quiser.
+- **Progresso visível.** Trilha com lições, chefão, insígnias, meta do dia (já existe no motor da Elétrica e é reaproveitado em todos os cursos novos).
+- **Prova que não passa no chute.** 4 opções nas perguntas de múltipla escolha a partir de 9 anos, nota mínima 8 de 10, e a certa embaralhada.
+- **Bancada com o pai.** Toda lição termina numa missão prática que o pai confirma.
+
+## 3. Mapa de matérias por faixa
+
+Referências: BNCC (anos iniciais, anos finais e ensino médio), currículos clássicos católicos (Kolbe Academy: gramática até o 5º ano, lógica do 6º ao 8º, retórica no ensino médio; latim a partir do 5º ano), Senai e IFSC para a parte técnica.
+
+| Matéria | 8 a 12 | 13 a 15 | 16 a 18 |
+| --- | --- | --- | --- |
+| Latim | Casos, 1ª e 2ª declinações, presente e imperfeito (pronto, 10 a 14) | Unidades 11 a 22 (futuro, perfeito, passiva, particípios) | Leitura: Vulgata, orações da Missa, trechos do Catecismo |
+| Português | Ortografia, classes de palavras, leitura em voz alta | Sintaxe, redação narrativa e descritiva | Argumentação, redação dissertativa, literatura |
+| Matemática | Operações, frações, prova dos nove, MMC/MDC, medidas | Equações, proporção, porcentagem, geometria plana | Funções, trigonometria, estatística, matemática financeira |
+| Ciências | Corpo humano, plantas, água, energia | Química básica, física (força, calor, luz) | Física e química aplicadas à oficina |
+| História e Geografia | Brasil, Santa Catarina, mapas e escala | História da Igreja e do Ocidente, cartografia | Brasil República, economia e trabalho |
+| Lógica, Retórica, Filosofia | — | Dialética (silogismo, falácias) | Retórica, filosofia tomista (banco já existe) |
+| Elétrica | Pronto | Pronto | Falta a unidade de Automação e CLP |
+| Mecânica, Marcenaria | Pronto | Provas a refazer (4 opções) | Provas a refazer (4 opções) |
+| **Metrologia** | **Neste PR**: régua, trena, erros, paquímetro, polegada, tolerância, laudo | Micrômetro, relógio comparador, ajustes ISO, ângulos | Tolerância geométrica, rugosidade, calibração e incerteza, qualidade |
+| **Desenho técnico** | **Neste PR**: folha, linhas, letra, escala, vistas no 1º diedro, cotas, isométrica, croqui | Cortes e hachuras, cotagem completa, desenho de móvel, esquemas elétricos | Desenho de conjunto, tolerâncias no desenho, planta de casa, CAD gratuito |
+| Ideias novas | — | Refrigeração básica | Energia solar, serralheria e solda (teoria) |
+
+Metrologia segue o sumário do livro de Metrologia do Senai-SP e a apostila do IFSC (resolução do nônio, micrômetro de 0,01 mm, temperatura de referência de 20 °C). Desenho técnico segue as normas ABNT vigentes: NBR 16752:2020 (folhas), NBR 16861:2020 (linhas e escrita) e NBR 17006:2021 (métodos de projeção).
+
+## 4. Ordem dos pull requests
+
+1. **Este PR.** Tela inicial com a idade; faixa marcada sozinha nos cursos de oficina; menu de Latim com 3 botões e "Mais opções"; cursos novos de Metrologia e Desenho técnico, 9 a 12 anos (32 lições, 320 perguntas, 4 projetos); gerador de cursos aceita qualquer curso novo em `scripts/cursos/`.
+2. **Provas de 13 a 18 de Mecânica e Marcenaria** com 4 opções (cerca de 470 perguntas).
+3. **Metrologia e Desenho técnico de 13 a 15.**
+4. **Matemática por faixa** no motor de trilha (8 a 12 primeiro), reaproveitando as 40 perguntas que existem.
+5. **Latim**: unidades 11 a 22 e uma faixa de leitura de 15 a 18.
+6. **Matérias escondidas de volta**, já em trilhas por idade: Português, Ciências, História e Geografia primeiro.
+7. **Um cadastro só**: o aluno criado uma vez vale em todos os cursos, e a Área do pai mostra todos.
+8. **Elétrica**: unidade de Automação e CLP (16 a 18) e Ímãs e som (6 a 8).
+9. Metrologia e Desenho técnico de 16 a 18; Lógica e Retórica em trilha.
+
+## 5. Projetos abertos do GitHub usados como referência
+
+Só ideias por enquanto; nenhum código foi copiado. Se algum dia entrar código, só de licença permissiva e com crédito no README.
+
+| Projeto | Licença | O que aproveitar |
+| --- | --- | --- |
+| [Khan/perseus](https://github.com/Khan/perseus) | MIT | Tipos de pergunta além da múltipla escolha (resposta numérica, ordenar passos), que acabam com o chute nas contas. |
+| [open-spaced-repetition/ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) | MIT | Algoritmo de revisão espaçada para o "Revisar hoje" de todos os cursos. |
+| [oppia/oppia](https://github.com/oppia/oppia) | Apache-2.0 | Lição como conversa: dica diferente para cada resposta errada. |
+| [Templar-Development/Open-Words-TS](https://github.com/Templar-Development/Open-Words-TS) | MIT | Dicionário de latim para tocar numa palavra e ver o significado. |
+| [spr93/whitakers_latin_words](https://github.com/spr93/whitakers_latin_words) | BSD-2-Clause | Mesma ideia, base de dados do Whitaker's Words. |
+| [FreeCAD/FreeCAD](https://github.com/FreeCAD/FreeCAD) | LGPL-2.1 | Programa gratuito para a unidade de CAD de 16 a 18 anos (usar o programa, não o código). |
+| [LibreCAD/LibreCAD](https://github.com/LibreCAD/LibreCAD) | GPL-2.0 | CAD 2D gratuito, mesma unidade. |
+
+Simuladores de paquímetro e de vistas achados no GitHub são pequenos e quase todos sem licença: não servem de base.
+
+## 6. Fontes
+
+- Senai-SP Editora, sumário do livro *Metrologia*: https://www.senaispeditora.com.br/downloads/importacao-products/sumario/Metrologia.pdf
+- IFSC (antigo CEFET/SC), apostila de metrologia: https://wiki.ifsc.edu.br/images/a/af/Apostila_metrologia.pdf
+- ABNT, NBR 16752 e NBR 17006 (catálogo Target): https://www.normas.com.br/visualizar/abnt-nbr-nm/11569/abnt-nbr16752-desenho-tecnico-requisitos-para-apresentacao-em-folhas-de-desenho e https://www.normas.com.br/visualizar/abnt-nbr-nm/13263/abnt-nbr17006-desenho-tecnico-requisitos-para-representacao-dos-metodos-de-projecao
+- USP e-Disciplinas, NBR 16861:2020 (linhas e escrita), indicada como norma vigente.
+- Kolbe Academy, visão geral do currículo: https://www.kolbe.org/curriculum/overview

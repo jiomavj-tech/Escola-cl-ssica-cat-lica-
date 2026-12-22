@@ -14,6 +14,8 @@ on:
       - "latim/**"
       - "mecanica/**"
       - "marcenaria/**"
+      - "metrologia/**"
+      - "desenho/**"
       - "manifest.webmanifest"
       - "service-worker.js"
       - "icon-*.png"

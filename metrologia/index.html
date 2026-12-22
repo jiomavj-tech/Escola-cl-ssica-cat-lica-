@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso de Metrologia · Academia Clássica Católica</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6faf9,#0d1413);--ink:light-dark(#15171d,#eef0f5);--mut:light-dark(#5b6270,#9aa3b2);
+--line:light-dark(#dbe7e4,#24332f);--card:light-dark(#edf5f3,#16201e);
+--blue:#0f766e;--blue2:light-dark(#0c5f59,#5eead4);--yel:#f59e0b;--cop:#c8642a;
+--ok:#14a35a;--okbg:light-dark(#e3f7ec,#0f2a1c);--bad:#e0383b;--badbg:light-dark(#fde8e8,#2e1416);
+--lock:light-dark(#cfd4de,#353b48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+a{color:var(--blue2);font-weight:700}
+svg{display:block}
+.ic{width:24px;height:24px;flex:none}
+#app{max-width:760px;margin:0 auto;min-height:100%;padding-bottom:96px}
+/* topo */
+.top{background:var(--blue);color:#fff;padding:14px max(16px,4vw) 18px;position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.voltar{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-weight:800;text-decoration:none;flex:none}.voltar:hover{background:rgba(255,255,255,.28)}
+.who{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 0;border-radius:999px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--yel);color:#1a1a1a;display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif}
+.who b{font:700 18px "Baloo 2",sans-serif}
+.stats{display:flex;gap:6px}
+.st{display:flex;align-items:center;gap:4px;font:800 18px "Baloo 2",sans-serif;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px}
+.st .ic{width:20px;height:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;margin-top:12px}
+.hero h1{font-size:clamp(28px,6vw,40px)}
+.hero p{margin:6px 0 0;opacity:.9;font-size:16px}
+.goal{height:12px;background:rgba(255,255,255,.2);border-radius:99px;margin-top:10px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--yel);border-radius:99px;transition:width .6s}
+.lvl{font-size:14px;margin-top:8px;opacity:.95}
+/* trilha */
+.unit{padding:22px max(16px,4vw) 8px}
+.uban{border-radius:20px;padding:16px 18px;color:#fff;display:flex;gap:14px;align-items:center}
+.uban h2{font-size:24px}
+.uban p{margin:2px 0 0;font-size:15px;opacity:.95}
+.uban .ub{margin-left:auto;flex:none}
+.soon .uban{background:var(--lock)!important;color:var(--mut)}
+.path{display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 0 8px}
+.node{display:flex;flex-direction:column;align-items:center;gap:6px;width:150px}
+.nb{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#fff;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.nb .ic{width:34px;height:34px}
+.node.boss .nb{width:92px;height:92px}
+.node.lk .nb{background:var(--lock)!important;color:var(--mut);box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.node.cur .nb{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.node span{font-weight:700;font-size:15px;text-align:center;line-height:1.2}
+.node small{font-size:13px;color:var(--mut)}
+.mdot{position:absolute;right:-4px;top:-4px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--bg)}
+.mdot .ic{width:15px;height:15px}
+.stars{display:flex;gap:2px;color:var(--yel)}.stars .ic{width:16px;height:16px}
+.stars .off{color:var(--lock)}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:flex;max-width:760px;width:100%}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;font-size:13px;font-weight:700;color:var(--mut);position:relative}
+nav button[aria-current=page]{color:var(--blue2)}
+nav .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--bad);color:#fff;border-radius:99px;font-size:12px;padding:0 6px;line-height:18px}
+/* seções */
+.sec{padding:20px max(16px,4vw)}
+.sec h2{font-size:30px;margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
+.card h3{font-size:20px;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--blue2);color:#fff;font-weight:800;border-radius:16px;padding:12px 20px;box-shadow:0 4px 0 #0a4f4a;font-size:17px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0f2f8f}
+.btn.y{background:var(--yel);color:#1a1a1a;box-shadow:0 4px 0 #b88700}
+.btn.g{background:var(--ok);box-shadow:0 4px 0 #0b6b3a}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.red{background:var(--bad);box-shadow:0 4px 0 #8f1f21}
+.btn:disabled{background:var(--lock);color:var(--mut);box-shadow:none;cursor:default}
+.wide{width:100%}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.wait{background:light-dark(#fff4d1,#2e2508);color:light-dark(#8a6100,#ffd25a)}
+.note{font-size:15px;color:var(--mut)}
+details{background:var(--card);border-radius:14px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:800;min-height:28px}
+/* lição */
+.play{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;overflow:auto}
+.ph{display:flex;align-items:center;gap:12px;padding:12px max(16px,4vw);max-width:760px;width:100%;margin:0 auto}
+.prog{flex:1;height:16px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .4s}
+.pb{flex:1;max-width:760px;width:100%;margin:0 auto;padding:8px max(16px,4vw) 24px;display:flex;flex-direction:column;gap:16px}
+.pb h2{font-size:clamp(26px,5vw,34px)}
+.ideia{font-size:19px;line-height:1.6}
+.opts{display:grid;gap:12px}
+.opt{border:2px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;font-weight:700;font-size:18px;box-shadow:0 4px 0 var(--line);background:var(--bg)}
+.opt[aria-pressed=true]{border-color:var(--blue2);background:light-dark(#e8eeff,#16204a);box-shadow:0 4px 0 var(--blue2)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg);box-shadow:0 4px 0 var(--bad)}
+.vf{grid-template-columns:1fr 1fr}
+.foot{position:sticky;bottom:0;padding:14px max(16px,4vw) calc(14px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line);background:var(--bg)}
+.foot.ok{background:var(--okbg);border-color:transparent}.foot.bad{background:var(--badbg);border-color:transparent}
+.foot>div{max-width:760px;margin:0 auto}
+.fb h3{font-size:24px}.foot.ok h3{color:var(--ok)}.foot.bad h3{color:var(--bad)}
+.fb p{margin:4px 0 12px}
+.big{font:800 clamp(52px,12vw,80px)/1 "Baloo 2",sans-serif;color:var(--yel);-webkit-text-stroke:2px #b88700}
+.circ{max-width:340px;width:100%;margin:0 auto}
+.lamp-on .glow{opacity:1}.glow{opacity:0;transition:opacity .4s}
+/* conquistas */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.bdg{background:var(--card);border-radius:18px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bdg b{font-size:15px;line-height:1.2}.bdg small{font-size:13px;color:var(--mut);line-height:1.3}
+.bdg.off svg{filter:grayscale(1);opacity:.35}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.kpi div{background:var(--card);border-radius:16px;padding:12px 14px}
+.kpi b{display:block;font:800 32px/1 "Baloo 2",sans-serif}
+.kpi span{font-size:14px;color:var(--mut)}
+.week{display:grid;gap:6px}
+.wk{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px}
+.wk i{display:block;height:14px;border-radius:99px;background:var(--yel);min-width:2px}
+.lbar{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.lbar i{display:block;height:100%;background:var(--blue2)}
+/* modal */
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:30;padding:16px}
+.dlg>div{background:var(--bg);border-radius:22px;padding:22px;max-width:420px;width:100%}
+.dlg h3{font-size:26px;margin-bottom:6px}
+.pin{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.pin input{width:100%;text-align:center;font:800 28px "Baloo 2",sans-serif;letter-spacing:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:800;z-index:40;max-width:90vw;text-align:center}
+.sync{font-size:13px;color:var(--mut);text-align:center;padding:16px}
+ul.clean{padding-left:20px;margin:6px 0}ul.clean li{margin:4px 0}
+.leitor .ideia{font-size:24px}.leitor .opt{font-size:22px;padding:18px}.leitor .pb h2{font-size:30px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:480px){.hero{grid-template-columns:minmax(0,1fr) 110px}.stats .st{padding:4px 8px;font-size:16px}}
+</style>
+</head>
+<body>
+<div id="app"><div class="top"><div class="hero"><div><h1>Curso de Metrologia</h1><p>Carregando…</p></div></div></div></div>
+<nav id="nav" aria-label="Menu"></nav>
+<div id="layer"></div>
+<script>
+{
+/* ================= CONTEÚDO =================
+   Cada curso é uma faixa etária. Para criar outra, copie a estrutura
+   de "eletrica-9-12" e mude o conteúdo. Pergunta:
+   ["mc", pergunta, [opções], índice certo, explicação]
+   ["vf", afirmação, true/false, explicação]
+   ["peca", pergunta, [[nome, conduz 1/0], ...], explicação]   */
+const PHET="https://wiki.ifsc.edu.br/images/a/af/Apostila_metrologia.pdf";
+/* Gerado por scripts/gerar-oficina.mjs a partir de scripts/cursos/metrologia.mjs. Não edite à mão. */
+const CURSOS={"metrologia-9-12":{"nome":"Metrologia 9 a 12 anos","faixa":"9 a 12 anos","unidades":[{"n":1,"t":"Medir é comparar","cor":"#0f766e","ins":{"id":"j1","t":"Medidor Aprendiz"},"licoes":[{"id":"j1.1","t":"O que é medir","ideia":"Medir é comparar uma coisa com um padrão. Antigamente se media com o palmo e o pé, mas cada pessoa tem um tamanho, e a medida não batia. Por isso o mundo combinou o Sistema Internacional de Unidades: o metro para comprimento, o quilograma para massa e o segundo para tempo. Toda medida tem número e unidade: 30 sozinho não diz nada; 30 cm diz.","q":[["mc","Medir é:",["Comparar com um padrão","Adivinhar o tamanho","Desenhar a peça","Contar as peças"],0,"Comparamos a coisa com uma unidade combinada, como o metro."],["mc","Por que o palmo não serve como medida oficial?",["Cada pessoa tem um palmo de tamanho diferente","O palmo é grande demais para medir mesas","O palmo só mede coisas redondas","O palmo foi proibido por lei"],0,"A medida mudaria conforme a mão de quem mede."],["mc","No Sistema Internacional, a unidade de comprimento é:",["O metro","O quilograma","O segundo","O litro"],0,"Metro para comprimento, quilograma para massa, segundo para tempo."],["vf","25 é uma medida completa.",false,"Falta a unidade: 25 mm, 25 cm e 25 m são coisas bem diferentes."],["mc","Qual destas é uma medida de massa?",["3 kg","3 m","3 s","3 cm"],0,"kg é o quilograma, unidade de massa."],["mc","Qual unidade usamos para o tempo?",["Segundo","Metro","Grama","Milímetro"],0,"O segundo é a unidade de tempo."],["vf","Com um padrão combinado, uma peça feita em Santa Catarina encaixa numa peça feita no Japão.",true,"É para isso que existe o Sistema Internacional."],["mc","Na mecânica, as medidas das peças costumam ser escritas em:",["Milímetros","Quilômetros","Metros","Litros"],0,"Peça pequena pede unidade pequena: o milímetro."],["mc","O símbolo certo do metro é:",["m","M","mt","mts"],0,"Símbolo minúsculo, sem ponto e sem plural: 5 m."],["mc","Duas pessoas mediram a mesma mesa com o palmo: 8 palmos e 9 palmos. Qual a melhor conclusão?",["O palmo não é um padrão confiável","A mesa mudou de tamanho","Uma das pessoas mentiu","A mesa tem 17 palmos"],0,"A mesa é a mesma; quem variou foi o padrão."]],"m":{"t":"Palmo contra metro","txt":"Medir a mesa da cozinha com o palmo de cada pessoa da casa e anotar. Depois medir com a trena. Comparar na tabela: por que os palmos deram números diferentes e a trena não?","mat":"Trena, caderno, lápis","seg":"A fita da trena recolhe rápido: segurar ao soltar."}},{"id":"j1.2","t":"Metro, centímetro e milímetro","ideia":"O metro se divide em 100 centímetros, e o centímetro em 10 milímetros. Então 1 m = 100 cm = 1000 mm. Para passar de centímetro para milímetro, multiplica por 10: 4,5 cm = 45 mm. Para passar de milímetro para centímetro, divide por 10: 120 mm = 12 cm. Na oficina, quase tudo é em milímetro.","q":[["mc","1 metro tem quantos centímetros?",["100","10","1000","60"],0,"1 m = 100 cm."],["mc","1 centímetro tem quantos milímetros?",["10","100","1000","5"],0,"1 cm = 10 mm."],["mc","1 metro tem quantos milímetros?",["1000","100","10","10 000"],0,"100 cm × 10 mm = 1000 mm."],["mc","4,5 cm são:",["45 mm","4,5 mm","450 mm","0,45 mm"],0,"De cm para mm, multiplica por 10."],["mc","120 mm são:",["12 cm","1,2 cm","120 cm","1200 cm"],0,"De mm para cm, divide por 10."],["vf","2,5 m é o mesmo que 250 cm.",true,"2,5 × 100 = 250."],["mc","Uma porta tem 2,10 m de altura. Em milímetros:",["2100 mm","210 mm","21 mm","21 000 mm"],0,"2,10 × 1000 = 2100."],["mc","Um parafuso tem 8 mm de diâmetro. Em centímetros:",["0,8 cm","8 cm","80 cm","0,08 cm"],0,"8 ÷ 10 = 0,8."],["vf","Num desenho mecânico, a medida 350 escrita sem unidade quer dizer 350 mm.",true,"No desenho técnico mecânico, a cota sem unidade está em milímetros."],["mc","Qual é a maior medida?",["0,5 m","45 cm","480 mm","4,9 cm"],0,"0,5 m = 500 mm; 45 cm = 450 mm; 4,9 cm = 49 mm."]],"m":{"t":"Fita de conversão","txt":"Fazer uma tira de papel de 1 m marcada de 10 em 10 cm e outra de 10 cm marcada de milímetro em milímetro, copiando da régua. Medir 5 objetos e escrever cada medida em mm, em cm e em m.","mat":"Papel, régua, fita adesiva, caneta","seg":"Tesoura sem ponta."}},{"id":"j1.3","t":"Régua e trena","ideia":"A régua começa no zero, não na ponta: em muitas réguas o zero fica um pouco para dentro. Encoste o zero no começo da peça e leia onde ela termina. O olho vai bem na frente do risco, nunca de lado. Na trena, o gancho da ponta é solto de propósito: ele anda a espessura dele, para a medida dar certa tanto encostando por dentro quanto puxando por fora.","q":[["mc","Para medir com a régua, você encosta no começo da peça:",["O zero da régua","A ponta da régua","O número 1","Qualquer risco"],0,"Em muitas réguas o zero não fica na ponta."],["vf","O gancho da trena está frouxo porque a trena está estragada.",false,"Ele é solto de propósito, para compensar a própria espessura."],["mc","Olhar o risco da régua de lado provoca o erro de:",["Paralaxe","Escala","Temperatura","Arredondamento"],0,"O olho tem que ficar bem na frente do risco."],["mc","A menor divisão da régua comum de 30 cm é:",["1 mm","1 cm","0,1 mm","5 mm"],0,"Os riscos pequenos são milímetros."],["mc","A peça começa no zero e termina 3 riscos pequenos depois do 7 cm. Ela mede:",["73 mm","7,3 mm","10 cm","37 mm"],0,"7 cm = 70 mm, mais 3 mm."],["mc","Qual instrumento é melhor para medir o comprimento de uma sala?",["Trena","Régua de 30 cm","Paquímetro","Esquadro"],0,"A trena mede metros de uma vez só."],["vf","A régua de aço não pode ser usada para raspar, bater ou abrir lata.",true,"Ela entorta e deixa de medir certo."],["mc","Para medir 1,80 m com a régua de 30 cm, você precisa encostar a régua:",["6 vezes","3 vezes","18 vezes","8 vezes"],0,"180 ÷ 30 = 6. A cada vez pode errar um pouco; por isso a trena é melhor."],["mc","Por que se mede duas vezes antes de cortar?",["Porque corte errado não tem volta","Porque a peça cresce","Porque a régua muda sozinha","Para gastar mais tempo"],0,"Medir de novo custa segundos; cortar errado custa a peça."],["mc","A trena mostra 1 m e mais 23 riscos pequenos. A medida é:",["1,023 m","1,23 m","123 mm","1023 cm"],0,"Os riscos pequenos são milímetros: 1000 + 23 = 1023 mm."]],"m":{"t":"Caça às medidas","txt":"Medir 10 coisas da casa: 5 com a régua (caderno, celular, controle) e 5 com a trena (porta, mesa, cama). Anotar em milímetros. O pai mede 3 delas de novo para conferir.","mat":"Régua de 30 cm, trena, caderno","seg":"A fita recolhendo corta o dedo: soltar devagar."}},{"id":"j1.4","t":"Planta do meu quarto","boss":true,"ideia":"Chefão: medir o quarto e desenhar a planta. Meça cada parede, a porta e a janela, sempre em milímetros, e anote numa tabela. Meça cada coisa duas vezes; se der diferente, meça a terceira. Depois desenhe em papel quadriculado, cada quadradinho valendo 10 cm.","q":[["mc","Para medir o comprimento da parede, o melhor instrumento é:",["Trena","Régua de 30 cm","Paquímetro","Palmo"],0,"Parede se mede com a trena."],["mc","Mediu a parede duas vezes: 3120 mm e 3150 mm. O que fazer?",["Medir uma terceira vez com cuidado","Ficar com a maior","Ficar com a menor","Apagar e escrever 3100"],0,"Diferença de 30 mm é grande: tem engano em alguma."],["mc","No papel, cada quadradinho vale 10 cm. Uma parede de 3 m ocupa:",["30 quadradinhos","3 quadradinhos","300 quadradinhos","13 quadradinhos"],0,"300 cm ÷ 10 cm = 30."],["vf","A planta precisa ter as medidas escritas.",true,"Sem os números, o desenho não serve para construir nada."],["mc","A porta tem 800 mm de largura. Em metros:",["0,8 m","8 m","80 m","0,08 m"],0,"800 ÷ 1000 = 0,8."],["mc","Duas paredes opostas do quarto deram 3,10 m e 3,12 m. Isso pode querer dizer:",["Que o quarto não é um retângulo perfeito, ou que houve erro de medida","Que a trena quebrou","Que uma parede está mais quente","Que as duas medem 3,11 m"],0,"Casa de verdade tem parede fora de esquadro. Medir os dois lados mostra isso."],["mc","A janela fica a 900 mm do chão. Isso é:",["90 cm","9 cm","9 m","0,09 m"],0,"900 ÷ 10 = 90."],["vf","Para medir a altura do teto, você pode subir numa cadeira sozinho.",false,"Altura é com o pai segurando a escada ou fazendo a medida."],["mc","Um quadro de 50 cm × 70 cm, no papel de quadradinho de 10 cm, ocupa:",["5 × 7 quadradinhos","50 × 70 quadradinhos","10 × 14 quadradinhos","15 × 17 quadradinhos"],0,"50 ÷ 10 = 5 e 70 ÷ 10 = 7."],["mc","Qual é a ordem certa do trabalho?",["Medir, anotar, conferir e desenhar","Desenhar, medir e apagar","Desenhar de cabeça e medir no fim","Medir e desenhar sem anotar"],0,"Anotar e conferir antes de desenhar evita refazer."]],"m":{"t":"Planta do quarto","txt":"Medir paredes, porta, janela e móveis. Fazer a tabela em mm. Desenhar no quadriculado, com 1 quadradinho valendo 10 cm, e mostrar ao pai, que confere duas medidas com a trena.","mat":"Trena, papel quadriculado, lápis, régua","seg":"Medida alta só com o pai."}}]},{"n":2,"t":"Erros e cuidados","cor":"#b45309","ins":{"id":"j2","t":"Guardião da Medida"},"licoes":[{"id":"j2.1","t":"Toda medida tem erro","ideia":"Nenhuma medida é perfeita. A menor divisão que o instrumento mostra se chama resolução: na régua comum é 1 mm. Medir uma folha de papel com a régua dá menos de 1 mm, e a régua não consegue dizer quanto. Para medir melhor, escolhe-se um instrumento de resolução menor, e mede-se mais de uma vez para fazer a média.","q":[["mc","A menor divisão que um instrumento mostra é a:",["Resolução","Escala","Unidade","Tolerância"],0,"Na régua comum, 1 mm."],["vf","Uma medida bem feita não tem erro nenhum.",false,"Toda medida tem um pouco de erro; o trabalho é deixá-lo pequeno."],["mc","A resolução da régua comum é:",["1 mm","1 cm","0,1 mm","0,01 mm"],0,"É o menor risco dela."],["mc","Para medir a espessura de uma moeda, o melhor é:",["O paquímetro","A trena","A régua de 30 cm","O palmo"],0,"A moeda tem menos de 2 mm; a régua não mostra os décimos."],["mc","Medidas: 52, 53 e 54 mm. A média é:",["53 mm","52 mm","159 mm","54 mm"],0,"(52 + 53 + 54) ÷ 3 = 53."],["mc","Medidas: 100, 101, 100 e 103 mm. A média é:",["101 mm","100 mm","103 mm","404 mm"],0,"404 ÷ 4 = 101."],["vf","Medir mais de uma vez ajuda a pegar um engano de leitura.",true,"A medida que fica muito diferente das outras chama atenção."],["mc","Um truque para medir a espessura de uma folha com a régua é:",["Medir 100 folhas juntas e dividir por 100","Dobrar a folha uma vez","Medir a folha de lado, sem apertar","Medir com o palmo"],0,"Se 100 folhas dão 10 mm, cada uma tem 0,1 mm."],["mc","Quatro medidas deram perto de 50 mm e uma deu 80 mm. O mais provável é:",["Engano naquela medida: medir de novo","A peça cresceu","A média certa é 80","As quatro estão erradas"],0,"Uma medida solta assim quase sempre é engano de leitura."],["mc","Um pacote de 500 folhas tem 50 mm de altura. Cada folha tem:",["0,1 mm","1 mm","10 mm","0,01 mm"],0,"50 ÷ 500 = 0,1."]],"m":{"t":"Espessura da folha","txt":"Medir a altura de um pacote de 500 folhas com a régua e dividir por 500. Depois medir 10 moedas empilhadas e achar a espessura de uma. Comparar com a medida do paquímetro do pai.","mat":"Pacote de folhas, moedas, régua, paquímetro","seg":"Mesa firme."}},{"id":"j2.2","t":"Paralaxe e postura","ideia":"Paralaxe é o erro de olhar o risco de lado: a ponta da peça parece estar num risco, mas está em outro. O certo é o olho bem em frente, na reta do risco. Também conta como segurar: régua encostada e reta, sem inclinar, peça apoiada na mesa e sem apertar demais o instrumento.","q":[["mc","Paralaxe é o erro causado por:",["Olhar o risco de lado","Usar a unidade errada","Medir a peça quente","Instrumento sujo"],0,"Muda o ângulo do olho, muda o risco que parece alinhado."],["mc","Para não ter paralaxe, o olho fica:",["Bem na frente do risco","Acima e à esquerda do risco","O mais longe possível","Perto da ponta da régua, de lado"],0,"Na reta do risco."],["vf","Régua inclinada sobre a peça dá medida maior que a real.",true,"Inclinada, ela mede na diagonal."],["mc","O passageiro vê no painel do carro uma velocidade diferente da que o motorista vê. Isso é:",["Paralaxe","Resolução","Dilatação","Tolerância"],0,"Cada um olha o ponteiro de um ângulo."],["mc","Qual destes ajuda a medir certo?",["Apoiar a peça e a régua na mesa","Segurar a peça no ar","Medir com pressa","Medir com a régua torta"],0,"Apoiado, nada mexe durante a leitura."],["vf","Apertar o instrumento com força na peça deixa a medida mais certa.",false,"A força deforma a peça macia e o próprio instrumento."],["mc","Medindo a altura de um copo com a régua em pé, o olho deve ficar:",["Na altura da borda do copo","Acima do copo, olhando para baixo","Embaixo da mesa","Do outro lado da sala"],0,"Bem em frente ao risco da borda."],["mc","Por que o mostrador digital ajuda contra a paralaxe?",["O número aparece escrito, sem risco para alinhar","Ele mede só peças pequenas","Ele não tem erro nenhum","Ele mede só em polegada"],0,"Mas o digital também erra se for mal encostado."],["vf","Medir com a peça suja de graxa pode mudar a medida.",true,"A sujeira tem espessura."],["mc","Dois alunos leram a mesma régua: 46 mm olhando de frente e 48 mm olhando de lado. Qual vale?",["46 mm","48 mm","A média, 47 mm","Nenhuma das duas"],0,"A leitura de frente é a sem paralaxe."]],"m":{"t":"Teste da paralaxe","txt":"Pôr um lápis em pé sobre a régua. Ler onde ele está olhando de frente, depois da esquerda e da direita. Anotar as três leituras e explicar ao pai qual vale e por quê.","mat":"Régua, lápis","seg":"Nenhum cuidado especial."}},{"id":"j2.3","t":"Temperatura e cuidado","ideia":"O metal cresce um pouquinho quando esquenta e encolhe quando esfria: é a dilatação. Por isso o mundo combinou medir as peças a 20 °C. Peça que acabou de ser serrada, furada ou ficou no sol está quente: espere esfriar para medir. E o instrumento é delicado: não bate, não risca, não serve de chave, e volta limpo e seco para o estojo.","q":[["mc","A temperatura de referência para medir peças é:",["20 °C","0 °C","37 °C","100 °C"],0,"É a temperatura combinada para medir e calibrar."],["vf","Peça de metal quente fica um pouquinho maior.",true,"É a dilatação."],["mc","Você acabou de limar uma peça e ela esquentou. Para medir:",["Espera esfriar","Mede logo, que é mais rápido","Põe no congelador","Mede e desconta 1 mm"],0,"Peça quente engana a medida."],["mc","O crescimento do metal com o calor se chama:",["Dilatação","Paralaxe","Resolução","Ferrugem"],0,"Esfriando, ele contrai."],["vf","O paquímetro pode ser usado para riscar metal, se a ponta for boa.",false,"Riscar estraga os bicos; para riscar existe o riscador."],["mc","Depois de usar, o instrumento:",["É limpo, seco e guardado no estojo","Fica na caixa junto com as chaves","Fica no sol para secar","É lavado com água e sabão"],0,"Limpo, seco e protegido."],["mc","Por que não guardar o paquímetro junto com martelo e chaves?",["As batidas amassam os bicos e estragam a escala","Ele atrai as chaves","Ele fica mais pesado","Ele perde a pilha"],0,"Bico amassado mede errado para sempre."],["vf","Instrumento que caiu no chão deve ser conferido antes de medir de novo.",true,"Fecha o paquímetro e vê se volta ao zero."],["mc","Para que serve passar um óleo fino na régua de aço guardada?",["Para não enferrujar","Para medir mais rápido","Para a peça escorregar","Para mudar a escala"],0,"Ferrugem come os riscos."],["mc","Uma trena de aço ficou no sol do verão. Medindo uma peça de 1 m, o maior erro costuma vir:",["Da leitura de lado e do gancho mal encostado","Da dilatação, que deixa a medida 10 cm errada","Da cor da trena","Do peso da trena"],0,"Ao sol, a fita de aço cresce só décimos de milímetro em 1 m. O erro de leitura costuma ser maior."]],"m":{"t":"Estojo da oficina","txt":"Montar um lugar só para os instrumentos de medir: régua, trena, paquímetro e esquadro, separados das ferramentas. Fazer uma etiqueta: limpo, seco, no estojo. Conferir o zero do paquímetro.","mat":"Caixa ou gaveta, pano, óleo fino, etiqueta","seg":"Óleo longe dos olhos; lavar as mãos depois."}},{"id":"j2.4","t":"Medir em dupla","boss":true,"ideia":"Chefão: você e o pai medem as mesmas 5 peças, cada um sem ver a medida do outro. Depois comparam. Se a diferença for pequena, ótimo. Se for grande, descubram o porquê: paralaxe, peça quente, instrumento sujo, zero mal encostado ou instrumento de resolução grande. As fábricas fazem esse teste para conferir se todos medem igual.","q":[["mc","Você mediu 25 mm e o pai 25,5 mm, os dois com a régua comum. Melhor conclusão:",["Diferença pequena, normal para uma régua de 1 mm","Um dos dois errou feio","A peça mudou de tamanho","Os dois estão errados"],0,"Meio milímetro está dentro do que a régua consegue mostrar."],["mc","Você mediu 40 mm e o pai 46 mm. Primeiro passo:",["Medirem juntos de novo, olhando como cada um mede","Ficar com a medida do pai","Fazer a média e esquecer","Trocar de peça"],0,"6 mm é muito: alguém está medindo diferente."],["vf","Medir a mesma peça com pessoas diferentes ajuda a achar erros.",true,"É o teste de repetir e reproduzir a medida."],["mc","Qual destas NÃO causa diferença entre duas medidas?",["A cor da camisa de quem mede","Paralaxe","Peça quente","Zero mal encostado"],0,"As outras três mudam a leitura."],["mc","Para ver com confiança uma diferença de 0,5 mm, o melhor é:",["O paquímetro","A régua de 30 cm","A trena","O palmo"],0,"O paquímetro mostra décimos ou centésimos."],["mc","Você mediu 30, 30 e 31 mm. O pai mediu 30, 31 e 31 mm. A média geral é:",["30,5 mm","30 mm","31 mm","183 mm"],0,"183 ÷ 6 = 30,5."],["vf","Se as medidas não batem, o certo é apagar a diferente sem procurar o motivo.",false,"O motivo ensina a medir melhor da próxima vez."],["mc","Antes de comparar, os dois precisam combinar:",["O mesmo lugar da peça para medir","Quem mede mais rápido","Quem fica com a caneta","A cor do lápis"],0,"Uma peça pode ter medidas diferentes em lugares diferentes."],["mc","Numa tabela de medição, cada linha precisa ter:",["A peça, a medida com a unidade e quem mediu","Só o número","Só o nome da peça","O preço da peça"],0,"Assim qualquer um entende e confere depois."],["mc","As fábricas fazem esse teste para:",["Garantir que todos medem igual","Gastar tempo","Escolher o funcionário mais rápido","Trocar os instrumentos todo mês"],0,"Se cada um mede de um jeito, a peça boa pode ser rejeitada."]],"m":{"t":"Duelo de medidas","txt":"Escolher 5 peças (parafuso, porca, cano, tábua, moeda). Cada um mede sozinho e anota. Comparar numa tabela e explicar cada diferença maior que 1 mm.","mat":"5 peças, régua, paquímetro, caderno","seg":"Peças sem rebarba."}}]},{"n":3,"t":"Paquímetro","cor":"#1d4ed8","ins":{"id":"j3","t":"Mestre do Paquímetro"},"licoes":[{"id":"j3.1","t":"Partes do paquímetro","ideia":"O paquímetro mede por fora, com os bicos grandes; por dentro, com as orelhas de cima; e a profundidade, com a haste que sai do fim. A escala principal é fixa, em milímetros. O cursor corre por ela e leva o nônio, uma escala pequena que mostra a fração do milímetro. O parafuso de trava segura o cursor para ler sem mexer.","q":[["mc","Para medir o diâmetro de fora de um cano, usam-se:",["Os bicos de medição externa","As orelhas","A haste de profundidade","O parafuso de trava"],0,"Os bicos grandes abraçam a peça por fora."],["mc","Para medir o diâmetro de um furo, usam-se:",["As orelhas de medição interna","Os bicos externos","A haste de profundidade","O nônio"],0,"As orelhas abrem por dentro do furo."],["mc","A haste que sai do fim do paquímetro mede:",["A profundidade","O diâmetro externo","O ângulo","A espessura de uma folha"],0,"Ela desce até o fundo do furo."],["mc","A escala pequena do cursor, que mostra a fração do milímetro, é o:",["Nônio","Bico","Encosto","Mostrador"],0,"Também chamado de vernier."],["vf","O parafuso de trava serve para apertar a peça com força.",false,"Ele só segura o cursor para ler sem mexer."],["vf","Fechado, um paquímetro bom marca zero.",true,"Se não marca, está sujo, amassado ou precisa de ajuste."],["mc","A escala principal fixa, na parte métrica, é graduada em:",["Milímetros","Metros","Graus","Litros"],0,"Cada risco da escala principal vale 1 mm."],["mc","O paquímetro mais comum na oficina mede até:",["150 mm","15 m","1,5 mm","1500 mm"],0,"Existem maiores, mas o de 150 mm é o mais comum."],["mc","Medindo por fora, a peça deve ficar:",["Bem no fundo dos bicos, sem inclinar","Na pontinha dos bicos","Torta entre os bicos","Apertada até o paquímetro entortar"],0,"Na ponta, os bicos abrem um pouco e a medida erra."],["mc","Para medir a profundidade de um furo, você apoia:",["O fim do corpo na borda do furo e desce a haste até o fundo","Os bicos dentro do furo","As orelhas no fundo","O cursor na mesa"],0,"Corpo em pé, encostado na borda, sem inclinar."]],"m":{"t":"Conhecer o paquímetro","txt":"Com o pai, apontar cada parte: bicos, orelhas, haste, escala, nônio e trava. Fechar e conferir o zero. Medir uma porca por fora, um cano por dentro e a profundidade de um copo.","mat":"Paquímetro, porca, pedaço de cano, copo","seg":"Bicos pontudos: não apontar para o rosto."}},{"id":"j3.2","t":"Leitura em 0,1 mm","ideia":"No nônio de 10 divisões, cada risco do nônio vale 0,1 mm. Para ler: primeiro veja quantos milímetros inteiros a escala principal mostra antes do zero do nônio. Depois procure qual risco do nônio fica bem alinhado com algum risco da escala principal: esse número são os décimos. Exemplo: o zero do nônio passou do 12, e o risco 4 do nônio está alinhado: 12,4 mm.","q":[["mc","No nônio de 10 divisões, cada risco vale:",["0,1 mm","1 mm","0,01 mm","0,5 mm"],0,"1 mm ÷ 10 = 0,1 mm."],["mc","Os milímetros inteiros da leitura vêm:",["Da escala principal, antes do zero do nônio","Do último risco do nônio","Da ponta do bico","Do parafuso de trava"],0,"Conta-se até o último risco que o zero do nônio já passou."],["mc","Os décimos vêm:",["Do risco do nônio que fica alinhado com a escala principal","Do primeiro risco do nônio","Do risco mais perto do bico","Do número gravado na trava"],0,"Só um risco fica bem alinhado."],["mc","O zero do nônio passou do 12, e o risco 4 está alinhado. Leitura:",["12,4 mm","4,12 mm","124 mm","12,04 mm"],0,"12 inteiros e 4 décimos."],["mc","O zero do nônio passou do 25, e o risco 7 está alinhado. Leitura:",["25,7 mm","25,07 mm","32 mm","2,57 mm"],0,"25 inteiros e 7 décimos."],["mc","O zero do nônio caiu bem em cima do risco 8, e o último risco do nônio também está alinhado. Leitura:",["8,0 mm","8,10 mm","18 mm","9,0 mm"],0,"Zero em cima do risco: não há décimos."],["vf","Para achar o risco alinhado, o olho fica bem em frente ao nônio.",true,"De lado, outro risco parece alinhado: paralaxe."],["mc","O zero do nônio passou do 3, e o risco 9 está alinhado. Leitura:",["3,9 mm","39 mm","3,09 mm","4,9 mm"],0,"3 inteiros e 9 décimos."],["mc","Uma moeda deu 1,8 mm. O zero do nônio estava logo depois do risco:",["1 mm","8 mm","18 mm","2 mm"],0,"O 8 é dos décimos, que vêm do nônio."],["mc","A resolução de um nônio de 10 divisões é 1 mm dividido por 10, que dá:",["0,1 mm","10 mm","0,01 mm","1 mm"],0,"Resolução = 1 mm ÷ número de divisões do nônio."]],"m":{"t":"Leituras de décimo","txt":"O pai mede 5 peças e trava o paquímetro sem mostrar o número. Você lê cada uma e escreve. O pai confere. Repetir até acertar 5 seguidas.","mat":"Paquímetro, 5 peças pequenas","seg":"Bicos pontudos."}},{"id":"j3.3","t":"Leitura em 0,05 e 0,02 mm","ideia":"A resolução do paquímetro é 1 mm dividido pelo número de divisões do nônio. Nônio de 20 divisões: 1 ÷ 20 = 0,05 mm. Nônio de 50 divisões: 1 ÷ 50 = 0,02 mm. A leitura é igual: milímetros inteiros antes do zero do nônio, mais o valor do risco alinhado. No nônio de 0,05 mm, os números gravados (1, 2, 3…) marcam décimos: o risco do 3 vale 0,30 mm, e o risco logo depois dele vale 0,35 mm.","q":[["mc","A resolução de um nônio de 20 divisões é:",["0,05 mm","0,2 mm","0,02 mm","0,5 mm"],0,"1 ÷ 20 = 0,05."],["mc","A resolução de um nônio de 50 divisões é:",["0,02 mm","0,05 mm","0,5 mm","0,2 mm"],0,"1 ÷ 50 = 0,02."],["mc","A conta da resolução é:",["1 mm ÷ número de divisões do nônio","Número de divisões × 1 mm","1 mm ÷ 2","Tamanho da peça ÷ 10"],0,"Vale para qualquer nônio em milímetro."],["mc","Nônio de 0,05 mm: o zero passou do 14, e o 6º risco depois do zero está alinhado. Leitura:",["14,30 mm","14,60 mm","14,06 mm","20,00 mm"],0,"6 × 0,05 = 0,30."],["mc","Nônio de 0,02 mm: o zero passou do 10, e o 17º risco depois do zero está alinhado. Leitura:",["10,34 mm","10,17 mm","27,00 mm","10,85 mm"],0,"17 × 0,02 = 0,34."],["vf","Num paquímetro de 0,05 mm, a leitura 12,37 mm é possível.",false,"Só aparecem múltiplos de 0,05: 12,35 ou 12,40."],["mc","Qual leitura combina com um paquímetro de 0,02 mm?",["8,46 mm","8,45 mm","8,47 mm","8,43 mm"],0,"No 0,02 mm, os centésimos são sempre pares."],["mc","Quanto menor a resolução, o instrumento:",["Mostra diferenças menores","Mede peças maiores","Pesa mais","Erra mais"],0,"Resolução de 0,02 mm mostra diferença de 0,02 mm."],["vf","Um paquímetro digital que mostra 0,01 mm mede sempre melhor que um de nônio de 0,02 mm.",false,"Mostrar mais casas não garante medir melhor: o digital comum de oficina costuma errar alguns centésimos."],["mc","Nônio de 0,05 mm: o zero passou do 22, e o risco do número 7 está alinhado. Leitura:",["22,70 mm","22,07 mm","22,35 mm","29,00 mm"],0,"No nônio de 0,05 mm, o número 7 marca 0,70 mm."]],"m":{"t":"Três jeitos de ler","txt":"O pai desenha no papel uma leitura de nônio (por exemplo, 14,35 mm num nônio de 0,05) e você lê. Depois medir 5 parafusos no paquímetro analógico e conferir no digital.","mat":"Paquímetro analógico, digital se tiver, parafusos, papel","seg":"Bicos pontudos."}},{"id":"j3.4","t":"Por fora, por dentro e profundidade","boss":true,"ideia":"Chefão: medir a mesma peça de três jeitos. Escolha um cano ou uma bucha: meça o diâmetro externo, o diâmetro interno e a altura ou profundidade. A parede do cano é (externo − interno) ÷ 2. Cada medida três vezes, em lugares diferentes, e anote a média. O pai confere duas.","q":[["mc","Cano com externo de 25 mm e interno de 21 mm. A parede tem:",["2 mm","4 mm","46 mm","23 mm"],0,"(25 − 21) ÷ 2 = 2."],["mc","Para o diâmetro interno do cano, usam-se:",["As orelhas","Os bicos externos","A haste","A trava"],0,"As orelhas medem por dentro."],["mc","Por que medir em lugares diferentes do cano?",["Ele pode estar ovalado ou desigual","Para cansar o braço","Porque o paquímetro esquenta","Não precisa"],0,"Cano amassado tem medidas diferentes em cada direção."],["vf","Medindo com as orelhas, a peça pode ficar torta para caber melhor.",false,"Torta, a medida do furo dá menor que a real."],["mc","Furo medido três vezes: 18,40 / 18,35 / 18,45 mm. Média:",["18,40 mm","18,35 mm","18,45 mm","55,20 mm"],0,"55,20 ÷ 3 = 18,40."],["mc","Bucha com externo de 30,00 mm e parede de 2,50 mm. O interno é:",["25,00 mm","27,50 mm","32,50 mm","35,00 mm"],0,"30 − 2 × 2,5 = 25."],["mc","Para medir profundidade, o corpo do paquímetro fica:",["Em pé, encostado na borda, sem inclinar","Deitado dentro do furo","Inclinado a 45°","Segurado pela haste"],0,"Inclinado, a medida sai maior."],["vf","A média de três medidas é mais confiável que uma medida só.",true,"Um engano isolado pesa menos."],["mc","Externo medido: 25,10 / 25,10 / 24,60 mm. O que fazer com o 24,60?",["Medir de novo naquele lugar: pode ser amassado ou engano","Apagar sem pensar","Fazer a média com ele e pronto","Trocar o cano"],0,"Primeiro entender a diferença, depois decidir."],["mc","Num laudo de medição, escrever só '25,1' está:",["Incompleto: falta a unidade","Completo","Certo só em polegada","Errado porque tem vírgula"],0,"O certo é 25,1 mm."]],"m":{"t":"Laudo do cano","txt":"Medir um pedaço de cano e uma bucha: externo, interno, comprimento e profundidade. Tabela com três medidas e a média de cada. Calcular a parede. O pai confere duas.","mat":"Cano, bucha, paquímetro, caderno","seg":"Cano cortado tem rebarba: lixar a borda antes de pegar."}}]},{"n":4,"t":"Polegada e tolerância","cor":"#7c3aed","ins":{"id":"j4","t":"Medidor Oficial"},"licoes":[{"id":"j4.1","t":"A polegada","ideia":"Além do milímetro, a oficina usa a polegada, que veio dos ingleses e americanos. 1 polegada (1\") vale exatamente 25,4 mm. Ela aparece em frações: 1/2\", 1/4\", 3/8\". Chaves, brocas, parafusos e conexões podem vir em polegada. Atenção: a polegada do cano é um nome comercial, não o diâmetro de verdade.","q":[["mc","1 polegada vale:",["25,4 mm","10 mm","2,54 mm","30 mm"],0,"Valor exato, combinado no mundo todo."],["mc","O símbolo da polegada é:",["\"","'","pol²","mm"],0,"A aspa simples (') é o pé."],["mc","1/2\" em milímetros:",["12,7 mm","5 mm","25,4 mm","50,8 mm"],0,"25,4 ÷ 2 = 12,7."],["mc","2\" em milímetros:",["50,8 mm","25,4 mm","20 mm","5,08 mm"],0,"2 × 25,4 = 50,8."],["mc","Qual é a maior?",["1/2\"","3/8\"","1/4\"","1/8\""],0,"1/2 = 4/8, maior que 3/8."],["vf","A chave de 13 mm e a chave de 1/2\" são exatamente iguais.",false,"1/2\" = 12,7 mm. Parecem, mas a chave errada pode espanar a cabeça do parafuso."],["mc","1/4\" em milímetros:",["6,35 mm","4 mm","2,54 mm","25 mm"],0,"25,4 ÷ 4 = 6,35."],["vf","Um cano chamado de 1/2\" tem 12,7 mm de diâmetro por fora.",false,"É um nome comercial; por fora ele é bem maior."],["mc","Para converter polegada em milímetro:",["Multiplica por 25,4","Divide por 25,4","Multiplica por 10","Soma 25,4"],0,"Ex.: 3\" × 25,4 = 76,2 mm."],["mc","Uma broca de 3/8\" tem, em milímetros:",["9,525 mm","3,8 mm","8,3 mm","38 mm"],0,"3 ÷ 8 = 0,375; 0,375 × 25,4 = 9,525."]],"m":{"t":"Caçada da polegada","txt":"Achar na oficina 5 coisas marcadas em polegada (chave, broca, conexão, parafuso). Medir cada uma com o paquímetro em milímetro e conferir pela conta vezes 25,4.","mat":"Paquímetro, ferramentas da oficina, calculadora","seg":"Broca tem gume: pegar pela haste."}},{"id":"j4.2","t":"Converter as duas","ideia":"Polegada para milímetro: multiplica por 25,4. Milímetro para polegada: divide por 25,4. Com frações, primeiro faz a divisão da fração: 5/16 = 0,3125; vezes 25,4 dá 7,9375 mm, que se arredonda para 7,94 mm. Muitos paquímetros têm as duas escalas: uma em milímetro e outra em polegada.","q":[["mc","3/4\" em milímetros:",["19,05 mm","7,5 mm","34 mm","12,7 mm"],0,"0,75 × 25,4 = 19,05."],["mc","50,8 mm em polegadas:",["2\"","5\"","1/2\"","20\""],0,"50,8 ÷ 25,4 = 2."],["mc","5/16\" vale, em milímetros, mais ou menos:",["7,94 mm","5,16 mm","3,2 mm","16 mm"],0,"0,3125 × 25,4 = 7,9375."],["mc","127 mm em polegadas:",["5\"","12,7\"","1/2\"","50\""],0,"127 ÷ 25,4 = 5."],["vf","Para passar milímetro para polegada, divide-se por 25,4.",true,"É o caminho de volta da multiplicação."],["mc","Uma broca de 6,35 mm é de:",["1/4\"","1/2\"","6\"","3/8\""],0,"6,35 ÷ 25,4 = 0,25 = 1/4."],["mc","Uma tela de 10\" na diagonal tem cerca de:",["254 mm","100 mm","25 mm","1000 mm"],0,"10 × 25,4 = 254."],["mc","1/8\" em milímetros:",["3,175 mm","1,8 mm","8 mm","0,125 mm"],0,"0,125 × 25,4 = 3,175."],["vf","Arredondar 7,9375 mm para 7,94 mm, num paquímetro de 0,02 mm, é razoável.",true,"O paquímetro de 0,02 mm só mostra centésimos pares; 7,94 é o mais perto."],["mc","Sem chave de 19 mm, qual serve melhor num parafuso de cabeça de 19 mm?",["3/4\" (19,05 mm)","1/2\" (12,7 mm)","5/8\" (15,88 mm)","1\" (25,4 mm)"],0,"Fica só 0,05 mm maior. Para aperto forte, o certo ainda é a chave de 19."]],"m":{"t":"Tabela da oficina","txt":"Montar uma tabela de parede com 1/8, 1/4, 5/16, 3/8, 1/2, 5/8, 3/4 e 1 polegada e o valor de cada uma em milímetro. Conferir três delas medindo brocas ou chaves.","mat":"Papel, caneta, calculadora, paquímetro","seg":"Nenhum cuidado especial."}},{"id":"j4.3","t":"Passa ou não passa","ideia":"Na fábrica, nenhuma peça sai com o número exato. Por isso o desenho diz quanto ela pode variar: é a tolerância. 40 ± 0,5 mm quer dizer que a peça é aceita de 39,5 mm a 40,5 mm. Fora disso, é rejeitada. Para decidir, o instrumento precisa ter resolução bem menor que a tolerância.","q":[["mc","40 ± 0,5 mm aceita peças de:",["39,5 a 40,5 mm","40 a 40,5 mm","39 a 41 mm","35 a 45 mm"],0,"40 − 0,5 até 40 + 0,5."],["mc","Peça com 40,7 mm, para 40 ± 0,5 mm:",["Rejeitada","Aceita","Aceita se for a última","Depende da cor"],0,"Passou de 40,5 mm."],["mc","A variação permitida numa medida se chama:",["Tolerância","Resolução","Paralaxe","Dilatação"],0,"Está escrita no desenho."],["mc","Peça com 25,02 mm, para 25 ± 0,05 mm:",["Aceita","Rejeitada","Não dá para saber","Aceita só se for de aço"],0,"Fica entre 24,95 e 25,05."],["vf","Para conferir 20 ± 0,05 mm, a régua comum de 1 mm serve.",false,"A tolerância é menor que a resolução da régua; precisa do paquímetro."],["mc","100 ± 1 mm deixa a peça variar, ao todo:",["2 mm","1 mm","100 mm","0,5 mm"],0,"De 99 a 101 mm."],["mc","Qual instrumento para conferir 12 ± 0,1 mm?",["Paquímetro de 0,02 mm","Trena","Régua de 30 cm","Palmo"],0,"A resolução precisa ser bem menor que 0,1 mm."],["vf","Um eixo rejeitado por estar grosso demais às vezes pode ser retrabalhado.",true,"Dá para tirar material. Se estiver fino demais, normalmente não tem volta."],["mc","Mesa com altura de 750 ± 2 mm. Qual altura passa?",["751 mm","753 mm","747 mm","760 mm"],0,"Aceita de 748 a 752."],["mc","Por que a fábrica aceita peças diferentes do número exato?",["Fazer exato é impossível; a tolerância diz o que ainda funciona","Por preguiça","Para enganar o cliente","Porque as máquinas são velhas"],0,"Quanto menor a tolerância, mais cara a peça."]],"m":{"t":"Passa ou não passa","txt":"O pai prepara 6 peças (parafusos, cavilhas, pedaços de tábua) e escreve uma tolerância para cada uma. Você mede e separa em duas caixas: aceita e rejeitada, explicando cada decisão.","mat":"Peças, paquímetro, duas caixas, etiquetas","seg":"Peças sem rebarba."}},{"id":"j4.4","t":"Laudo de medição","boss":true,"ideia":"Chefão final: fazer um laudo de verdade. Escolha 3 peças, como um parafuso, uma porca e uma peça de madeira. Para cada uma: nome, desenho rápido com as medidas a conferir, a tolerância que o pai der, três medidas, a média e o veredito: aceita ou rejeitada. No fim, o instrumento usado, a data e a assinatura de quem mediu e de quem conferiu.","q":[["mc","Um laudo de medição precisa ter:",["Peça, medidas com unidade, instrumento, resultado e data","Só a foto da peça","Só o resultado","O preço da peça"],0,"Assim qualquer um confere depois."],["mc","Por que escrever o instrumento usado no laudo?",["Para saber a resolução da medida","Para fazer propaganda","Porque fica bonito","Não precisa"],0,"Medida de régua e de paquímetro não têm a mesma confiança."],["mc","Parafuso M8: diâmetro medido 7,86 / 7,88 / 7,86 mm. A média, com duas casas, é:",["7,87 mm","7,86 mm","7,88 mm","23,60 mm"],0,"23,60 ÷ 3 = 7,866…, que arredonda para 7,87."],["vf","Um parafuso M8 medir um pouco menos de 8 mm por fora é normal.",true,"A rosca é feita um pouco abaixo do número nominal."],["mc","Tábua com 300 ± 1 mm, medida 302 mm:",["Rejeitada, mas dá para cortar e acertar","Aceita","Rejeitada e sem conserto","Aceita se for pintada"],0,"Está grande: dá para tirar."],["mc","Quem confere o laudo assina como:",["Conferente","Fabricante","Cliente","Ninguém assina"],0,"Quem mediu assina como responsável pela medição."],["vf","Se uma medida saiu estranha, o laudo deve esconder.",false,"Laudo honesto mostra o que foi medido."],["mc","Porca com 13,00 mm entre faces. A chave certa é:",["13 mm","1/2\"","12 mm","14 mm"],0,"1/2\" é 12,7 mm: menor que a porca."],["mc","No laudo, 7,87 mm tem:",["Número e unidade","Só número","Só unidade","Tolerância"],0,"Medida completa."],["mc","A melhor ordem do laudo é:",["Identificar, medir, fazer a média, comparar com a tolerância e assinar","Assinar, medir e identificar","Medir uma vez e assinar","Comparar e só depois medir"],0,"Cada passo depende do anterior."]],"m":{"t":"Meu primeiro laudo","txt":"Fazer o laudo de 3 peças com tabela, média, tolerância e veredito. O pai confere duas medidas e assina como conferente.","mat":"3 peças, paquímetro, régua, folha do laudo","seg":"Peças limpas e sem rebarba."}}]}],"projetos":[{"n":1,"lib":"j1.4","n4":1,"t":"Régua de bancada","obj":"Fazer uma régua de madeira de 50 cm, marcada de centímetro em centímetro, e medir quanto ela erra comparada à trena.","mat":"Ripa de 60 cm, régua de aço, esquadro, lápis, serrote, lixa","pas":["Cortar a ripa com o pai.","Lixar as faces.","Marcar de 10 em 10 mm, copiando da régua de aço com o esquadro.","Numerar os centímetros.","Conferir 3 marcas com a trena e anotar o erro de cada uma."],"seg":"Serrote só com a peça presa na morsa e o pai do lado."},{"n":2,"lib":"j3.4","n4":1,"t":"Organizador de brocas","obj":"Furar um bloco de madeira para guardar as brocas, medindo cada uma com o paquímetro e etiquetando em milímetro e em polegada.","mat":"Bloco de madeira, brocas, paquímetro, etiquetas","pas":["Medir cada broca no paquímetro.","Escrever a medida em mm e a polegada mais próxima.","O pai fura o bloco.","Etiquetar cada furo."],"seg":"Furadeira só com o pai."}]},"metrologia-13-15":{"nome":"Metrologia 13 a 15 anos","faixa":"13 a 15 anos","soon":true,"unidades":[{"n":1,"t":"Micrômetro","cor":"#0f766e","ins":{"id":"a1","t":"Mestre do Micrômetro"},"soon":true,"licoes":[{"id":"a1.1","t":"Partes do micrômetro"},{"id":"a1.2","t":"Leitura em 0,01 mm"},{"id":"a1.3","t":"Zerar, catraca e cuidados"},{"id":"a1.4","t":"Medir eixos e rolamentos","boss":true}]},{"n":2,"t":"Relógio comparador","cor":"#b45309","ins":{"id":"a2","t":"Olho do Comparador"},"soon":true,"licoes":[{"id":"a2.1","t":"Como funciona"},{"id":"a2.2","t":"Montagem na base magnética"},{"id":"a2.3","t":"Empeno e batimento"},{"id":"a2.4","t":"Conferir o eixo da bicicleta","boss":true}]},{"n":3,"t":"Tolerâncias e ajustes","cor":"#1d4ed8","ins":{"id":"a3","t":"Ajustador"},"soon":true,"licoes":[{"id":"a3.1","t":"Furo e eixo"},{"id":"a3.2","t":"Folga e interferência"},{"id":"a3.3","t":"O sistema ISO: H7, g6 e outros"},{"id":"a3.4","t":"Escolher o ajuste do rolamento","boss":true}]},{"n":4,"t":"Ângulos","cor":"#7c3aed","ins":{"id":"a4","t":"Mestre dos Ângulos"},"soon":true,"licoes":[{"id":"a4.1","t":"Graus e minutos"},{"id":"a4.2","t":"Transferidor e goniômetro"},{"id":"a4.3","t":"Esquadro, gabaritos e verificadores"},{"id":"a4.4","t":"Conferir um móvel no esquadro","boss":true}]}],"projetos":[]},"metrologia-16-18":{"nome":"Metrologia 16 a 18 anos","faixa":"16 a 18 anos","soon":true,"unidades":[{"n":1,"t":"Tolerância geométrica","cor":"#0f766e","ins":{"id":"s1","t":"Geômetra"},"soon":true,"licoes":[{"id":"s1.1","t":"Forma: planeza e circularidade"},{"id":"s1.2","t":"Orientação: paralelismo e perpendicularidade"},{"id":"s1.3","t":"Posição e simetria"},{"id":"s1.4","t":"Batimento","boss":true}]},{"n":2,"t":"Rugosidade e acabamento","cor":"#b45309","ins":{"id":"s2","t":"Mão de Seda"},"soon":true,"licoes":[{"id":"s2.1","t":"O que é rugosidade"},{"id":"s2.2","t":"Ra e Rz"},{"id":"s2.3","t":"O símbolo no desenho"},{"id":"s2.4","t":"Comparar acabamentos","boss":true}]},{"n":3,"t":"Calibração e incerteza","cor":"#1d4ed8","ins":{"id":"s3","t":"Guardião do Padrão"},"soon":true,"licoes":[{"id":"s3.1","t":"Calibrar é comparar com padrão"},{"id":"s3.2","t":"Ler um certificado de calibração"},{"id":"s3.3","t":"Incerteza de medição"},{"id":"s3.4","t":"Rastreabilidade e o Inmetro","boss":true}]},{"n":4,"t":"Controle de qualidade","cor":"#7c3aed","ins":{"id":"s4","t":"Inspetor de Qualidade"},"soon":true,"licoes":[{"id":"s4.1","t":"Amostragem"},{"id":"s4.2","t":"Carta de controle"},{"id":"s4.3","t":"Causa e efeito"},{"id":"s4.4","t":"Relatório de qualidade","boss":true}]}],"projetos":[]}};
+/* Faixa já marcada ao criar o aluno: a do link (?faixa=9-12) ou a da idade escolhida na tela inicial. */
+const FAIXA_SUG=(function(){const ok=k=>CURSOS[k]&&!CURSOS[k].soon;try{const q=new URLSearchParams(location.search).get("faixa");if(q&&ok("metrologia-"+q))return "metrologia-"+q;const id=parseInt(localStorage.getItem("escolaCatolica.idade"),10);if(id){const f=Object.keys(CURSOS).find(k=>{const m=/(\d+)-(\d+)$/.exec(k);return m&&id>=+m[1]&&id<=+m[2]&&ok(k)});if(f)return f}}catch(e){}return "metrologia-9-12"})();
+(function(){/* embaralha as opções de forma fixa, para a certa não ficar sempre em primeiro */
+  let sem=7;const rnd=()=>(sem=(sem*9301+49297)%233280)/233280;
+  const mistura=q=>{if(q[0]==="mc"){const ok=q[2][q[3]];const o=q[2].slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}q[2]=o;q[3]=o.indexOf(ok)}return q};
+  Object.values(CURSOS).forEach(c=>c.unidades.forEach(u=>u.licoes.forEach(l=>{if(l.q)l.q.forEach(mistura)})))})();
+const XP={q:10,qTreino:5,missao:30,chefao:100,projeto:50,desafio:20};
+const NIVEIS=[[0,"Aprendiz"],[1200,"Medidor"],[2800,"Conferente"],[4800,"Inspetor Mirim"],[8000,"Metrologista Júnior"],[12000,"Mestre da Medida"]];
+const APROVA=2/3;const aprovaDe=id=>/^k/.test(String(id||""))?APROVA:0.8; /* mesma regra do livro: 2 de 3 (no app, 7 de 10) */
+
+/* ================= ÍCONES ================= */
+const P={
+bolt:'<path fill="currentColor" fill-rule="evenodd" d="M1.5 8h21v8h-21zM4 8v3.2h1.2V8zM7.2 8v2h1.2V8zM10.4 8v3.2h1.2V8zM13.6 8v2h1.2V8zM16.8 8v3.2H18V8zM20 8v2h1.2V8z"/>',
+flame:'<path fill="currentColor" d="M12 2c.6 3.6 5.5 6 5.5 11.2A5.5 5.5 0 0 1 6.5 13c0-3 1.6-4.4 2.4-6.6.9 1.3 1.6 2.6 1.6 4.4C12 9 12.4 5.6 12 2z"/>',
+bulb:'<path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5z"/>',
+lock:'<path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/>',
+check:'<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/>',
+star:'<path fill="currentColor" d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/>',
+crown:'<path fill="currentColor" d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+tool:'<path fill="currentColor" d="M21 7.5a5.5 5.5 0 0 1-7.3 5.2l-7.3 7.3a2 2 0 1 1-2.9-2.9l7.3-7.3A5.5 5.5 0 0 1 17.5 2.5L14.5 5.5l1 3 3 1z"/>',
+map:'<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z M9 4v13.5 M15 6.5V20"/>',
+gym:'<path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
+medal:'<path fill="currentColor" d="M7 2h4l1 4 1-4h4l-3 7.2A6 6 0 1 1 9.9 9.2zM12 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>',
+dad:'<path fill="currentColor" d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 10c4.4 0 8 2.2 8 5v2H4v-2c0-2.8 3.6-5 8-5z"/>',
+sound:'<path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+x:'<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/>',
+atom:'<g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="2" fill="currentColor"/>',
+batt:'<path fill="currentColor" d="M9 2h6v2h2a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2zm2 7v3H8v2h3v3h2v-3h3v-2h-3V9z"/>',
+cal:'<path fill="currentColor" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zm-2 8v9h14v-9z"/>'
+};
+const ic=(n,c="ic")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||""}</svg>`;
+const hexBadge=(cor,icon,size=64)=>`<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="${cor}"/><path d="M32 9 52 20.5v23L32 55 12 43.5v-23z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/><g transform="translate(18 18) scale(1.17)" color="#fff">${P[icon]}</g></svg>`;
+
+/* ================= INSÍGNIAS ================= */
+const INS=[
+{id:"seq7",t:"Sete Dias Seguidos",d:"Sequência de 7 dias",cor:"#e2470b",i:"flame",ok:p=>melhorSeq(p)>=7},
+{x:1,id:"primeira",t:"Primeira peça",d:"Termine sua primeira lição",cor:"#f59e0b",i:"bolt",ok:p=>nFeitas(p)>=1},
+{x:1,id:"perfeito",t:"Sem um erro",d:"Acerte tudo de primeira numa lição",cor:"#14a35a",i:"star",ok:p=>Object.values(p.licoes).some(l=>l.melhor>=l.total&&l.total>0)},
+{x:1,id:"seq3",t:"Três dias na bancada",d:"Sequência de 3 dias",cor:"#ff7a00",i:"flame",ok:p=>melhorSeq(p)>=3},
+{x:1,id:"ajuda3",t:"Ajudante do pai",d:"3 missões confirmadas pelo pai",cor:"#0f766e",i:"tool",ok:p=>nMissoes(p)>=3},
+{x:1,id:"proj2",t:"Mão na massa",d:"2 projetos confirmados pelo pai",cor:"#8a3d12",i:"tool",ok:p=>Object.keys(p.missoes).filter(k=>/^P\d+$/.test(k)&&p.missoes[k].st==="ok").length>=2},
+{x:1,id:"treino3",t:"Cabeça fresca",d:"Complete 3 treinos",cor:"#0e8c8c",i:"gym",ok:p=>(p.treinos||0)>=3}
+];
+
+/* ================= ESTADO ================= */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hoje=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let perfis=LS.get("metrologia.perfis")||{};
+let ativo=LS.get("metrologia.ativo");
+let escolhendo=false, view="trilha", player=null, paiAberto=false, somOn=LS.get("metrologia.som")!==false;
+let store={db:null,col:null,lido:false,modo:"local"};
+const novoPerfil=(nome,curso)=>({v:1,id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome,curso,criado:Date.now(),atualizado:Date.now(),xp:0,dias:{},licoes:{},missoes:{},erros:{},insignias:{},treinos:0,pin:pinConta(),liberar:false,meta:30});
+const P_=()=>perfis[ativo];
+const PROJ=p=>curso(p).projetos||[];
+const projLib=(p,pr)=>p.liberar||!!p.licoes[pr.lib]?.aprovado;
+function tarefa(p,id){if(id[0]==="P"){const d=id.endsWith("d");const pr=PROJ(p).find(x=>"P"+x.n===id.replace(/d$/,""));return pr&&{t:d?`Desafio do projeto ${pr.n}`:`Projeto ${pr.n}: ${pr.t}`,txt:d?pr.des:pr.obj,xp:d?XP.desafio:XP.projeto}}
+  const l=comConteudo(p).find(x=>x.id===id);return l&&{t:l.m.t,txt:l.m.txt,xp:l.boss?XP.chefao:XP.missao}}
+const qPorId=(p,qid)=>{const k=qid.lastIndexOf("-");const l=comConteudo(p).find(x=>x.id===qid.slice(0,k));return l?.q[+qid.slice(k+1)]};
+const saldo=p=>p.xp-(p.pedidos||[]).filter(x=>x.st!=="nao").reduce((a,x)=>a+x.custo,0);
+const pinConta=()=>Object.values(perfis).map(x=>x.pin).find(Boolean)||["faisca","latim","desenho","marcenaria","mecanica"].map(k=>Object.values(LS.get(k+".perfis")||{}).map(x=>x.pin).find(Boolean)).find(Boolean)||"";
+function setPinTodos(v){Object.values(perfis).forEach(x=>{x.pin=v;salvar(x)})}
+const curso=p=>CURSOS[p?.curso]||CURSOS["metrologia-9-12"];
+const todas=p=>curso(p).unidades.flatMap(u=>u.licoes.map(l=>({...l,u})));
+const comConteudo=p=>todas(p).filter(l=>l.q);
+const nFeitas=p=>Object.values(p.licoes).filter(l=>l.aprovado).length;
+const nMissoes=p=>Object.values(p.missoes).filter(m=>m.st==="ok").length;
+const unidadeOk=(p,n)=>{const u=curso(p).unidades.find(x=>x.n===n);if(!u||u.soon)return false;const b=u.licoes.find(l=>l.boss);return !!(p.licoes[b.id]?.aprovado&&p.missoes[b.id]?.st==="ok")};
+const nivel=xp=>{let i=0;NIVEIS.forEach((n,k)=>{if(xp>=n[0])i=k});return{i,nome:NIVEIS[i][1],de:NIVEIS[i][0],ate:NIVEIS[i+1]?.[0]??null}};
+const diaMenos=(k,n)=>{const [y,m,d]=k.split("-").map(Number);return hoje(new Date(y,m-1,d-n))};
+function seqDe(p,k){let s=0,folga=null;for(;;){if(p.dias[k]>0){s++;k=diaMenos(k,1);continue}
+  const ant=diaMenos(k,1);if(s>0&&p.dias[ant]>0&&(folga===null||difDias(k,folga)>=7)){folga=k;k=ant;continue}break}return s}
+const difDias=(a,b)=>{const t=x=>{const [y,m,d]=x.split("-").map(Number);return Date.UTC(y,m-1,d)};return Math.round(Math.abs(t(a)-t(b))/864e5)};
+function seqAtual(p){let k=hoje();if(!(p.dias[k]>0))k=diaMenos(k,1);return seqDe(p,k)}
+function melhorSeq(p){return Object.keys(p.dias).filter(k=>p.dias[k]>0).reduce((b,k)=>Math.max(b,seqDe(p,k)),0)}
+function liberada(p,id){const l=comConteudo(p);const a=l.find(x=>x.id===id);if(!a)return false;if(a.u.f220&&!p.fase220)return false;if(p.liberar)return true;const g=l.filter(x=>!!x.u.f220===!!a.u.f220);const i=g.findIndex(x=>x.id===id);return i===0||!!p.licoes[g[i-1].id]?.aprovado} /* a Fase 220 tem sequência própria: o pai libera e ela começa na f.1 */
+function ganhaXP(p,n){p.xp+=n;const k=hoje();p.dias[k]=(p.dias[k]||0)+n}
+function insList(p){const c=curso(p);
+  return c.unidades.map(u=>({id:u.ins.id,t:u.ins.t,d:u.f220?"Ferramentas elétricas"+(u.soon?" (em breve)":": vencer o chefão, com o pai confirmando"):`Unidade ${u.n}`+(u.soon?" (em breve)":": vencer o chefão, com o pai confirmando"),cor:u.cor,i:u.f220?"lock":"medal",ok:p=>unidadeOk(p,u.n)})).concat(INS.filter(b=>!b.x))}
+function checaInsignias(p){const novas=[];insList(p).forEach(b=>{if(!p.insignias[b.id]&&b.ok(p)){p.insignias[b.id]=Date.now();novas.push(b)}});return novas}
+
+/* ================= SALVAR ================= */
+let fila=Promise.resolve();const pend=new Set();
+function salvar(p){p.atualizado=Date.now();LS.set("metrologia.perfis",perfis);pend.add(p.id);flush()}
+function flush(){if(!store.col||!store.lido)return;[...pend].forEach(id=>{pend.delete(id);const dados=JSON.parse(JSON.stringify(perfis[id]));fila=fila.then(()=>store.col.doc(id).set(dados)).then(()=>{store.modo="conta";syncMsg()}).catch(e=>{store.modo=e?.code==="quota_exceeded"?"cheio":"local";syncMsg()})})}
+function syncMsg(){const el=document.getElementById("sync");if(!el)return;const t=store.modo==="conta"?"Progresso salvo na sua conta: abre igual no celular e no tablet.":store.modo==="cheio"?"O armazenamento encheu. O progresso fica só neste aparelho.":"O progresso fica salvo só neste aparelho. Na Área do pai, use \u201cSalvar cópia\u201d de vez em quando para não perder.";el.innerHTML=esc(t)+'<br><a href="../" style="color:inherit;font-weight:700">\u2190 Academia Clássica Católica</a>'}
+async function iniciarStore(){
+  try{
+    if(!window.claude?.use)return;
+    const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+    const uid=db&&user?await user.id():null;
+    if(!db||!uid)return;
+    store.db=db;store.col=db.collection("data/users/"+uid);
+    const t=setTimeout(()=>{syncMsg()},10000);
+    store.col.onSnapshot(snap=>{
+      clearTimeout(t);
+      let mudou=false;
+      snap.docs.forEach(d=>{const r=d.data();if(!r||!r.id)return;const l=perfis[r.id];if(!l||(r.atualizado||0)>(l.atualizado||0)){perfis[r.id]=JSON.parse(JSON.stringify(r));mudou=true}else if((l.atualizado||0)>(r.atualizado||0)){pend.add(l.id)}});
+      if(!snap.metadata.fromCache){if(!store.lido){store.lido=true;Object.keys(perfis).forEach(id=>{if(!snap.docs.some(d=>d.id===id))pend.add(id)})}store.modo="conta";flush()}
+      if(mudou){LS.set("metrologia.perfis",perfis);if(!perfis[ativo])ativo=Object.keys(perfis)[0];if(!store.vistoQuem&&Object.keys(perfis).length>1&&!player){escolhendo=true}store.vistoQuem=true;if(!player)render()}
+      syncMsg();
+    },()=>{clearTimeout(t);store.modo="local";syncMsg()});
+  }catch(e){}
+}
+
+/* ================= SOM E VOZ ================= */
+let actx=null;
+function bip(ok){if(!somOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const now=actx.currentTime;(ok?[660,880]:[300,220]).forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type=ok?"triangle":"sawtooth";g.gain.setValueAtTime(.0001,now+i*.12);g.gain.exponentialRampToValueAtTime(ok?.2:.08,now+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,now+i*.12+.18);o.connect(g).connect(actx.destination);o.start(now+i*.12);o.stop(now+i*.12+.2)})}catch(e){}}
+let tts=null;
+/* Voz: no Claude usa a voz do Claude; no site escolhe a voz mais natural do aparelho
+   (Natural, Neural, Premium, Aprimorada, Google...). O pai pode trocar a voz e a velocidade. */
+const VOZ_BOA=/natural|neural|online|premium|enhanced|aprimorad|melhorad|siri/i;
+function notaVoz(v,lang){const l=(v.lang||"").replace("_","-").toLowerCase(),q=lang.toLowerCase();let n;
+  if(l===q)n=100;else if(l.slice(0,2)===q.slice(0,2))n=50;else return -1;
+  if(VOZ_BOA.test(v.name))n+=40;if(/google/i.test(v.name))n+=30;
+  if(/francisca|thalita|luciana|antonio|felipe|fernanda|alice|camila|vitória|vitoria/i.test(v.name))n+=10;
+  if(/eloquence|compact|espeak|maria|daniel/i.test(v.name))n-=10;return n}
+function vozesLang(lang){const vs=window.speechSynthesis?.getVoices?.()||[];return vs.map(v=>[notaVoz(v,lang),v]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
+function melhorVoz(lang="pt-BR"){const vs=vozesLang(lang);if(lang==="pt-BR"){const n=LS.get("voz.nome");const e=n&&vs.find(v=>v.name===n);if(e)return e}return vs[0]||null}
+function vozAparelho(){return melhorVoz("pt-BR")}
+function opcoesVoz(){const vs=vozesLang("pt-BR");if(!vs.length)return '<option value="">Nenhuma voz em português neste aparelho</option>';const at=melhorVoz()?.name;
+  return vs.map((v,i)=>`<option value="${esc(v.name)}" ${v.name===at?"selected":""}>${esc(v.name)}${i===0?" (recomendada)":""}</option>`).join("")}
+function dicaVoz(){const u=navigator.userAgent;return /iPhone|iPad|Mac/i.test(u)?"No iPhone, a voz fica bem melhor baixando a Luciana Aprimorada: Ajustes > Acessibilidade > Conteúdo Falado > Vozes > Português (Brasil).":/Android/i.test(u)?"No Android, instale ou atualize os Serviços de fala do Google e escolha a voz em Configurações > Acessibilidade > Conversão de texto em voz.":"No computador, o navegador Edge tem vozes naturais (Francisca, Thalita, Antonio)."}
+window.speechSynthesis?.getVoices?.();
+window.speechSynthesis?.addEventListener?.("voiceschanged",()=>{if(typeof view!=="undefined"&&view==="pai"&&paiAberto&&!document.getElementById("dlg"))render()});
+async function falar(txt,btn,lang="pt-BR"){
+  if(window.claude?.use&&lang==="pt-BR"){try{tts=tts||await claude.use("tts");if(tts){await tts.speak(txt,{language:lang});return}}catch(e){if(e?.code==="not_granted"){btn.hidden=true;return}}}
+  const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){btn.hidden=true;return}
+  ss.cancel();const v=melhorVoz(lang);const u=new SpeechSynthesisUtterance(txt);u.lang=v?.lang||lang;if(v)u.voice=v;u.rate=(+LS.get("voz.vel")||1)*(lang==="pt-BR"?.95:.85);ss.speak(u)}
+
+/* ================= DESENHOS ================= */
+function circuito(estado,label){ // estado: "on" | "off" | "gap"
+  const on=estado==="on";
+  return `<svg class="circ ${on?"lamp-on":""}" viewBox="0 0 320 190" role="img" aria-label="${esc(label||"Circuito com pilha e lâmpada")}">
+  <path d="M60 150 H20 V40 H140 M180 40 H300 V150 H200" fill="none" stroke="#c8642a" stroke-width="6" stroke-linecap="round"/>
+  ${estado==="gap"?`<path d="M100 150 H60 M200 150 H150" stroke="#c8642a" stroke-width="6" stroke-linecap="round"/><rect x="104" y="136" width="42" height="28" rx="6" fill="none" stroke="var(--mut)" stroke-width="3" stroke-dasharray="6 5"/><text x="125" y="181" text-anchor="middle" font-size="14" fill="var(--mut)" font-family="Nunito">?</text>`:`<path d="M60 150 H200" stroke="#c8642a" stroke-width="6" stroke-linecap="round"/>`}
+  <g transform="translate(70 128)"><rect width="0" height="0"/></g>
+  <circle class="glow" cx="160" cy="40" r="44" fill="#ffc21a" opacity=".35"/>
+  <circle cx="160" cy="40" r="20" fill="${on?"#ffe27a":"var(--card)"}" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M152 46 l4-10 4 8 4-8 4 10" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="150" y="58" width="20" height="10" rx="2" fill="var(--mut)"/>
+  <g transform="translate(206 128)"><rect width="78" height="44" rx="8" fill="#1f4fe0"/><rect x="78" y="14" width="8" height="16" rx="2" fill="#1f4fe0"/><rect x="0" width="26" height="44" rx="8" fill="#15171d"/><text x="52" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Nunito">3 V</text><text x="13" y="28" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">−</text></g>
+  </svg>`}
+function heroLamp(frac){const f=Math.max(0,Math.min(1,frac));return `<svg viewBox="0 0 150 150" aria-label="Meta do dia, ${Math.round(f*100)}% cumprida" role="img">
+  <circle cx="75" cy="75" r="62" fill="#f59e0b" opacity="${(f*0.45).toFixed(2)}"/>
+  <g transform="translate(15 15) scale(5)" color="${f>=1?"#fff":"rgba(255,255,255,.35)"}">${P.bolt}</g>
+  <g transform="translate(15 15) scale(5)" color="#f59e0b" opacity="${f>0&&f<1?(0.3+f*0.6).toFixed(2):0}">${P.bolt}</g>
+  </svg>`}
+
+/* ================= TELAS ================= */
+const app=document.getElementById("app"),nav=document.getElementById("nav"),layer=document.getElementById("layer");
+function topo(p){
+  const n=nivel(p.xp),meta=p.meta||30,hojeXP=p.dias[hoje()]||0,frac=hojeXP/meta;
+  return `<header class="top"><div class="bar">
+  <a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a><button class="who" style="margin-right:auto" data-a="perfis" aria-label="Trocar aluno"><span class="av">${esc(p.nome.slice(0,1).toUpperCase())}</span><b>${esc(p.nome)}</b></button>
+  <div class="stats"><span class="st" title="Sequência de dias">${ic("flame")}${seqAtual(p)}</span><span class="st" title="XP total">${ic("bolt")}${p.xp}</span></div></div>
+  <div class="hero"><div><h1>${frac>=1?"Meta cumprida!":"Faça a medida de hoje"}</h1><p>Meta do dia: ${Math.min(hojeXP,meta)} de ${meta} XP</p>
+  <div class="goal"><i style="width:${Math.min(100,frac*100)}%"></i></div>
+  <div class="lvl">Nível ${esc(n.nome)}${n.ate?` · faltam ${n.ate-p.xp} XP para ${esc(NIVEIS[n.i+1][1])}`:""}</div></div>${heroLamp(frac)}</div></header>`}
+function navHTML(p){const pend=Object.values(p.missoes).filter(m=>m.st==="pend").length;
+  const t=[["trilha","Trilha","map"],["missoes","Missões","tool"],["treino","Treino","gym"],["conquistas","Conquistas","medal"],["pai","Pai","dad"]];
+  return `<div>${t.map(([v,l,i])=>`<button data-v="${v}" ${view===v?'aria-current="page"':""}>${ic(i)}${l}${v==="missoes"&&pend?`<span class="badge">${pend}</span>`:""}</button>`).join("")}</div>`}
+function render(){
+  const p=P_();
+  if(!p){nav.innerHTML="";app.innerHTML=telaBoasVindas();return}
+  if(escolhendo){nav.innerHTML="";app.innerHTML=telaQuem();return}
+  nav.innerHTML=navHTML(p);
+  const corpo={trilha:telaTrilha,missoes:telaMissoes,treino:telaTreino,conquistas:telaConquistas,pai:telaPai}[view]||telaTrilha;
+  app.innerHTML=topo(p)+corpo(p)+`<p class="sync" id="sync"></p>`;syncMsg();
+}
+function telaQuem(){const ps=Object.values(perfis).sort((a,b)=>a.criado-b.criado);
+  return `<div class="top" style="padding-bottom:24px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a></div><div class="hero"><div><h1>Quem vai estudar agora?</h1><p>Toque no seu nome.</p></div>${heroLamp(1)}</div></div>
+  <section class="sec"><div class="opts">${ps.map(x=>`<button class="opt row" data-usar="${x.id}" style="justify-content:flex-start;gap:14px"><span class="av" style="width:52px;height:52px;font-size:26px">${esc(x.nome.slice(0,1).toUpperCase())}</span><span style="flex:1"><b style="font:800 22px 'Baloo 2',sans-serif">${esc(x.nome)}</b><br><span class="note">${esc(nivel(x.xp).nome)} · ${x.xp} XP · ${seqAtual(x)} dias seguidos</span></span></button>`).join("")}</div>
+  <button class="btn y wide" data-a="novoPerfil" style="margin-top:16px">Adicionar aluno</button></section><p class="sync" id="sync"></p>`}
+function telaBoasVindas(){
+  return `<div class="top" style="padding-bottom:28px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a></div><div class="hero"><div><h1>Curso de Metrologia</h1><p>Medir certo: régua, trena, paquímetro, polegada e tolerância, com laudos de verdade na bancada com o pai.</p></div>${heroLamp(1)}</div></div>
+  <form class="sec" id="fNovo"><h2>Quem vai estudar?</h2><p class="lead">Cadastre o primeiro aluno. Depois é só tocar em “Adicionar aluno” para cadastrar irmãos: cada um tem o seu progresso.</p>
+  <label for="nNome"><b>Nome</b></label><input id="nNome" class="wide" maxlength="24" required autocomplete="off" style="margin:6px 0 14px">
+  <label for="nCurso"><b>Faixa de idade</b></label><select id="nCurso" class="wide" style="margin:6px 0 18px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${c.soon?"disabled":""} ${k===FAIXA_SUG?"selected":""}>${esc(c.faixa)}${c.soon?" (em breve)":""}</option>`).join("")}</select>
+  <button class="btn y wide" type="submit">Começar</button></form>`}
+/* ================= MODO DESAFIO =================
+   Quem fecha uma unidade inteira com 90% ou mais de acertos de primeira pode
+   abrir as lições da faixa seguinte. O progresso de cada faixa fica guardado.
+   A Fase 220 continua trancada pelo pai. */
+const PROX={};
+function voando(p){return curso(p).unidades.some(u=>!u.soon&&!u.f220&&u.licoes.every(l=>{const s=p.licoes[l.id];return s&&s.aprovado&&s.total&&s.melhor/s.total>=.9}))}
+function podeDesafio(p){const prox=PROX[p.curso];if(!prox||!CURSOS[prox]||CURSOS[prox].unidades.every(u=>u.soon))return null;return (voando(p)||(p.desafios||[]).includes(prox))?prox:null}
+function desafioHTML(p){const base=p.cursoBase&&CURSOS[p.cursoBase];const prox=podeDesafio(p);
+  let h="";
+  if(base)h+=`<section class="sec" style="padding-bottom:0"><div class="card" style="border:3px solid var(--yel)"><h3>🚀 Modo desafio: ${esc(curso(p).faixa)}</h3><p class="note" style="margin:6px 0 10px">Você está nas lições de uma faixa acima da sua. O que você fez em ${esc(base.faixa)} continua guardado.</p><button class="btn ghost" data-a="voltaFaixa">Voltar para ${esc(base.faixa)}</button></div></section>`;
+  if(prox)h+=`<section class="sec" style="padding-bottom:0"><div class="card" style="border:3px solid var(--yel)"><h3>🚀 Você está voando!</h3><p class="note" style="margin:6px 0 10px">Fechou uma unidade com 90% ou mais de acertos. Quer lições mais difíceis, da faixa de ${esc(CURSOS[prox].faixa)}? Dá para voltar quando quiser.</p><button class="btn y" data-a="desafio">Abrir o desafio</button></div></section>`;
+  return h}
+function telaTrilha(p){
+  return desafioHTML(p)+curso(p).unidades.map(u=>{
+    const feitas=u.licoes.filter(l=>p.licoes[l.id]?.aprovado).length;
+    return `<section class="unit ${u.soon?"soon":""}"><div class="uban" style="background:${u.cor}"><div><h2>${u.f220?"Ferramentas elétricas":"Unidade "+u.n}</h2><p>${u.f220?(p.fase220?esc(u.t)+" · sempre com o pai":"Trancada: só o pai libera, quando o aluno estiver pronto"):esc(u.t)}${u.soon?" · em breve":` · ${feitas} de ${u.licoes.length} lições`}</p></div><div class="ub">${hexBadge(p.insignias[u.ins.id]?u.cor:"rgba(255,255,255,.25)","bolt",48)}</div></div>
+    <div class="path">${u.licoes.map((l,i)=>{
+      const st=p.licoes[l.id],ok=!u.soon&&l.q&&liberada(p,l.id),m=p.missoes[l.id];
+      const cur=ok&&!st?.aprovado;const off=[0,1,0,-1][i%4]*60;
+      const estrelas=st?Math.round(3*st.melhor/st.total):0;
+      return `<div class="node ${l.boss?"boss":""} ${ok?"":"lk"} ${cur?"cur":""}" style="transform:translateX(${off}px)">
+      <button class="nb" style="background:${u.cor}" data-l="${l.id}" ${ok?"":"disabled"} aria-label="Lição ${l.id}: ${esc(l.t)}${ok?"":" (bloqueada)"}">${ic(!ok?"lock":st?.aprovado?"check":l.boss?"crown":"bolt")}
+      ${ok&&m?`<span class="mdot" style="background:${m.st==="ok"?"var(--ok)":"var(--yel)"};color:${m.st==="ok"?"#fff":"#1a1a1a"}" title="${m.st==="ok"?"Missão confirmada":"Missão aguardando o pai"}">${ic(m.st==="ok"?"check":"tool")}</span>`:""}</button>
+      <span>${esc(l.t)}</span>${st?`<span class="stars">${[0,1,2].map(k=>`<span class="${k<estrelas?"":"off"}">${ic("star")}</span>`).join("")}</span>`:`<small>${l.boss?"Chefão":"Lição "+l.id.replace(/^[a-z]+\.?/,"")}</small>`}</div>`}).join("")}</div></section>`}).join("")}
+function telaMissoes(p){
+  const us=curso(p).unidades.filter(u=>!u.soon);
+  return `<section class="sec"><h2>Missões com o pai</h2><p class="lead">Mão na massa, sempre com o pai do lado. Depois de fazer, peça para ele confirmar com o código. Missão vale ${XP.missao} XP; missão de chefão vale ${XP.chefao} XP.</p>
+  ${us.map(u=>`<h3 style="font-size:22px;margin:18px 0 8px;color:${u.cor==="#15171d"?"var(--ink)":u.cor}">${u.f220?esc(u.t):`Unidade ${u.n}: ${esc(u.t)}`}</h3>${u.licoes.map(l=>{const m=p.missoes[l.id],lib=liberada(p,l.id);
+    return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(l.m.t)}</h3>${m?.st==="ok"?`<span class="chip ok">${ic("check","ic")} Confirmada</span>`:m?.st==="pend"?`<span class="chip wait">Esperando o pai</span>`:lib?`<span class="chip">A fazer</span>`:`<span class="chip">${ic("lock")} Bloqueada</span>`}</div>
+    <p style="margin:6px 0">${esc(l.m.txt)} <button class="btn ghost" data-a="ouvirTxt" data-txt="${esc(l.m.t+". "+l.m.txt)}" style="padding:4px 12px;min-height:36px" aria-label="Ouvir a missão">${ic("sound")}</button></p><p class="note"><b>Material:</b> ${esc(l.m.mat)}<br><b>Segurança:</b> ${esc(l.m.seg)}</p>
+    ${m?.nota?`<p class="note"><b>Recado do pai:</b> ${esc(m.nota)}</p>`:""}
+    ${lib&&m?.st!=="ok"?`<div class="row">${m?.st!=="pend"?`<button class="btn y" data-fiz="${l.id}">Fiz a missão</button>`:""}<button class="btn ghost" data-conf="${l.id}">${ic("dad")} Pai: confirmar</button></div>`:""}
+    ${l.sim?`<p class="note">Antes da bancada, dá para testar no <a href="${PHET}" target="_blank" rel="noopener">simulador PhET</a>.</p>`:""}</div>`}).join("")}`).join("")}
+  ${PROJ(p).length?`<h2 style="margin-top:28px">Projetos práticos (bônus)</h2><p class="lead">Montagens maiores, sempre com o pai. Projeto vale ${XP.projeto} XP e o desafio extra de cada um vale mais ${XP.desafio} XP.</p>
+  ${PROJ(p).map(pr=>{const id="P"+pr.n,m=p.missoes[id],md=p.missoes[id+"d"],lib=projLib(p,pr);const lt=todas(p).find(x=>x.id===pr.lib);
+  const bt=(k,st,rot)=>st?.st==="ok"?`<span class="chip ok">${ic("check")} ${rot} confirmado</span>`:`<div class="row">${st?.st!=="pend"?`<button class="btn y" data-fiz="${k}">Fiz o ${rot.toLowerCase()}</button>`:`<span class="chip wait">Esperando o pai</span>`}<button class="btn ghost" data-conf="${k}">${ic("dad")} Pai: confirmar</button></div>`;
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${pr.n}. ${esc(pr.t)}</h3>${pr.n4?`<span class="chip wait">Só com o pai na bancada</span>`:""}${lib?"":`<span class="chip">${ic("lock")} Abre depois da lição ${pr.lib}</span>`}</div>
+  <p style="margin:6px 0">${esc(pr.obj)}</p>${lib?`<details><summary>Passo a passo</summary><ol>${pr.pas.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="note"><b>Material:</b> ${esc(pr.mat)}</p><button class="btn ghost" data-a="ouvirTxt" data-txt="${esc(pr.t+". "+pr.obj+" "+pr.pas.join(" "))}">${ic("sound")} Ouvir</button></details>
+  <p class="note"><b>Segurança:</b> ${esc(pr.seg)}</p>${bt(id,m,"Projeto")}
+  ${m?.st==="ok"?`<p style="margin:12px 0 6px"><b>Desafio extra:</b> ${esc(pr.des)}</p>${bt(id+"d",md,"Desafio")}`:""}`:""}</div>`}).join("")}`:""}</section>`}
+function telaTreino(p){
+  const feitas=comConteudo(p).filter(l=>p.licoes[l.id]?.aprovado);
+  const nErr=Object.values(p.erros).filter(n=>n>0).length;
+  return `<section class="sec"><h2>Treino</h2><p class="lead">Cinco perguntas das lições que você já fez. As que você errou antes aparecem mais. Cada acerto de primeira vale ${XP.qTreino} XP.</p>
+  ${feitas.length?`<div class="card"><h3>${nErr?`${nErr} pergunta${nErr>1?"s":""} para caprichar`:"Tudo em dia"}</h3><p class="note">Treinos feitos: ${p.treinos||0}</p><button class="btn y wide" data-a="treinar">Começar treino</button></div>`:`<div class="card"><h3>Ainda não tem o que treinar</h3><p>Termine a primeira lição da trilha e o treino abre aqui.</p><button class="btn" data-v="trilha">Ir para a trilha</button></div>`}
+  <div class="card"><h3>Apostila de metrologia (IFSC)</h3><p>Apostila gratuita do antigo CEFET/SC, hoje IFSC, com régua, paquímetro, micrômetro, relógio comparador e tolerâncias. Boa para o pai preparar a aula.</p><a href="${PHET}" target="_blank" rel="noopener">Abrir a apostila (PDF)</a></div></section>`}
+function telaConquistas(p){
+  const n=nivel(p.xp),pc=n.ate?(p.xp-n.de)/(n.ate-n.de)*100:100;
+  const dias=[...Array(7)].map((_,i)=>diaMenos(hoje(),6-i)),mx=Math.max(p.meta||30,...dias.map(d=>p.dias[d]||0));
+  const nomes=["dom","seg","ter","qua","qui","sex","sáb"];
+  return `<section class="sec"><h2>Conquistas</h2>
+  <div class="card"><h3>Nível ${esc(n.nome)}</h3><div class="lbar"><i style="width:${pc}%"></i></div><p class="note">${n.ate?`${p.xp} de ${n.ate} XP para ${esc(NIVEIS[n.i+1][1])}`:"Nível máximo desta faixa"}</p></div>
+  <div class="kpi"><div><b>${p.xp}</b><span>XP total</span></div><div><b>${seqAtual(p)}</b><span>dias seguidos (recorde ${melhorSeq(p)})</span></div><div><b>${nFeitas(p)}</b><span>lições aprovadas</span></div><div><b>${nMissoes(p)}</b><span>missões confirmadas</span></div></div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Últimos 7 dias</h3><div class="week">${dias.map(d=>{const v=p.dias[d]||0;const [y,m,dd]=d.split("-").map(Number);return `<div class="wk"><span>${nomes[new Date(y,m-1,dd).getDay()]}</span><span><i style="width:${v/mx*100}%;${v>=(p.meta||30)?"":"opacity:.55"}"></i></span><b>${v}</b></div>`}).join("")}</div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Loja de prêmios</h3><div class="card"><p style="margin:0 0 8px"><b>Saldo: ${saldo(p)} XP</b> <span class="note">(gastar não baixa o seu nível)</span></p>
+  ${(p.premios||[]).length?(p.premios||[]).map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:6px 0"><span>${esc(x.t)} · <b>${x.custo} XP</b></span><button class="btn y" data-pedir="${x.id}" ${saldo(p)<x.custo?"disabled":""}>Pedir</button></div>`).join(""):`<p class="note">O pai ainda não colocou prêmios. Ele faz isso na Área do pai.</p>`}
+  ${(p.pedidos||[]).filter(x=>x.st==="pend").map(x=>`<p class="chip wait" style="margin-top:8px">Pedido: ${esc(x.t)}, esperando o pai</p>`).join(" ")}</div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Insígnias do curso</h3><div class="bgrid">${insList(p).filter(b=>!b.x).map(b=>{const g=p.insignias[b.id];return `<div class="bdg ${g?"":"off"}">${hexBadge(b.cor,b.i,64)}<b>${esc(b.t)}</b><small>${esc(b.d)}</small></div>`}).join("")}</div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Extras do app</h3><div class="bgrid">${INS.filter(b=>b.x).map(b=>{const g=p.insignias[b.id];return `<div class="bdg ${g?"":"off"}">${hexBadge(b.cor,b.i,64)}<b>${esc(b.t)}</b><small>${esc(b.d)}</small></div>`}).join("")}</div></section>`}
+function telaPai(p){
+  if(!paiAberto)return `<section class="sec"><h2>Área do pai</h2><p class="lead">Confirmar missões, configurar o perfil e ver as regras de segurança. Protegida pelo código do pai.</p><button class="btn wide" data-a="abrirPai">${pinConta()?"Digitar código":"Criar código do pai"}</button></section>`;
+  const pend=Object.keys(p.missoes).filter(id=>p.missoes[id].st==="pend").map(id=>({id,...tarefa(p,id)})).filter(x=>x.t);
+  const ped=(p.pedidos||[]).filter(x=>x.st==="pend");
+  return `<section class="sec"><h2>Área do pai</h2>
+  <div class="card"><h3>Esperando confirmação</h3>${pend.length?pend.map(l=>`<div style="border-top:2px solid var(--line);padding-top:10px;margin-top:10px"><b>${esc(l.t)}</b><p class="note" style="margin:4px 0 8px">${esc(l.txt)}</p><input id="nota-${l.id}" class="wide" placeholder="Recado para o aluno (opcional)" maxlength="120" style="margin-bottom:8px"><div class="row"><button class="btn g" data-ok="${l.id}">${ic("check")} Confirmar (+${l.xp} XP)</button><button class="btn ghost" data-refaz="${l.id}">Pedir para refazer</button></div></div>`).join(""):`<p class="note">Nada pendente. Quando o aluno tocar em “Fiz”, aparece aqui.</p>`}</div>
+  <div class="card"><h3>Loja de prêmios</h3><p class="note">Você define os prêmios e o preço em XP. Gastar não baixa o nível: o nível conta todo o XP ganho.</p>
+  ${ped.map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:8px 0"><span><b>Pedido:</b> ${esc(x.t)} (${x.custo} XP)</span><span class="row"><button class="btn g" data-entrega="${x.id}">Entregue</button><button class="btn ghost" data-recusa="${x.id}">Recusar</button></span></div>`).join("")}
+  ${(p.premios||[]).map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:6px 0"><span>${esc(x.t)} · ${x.custo} XP</span><button class="btn ghost" data-tirapremio="${x.id}">Tirar</button></div>`).join("")}
+  <form id="fPremio" class="row" style="margin-top:10px"><input id="prT" placeholder="Prêmio (ex.: escolher o filme)" maxlength="40" required style="flex:2"><input id="prC" type="number" min="10" step="10" value="200" required style="flex:1;width:90px" aria-label="Preço em XP"><button class="btn y">Adicionar</button></form></div></div>
+  <div class="card"><h3>Perfil: ${esc(p.nome)}</h3>
+  <label for="cCurso"><b>Faixa de idade</b></label><select id="cCurso" class="wide" style="margin:6px 0 12px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${p.curso===k?"selected":""}>${esc(c.faixa)}</option>`).join("")}</select>
+  <label for="cMeta"><b>Meta diária</b></label><select id="cMeta" class="wide" style="margin:6px 0 12px">${[20,30,50,80].map(v=>`<option value="${v}" ${p.meta==v?"selected":""}>${v} XP por dia</option>`).join("")}</select>
+  ${curso(p).unidades.some(u=>u.f220)?`<div class="card" style="background:var(--bg);border:2px solid var(--line)"><b>Ferramentas elétricas</b><p class="note" style="margin:4px 0 8px">${p.fase220?`Liberada em ${new Date(p.fase220).toLocaleDateString("pt-BR")}. Toda prática é com você do lado, peça presa, óculos e protetor auricular.`:`Trancada. Libere só quando ${esc(p.nome)} estiver pronto: teoria primeiro, depois a prática sempre com você. Serra de bancada, tupia, torno e esmeril de bancada ficam fora em todas as idades.`}</p>${p.fase220?`<button class="btn ghost" data-a="tranca220">Trancar de novo</button>`:`<button class="btn" data-a="libera220">Liberar ferramentas elétricas</button>`}</div>`:""}
+  <label class="row" style="margin-bottom:12px"><input type="checkbox" id="cLib" ${p.liberar?"checked":""} style="width:24px;min-height:24px"> <span>Modo instrutor: liberar todas as lições (para o pai conferir antes)</span></label>
+  <div class="row"><button class="btn ghost" data-a="trocaPin">Trocar código</button><button class="btn ghost" data-a="som">${somOn?"Desligar som":"Ligar som"}</button><button class="btn red" data-a="zerar">Apagar progresso</button></div></div>
+  <div class="card"><h3>Perfis</h3>${Object.values(perfis).map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:6px 0"><span><b>${esc(x.nome)}</b> · ${esc(curso(x).faixa)} · ${x.xp} XP</span>${x.id===ativo?`<span class="chip ok">em uso</span>`:`<button class="btn ghost" data-usar="${x.id}">Usar</button>`}</div>`).join("")}<button class="btn y" data-a="novoPerfil" style="margin-top:10px">Adicionar aluno</button></div>
+  <div class="card"><h3>Regras fixas de segurança</h3><ul class="clean">
+  <li>Instrumento de medir não é ferramenta: paquímetro não risca, não bate, não aperta e não serve de chave.</li>
+  <li>Só se mede peça parada: nunca encostar o instrumento em roda, broca ou eixo girando.</li>
+  <li>Peça limpa, sem rebarba e fria. Peça que acabou de ser serrada, limada ou furada esquenta: espere esfriar.</li>
+  <li>Os bicos do paquímetro são pontudos: não apontar para o rosto de ninguém.</li>
+  <li>Depois de usar: limpar, secar e guardar no estojo, longe de martelo e chaves.</li>
+  <li>Medir alto (teto, prateleira) é com o pai segurando a escada ou fazendo a medida.</li></ul>
+  <p class="note">Base: Sistema Internacional de Unidades e Vocabulário Internacional de Metrologia (Inmetro), temperatura de referência de 20 °C para medir peças, e as apostilas de metrologia do Senai e do IFSC (régua, paquímetro, nônio, micrômetro, tolerâncias). 1 polegada = 25,4 mm exatos. Conferir na sua cópia antes de citar para terceiros.</p></div>
+  <div class="card"><h3>Notas para o pai</h3>${comConteudo(p).filter(l=>l.pai).map(l=>`<p><b>${l.id}:</b> ${esc(l.pai)}</p>`).join("")}
+  <p class="note">Material da faixa de 9 a 12 anos: régua de aço de 30 cm, trena de 3 ou 5 m, paquímetro universal de 150 mm (de preferência analógico com nônio de 0,05 mm, e um digital para conferir), esquadro, caderno quadriculado, lápis, porcas, parafusos, buchas e pedaços de cano, moedas, brocas e chaves em milímetro e em polegada.</p></div>
+  <div class="card"><h3>Cópia de segurança</h3><p class="note">O progresso de todos os alunos fica guardado só neste aparelho. Se o navegador for limpo ou o celular for trocado, ele se perde. Salve uma cópia de vez em quando (por exemplo, uma vez por semana) e guarde o arquivo no Drive ou no WhatsApp. Para levar para outro aparelho, abra o curso lá e use Restaurar.</p>
+  <div class="row"><button class="btn y" data-a="backup">Salvar cópia</button><button class="btn ghost" data-a="restaurar">Restaurar cópia</button></div><input type="file" id="fRestaura" accept=".json,application/json" hidden></div>
+<div class="card"><h3>Voz do app</h3><p class="note">O app escolhe sozinho a voz mais natural deste aparelho. Se quiser, troque aqui e toque em Testar.</p>
+  <label for="selVoz"><b>Voz</b></label><select id="selVoz" class="wide" style="margin:6px 0 10px">${opcoesVoz()}</select>
+  <label for="selVel"><b>Velocidade</b></label><select id="selVel" class="wide" style="margin:6px 0 12px">${[[.85,"Mais devagar"],[1,"Normal"],[1.15,"Mais rápida"]].map(([v,t])=>`<option value="${v}" ${(+LS.get("voz.vel")||1)===v?"selected":""}>${t}</option>`).join("")}</select>
+  <button class="btn ghost" data-a="testarVoz">Testar voz</button><p class="note" style="margin-top:10px">${esc(dicaVoz())}</p></div>
+  <button class="btn ghost wide" data-a="fecharPai">Sair da área do pai</button></section>`}
+
+/* ================= LIÇÃO / QUIZ ================= */
+function abrirLicao(id){const p=P_();const l=comConteudo(p).find(x=>x.id===id);if(!l)return;
+  let qs;
+  if(l.sorteio){const pool=comConteudo(p).filter(x=>x.id!==id).flatMap(x=>x.q.map((q,i)=>({q,qid:x.id+"-"+i})));qs=pool.sort(()=>Math.random()-.5).slice(0,l.sorteio)}
+  else{qs=l.q.map((q,i)=>({q,qid:id+"-"+i}));
+    const rev=Object.keys(p.erros).filter(k=>p.erros[k]>0&&!k.startsWith(id+"-")).sort((a,b)=>p.erros[b]-p.erros[a]).slice(0,2).map(k=>({q:qPorId(p,k),qid:k,rev:true})).filter(x=>x.q);
+    qs=rev.concat(qs)}
+  player={modo:"licao",id,fase:"ideia",qs,ordem:qs.map((_,i)=>i),pos:0,feitas:0,primeira:{},tentou:{},sel:null,res:null,xp:0};drawPlayer()}
+function abrirTreino(){const p=P_();const pool=comConteudo(p).filter(l=>p.licoes[l.id]?.aprovado).flatMap(l=>l.q.map((q,i)=>({q,qid:l.id+"-"+i})));
+  if(!pool.length)return;const peso=x=>Math.random()+(p.erros[x.qid]||0);
+  const qs=pool.sort((a,b)=>peso(b)-peso(a)).slice(0,5);
+  player={modo:"treino",fase:"quiz",qs,ordem:qs.map((_,i)=>i),pos:0,feitas:0,primeira:{},tentou:{},sel:null,res:null,xp:0};drawPlayer()}
+function drawPlayer(){
+  if(!player){layer.innerHTML="";document.body.style.overflow="";return}
+  document.body.style.overflow="hidden";
+  const p=P_(),pl=player,total=pl.qs.filter(x=>!x.rev).length,totalTudo=pl.qs.length;
+  const l=pl.modo==="licao"?comConteudo(p).find(x=>x.id===pl.id):null;
+  let corpo="",foot="";
+  if(pl.fase==="ideia"){
+    corpo=`<p class="chip" style="align-self:flex-start;background:${l.u.cor};color:#fff">${l.u.f220?"Ferramentas elétricas":"Unidade "+l.u.n} · ${l.boss?"Chefão":"Lição "+l.id.replace(/^[a-z]+\.?/,"")}</p><h2>${esc(l.t)}</h2>
+    <div style="color:${l.u.cor};display:grid;place-items:center">${hexBadge(l.u.cor,"bolt",120)}</div>
+    <p class="ideia">${esc(l.ideia)}</p><button class="btn ${curso(p).leitor?"y":"ghost"}" data-a="ouvir" style="align-self:flex-start">${ic("sound")} Ouvir</button>
+    ${l.pai?`<details><summary>Nota para o pai</summary><p>${esc(l.pai)}</p></details>`:""}`;
+    foot=`<button class="btn y wide" data-a="quiz">Começar o quiz</button>`;
+  }else if(pl.fase==="quiz"){
+    const item=pl.qs[pl.ordem[pl.pos]],q=item.q,res=pl.res;
+    const marca=(i)=>res?(i===certo(q)?"ok":(i===pl.sel?"bad":"")):"";
+    corpo=`<div class="row">${item.rev?`<span class="chip wait">Revisão: você errou esta antes</span>`:""}<button class="btn ghost" data-a="ouvirQ" style="padding:6px 14px;margin-left:auto">${ic("sound")} Ouvir</button></div><h2 style="font-size:clamp(22px,4.5vw,28px)">${esc(q[1])}</h2>`;
+    if(q[0]==="peca"){const lig=res&&q[2][pl.sel]?.[1]===1;corpo+=circuito(lig?"on":"gap",lig?"Circuito fechado, lâmpada acesa":"Circuito com um pedaço faltando");
+      corpo+=`<div class="opts">${q[2].map((o,i)=>`<button class="opt ${marca(i)}" data-o="${i}" aria-pressed="${pl.sel===i}" ${res?"disabled":""}>${esc(o[0])}</button>`).join("")}</div>`}
+    else if(q[0]==="vf"){corpo+=`<div class="opts vf">${["Verdadeiro","Falso"].map((o,i)=>`<button class="opt ${marca(i)}" data-o="${i}" aria-pressed="${pl.sel===i}" ${res?"disabled":""} style="text-align:center">${o}</button>`).join("")}</div>`}
+    else corpo+=`<div class="opts">${q[2].map((o,i)=>`<button class="opt ${marca(i)}" data-o="${i}" aria-pressed="${pl.sel===i}" ${res?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
+    if(!res)foot=`<button class="btn g wide" data-a="verificar" ${pl.sel==null?"disabled":""}>Verificar</button>`;
+    else foot=`<div class="fb"><h3>${res==="ok"?"Isso aí!":"Quase!"}</h3><p>${res==="ok"?"":`Resposta certa: <b>${esc(textoCerto(q))}</b>. `}${esc(q[q[0]==="mc"?4:3])}${res==="bad"?" Essa pergunta volta no fim.":""}</p><button class="btn ${res==="ok"?"g":"red"} wide" data-a="seguir">Continuar</button></div>`;
+  }else{
+    const acertos=pl.qs.filter(x=>!x.rev&&pl.primeira[x.qid]).length;
+    const aprov=pl.modo==="treino"||acertos/total>=aprovaDe(pl.id);
+    const m=l?p.missoes[l.id]:null;
+    corpo=`<div style="text-align:center;display:grid;gap:10px;justify-items:center;padding-top:10px">${hexBadge(aprov?"#14a35a":"#e0383b",aprov?"star":"bolt",96)}
+    <h2>${pl.modo==="treino"?"Treino completo!":aprov?"Lição completa!":"Falta pouco!"}</h2>
+    <div class="big">+${pl.xp} XP</div><p>Acertou de primeira <b>${acertos} de ${total}</b>.${pl.modo==="licao"&&!aprov?` Para liberar a próxima lição, acerte ${Math.ceil(aprovaDe(pl.id)*total)} de primeira. Tente de novo.`:""}</p>
+    ${(pl.novas||[]).map(b=>`<div class="card" style="display:flex;gap:12px;align-items:center;text-align:left;width:100%">${hexBadge(b.cor,b.i,56)}<div><b>Nova insígnia!</b><br>${esc(b.t)}</div></div>`).join("")}</div>
+    ${l&&aprov?`<div class="card" style="border:3px solid ${l.u.cor}"><p class="chip" style="background:${l.u.cor};color:#fff">Missão com o pai · ${l.boss?XP.chefao:XP.missao} XP</p><h3 style="margin-top:8px">${esc(l.m.t)}</h3><p>${esc(l.m.txt)}</p><p class="note"><b>Material:</b> ${esc(l.m.mat)}<br><b>Segurança:</b> ${esc(l.m.seg)}</p>
+    ${m?.st==="ok"?`<span class="chip ok">${ic("check")} Já confirmada</span>`:`<div class="row">${m?.st!=="pend"?`<button class="btn y" data-fiz="${l.id}">Fiz a missão</button>`:`<span class="chip wait">Esperando o pai</span>`}<button class="btn ghost" data-conf="${l.id}">${ic("dad")} Pai: confirmar</button></div>`}
+    ${l.sim?`<p class="note">Quer testar antes? <a href="${PHET}" target="_blank" rel="noopener">Simulador PhET</a></p>`:""}</div>`:""}`;
+    foot=`<div class="row">${l&&!aprov?`<button class="btn y" style="flex:1" data-a="denovo">Tentar de novo</button>`:""}<button class="btn ${l&&!aprov?"ghost":"g"}" style="flex:1" data-a="fim">Voltar para a trilha</button></div>`;
+  }
+  const pc=pl.fase==="ideia"?0:pl.fase==="fim"?100:pl.feitas/totalTudo*100;
+  layer.innerHTML=`<div class="play ${curso(p).leitor?"leitor":""}" role="dialog" aria-label="Lição"><div class="ph"><button data-a="sair" aria-label="Sair da lição">${ic("x")}</button><div class="prog"><i style="width:${pc}%"></i></div></div>
+  <div class="pb">${corpo}</div><div class="foot ${pl.res==="ok"&&pl.fase==="quiz"?"ok":pl.res==="bad"&&pl.fase==="quiz"?"bad":""}"><div>${foot}</div></div></div>`;
+}
+const certo=q=>q[0]==="vf"?(q[2]?0:1):q[0]==="peca"?q[2].findIndex(o=>o[1]===1):q[3];
+const textoCerto=q=>q[0]==="vf"?(q[2]?"Verdadeiro":"Falso"):q[0]==="peca"?q[2].find(o=>o[1]===1)[0]:q[2][q[3]];
+function verificar(){const pl=player,p=P_(),item=pl.qs[pl.ordem[pl.pos]],ok=pl.sel===certo(item.q);
+  pl.res=ok?"ok":"bad";bip(ok);
+  if(!(item.qid in pl.primeira)){pl.primeira[item.qid]=ok;if(ok){const g=pl.modo==="treino"?XP.qTreino:XP.q;pl.xp+=g}}
+  if(ok){pl.feitas++;if(p.erros[item.qid])p.erros[item.qid]=Math.max(0,p.erros[item.qid]-1)}
+  else{p.erros[item.qid]=(p.erros[item.qid]||0)+1;pl.ordem.push(pl.ordem[pl.pos])}
+  drawPlayer()}
+function seguir(){const pl=player;pl.pos++;pl.sel=null;pl.res=null;if(pl.pos>=pl.ordem.length)terminar();drawPlayer()}
+function terminar(){const pl=player,p=P_();pl.fase="fim";
+  const total=pl.qs.filter(x=>!x.rev).length,acertos=pl.qs.filter(x=>!x.rev&&pl.primeira[x.qid]).length;
+  if(pl.modo==="licao"){const s=p.licoes[pl.id]||{melhor:0,vezes:0};const aprov=acertos/total>=aprovaDe(pl.id);
+    p.licoes[pl.id]={total,melhor:Math.max(s.melhor||0,acertos),vezes:(s.vezes||0)+1,aprovado:s.aprovado||aprov,em:Date.now()}}
+  else p.treinos=(p.treinos||0)+1;
+  ganhaXP(p,pl.xp);pl.novas=checaInsignias(p);salvar(p)}
+
+/* ================= MISSÕES E PAI ================= */
+function fizMissao(id){const p=P_();p.missoes[id]={st:"pend",em:Date.now()};salvar(p);toast("Agora chame o pai para confirmar!");refresh()}
+function confirmarMissao(id,nota){const p=P_();const tf=tarefa(p,id);if(!tf||p.missoes[id]?.st==="ok")return;
+  p.missoes[id]={st:"ok",em:Date.now(),nota:nota||""};ganhaXP(p,tf.xp);const novas=checaInsignias(p);salvar(p);bip(true);
+  toast(`Confirmado! +${tf.xp} XP${novas.length?" · Nova insígnia: "+novas.map(b=>b.t).join(", "):""}`);refresh()}
+function refresh(){if(player)drawPlayer();render()}
+function pedirPin(titulo,cb,forcaCriar){const criar=forcaCriar||!pinConta();
+  dialog(`<h3>${criar?"Criar código do pai":esc(titulo)}</h3><p class="note">${criar?"Escolha 4 números que só o pai sabe. O mesmo código vale para todos os alunos: confirmar missões, cadastrar aluno e abrir a área do pai.":"Digite o código do pai."}</p>
+  <form id="fPin"><div class="pin"><input id="pinIn" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required aria-label="Código de 4 números"></div><p id="pinErr" class="note" style="color:var(--bad);min-height:1.4em"></p>
+  <div class="row"><button type="button" class="btn ghost" data-a="fechaDlg" style="flex:1">Cancelar</button><button class="btn" style="flex:1">${criar?"Salvar":"Confirmar"}</button></div></form>`);
+  setTimeout(()=>document.getElementById("pinIn")?.focus(),50);
+  document.getElementById("fPin").onsubmit=e=>{e.preventDefault();const v=document.getElementById("pinIn").value;
+    if(!/^\d{4}$/.test(v)){document.getElementById("pinErr").textContent="São 4 números.";return}
+    if(criar){setPinTodos(v);fechaDlg();cb();return}
+    if(v!==pinConta()){document.getElementById("pinErr").textContent="Código errado.";bip(false);return}
+    fechaDlg();cb()}}
+function dialog(html){const d=document.createElement("div");d.className="dlg";d.id="dlg";d.innerHTML=`<div role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(d)}
+function fechaDlg(){document.getElementById("dlg")?.remove()}
+function confirma(txt,cb){dialog(`<h3>Tem certeza?</h3><p>${esc(txt)}</p><div class="row"><button class="btn ghost" data-a="fechaDlg" style="flex:1">Cancelar</button><button class="btn red" id="simDlg" style="flex:1">Sim</button></div>`);document.getElementById("simDlg").onclick=()=>{fechaDlg();cb()}}
+function formPerfil(){dialog(`<h3>Novo aluno</h3><form id="fP"><label for="pNome"><b>Nome</b></label><input id="pNome" class="wide" maxlength="24" required style="margin:6px 0 12px"><label for="pCurso"><b>Faixa de idade</b></label><select id="pCurso" class="wide" style="margin:6px 0 16px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${c.soon?"disabled":""} ${k===FAIXA_SUG?"selected":""}>${esc(c.faixa)}${c.soon?" (em breve)":""}</option>`).join("")}</select><div class="row"><button type="button" class="btn ghost" data-a="fechaDlg" style="flex:1">Cancelar</button><button class="btn" style="flex:1">Criar</button></div></form>`);
+  document.getElementById("fP").onsubmit=e=>{e.preventDefault();const n=document.getElementById("pNome").value.trim();if(!n)return;const np=novoPerfil(n,document.getElementById("pCurso").value);perfis[np.id]=np;ativo=np.id;escolhendo=false;LS.set("metrologia.ativo",ativo);salvar(np);fechaDlg();view="trilha";paiAberto=false;render()}}
+function escolherPerfil(){const ps=Object.values(perfis);dialog(`<h3>Quem está estudando?</h3>${ps.map(x=>`<button class="opt wide" data-usar="${x.id}" style="margin-bottom:10px">${esc(x.nome)} · ${x.xp} XP</button>`).join("")}<button class="btn ghost wide" data-a="fechaDlg">Fechar</button>`)}
+let tt;function toast(t){document.querySelector(".toast")?.remove();const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),3200)}
+
+/* ================= EVENTOS ================= */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,[data-v]");if(!b)return;const d=b.dataset;const p=P_();
+  if(d.v){view=d.v;render();window.scrollTo(0,0);return}
+  if(d.l){abrirLicao(d.l);return}
+  if(d.o!=null&&player&&!player.res){player.sel=+d.o;drawPlayer();return}
+  if(d.fiz){fizMissao(d.fiz);return}
+  if(d.conf){const id=d.conf;pedirPin("Confirmar missão",()=>confirmarMissao(id,""));return}
+  if(d.ok){const n=document.getElementById("nota-"+d.ok)?.value.trim();confirmarMissao(d.ok,n);return}
+  if(d.refaz){p.missoes[d.refaz]={st:"novo",em:Date.now()};salvar(p);render();return}
+  if(d.pedir){const pr=(p.premios||[]).find(x=>x.id===d.pedir);if(pr&&saldo(p)>=pr.custo){p.pedidos=(p.pedidos||[]).concat({id:"r"+Date.now().toString(36),t:pr.t,custo:pr.custo,st:"pend",em:Date.now()});salvar(p);toast("Pedido feito! Agora fale com o pai.");render()}return}
+  if(d.entrega||d.recusa){const x=(p.pedidos||[]).find(y=>y.id===(d.entrega||d.recusa));if(x){x.st=d.entrega?"ok":"nao";salvar(p);render()}return}
+  if(d.tirapremio){p.premios=(p.premios||[]).filter(x=>x.id!==d.tirapremio);salvar(p);render();return}
+  if(d.usar){escolhendo=false;ativo=d.usar;LS.set("metrologia.ativo",ativo);fechaDlg();paiAberto=false;view="trilha";render();return}
+  switch(d.a){
+    case "quiz":player.fase="quiz";drawPlayer();break;
+    case "ouvir":{const l=comConteudo(p).find(x=>x.id===player.id);falar(l.t+". "+l.ideia,b);break}
+    case "ouvirQ":{const q=player.qs[player.ordem[player.pos]].q;const ops=q[0]==="vf"?"Verdadeiro ou falso?":q[0]==="peca"?"Opções: "+q[2].map(o=>o[0]).join(". "):"Opções: "+q[2].join(". ");falar(q[1]+" "+ops,b);break}
+    case "ouvirTxt":falar(b.dataset.txt,b);break;
+    case "verificar":if(player.sel!=null)verificar();break;
+    case "seguir":seguir();break;
+    case "sair":player=null;drawPlayer();render();break;
+    case "fim":player=null;drawPlayer();view="trilha";render();break;
+    case "denovo":abrirLicao(player.id);break;
+    case "treinar":abrirTreino();break;
+    case "abrirPai":pedirPin("Área do pai",()=>{paiAberto=true;render()});break;
+    case "fecharPai":paiAberto=false;view="trilha";render();break;
+    case "trocaPin":pedirPin("Código atual",()=>setTimeout(()=>pedirPin("",()=>toast("Código trocado"),true),60));break;
+    case "som":somOn=!somOn;LS.set("metrologia.som",somOn);render();break;
+    case "zerar":confirma(`Apagar todo o progresso de ${p.nome}? XP, lições, missões e insígnias voltam para zero.`,()=>{const np=novoPerfil(p.nome,p.curso);np.id=p.id;np.criado=p.criado;perfis[p.id]=np;salvar(np);render();toast("Progresso apagado")});break;
+    case "libera220":confirma(`Liberar as ferramentas elétricas para ${p.nome}? Você confirma que vai estar do lado em toda prática, com a peça presa, óculos e protetor auricular, e que a ferramenta fica guardada fora do alcance quando você não estiver.`,()=>{p.fase220=Date.now();salvar(p);render();toast("Ferramentas elétricas liberadas")});break;
+    case "tranca220":p.fase220=0;salvar(p);render();break;
+    case "novoPerfil":pedirPin("Adicionar aluno",()=>setTimeout(formPerfil,60));break;
+    case "perfis":escolhendo=true;player=null;drawPlayer();paiAberto=false;render();window.scrollTo(0,0);break;
+    case "fechaDlg":fechaDlg();break;
+    case "backup":salvarCopia();break;
+    case "restaurar":document.getElementById("fRestaura")?.click();break;
+    case "testarVoz":falar("Olá! Esta é a voz do curso.",b);break;
+    case "desafio":{const prox=podeDesafio(p);if(!prox)break;p.desafios=[...new Set([...(p.desafios||[]),prox])];if(!p.cursoBase)p.cursoBase=p.curso;p.curso=prox;salvar(p);view="trilha";render();window.scrollTo(0,0);toast("Modo desafio aberto: "+CURSOS[prox].faixa);break}
+    case "voltaFaixa":if(p.cursoBase){p.curso=p.cursoBase;delete p.cursoBase;salvar(p);render();window.scrollTo(0,0)}break;
+  }
+});
+function salvarCopia(){const dados={app:"metrologia",versao:1,salvo:new Date().toISOString(),ativo,perfis};
+  const blob=new Blob([JSON.stringify(dados)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="metrologia-copia-"+hoje()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast("Cópia salva em Downloads")}
+function restaurarCopia(arq){const r=new FileReader();r.onload=()=>{let d=null;try{d=JSON.parse(r.result)}catch(e){}
+  if(!d||d.app!=="metrologia"||!d.perfis||typeof d.perfis!=="object"){toast("Este arquivo não é uma cópia do Curso de Metrologia");return}
+  const ps=Object.values(d.perfis).filter(x=>x&&x.id&&x.nome);if(!ps.length){toast("A cópia não tem alunos");return}
+  confirma(`Restaurar a cópia de ${new Date(d.salvo||Date.now()).toLocaleDateString("pt-BR")} com ${ps.length} aluno${ps.length>1?"s":""} (${ps.map(x=>x.nome).join(", ")})? Os alunos com o mesmo cadastro ficam com o progresso da cópia.`,()=>{
+    ps.forEach(x=>{x.atualizado=Date.now();perfis[x.id]=x;salvar(x)});if(!perfis[ativo])ativo=ps[0].id;LS.set("metrologia.ativo",ativo);render();toast("Cópia restaurada")})};r.readAsText(arq)}
+document.addEventListener("change",e=>{if(e.target.id==="fRestaura"){const f=e.target.files?.[0];e.target.value="";if(f)restaurarCopia(f);return}
+  if(e.target.id==="selVoz"){LS.set("voz.nome",e.target.value);falar("Esta é a nova voz.",e.target);return}
+  if(e.target.id==="selVel"){LS.set("voz.vel",+e.target.value);falar("Esta é a nova velocidade.",e.target);return}});
+document.addEventListener("change",e=>{const p=P_();if(!p)return;
+  if(e.target.id==="cCurso"){p.curso=e.target.value;delete p.cursoBase;salvar(p);toast("Faixa trocada. O progresso de cada faixa fica guardado.");render()}
+  if(e.target.id==="cMeta"){p.meta=+e.target.value;salvar(p);render()}
+  if(e.target.id==="cLib"){p.liberar=e.target.checked;salvar(p);render()}});
+document.addEventListener("submit",e=>{if(e.target.id==="fPremio"){e.preventDefault();const p=P_();const t=document.getElementById("prT").value.trim(),c=Math.max(10,+document.getElementById("prC").value||0);if(t){p.premios=(p.premios||[]).concat({id:"g"+Date.now().toString(36),t,custo:c});salvar(p);render()}return}
+  if(e.target.id!=="fNovo")return;e.preventDefault();
+  const n=document.getElementById("nNome").value.trim();if(!n)return;const np=novoPerfil(n,document.getElementById("nCurso").value);perfis[np.id]=np;ativo=np.id;LS.set("metrologia.ativo",ativo);salvar(np);render()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("dlg"))fechaDlg()});
+
+/* ================= VOLTAR DO CELULAR =================
+   O botão voltar do Android fecha a janela, a lição ou a aba aberta;
+   na trilha, volta para o menu da Academia. */
+try{history.replaceState({fx:0},"");history.pushState({fx:1},"")}catch(e){}
+addEventListener("popstate",()=>{let fez=true;
+  if(document.getElementById("dlg"))fechaDlg();
+  else if(player){player=null;drawPlayer();render()}
+  else if(view!=="trilha"||paiAberto){paiAberto=false;view="trilha";render();window.scrollTo(0,0)}
+  else fez=false;
+  if(fez)history.pushState({fx:1},"");else history.back()});
+/* ================= INÍCIO ================= */
+if(!perfis[ativo])ativo=Object.keys(perfis)[0]||null;
+escolhendo=Object.keys(perfis).length>1;
+window.claude?.hot?.snapshot?.(()=>({view,player,escolhendo}));
+const start=(h)=>{if(h&&h.view)view=h.view;if(h&&"escolhendo" in h)escolhendo=h.escolhendo;if(h&&h.player&&P_())player=h.player;render();drawPlayer()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+iniciarStore();
+}
+</script>
+</body>
+</html>
