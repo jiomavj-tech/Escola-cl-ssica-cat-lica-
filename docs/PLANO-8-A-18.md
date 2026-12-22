@@ -56,7 +56,8 @@ Metrologia segue o sumário do livro de Metrologia do Senai-SP e a apostila do I
 
 1. **Feito (V119, PR 20).** Tela inicial com a idade; faixa marcada sozinha nos cursos de oficina; menu de Latim com 3 botões e "Mais opções"; cursos novos de Metrologia e Desenho técnico, 9 a 12 anos (32 lições, 320 perguntas, 4 projetos); gerador de cursos aceita qualquer curso novo em `scripts/cursos/`.
 2. **Provas de 13 a 18 de Mecânica e Marcenaria** com 4 opções: 471 perguntas de 2 opções e 70 de 3 opções passam a ter 4, e a resposta certa deixa de ser quase sempre a mais longa (de 57% para 25%, o mesmo que o acaso). O gerador agora recusa múltipla escolha de 2 opções a partir dos 9 anos e uma faixa em que a certa seja a mais longa em mais de 35% das perguntas.
-3. **Metrologia e Desenho técnico de 13 a 15.**
+3. **Metrologia e Desenho técnico de 13 a 15.** Metrologia: micrômetro, relógio comparador, tolerâncias e ajustes (ISO 286 / NBR 6158) e ângulos. Desenho: cortes e hachuras (NBR 17067:2022), cotagem completa e roscas (NBR 17068:2022), desenho de marcenaria e esquemas (elétrico pela IEC 60617, unifilar, comando de motor e hidráulico pela NBR 5626 e NBR 8160). 32 lições, 320 perguntas com 4 opções, 4 projetos.
+   Antes, no PR 22: **provas da Elétrica de 9 a 18** com 4 opções (480 perguntas; a certa deixou de ser a mais longa em 54% a 73% das perguntas e ficou entre 21% e 25%).
 4. **Matemática por faixa** no motor de trilha (8 a 12 primeiro), reaproveitando as 40 perguntas que existem.
 5. **Latim**: unidades 11 a 22 e uma faixa de leitura de 15 a 18.
 6. **Matérias escondidas de volta**, já em trilhas por idade: Português, Ciências, História e Geografia primeiro.
