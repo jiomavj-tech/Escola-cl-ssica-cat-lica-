@@ -11,7 +11,7 @@ export default {
   chave: "desenho",
   nome: "Desenho técnico",
   titulo: "Curso de Desenho Técnico",
-  subtitulo: "Folha, linhas, escala, vistas, cotas e perspectiva: a língua de quem projeta e fabrica, com projetos que vão para a bancada.",
+  subtitulo: "Folha, linhas, escala, vistas, cotas, cortes, roscas, móveis e esquemas: a língua de quem projeta e fabrica, com projetos que vão para a bancada.",
   cores: { pri: "#1e3a8a", pri2: "light-dark(#1e3a8a,#93c5fd)", sombra: "#172554", acc: "#e11d48", bg: "light-dark(#f7f9fd,#0d1220)", line: "light-dark(#dde3f0,#263049)", card: "light-dark(#eef2fb,#161d30)" },
   niveis: [[0, "Aprendiz"], [1200, "Copista"], [2800, "Desenhista"], [4800, "Projetista Mirim"], [8000, "Projetista Júnior"], [12000, "Mestre da Prancheta"]],
   meta: ["Meta cumprida!", "Faça o traço de hoje"],
@@ -24,8 +24,8 @@ export default {
     "Pausa de 5 minutos a cada meia hora, para a mão e para os olhos.",
     "Desenho no computador (CAD) a partir dos 13 anos, com tempo de tela combinado com o pai.",
   ],
-  base: "Base: normas ABNT de desenho técnico vigentes, como a NBR 16752:2020 (folhas de desenho), a NBR 16861:2020 (linhas e escrita) e a NBR 17006:2021 (métodos de projeção), que substituíram normas antigas como a NBR 10068, a NBR 8403 e a NBR 10067. Apostilas de desenho técnico do Senai, do IFSC e da UFRGS. Conferir o item exato na sua cópia da norma antes de citar para terceiros.",
-  material: "Material da faixa de 9 a 12 anos: lapiseira 0,5 mm com grafite HB ou 2B e outra com H ou 2H, borracha macia, régua de 30 cm, par de esquadros (45° e 30°/60°), compasso, transferidor, papel A4, papel quadriculado e papel isométrico impressos, fita crepe, mesa lisa ou prancheta, blocos de madeira e massinha para copiar e montar as vistas.",
+  base: "Base: normas ABNT de desenho técnico vigentes, como a NBR 16752:2020 (folhas de desenho), a NBR 16861:2020 (linhas e escrita) e a NBR 17006:2021 (métodos de projeção), que substituíram normas antigas como a NBR 10068, a NBR 8403 e a NBR 10067. Apostilas de desenho técnico do Senai, do IFSC e da UFRGS. Conferir o item exato na sua cópia da norma antes de citar para terceiros. Na faixa de 13 a 15 anos: cortes, seções e hachuras pela NBR 17067:2022 (que substituiu a NBR 12298) e cotagem pela NBR 17068:2022 (que substituiu a NBR 10126); símbolos de esquema pela IEC 60617; água fria e quente pela NBR 5626 e esgoto pela NBR 8160.",
+  material: "Material da faixa de 9 a 12 anos: lapiseira 0,5 mm com grafite HB ou 2B e outra com H ou 2H, borracha macia, régua de 30 cm, par de esquadros (45° e 30°/60°), compasso, transferidor, papel A4, papel quadriculado e papel isométrico impressos, fita crepe, mesa lisa ou prancheta, blocos de madeira e massinha para copiar e montar as vistas. Da faixa de 13 a 15 anos, além disso: compasso bom, gabarito de círculos, papel A3, paquímetro e micrômetro emprestados da Metrologia, pente de rosca, trena e peças da oficina para desenhar (polia, pino, bucha, parafuso e porca).",
   cursos: {
     "9-12": { faixa: "9 a 12 anos", unidades: [
       { n: 1, t: "Folha, lápis e traço", cor: "#1e3a8a", ins: { id: "j1", t: "Desenhista Aprendiz" }, licoes: [
@@ -229,7 +229,7 @@ export default {
           m: { t: "Caixa projetada", txt: "Fazer o projeto completo: croqui, 3 vistas cotadas em escala, isométrica e lista de peças, na folha padrão. O pai assina, e a caixa é feita no curso de Marcenaria.", mat: "Ferramentas da caixa, trena, folhas padrão, papel isométrico, esquadros", seg: "Nenhum cuidado especial." } },
       ] },
     ] },
-    "13-15": { faixa: "13 a 15 anos", soon: true, unidades: [
+    "13-15": { faixa: "13 a 15 anos", unidades: [
       SOON(1, "Cortes e hachuras", "#1e3a8a", ["a1", "Mestre do Corte"], ["Por que cortar a peça", "Corte total e meio corte", "Hachuras", "Desenhar uma polia em corte"]),
       SOON(2, "Cotagem completa", "#0e7490", ["a2", "Cotador"], ["Cotar furos, raios e chanfros", "Roscas no desenho", "Cotagem em série e por referência", "Desenho de uma peça para o torneiro"]),
       SOON(3, "Desenho de marcenaria", "#7c3aed", ["a3", "Projetista de Móveis"], ["Vistas de um móvel", "Encaixes no desenho", "Lista de corte e aproveitamento da chapa", "Projeto de um criado-mudo"]),

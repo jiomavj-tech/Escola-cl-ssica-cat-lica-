@@ -11,7 +11,7 @@ export default {
   chave: "metrologia",
   nome: "Metrologia",
   titulo: "Curso de Metrologia",
-  subtitulo: "Medir certo: régua, trena, paquímetro, polegada e tolerância, com laudos de verdade na bancada com o pai.",
+  subtitulo: "Medir certo: régua, trena, paquímetro, micrômetro, relógio comparador, tolerâncias e ângulos, com laudos de verdade na bancada com o pai.",
   cores: { pri: "#0f766e", pri2: "light-dark(#0c5f59,#5eead4)", sombra: "#0a4f4a", acc: "#f59e0b", bg: "light-dark(#f6faf9,#0d1413)", line: "light-dark(#dbe7e4,#24332f)", card: "light-dark(#edf5f3,#16201e)" },
   niveis: [[0, "Aprendiz"], [1200, "Medidor"], [2800, "Conferente"], [4800, "Inspetor Mirim"], [8000, "Metrologista Júnior"], [12000, "Mestre da Medida"]],
   meta: ["Meta cumprida!", "Faça a medida de hoje"],
@@ -24,8 +24,8 @@ export default {
     "Depois de usar: limpar, secar e guardar no estojo, longe de martelo e chaves.",
     "Medir alto (teto, prateleira) é com o pai segurando a escada ou fazendo a medida.",
   ],
-  base: "Base: Sistema Internacional de Unidades e Vocabulário Internacional de Metrologia (Inmetro), temperatura de referência de 20 °C para medir peças, e as apostilas de metrologia do Senai e do IFSC (régua, paquímetro, nônio, micrômetro, tolerâncias). 1 polegada = 25,4 mm exatos. Conferir na sua cópia antes de citar para terceiros.",
-  material: "Material da faixa de 9 a 12 anos: régua de aço de 30 cm, trena de 3 ou 5 m, paquímetro universal de 150 mm (de preferência analógico com nônio de 0,05 mm, e um digital para conferir), esquadro, caderno quadriculado, lápis, porcas, parafusos, buchas e pedaços de cano, moedas, brocas e chaves em milímetro e em polegada.",
+  base: "Base: Sistema Internacional de Unidades e Vocabulário Internacional de Metrologia (Inmetro), temperatura de referência de 20 °C para medir peças, e as apostilas de metrologia do Senai e do IFSC (régua, paquímetro, nônio, micrômetro, tolerâncias). 1 polegada = 25,4 mm exatos. Conferir na sua cópia antes de citar para terceiros. Na faixa de 13 a 15 anos, tolerâncias e ajustes seguem o sistema ISO 286, que no Brasil é a NBR 6158; os valores de H7, g6, h6, k6 e p6 conferem com as tabelas de ajustes das apostilas do IFSC.",
+  material: "Material da faixa de 9 a 12 anos: régua de aço de 30 cm, trena de 3 ou 5 m, paquímetro universal de 150 mm (de preferência analógico com nônio de 0,05 mm, e um digital para conferir), esquadro, caderno quadriculado, lápis, porcas, parafusos, buchas e pedaços de cano, moedas, brocas e chaves em milímetro e em polegada. Da faixa de 13 a 15 anos, além disso: micrômetro externo de 0 a 25 mm (e, se der, um de 25 a 50 mm com a haste-padrão), relógio comparador de 0,01 mm com curso de 10 mm, base magnética, esquadro de aço, goniômetro (transferidor universal), pente de rosca, calibrador de folga (jogo de lâminas) e verificador de raio. Para praticar: rolamentos e eixos usados, uma bicicleta e um móvel de casa.",
   cursos: {
     "9-12": { faixa: "9 a 12 anos", unidades: [
       { n: 1, t: "Medir é comparar", cor: "#0f766e", ins: { id: "j1", t: "Medidor Aprendiz" }, licoes: [
@@ -229,7 +229,7 @@ export default {
           m: { t: "Meu primeiro laudo", txt: "Fazer o laudo de 3 peças com tabela, média, tolerância e veredito. O pai confere duas medidas e assina como conferente.", mat: "3 peças, paquímetro, régua, folha do laudo", seg: "Peças limpas e sem rebarba." } },
       ] },
     ] },
-    "13-15": { faixa: "13 a 15 anos", soon: true, unidades: [
+    "13-15": { faixa: "13 a 15 anos", unidades: [
       SOON(1, "Micrômetro", "#0f766e", ["a1", "Mestre do Micrômetro"], ["Partes do micrômetro", "Leitura em 0,01 mm", "Zerar, catraca e cuidados", "Medir eixos e rolamentos"]),
       SOON(2, "Relógio comparador", "#b45309", ["a2", "Olho do Comparador"], ["Como funciona", "Montagem na base magnética", "Empeno e batimento", "Conferir o eixo da bicicleta"]),
       SOON(3, "Tolerâncias e ajustes", "#1d4ed8", ["a3", "Ajustador"], ["Furo e eixo", "Folga e interferência", "O sistema ISO: H7, g6 e outros", "Escolher o ajuste do rolamento"]),
