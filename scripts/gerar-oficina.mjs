@@ -173,5 +173,17 @@ for (const [k, C] of Object.entries(cursos)) {
   const nq = ls.reduce((a, l) => a + l.q.length, 0);
   const curtas = ls.filter((l) => l.q.length !== 10).map((l) => l.id);
   if (curtas.length) throw new Error(`[${k}] lições sem 10 perguntas: ${curtas.join(", ")}`);
+  // Prova que não passa no chute: a partir dos 9 anos (lições fora do "k"), nenhuma
+  // múltipla escolha com só 2 opções, e a certa não pode ser a mais longa em mais de 35%
+  // das perguntas da faixa (a pista que a criança aprende a seguir).
+  const duas = ls.filter((l) => !/^k/.test(l.id)).flatMap((l) => l.q.map((q, i) => [l.id, i, q])).filter(([, , q]) => q[0] === "mc" && q[2].length < 3).map(([id, i]) => `${id}#${i + 1}`);
+  if (duas.length) throw new Error(`[${k}] múltipla escolha com só 2 opções a partir dos 9 anos: ${duas.join(", ")}`);
+  for (const [f, c] of Object.entries(C.cursos)) {
+    const mcs = c.unidades.filter((u) => !u.soon).flatMap((u) => u.licoes).filter((l) => !/^k/.test(l.id)).flatMap((l) => l.q).filter((q) => q[0] === "mc");
+    if (!mcs.length) continue;
+    const longa = mcs.filter((q) => { const L = q[2].map((o) => o.length), m = Math.max(...L); return L[q[3]] === m && L.filter((x) => x === m).length === 1; }).length;
+    const pct = Math.round((100 * longa) / mcs.length);
+    if (pct > 35) throw new Error(`[${k} ${f}] a resposta certa é a mais longa em ${pct}% das perguntas (limite 35%)`);
+  }
   console.log(`${k}/index.html: ${Object.keys(C.cursos).length} faixas, ${us.length} unidades abertas, ${ls.length} lições, ${nq} perguntas, ${Object.values(C.projetos).flat().length} projetos.`);
 }
