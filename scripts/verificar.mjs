@@ -86,6 +86,45 @@ try {
   problemas.push(`index.html: ${e.message}`);
 }
 
+// ── provas da Elétrica (9 a 18 anos) ───────────────────────────────────────
+// A Elétrica é escrita à mão em eletrica/index.html (os outros cursos saem do
+// gerador, que já confere isso). De 9 anos para cima, toda pergunta de
+// múltipla escolha tem 4 opções, e a certa não pode ser a mais longa em mais
+// de 35% das perguntas da faixa, senão dá para acertar no chute.
+try {
+  const el = readFileSync(resolve(RAIZ, "eletrica/index.html"), "utf8");
+  const a = el.indexOf("const CURSOS="), b = el.indexOf("(function(){const todas=");
+  if (a < 0 || b < 0) throw new Error("não achei CURSOS ou EXTRA");
+  const { CURSOS, F220 } = new Function(
+    el.slice(a, b) +
+      ';const todas=[...CURSOS["eletrica-9-12"].unidades,...CURSOS["eletrica-13-15"].unidades,F220];' +
+      "Object.entries(EXTRA).forEach(([id,qs])=>{for(const u of todas){const l=u.licoes.find(x=>x.id===id);if(l&&l.q){l.q.push(...qs);break}}});" +
+      "return {CURSOS,F220};",
+  )();
+  const vistas = new Set();
+  for (const [k, c] of Object.entries(CURSOS)) {
+    if (k === "eletrica-6-8") continue;
+    let n = 0, longa = 0, poucas = 0;
+    for (const u of c.unidades) {
+      if (u.soon) continue;
+      for (const l of u.licoes ?? []) {
+        for (const q of l.q ?? []) {
+          if (q[0] !== "mc") continue;
+          n++;
+          if (q[2].length < 4) poucas++;
+          const t = q[2].map((o) => o.length), m = Math.max(...t);
+          if (t[q[3]] === m && t.filter((x) => x === m).length === 1) longa++;
+        }
+      }
+    }
+    if (poucas) problemas.push(`eletrica/index.html: ${k} tem ${poucas} pergunta(s) com menos de 4 opções.`);
+    if (n && longa / n > 0.35) problemas.push(`eletrica/index.html: em ${k}, a certa é a mais longa em ${Math.round((100 * longa) / n)}% das perguntas (máximo 35%).`);
+    if (!poucas && !(n && longa / n > 0.35)) ok.push(`eletrica/index.html: ${k}, ${n} perguntas com 4 opções; certa mais longa em ${Math.round((100 * longa) / n)}%.`);
+  }
+} catch (e) {
+  problemas.push(`eletrica/index.html: ${e.message}`);
+}
+
 for (const linha of ok) console.log(`  ok: ${linha}`);
 for (const p of problemas) console.error(`  ERRO: ${p}`);
 process.exit(problemas.length > 0 ? 1 : 0);
