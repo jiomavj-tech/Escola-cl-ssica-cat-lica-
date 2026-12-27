@@ -17,6 +17,7 @@ on:
       - "metrologia/**"
       - "desenho/**"
       - "financas/**"
+      - "matematica/**"
       - "manifest.webmanifest"
       - "service-worker.js"
       - "icon-*.png"

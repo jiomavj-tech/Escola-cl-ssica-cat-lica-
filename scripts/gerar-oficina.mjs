@@ -40,6 +40,8 @@ const ICONE = {
   desenho: '<path fill="currentColor" fill-rule="evenodd" d="M3 2.5 21.5 21H3zM6 9.8V18h8.2z"/>',
   // Moeda
   financas: '<path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM12 4.5a7.5 7.5 0 1 1 0 15a7.5 7.5 0 1 1 0-15zM11 6.5h2v1.3c1.4.3 2.4 1.2 2.6 2.5h-2c-.2-.5-.7-.8-1.6-.8-1 0-1.5.4-1.5.9 0 .6.6.8 1.9 1.1 2 .4 3.3 1.1 3.3 2.8 0 1.4-1 2.4-2.7 2.7v1.5h-2V16c-1.6-.3-2.7-1.3-2.8-2.8h2c.1.6.7 1 1.8 1 1 0 1.6-.4 1.6-1 0-.6-.5-.8-2-1.1-1.9-.4-3.2-1.1-3.2-2.7 0-1.3 1-2.3 2.6-2.6z"/>',
+  // Mais, menos, vezes e dividir
+  matematica: '<path fill="currentColor" d="M5 3h2v2h2v2H7v2H5V7H3V5h2zM15 5h6v2h-6zM3.5 16.9L4.9 15.5L6 16.6L7.1 15.5L8.5 16.9L7.4 18L8.5 19.1L7.1 20.5L6 19.4L4.9 20.5L3.5 19.1L4.6 18ZM15 17h6v2h-6zM18 13.9a1.1 1.1 0 1 0 0 2.2a1.1 1.1 0 1 0 0-2.2zM18 19.9a1.1 1.1 0 1 0 0 2.2a1.1 1.1 0 1 0 0-2.2z"/>',
 };
 
 const escH = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -87,6 +89,23 @@ const FAIXA_SUG=(function(){const ok=k=>CURSOS[k]&&!CURSOS[k].soon;try{const q=n
   troca("const APROVA=2/3;", 'const APROVA=2/3;const aprovaDe=id=>/^k/.test(String(id||""))?APROVA:0.8;');
   troca("acertos/total>=APROVA", "acertos/total>=aprovaDe(pl.id)", true);
   troca("Math.ceil(APROVA*total)", "Math.ceil(aprovaDe(pl.id)*total)");
+
+  // Pergunta de resposta digitada: ["num", pergunta, "resposta", explicação, "unidade"?].
+  // A criança escreve o número; não há opções para chutar. Aceita vírgula ou ponto
+  // nos decimais e ponto de milhar ("1.200"); fração ("3/4") é comparada como escrita.
+  troca(".opts{display:grid;gap:12px}", ".opts{display:grid;gap:12px}.numq{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.numq input{font:inherit;font-size:28px;font-weight:800;width:min(260px,70vw);padding:12px 16px;border:3px solid var(--line);border-radius:16px;background:var(--card);color:inherit;text-align:center}.numq input:focus{outline:none;border-color:var(--blue)}.numq input.ok{border-color:#14a35a}.numq input.bad{border-color:var(--bad)}.numq span{font-size:22px;font-weight:700}");
+  troca("    else corpo+=`<div class=\"opts\">${q[2].map((o,i)=>`<button class=\"opt ${marca(i)}\"",
+    "    else if(q[0]===\"num\"){corpo+=`<div class=\"numq\"><input id=\"numIn\" inputmode=\"${/\\//.test(q[2])?\"text\":\"decimal\"}\" autocomplete=\"off\" aria-label=\"Sua resposta\" value=\"${esc(pl.sel??\"\")}\" ${res?`disabled class=\"${res}\"`:\"\"}>${q[4]?`<span>${esc(q[4])}</span>`:\"\"}</div><p class=\"note\">Escreva a resposta${/\\//.test(q[2])?\" como fração, por exemplo 2/3\":\"\"}${q[4]?\" em \"+esc(q[4]):\"\"}. Depois toque em Verificar.</p>`}\n    else corpo+=`<div class=\"opts\">${q[2].map((o,i)=>`<button class=\"opt ${marca(i)}\"");
+  troca("const certo=q=>", `const numNorm=t=>{t=String(t??"").replace(/R\\$|\\s/g,"").replace(/[−–]/g,"-").replace(/[a-zA-ZÀ-ÿ°%²³]+\\.?$/,"");if(/\\//.test(t))return t.replace(/^\\+/,"");if(/,/.test(t))t=t.replace(/\\./g,"").replace(",",".");else if(/^-?\\d{1,3}(\\.\\d{3})+$/.test(t))t=t.replace(/\\./g,"");return t};
+const numIgual=(a,b)=>{const x=numNorm(a),y=numNorm(b);if(!x)return false;if(/\\//.test(y))return x===y;const n=Number(x),m=Number(y);return x!==""&&!isNaN(n)&&Math.abs(n-m)<1e-9};
+const certo=q=>`);
+  troca(`const textoCerto=q=>q[0]==="vf"`, `const textoCerto=q=>q[0]==="num"?q[2]+(q[4]?" "+q[4]:""):q[0]==="vf"`);
+  troca("ok=pl.sel===certo(item.q);", "ok=item.q[0]===\"num\"?numIgual(pl.sel,item.q[2]):pl.sel===certo(item.q);");
+  troca(`const ops=q[0]==="vf"?"Verdadeiro ou falso?"`, `const ops=q[0]==="num"?"Escreva a resposta.":q[0]==="vf"?"Verdadeiro ou falso?"`);
+  troca(`document.addEventListener("keydown",e=>{`, `document.addEventListener("input",e=>{if(e.target.id==="numIn"&&player&&!player.res){const v=e.target.value;player.sel=v.trim()?v:null;const b=document.querySelector('[data-a="verificar"]');if(b)b.disabled=!v.trim()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="numIn"){e.preventDefault();const b=document.querySelector('[data-a="verificar"]:not([disabled])');if(b)b.click();return}});
+{const _dp=drawPlayer;drawPlayer=function(){_dp();const n=document.getElementById("numIn");if(n&&!n.disabled)setTimeout(()=>n.focus(),30)}}
+document.addEventListener("keydown",e=>{`);
 
   // Ícone do curso no lugar do raio (XP, trilha, insígnias) e na meta do dia
   troca(`bolt:'<path fill="currentColor" d="M13.5 2 4 14h7l-1.5 8L20 10h-7z"/>'`, `bolt:'${ICONE[C.chave]}'`);

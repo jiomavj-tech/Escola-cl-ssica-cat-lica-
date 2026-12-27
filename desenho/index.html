@@ -99,7 +99,7 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
 .pb{flex:1;max-width:760px;width:100%;margin:0 auto;padding:8px max(16px,4vw) 24px;display:flex;flex-direction:column;gap:16px}
 .pb h2{font-size:clamp(26px,5vw,34px)}
 .ideia{font-size:19px;line-height:1.6}
-.opts{display:grid;gap:12px}
+.opts{display:grid;gap:12px}.numq{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.numq input{font:inherit;font-size:28px;font-weight:800;width:min(260px,70vw);padding:12px 16px;border:3px solid var(--line);border-radius:16px;background:var(--card);color:inherit;text-align:center}.numq input:focus{outline:none;border-color:var(--blue)}.numq input.ok{border-color:#14a35a}.numq input.bad{border-color:var(--bad)}.numq span{font-size:22px;font-weight:700}
 .opt{border:2px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;font-weight:700;font-size:18px;box-shadow:0 4px 0 var(--line);background:var(--bg)}
 .opt[aria-pressed=true]{border-color:var(--blue2);background:light-dark(#e8eeff,#16204a);box-shadow:0 4px 0 var(--blue2)}
 .opt.ok{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 var(--ok)}
@@ -216,7 +216,7 @@ function tarefa(p,id){if(id[0]==="P"){const d=id.endsWith("d");const pr=PROJ(p).
   const l=comConteudo(p).find(x=>x.id===id);return l&&{t:l.m.t,txt:l.m.txt,xp:l.boss?XP.chefao:XP.missao}}
 const qPorId=(p,qid)=>{const k=qid.lastIndexOf("-");const l=comConteudo(p).find(x=>x.id===qid.slice(0,k));return l?.q[+qid.slice(k+1)]};
 const saldo=p=>p.xp-(p.pedidos||[]).filter(x=>x.st!=="nao").reduce((a,x)=>a+x.custo,0);
-const pinConta=()=>Object.values(perfis).map(x=>x.pin).find(Boolean)||["faisca","latim","financas","marcenaria","mecanica","metrologia"].map(k=>Object.values(LS.get(k+".perfis")||{}).map(x=>x.pin).find(Boolean)).find(Boolean)||"";
+const pinConta=()=>Object.values(perfis).map(x=>x.pin).find(Boolean)||["faisca","latim","financas","marcenaria","matematica","mecanica","metrologia"].map(k=>Object.values(LS.get(k+".perfis")||{}).map(x=>x.pin).find(Boolean)).find(Boolean)||"";
 function setPinTodos(v){Object.values(perfis).forEach(x=>{x.pin=v;salvar(x)})}
 const curso=p=>CURSOS[p?.curso]||CURSOS["desenho-9-12"];
 const todas=p=>curso(p).unidades.flatMap(u=>u.licoes.map(l=>({...l,u})));
@@ -461,6 +461,7 @@ function drawPlayer(){
     if(q[0]==="peca"){const lig=res&&q[2][pl.sel]?.[1]===1;corpo+=circuito(lig?"on":"gap",lig?"Circuito fechado, lâmpada acesa":"Circuito com um pedaço faltando");
       corpo+=`<div class="opts">${q[2].map((o,i)=>`<button class="opt ${marca(i)}" data-o="${i}" aria-pressed="${pl.sel===i}" ${res?"disabled":""}>${esc(o[0])}</button>`).join("")}</div>`}
     else if(q[0]==="vf"){corpo+=`<div class="opts vf">${["Verdadeiro","Falso"].map((o,i)=>`<button class="opt ${marca(i)}" data-o="${i}" aria-pressed="${pl.sel===i}" ${res?"disabled":""} style="text-align:center">${o}</button>`).join("")}</div>`}
+    else if(q[0]==="num"){corpo+=`<div class="numq"><input id="numIn" inputmode="${/\//.test(q[2])?"text":"decimal"}" autocomplete="off" aria-label="Sua resposta" value="${esc(pl.sel??"")}" ${res?`disabled class="${res}"`:""}>${q[4]?`<span>${esc(q[4])}</span>`:""}</div><p class="note">Escreva a resposta${/\//.test(q[2])?" como fração, por exemplo 2/3":""}${q[4]?" em "+esc(q[4]):""}. Depois toque em Verificar.</p>`}
     else corpo+=`<div class="opts">${q[2].map((o,i)=>`<button class="opt ${marca(i)}" data-o="${i}" aria-pressed="${pl.sel===i}" ${res?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
     if(!res)foot=`<button class="btn g wide" data-a="verificar" ${pl.sel==null?"disabled":""}>Verificar</button>`;
     else foot=`<div class="fb"><h3>${res==="ok"?"Isso aí!":"Quase!"}</h3><p>${res==="ok"?"":`Resposta certa: <b>${esc(textoCerto(q))}</b>. `}${esc(q[q[0]==="mc"?4:3])}${res==="bad"?" Essa pergunta volta no fim.":""}</p><button class="btn ${res==="ok"?"g":"red"} wide" data-a="seguir">Continuar</button></div>`;
@@ -481,9 +482,11 @@ function drawPlayer(){
   layer.innerHTML=`<div class="play ${curso(p).leitor?"leitor":""}" role="dialog" aria-label="Lição"><div class="ph"><button data-a="sair" aria-label="Sair da lição">${ic("x")}</button><div class="prog"><i style="width:${pc}%"></i></div></div>
   <div class="pb">${corpo}</div><div class="foot ${pl.res==="ok"&&pl.fase==="quiz"?"ok":pl.res==="bad"&&pl.fase==="quiz"?"bad":""}"><div>${foot}</div></div></div>`;
 }
+const numNorm=t=>{t=String(t??"").replace(/R\$|\s/g,"").replace(/[−–]/g,"-").replace(/[a-zA-ZÀ-ÿ°%²³]+\.?$/,"");if(/\//.test(t))return t.replace(/^\+/,"");if(/,/.test(t))t=t.replace(/\./g,"").replace(",",".");else if(/^-?\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,"");return t};
+const numIgual=(a,b)=>{const x=numNorm(a),y=numNorm(b);if(!x)return false;if(/\//.test(y))return x===y;const n=Number(x),m=Number(y);return x!==""&&!isNaN(n)&&Math.abs(n-m)<1e-9};
 const certo=q=>q[0]==="vf"?(q[2]?0:1):q[0]==="peca"?q[2].findIndex(o=>o[1]===1):q[3];
-const textoCerto=q=>q[0]==="vf"?(q[2]?"Verdadeiro":"Falso"):q[0]==="peca"?q[2].find(o=>o[1]===1)[0]:q[2][q[3]];
-function verificar(){const pl=player,p=P_(),item=pl.qs[pl.ordem[pl.pos]],ok=pl.sel===certo(item.q);
+const textoCerto=q=>q[0]==="num"?q[2]+(q[4]?" "+q[4]:""):q[0]==="vf"?(q[2]?"Verdadeiro":"Falso"):q[0]==="peca"?q[2].find(o=>o[1]===1)[0]:q[2][q[3]];
+function verificar(){const pl=player,p=P_(),item=pl.qs[pl.ordem[pl.pos]],ok=item.q[0]==="num"?numIgual(pl.sel,item.q[2]):pl.sel===certo(item.q);
   pl.res=ok?"ok":"bad";bip(ok);
   if(!(item.qid in pl.primeira)){pl.primeira[item.qid]=ok;if(ok){const g=pl.modo==="treino"?XP.qTreino:XP.q;pl.xp+=g}}
   if(ok){pl.feitas++;if(p.erros[item.qid])p.erros[item.qid]=Math.max(0,p.erros[item.qid]-1)}
@@ -538,7 +541,7 @@ document.addEventListener("click",e=>{
   switch(d.a){
     case "quiz":player.fase="quiz";drawPlayer();break;
     case "ouvir":{const l=comConteudo(p).find(x=>x.id===player.id);falar(l.t+". "+l.ideia,b);break}
-    case "ouvirQ":{const q=player.qs[player.ordem[player.pos]].q;const ops=q[0]==="vf"?"Verdadeiro ou falso?":q[0]==="peca"?"Opções: "+q[2].map(o=>o[0]).join(". "):"Opções: "+q[2].join(". ");falar(q[1]+" "+ops,b);break}
+    case "ouvirQ":{const q=player.qs[player.ordem[player.pos]].q;const ops=q[0]==="num"?"Escreva a resposta.":q[0]==="vf"?"Verdadeiro ou falso?":q[0]==="peca"?"Opções: "+q[2].map(o=>o[0]).join(". "):"Opções: "+q[2].join(". ");falar(q[1]+" "+ops,b);break}
     case "ouvirTxt":falar(b.dataset.txt,b);break;
     case "verificar":if(player.sel!=null)verificar();break;
     case "seguir":seguir();break;
@@ -581,6 +584,9 @@ document.addEventListener("change",e=>{const p=P_();if(!p)return;
 document.addEventListener("submit",e=>{if(e.target.id==="fPremio"){e.preventDefault();const p=P_();const t=document.getElementById("prT").value.trim(),c=Math.max(10,+document.getElementById("prC").value||0);if(t){p.premios=(p.premios||[]).concat({id:"g"+Date.now().toString(36),t,custo:c});salvar(p);render()}return}
   if(e.target.id!=="fNovo")return;e.preventDefault();
   const n=document.getElementById("nNome").value.trim();if(!n)return;const np=novoPerfil(n,document.getElementById("nCurso").value);perfis[np.id]=np;ativo=np.id;LS.set("desenho.ativo",ativo);salvar(np);render()});
+document.addEventListener("input",e=>{if(e.target.id==="numIn"&&player&&!player.res){const v=e.target.value;player.sel=v.trim()?v:null;const b=document.querySelector('[data-a="verificar"]');if(b)b.disabled=!v.trim()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="numIn"){e.preventDefault();const b=document.querySelector('[data-a="verificar"]:not([disabled])');if(b)b.click();return}});
+{const _dp=drawPlayer;drawPlayer=function(){_dp();const n=document.getElementById("numIn");if(n&&!n.disabled)setTimeout(()=>n.focus(),30)}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("dlg"))fechaDlg()});
 
 /* ================= VOLTAR DO CELULAR =================
