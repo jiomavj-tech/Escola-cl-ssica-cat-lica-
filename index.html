@@ -398,6 +398,8 @@ body.v64-noscroll{overflow:hidden}
 #menu .curso-btn.desenho .cb-ic{background:#e11d48}
 #menu .curso-btn.financas{background:linear-gradient(180deg,#1c9150,#15803d);color:#fff;box-shadow:0 7px 0 #0d4f26,0 12px 22px rgba(13,79,38,.28)}
 #menu .curso-btn.financas .cb-ic{background:#eab308}
+#menu .curso-btn.matematica{background:linear-gradient(180deg,#7c3aed,#6d28d9);color:#fff;box-shadow:0 7px 0 #4c1d95,0 12px 22px rgba(76,29,149,.28)}
+#menu .curso-btn.matematica .cb-ic{background:#f59e0b}
 #menu .curso-btn.fora{opacity:.55}
 /* escolha da idade na tela inicial */
 #menu .idade{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 12px 10px;text-align:center}
@@ -571,6 +573,10 @@ body.v64-noscroll{overflow:hidden}
     <span class="cb-ic">🪙</span>
     <span class="cb-tx"><b>Educação financeira</b><small>6 a 18 anos</small></span>
   </button>
+  <button class="curso-btn matematica" data-curso="matematica" onclick="abrirCurso('matematica')">
+    <span class="cb-ic">➗</span>
+    <span class="cb-tx"><b>Matemática</b><small>6 a 12 anos</small></span>
+  </button>
   </div>
 </div>
 <script>
@@ -583,7 +589,8 @@ const HOME_CURSOS={
   marcenaria:{faixas:[[6,8],[9,12],[13,15],[16,18]],aberto:[[6,8],[9,12],[13,15],[16,18]]},
   metrologia:{faixas:[[9,12],[13,15],[16,18]],aberto:[[9,12],[13,15]]},
   desenho:{faixas:[[9,12],[13,15],[16,18]],aberto:[[9,12],[13,15]]},
-  financas:{faixas:[[6,8],[9,12],[13,15],[16,18]],aberto:[[6,8],[9,12],[13,15],[16,18]]}
+  financas:{faixas:[[6,8],[9,12],[13,15],[16,18]],aberto:[[6,8],[9,12],[13,15],[16,18]]},
+  matematica:{faixas:[[6,8],[9,12],[13,15],[16,18]],aberto:[[6,8],[9,12]]}
 };
 const IDADE_KEY="escolaCatolica.idade";
 function idadeLer(){const n=parseInt(localStorage.getItem(IDADE_KEY),10);return n>=6&&n<=18?n:0}

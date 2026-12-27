@@ -58,7 +58,7 @@ Metrologia segue o sumário do livro de Metrologia do Senai-SP e a apostila do I
 2. **Provas de 13 a 18 de Mecânica e Marcenaria** com 4 opções: 471 perguntas de 2 opções e 70 de 3 opções passam a ter 4, e a resposta certa deixa de ser quase sempre a mais longa (de 57% para 25%, o mesmo que o acaso). O gerador agora recusa múltipla escolha de 2 opções a partir dos 9 anos e uma faixa em que a certa seja a mais longa em mais de 35% das perguntas.
 3. **Metrologia e Desenho técnico de 13 a 15.** Metrologia: micrômetro, relógio comparador, tolerâncias e ajustes (ISO 286 / NBR 6158) e ângulos. Desenho: cortes e hachuras (NBR 17067:2022), cotagem completa e roscas (NBR 17068:2022), desenho de marcenaria e esquemas (elétrico pela IEC 60617, unifilar, comando de motor e hidráulico pela NBR 5626 e NBR 8160). 32 lições, 320 perguntas com 4 opções, 4 projetos.
    Antes, no PR 22: **provas da Elétrica de 9 a 18** com 4 opções (480 perguntas; a certa deixou de ser a mais longa em 54% a 73% das perguntas e ficou entre 21% e 25%).
-4. **Matemática por faixa** no motor de trilha (8 a 12 primeiro), reaproveitando as 40 perguntas que existem.
+4. **Matemática por faixa, 6 a 12 anos** (o pai disse sim em 27/12/2026). 11 unidades, 44 lições, 440 perguntas, 5 projetos. 6 a 8: números até 1000, somar e tirar, vezes e dividir, formas, horas e medidas. 9 a 12: números grandes e romanos, as quatro operações com prova real e prova dos nove, múltiplos, primos, MMC e MDC (com o banco antigo), frações, decimais e porcentagem, geometria (ângulos, área, planta do quarto em escala) e dados e chances. Novo tipo de pergunta em que a criança **digita a resposta** (251 das 440 perguntas): não há opção para chutar. Nas múltiplas escolhas que sobraram, a certa é a mais longa em 17%. 13 a 18 ficam "em breve" (equações, proporção, Pitágoras; funções, trigonometria, estatística).
 5. **Latim**: unidades 11 a 22 e uma faixa de leitura de 15 a 18.
 6. **Matérias escondidas de volta**, já em trilhas por idade: Português, Ciências, História e Geografia primeiro.
 7. **Um cadastro só**: o aluno criado uma vez vale em todos os cursos, e a Área do pai mostra todos.
@@ -72,7 +72,9 @@ Só ideias por enquanto; nenhum código foi copiado. Se algum dia entrar código
 
 | Projeto | Licença | O que aproveitar |
 | --- | --- | --- |
-| [Khan/perseus](https://github.com/Khan/perseus) | MIT | Tipos de pergunta além da múltipla escolha (resposta numérica, ordenar passos), que acabam com o chute nas contas. |
+| [Khan/perseus](https://github.com/Khan/perseus) | MIT | Tipos de pergunta além da múltipla escolha (resposta numérica, ordenar passos), que acabam com o chute nas contas. A ideia da resposta numérica entrou no curso de Matemática (código próprio, nada copiado). |
+| [pankajladhar/speedy-math](https://github.com/pankajladhar/speedy-math) | MIT | Treino rápido das quatro operações para crianças (ideia para o "Treino" de tabuada). |
+| [bon5-ai/omarchy-kids-math](https://github.com/bon5-ai/omarchy-kids-math) | MIT | Prática por níveis de 5 a 12 anos com checagem de habilidade. |
 | [open-spaced-repetition/ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) | MIT | Algoritmo de revisão espaçada para o "Revisar hoje" de todos os cursos. |
 | [oppia/oppia](https://github.com/oppia/oppia) | Apache-2.0 | Lição como conversa: dica diferente para cada resposta errada. |
 | [Templar-Development/Open-Words-TS](https://github.com/Templar-Development/Open-Words-TS) | MIT | Dicionário de latim para tocar numa palavra e ver o significado. |
