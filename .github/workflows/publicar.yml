@@ -16,6 +16,7 @@ on:
       - "marcenaria/**"
       - "metrologia/**"
       - "desenho/**"
+      - "financas/**"
       - "manifest.webmanifest"
       - "service-worker.js"
       - "icon-*.png"

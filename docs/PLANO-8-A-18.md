@@ -64,6 +64,7 @@ Metrologia segue o sumário do livro de Metrologia do Senai-SP e a apostila do I
 7. **Um cadastro só**: o aluno criado uma vez vale em todos os cursos, e a Área do pai mostra todos.
 8. **Elétrica**: unidade de Automação e CLP (16 a 18) e Ímãs e som (6 a 8).
 9. Metrologia e Desenho técnico de 16 a 18; Lógica e Retórica em trilha.
+10. **Educação financeira, 6 a 18 anos** (pedido do pai em 27/12/2026, fora da ordem). 4 faixas e 16 unidades, uma lição-prova por unidade, 64 lições, 640 perguntas (4 opções de 9 a 18; a certa é a mais longa em 16% a 23%), 8 projetos. Roteiro pela Matriz de Competências do programa Aprender Valor, do Banco Central: 6 a 8, dinheiro e trabalho, três potes, comprar com cuidado, bondade; 9 a 12, preço e troco, orçamento, poupar e repartir, golpes e negócio; 13 a 15, juros e inflação, crédito e dívidas, trabalho e MEI, golpes, seguros e apostas; 16 a 18, renda fixa, FGC e impostos, bolsa e pirâmides, holerite e imposto de renda, morar, e dinheiro, fé e vocação. Fé: trabalho (Gn 2,15), formiga (Pr 6,6-8), talentos (Mt 25), viúva (Mc 12), 2Cor 9,7, Zaqueu (Lc 19,8), Catecismo 2402-2463 e 2240, dízimo como a CNBB explica no Documento 106 (sem valor fixo).
 
 ## 5. Projetos abertos do GitHub usados como referência
 
@@ -81,6 +82,19 @@ Só ideias por enquanto; nenhum código foi copiado. Se algum dia entrar código
 
 Simuladores de paquímetro e de vistas achados no GitHub são pequenos e quase todos sem licença: não servem de base.
 
+Para a Educação financeira, o GitHub tem pouco que sirva: quase todos os projetos de mesada e de jogo de dinheiro para crianças estão sem licença ou em GPL. Usados só como ideia, sem código copiado:
+
+| Projeto | Licença | O que aproveitar |
+| --- | --- | --- |
+| [thecastrodev/TatuCash](https://github.com/thecastrodev/TatuCash) | MIT | App brasileiro de educação financeira para crianças: metas e cofrinho com progresso visível. |
+| [kvrishwanth1800-cmd/Money_Quest](https://github.com/kvrishwanth1800-cmd/Money_Quest) | Apache-2.0 | Missões curtas de dinheiro em forma de jogo. |
+| [fernacas-dev/compound-interest-simulator](https://github.com/fernacas-dev/compound-interest-simulator) | MIT | Simulador de juros compostos com depósito mensal (vira o projeto "Simulador de juros na planilha"). |
+| [joaokosmala/Investment-Simulator](https://github.com/joaokosmala/Investment-Simulator) | MIT | Comparar investimentos lado a lado. |
+| [jakepeg/doocoins-pwa](https://github.com/jakepeg/doocoins-pwa) | GPL-3.0 | Só ideia: tarefas que viram moedas e metas de recompensa. |
+| [doug144/allowance-and-chore-tracker](https://github.com/doug144/allowance-and-chore-tracker) | GPL-3.0 | Só ideia: mesada ligada a tarefas de casa. |
+
+O conteúdo veio de fontes oficiais, não do GitHub: Caderno de Educação Financeira do Banco Central, Matriz do Aprender Valor, Tesouro Direto, CVM, Lei 14.690/2023 (teto de juros do rotativo), Lei 14.790/2023 (apostas), Lei 15.270/2025 (isenção do imposto de renda até R$ 5 mil), tabela do INSS de 2026, FGC, Código de Defesa do Consumidor e Lei do Inquilinato.
+
 ## 6. Fontes
 
 - Senai-SP Editora, sumário do livro *Metrologia*: https://www.senaispeditora.com.br/downloads/importacao-products/sumario/Metrologia.pdf
@@ -88,3 +102,6 @@ Simuladores de paquímetro e de vistas achados no GitHub são pequenos e quase t
 - ABNT, NBR 16752 e NBR 17006 (catálogo Target): https://www.normas.com.br/visualizar/abnt-nbr-nm/11569/abnt-nbr16752-desenho-tecnico-requisitos-para-apresentacao-em-folhas-de-desenho e https://www.normas.com.br/visualizar/abnt-nbr-nm/13263/abnt-nbr17006-desenho-tecnico-requisitos-para-representacao-dos-metodos-de-projecao
 - USP e-Disciplinas, NBR 16861:2020 (linhas e escrita), indicada como norma vigente.
 - Kolbe Academy, visão geral do currículo: https://www.kolbe.org/curriculum/overview
+- Banco Central, Caderno de Educação Financeira: https://www.bcb.gov.br/pre/pef/port/caderno_cidadania_financeira.pdf
+- Banco Central, Matriz de Competências do Aprender Valor: https://www.bcb.gov.br/content/config/aprendervalor/docs_aprender_valor/Matriz%20de%20Compet%C3%AAncias%20Completa.pdf
+- CNBB, Documento 106, "O dízimo na comunidade de fé".
