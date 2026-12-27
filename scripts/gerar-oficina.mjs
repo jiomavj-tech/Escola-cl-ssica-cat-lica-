@@ -38,6 +38,8 @@ const ICONE = {
   metrologia: '<path fill="currentColor" fill-rule="evenodd" d="M1.5 8h21v8h-21zM4 8v3.2h1.2V8zM7.2 8v2h1.2V8zM10.4 8v3.2h1.2V8zM13.6 8v2h1.2V8zM16.8 8v3.2H18V8zM20 8v2h1.2V8z"/>',
   // Esquadro de desenho
   desenho: '<path fill="currentColor" fill-rule="evenodd" d="M3 2.5 21.5 21H3zM6 9.8V18h8.2z"/>',
+  // Moeda
+  financas: '<path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM12 4.5a7.5 7.5 0 1 1 0 15a7.5 7.5 0 1 1 0-15zM11 6.5h2v1.3c1.4.3 2.4 1.2 2.6 2.5h-2c-.2-.5-.7-.8-1.6-.8-1 0-1.5.4-1.5.9 0 .6.6.8 1.9 1.1 2 .4 3.3 1.1 3.3 2.8 0 1.4-1 2.4-2.7 2.7v1.5h-2V16c-1.6-.3-2.7-1.3-2.8-2.8h2c.1.6.7 1 1.8 1 1 0 1.6-.4 1.6-1 0-.6-.5-.8-2-1.1-1.9-.4-3.2-1.1-3.2-2.7 0-1.3 1-2.3 2.6-2.6z"/>',
 };
 
 const escH = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
