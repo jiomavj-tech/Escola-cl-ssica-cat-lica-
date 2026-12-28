@@ -18,8 +18,10 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { motorParaOutrosCursos } from "./eletrica-template.mjs";
+
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const MOTOR = readFileSync(resolve(RAIZ, "eletrica/index.html"), "utf8");
+const MOTOR = motorParaOutrosCursos(readFileSync(resolve(RAIZ, "eletrica/index.html"), "utf8"));
 
 // Ícones (viewBox 24). Engrenagem calculada; árvore desenhada à mão.
 function engrenagem() {

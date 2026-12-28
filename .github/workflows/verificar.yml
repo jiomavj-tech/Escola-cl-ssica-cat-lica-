@@ -32,6 +32,12 @@ jobs:
       - name: Testar as regras de publicação
         run: node scripts/testar.mjs
 
+      - name: Conferir reprodução exata dos cursos gerados
+        run: |
+          node scripts/gerar-oficina.mjs
+          node scripts/gerar-latim.mjs
+          git diff --exit-code
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

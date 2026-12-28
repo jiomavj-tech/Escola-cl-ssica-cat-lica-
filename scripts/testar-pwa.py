@@ -982,5 +982,87 @@ with sync_playwright() as p:
   assert ct_after['licoes']==ct_old['licoes'] and ct_after['xp']==ct_old['xp']
   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==ct_legacy
   print(width,'Catequese: quatro idades, quatro provas 10/10, fontes, doutrina, disciplina e dignidade, legado e perfis separados offline',flush=True)
+  # Elétrica infantil: fixture antigo, desbloqueio natural, diagramas estáticos, missão confirmada.
+  page.goto(url+'/academia/',wait_until='domcontentloaded')
+  if page.locator('#homeIdadeChips button.trocar').count():page.locator('#homeIdadeChips button.trocar').click()
+  page.locator('#homeIdadeChips').get_by_role('button',name='7',exact=True).click()
+  page.locator('[data-curso="eletrica"]').click()
+  page.wait_for_url('**/eletrica/?faixa=6-8')
+  assert page.locator('#nCurso').input_value()=='eletrica-6-8'
+  page.locator('#nNome').fill('Faísca infantil fictício')
+  page.locator('#fNovo button[type=submit]').click()
+  assert page.locator('.unit:not(.soon)').count()==3
+  assert page.locator('[data-l]').count()==12
+  assert not page.locator('[data-l="k3.1"]').is_enabled()
+  page.evaluate("""()=>{const ps=JSON.parse(localStorage.getItem('faisca.perfis')),p=Object.values(ps)[0];p.pin='2468';p.xp=240;p.missoes['k1.4']={st:'ok',em:123,nota:'fixture antigo'};p.insignias.k1=true;for(let i=1;i<=4;i++)p.licoes['k1.'+i]={total:4,melhor:4,vezes:1,aprovado:true,em:123};for(let i=1;i<=3;i++)p.licoes['k2.'+i]={total:6,melhor:6,vezes:1,aprovado:true,em:123};localStorage.setItem('faisca.perfis',JSON.stringify(ps))}""")
+  el_before=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('faisca.perfis')))[0]")
+  page.reload(wait_until='domcontentloaded')
+  assert page.locator('[data-l="k2.4"]').is_enabled()
+  assert not page.locator('[data-l="k3.1"]').is_enabled()
+  page.locator('[data-l="k2.4"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['Verdadeiro','Sol','Da usina, pelos fios','Falso','Neutro','O eletricista adulto']:
+   page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  assert page.locator('[data-l="k3.1"]').is_enabled()
+  for lid,answers in [["k3.1",["Ferro","Falso","Norte e sul","Atrai","Afastam-se","Falso","Não pegar e chamar adulto","Verdadeiro","Desenhar polos e setas","Verdadeiro"]],["k3.2",["Vibra","Vibrar o ar","Altura","Intensidade","Verdadeiro","Afastar e pedir que abaixem","Falso","Não toque e chame adulto","Transformar energia em som","Verdadeiro"]],["k3.3",["Ligado","2","Interrompe o caminho","Completa o caminho","Falso","Letras L e D","Verdadeiro","L","Evitar luz forte e não olhar o Sol","Verdadeiro"]],["k3.4",["Aviso no papel","Sem aviso","Avisar","Entrada e saída do modelo","Falso","Sem aviso","Não toque e chame adulto","Falso","Papel e lápis","Verdadeiro"]]]:
+   page.locator('[data-l="'+lid+'"]').click()
+   if lid in ['k3.1','k3.3','k3.4']:
+    svg=page.locator('.play svg[role="img"]')
+    assert svg.is_visible() and svg.bounding_box()['width']<=width
+    assert svg.locator('animate,animateTransform').count()==0
+   page.locator('[data-a="quiz"]').click()
+   for ans in answers:
+    page.get_by_role('button',name=ans,exact=True).click()
+    page.locator('[data-a="verificar"]').click()
+    assert page.get_by_text('Isso aí!',exact=True).is_visible()
+    page.locator('[data-a="seguir"]').click()
+   assert page.get_by_text('Lição completa!',exact=True).is_visible()
+   if lid=='k3.4':
+    page.locator('[data-fiz="k3.4"]').click()
+    page.locator('[data-conf="k3.4"]').click()
+    page.locator('#pinIn').fill('2468')
+    page.locator('#fPin button:not([type=button])').click()
+    assert page.get_by_text('Já confirmada',exact=True).is_visible()
+   page.locator('[data-a="fim"]').click()
+   if lid=='k3.1':
+    page.reload(wait_until='domcontentloaded')
+    assert page.locator('[data-l="k3.2"]').is_enabled()
+  el_after=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('faisca.perfis')))[0]")
+  assert all(el_after['licoes'][k]==v for k,v in el_before['licoes'].items())
+  assert el_after['missoes']['k1.4']==el_before['missoes']['k1.4']
+  assert el_after['xp']>el_before['xp'] and el_after['missoes']['k3.4']['st']=='ok'
+  assert all(el_after['licoes']['k3.'+str(i)]['melhor']==10 for i in range(1,5))
+  page.locator('[data-v="pai"]').click()
+  page.locator('[data-a="abrirPai"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_text('Regras da faixa 6–8',exact=True).is_visible()
+  assert page.get_by_text('Regras fixas de segurança',exact=True).count()==0
+  assert page.get_by_role('link',name='PhET — Ímã e Bússola',exact=True).get_attribute('href').startswith('https://phet.colorado.edu/')
+  assert page.get_by_role('link',name='CPSC — risco de ingestão de ímãs',exact=True).is_visible()
+  assert page.locator('[data-a="som"]').count()==0
+  page.locator('[data-a="fecharPai"]').click()
+  page.locator('[data-v="missoes"]').click()
+  assert page.get_by_text('Polos no papel',exact=True).is_visible()
+  assert page.get_by_text('Massinha que acende',exact=True).count()==0
+  page.goto(url+'/academia/eletrica/?faixa=9-12',wait_until='domcontentloaded')
+  if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name='Faísca infantil fictício',exact=False).click()
+  page.locator('[data-a="perfis"]').click()
+  page.locator('[data-a="novoPerfil"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.locator('#pCurso').input_value()=='eletrica-9-12'
+  page.locator('#pNome').fill('Faísca juvenil fictício')
+  page.locator('#fP button:not([type=button])').click()
+  assert page.locator('[data-l="1.1"]').is_enabled()
+  assert page.locator('[data-l="k3.1"]').count()==0
+  el_unchanged=page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",el_after['id'])
+  assert el_unchanged['licoes']==el_after['licoes'] and el_unchanged['xp']==el_after['xp']
+  print(width,'Elétrica 6–8: faixa correta, quatro novas provas 10/10, diagramas estáticos, missão confirmada, legado e perfil 9–12 preservados offline',flush=True)
   ctx.close()
  browser.close()
