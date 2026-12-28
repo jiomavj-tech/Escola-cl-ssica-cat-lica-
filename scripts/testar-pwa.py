@@ -19,7 +19,7 @@ with sync_playwright() as p:
   page=ctx.new_page();page.goto(url+'/outro')
   page.evaluate("async()=>{await (await caches.open('outro-app-v7')).put('/outro',new Response('intacto'));localStorage.setItem('classica_test_fixture','intacto')}")
   page.goto(url+'/academia/',wait_until='domcontentloaded')
-  page.evaluate("async()=>{await navigator.serviceWorker.ready; if(!navigator.serviceWorker.controller) await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}))}")
+  page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=30000)
   assert page.evaluate("async()=> (await caches.keys()).includes('outro-app-v7')")
   ctx.set_offline(True)
   for course in ['','eletrica','latim','mecanica','marcenaria','metrologia','desenho','financas','matematica']:
@@ -52,18 +52,17 @@ with sync_playwright() as p:
   page.reload(wait_until='domcontentloaded')
   assert page.locator('[data-l="a1.2"]').is_enabled()
   print(width,'Matemática 13–15: faixa, 4 unidades, 16 lições, quiz 10/10, histórico preservado offline',flush=True)
-  ctx.close()
-  # Novo perfil descartável independente: o teste 13–15 anterior não perde os dados.
-  ctx=browser.new_context(viewport={'width':width,'height':820},is_mobile=True,has_touch=True,reduced_motion='reduce')
-  page=ctx.new_page()
-  page.goto(url+'/academia/',wait_until='domcontentloaded')
-  page.evaluate("async()=>{await navigator.serviceWorker.ready; if(!navigator.serviceWorker.controller) await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}))}")
-  ctx.set_offline(True)
+  # Segundo perfil fictício pela interface: confirma isolamento do progresso.
+  old_profile=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('matematica.perfis')))[0]")
   page.goto(url+'/academia/matematica/?faixa=16-18',wait_until='domcontentloaded')
-  assert page.locator('#nCurso').input_value()=='matematica-16-18'
-  assert not page.locator('#nCurso option[value="matematica-16-18"]').is_disabled()
-  page.locator('#nNome').fill('Aluno EM fictício')
-  page.locator('#fNovo button[type=submit]').click()
+  page.locator('[data-a="perfis"]').click()
+  page.locator('[data-a="novoPerfil"]').click()
+  page.locator('#pinIn').fill('1234')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.locator('#pCurso').input_value()=='matematica-16-18'
+  assert not page.locator('#pCurso option[value="matematica-16-18"]').is_disabled()
+  page.locator('#pNome').fill('Aluno EM fictício')
+  page.locator('#fP button:not([type=button])').click()
   assert page.locator('.unit:not(.soon)').count()==4
   assert page.locator('[data-l]').count()==16
   page.locator('[data-l="s1.1"]').click()
@@ -78,6 +77,8 @@ with sync_playwright() as p:
   page.locator('[data-a="fim"]').click()
   page.reload(wait_until='domcontentloaded')
   assert page.locator('[data-l="s1.2"]').is_enabled()
-  print(width,'Matemática 16–18: faixa, 4 unidades, 16 lições, quiz 10/10 e progresso offline',flush=True)
+  old_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('matematica.perfis'))[id]",old_profile['id'])
+  assert old_after['licoes']==old_profile['licoes'] and old_after['xp']==old_profile['xp']
+  print(width,'Matemática 16–18: faixa, 4 unidades, 16 lições, quiz 10/10; dois perfis com progresso isolado offline',flush=True)
   ctx.close()
  browser.close()
