@@ -31,3 +31,9 @@ jobs:
 
       - name: Testar as regras de publicação
         run: node scripts/testar.mjs
+
+      - name: Teste PWA no Chromium (360 e 400 px)
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          python scripts/testar-pwa.py

@@ -24,13 +24,13 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       for (const nome of await caches.keys()) {
-        await caches.delete(nome);
+        if (nome.startsWith("academia-classica-")) await caches.delete(nome);
       }
       await self.registration.unregister();
       // Recarrega as abas abertas para que o index.html novo seja buscado da
       // rede e registre o service worker correto.
       for (const cliente of await self.clients.matchAll({ type: "window" })) {
-        cliente.navigate(cliente.url);
+        if (cliente.url.startsWith(self.registration.scope)) cliente.navigate(cliente.url);
       }
     })(),
   );
