@@ -115,3 +115,7 @@ O conteúdo veio de fontes oficiais, não do GitHub: Caderno de Educação Finan
 ## Ampliação após V126
 
 - Matemática 16 a 18: 4 unidades, 16 lições, 160 perguntas e 4 projetos originais. Habilidades selecionadas EM13MAT101/102/103/202/302/304/305/307/308/309/310/311/312/313/314/316/401/402/403/404/406/407/503/504. [Referência oficial do Ensino Médio (MEC)](https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=538). Curso de Matemática agora abre todas as quatro faixas do plano; não é cobertura integral da BNCC.
+
+## Latim — unidades 11–22 após V127
+
+- Abrir no motor novo as 12 unidades existentes com revisão gramatical, distinguir textos litúrgicos e bíblicos, 60 lições/336 questões e 12 missões de leitura. O total passa a 22 unidades, 110 lições e 616 questões. As 10 iniciais e seus IDs foram preservados. Faixa de 15 a 18 fica para lote separado.

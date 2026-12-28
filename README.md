@@ -108,3 +108,5 @@ registrar um service worker cujo arquivo não exista no repositório.
 A trilha de Matemática de 13 a 15 anos segue os temas previstos no plano: números inteiros/racionais, potências e notação científica, expressões e equações, proporção, porcentagens, Pitágoras, círculo e volume. São exercícios e projetos originais com habilidades selecionadas da [BNCC do 8º e 9º ano](https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=315), não uma cobertura integral da BNCC.
 
 A faixa de 16 a 18 segue as habilidades selecionadas do [Ensino Médio da BNCC, MEC](https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=538): funções, trigonometria, contagem, probabilidade, estatística, geometria, escalas e modelagem. Quatro unidades e 16 lições originais; não representa toda a BNCC nem autoriza projeto técnico, obra ou investimento.
+
+Latim: novo motor abre as 22 unidades existentes (110 lições, 616 perguntas). As doze unidades finais foram revisadas com referências de gramática e liturgia; ver [revisão de Latim](docs/REVISAO-LATIM.md). O progresso das dez primeiras unidades permanece compatível.
