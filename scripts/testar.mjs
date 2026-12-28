@@ -367,4 +367,23 @@ for(const k of Object.keys(W6)){
  if(!h.includes("Regras da faixa: somente papel")||!h.includes("Projetos no papel (bônus)")||!h.includes("SES/SC — prevenção de acidentes com crianças"))throw Error(k+" 6–8 interface");
 }
 console.log("  ok: Oficina 6–8: 32 lições e 320 questões, 32 missões/10 projetos em papel; assinaturas de IDs, tipos e índices corretos preservadas.");
+{
+const {SEG9,R9,P9}=new Function(readFileSync(new URL("./cursos/oficina-9-12-seg.js",import.meta.url),"utf8")+"return {SEG9,R9,P9};")();
+const hash9={marcenaria:"0e6aa18e3f1a9b1ec7c29bf82c25efc4fa786b0a5936e84bea9c4a45466ec860",mecanica:"84bcb4cab015e16449fc47af8c421a2e047de3954d68f1201390262c6fcf4b7f"};
+for(const k of Object.keys(R9)){
+ const h=readFileSync(new URL("../"+k+"/index.html",import.meta.url),"utf8");
+ const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")))[k+"-9-12"];
+ const ls=c.unidades.flatMap(u=>u.licoes);
+ const sig=[c.unidades.map(u=>[u.n,u.ins.id,u.licoes.map(l=>[l.id,l.boss??null,l.q.map(q=>[q[0],q[0]==="mc"?q[3]:q[2]])])]),c.projetos.map(p=>[p.n,p.lib,p.n4??null])];
+ if(createHash("sha256").update(JSON.stringify(sig)).digest("hex")!==hash9[k]||ls.length!==16||c.projetos.length!==5||c.unidades.some(u=>u.f220||u.soon))throw Error(k+" 9–12 assinatura");
+ for(const l of ls){
+  const v=R9[k][l.id];
+  if(!v||l.t!==v[0]||l.ideia!==v[1]||l.m.t!==v[2]||l.m.txt!==v[3]||l.m.mat!=="Papel e lápis"||l.m.seg!==SEG9)throw Error(k+" 9–12 fonte "+l.id);
+  for(const [i,q] of Object.entries(v[4]))if(JSON.stringify(l.q[i])!==JSON.stringify(q))throw Error(k+" 9–12 questão "+l.id+"/"+i);
+ }
+ for(const p of c.projetos){if(JSON.stringify([p.t,p.obj,p.pas.join("; "),p.des])!==JSON.stringify(P9[k][p.n])||p.mat!=="Papel e lápis"||p.seg!==SEG9)throw Error(k+" 9–12 projeto "+p.n);}
+ if(!h.includes(k+"-9-12")||!h.includes("Regras da faixa: somente papel"))throw Error(k+" 9–12 interface");
+}
+console.log("  ok: Oficina 9–12: 32 lições, 32 missões/10 projetos em papel, 320 posições de questões e assinaturas legadas.");
+}
 process.exit(falhas ? 1 : 0);
