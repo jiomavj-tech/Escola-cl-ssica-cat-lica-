@@ -551,4 +551,14 @@ for(const[k,v]of Object.entries(c)){
 }
 console.log("  ok: Catequese unidade 2, 160 novas questões, 16 lições, 16 missões, 4 projetos; legado literal, privacidade.");
 }
+{
+const base=JSON.parse(readFileSync(new URL("./matematica-ua5-hashes.json",import.meta.url),"utf8"));
+const h=readFileSync(new URL("../matematica/index.html",import.meta.url),"utf8");const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")));
+for(const[k,v]of Object.entries(c)){
+ const b=base[k],delta=k==="matematica-13-15"?1:0;
+ if(v.unidades.length!==b.n+delta||v.projetos.length!==b.p+delta||createHash("sha256").update(JSON.stringify([v.unidades.slice(0,b.n),v.projetos.slice(0,b.p)])).digest("hex")!==b.sha)throw Error("Matemática U5: legado "+k);
+ if(delta&&(v.unidades[4].licoes.length!==4||v.unidades[4].licoes.some(l=>l.q.length!==10||!l.m.seg.includes("Somente papel"))||!v.projetos[3].seg.includes("Somente gráficos")))throw Error("Matemática U5: conteúdo/segurança");
+}
+console.log("  ok: Matemática 13–15 U5, 40 novas questões, quatro missões e projeto; legado literal.");
+}
 process.exit(falhas ? 1 : 0);

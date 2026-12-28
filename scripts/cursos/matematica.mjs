@@ -28,7 +28,7 @@ export default {
     "Missão na cozinha: fogão e forno só com um adulto.",
     "Missão no mercado ou na rua: sempre com o pai ou a mãe.",
   ],
-  base: "Base: Base Nacional Comum Curricular (BNCC), Matemática, do 1º ao 9º ano: números, álgebra, geometria, grandezas e medidas, probabilidade e estatística. A aritmética clássica entra junto: tabuada, cálculo mental, prova real e prova dos nove, algoritmo de Euclides e números romanos. Fatoração, MMC e MDC reaproveitam o banco de Matemática que já existia no app. Para os anos finais, o Portal da Matemática da OBMEP tem aulas gratuitas. Na trilha de 13 a 15 anos, as habilidades selecionadas de números, álgebra, proporção e geometria são do 8º e 9º anos; não é cobertura integral da BNCC. Na trilha de 16 a 18 anos, o roteiro inclui habilidades selecionadas do Ensino Médio em funções, relações métricas, estatística e geometria. Não equivale ao currículo integral. Consulte a BNCC no portal oficial do MEC.",
+  base: "Base: Base Nacional Comum Curricular (BNCC), Matemática, do 1º ao 9º ano: números, álgebra, geometria, grandezas e medidas, probabilidade e estatística. A aritmética clássica entra junto: tabuada, cálculo mental, prova real e prova dos nove, algoritmo de Euclides e números romanos. Fatoração, MMC e MDC reaproveitam o banco de Matemática que já existia no app. Para os anos finais, o Portal da Matemática da OBMEP tem aulas gratuitas. Na trilha de 13 a 15 anos, as habilidades selecionadas de números, álgebra, proporção e geometria são do 8º e 9º anos; incluindo fatoração de expressões e equações quadráticas (EF08MA09 e EF09MA09); não é cobertura integral da BNCC. Na trilha de 16 a 18 anos, o roteiro inclui habilidades selecionadas do Ensino Médio em funções, relações métricas, estatística e geometria. Não equivale ao currículo integral. Consulte a BNCC no portal oficial do MEC.",
   material: "Material: caderno quadriculado, lápis e borracha, régua de 30 cm, fita métrica, esquadro, transferidor, compasso escolar, dado, palitos de picolé ou feijões para contar, relógio de ponteiros, copo medidor e balança de cozinha.",
   cursos: {
     "6-8": { faixa: "6 a 8 anos", leitor: true, unidades: [
@@ -51,6 +51,7 @@ export default {
       SOON(2, "Equações", "#b45309", ["a2", "Equacionador"], ["Letra no lugar do número", "Equação do 1º grau", "Problemas com equação", "Sistemas simples"]),
       SOON(3, "Razão e proporção", "#0f766e", ["a3", "Proporcional"], ["Razão e escala", "Regra de três", "Grandezas inversas", "Porcentagem e juros"]),
       SOON(4, "Geometria e medidas", "#1d4ed8", ["a4", "Construtor"], ["Teorema de Pitágoras", "Círculo e o número pi", "Volume", "Projeto da caixa d'água"]),
+      SOON(5, "Produtos notáveis e equações quadráticas", "#be185d", ["a5", "Álgebra quadrática"], ["Produtos notáveis e fatoração", "Equações quadráticas e raízes", "Discriminante e fórmula quadrática", "Problemas com equações quadráticas"]),
     ] },
     "16-18": { faixa: "16 a 18 anos", unidades: [
       SOON(1, "Funções", "#6d28d9", ["s1", "Analista"], ["Função do 1º grau", "Função do 2º grau", "Exponencial e logaritmo", "Gráficos de verdade"]),
