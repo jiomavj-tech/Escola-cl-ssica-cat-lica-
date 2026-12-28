@@ -64,4 +64,5 @@ conferir(
 );
 
 console.log(falhas ? `\n${falhas} teste(s) falharam.` : "\nTodos os testes passaram.");
+await import("./testar-cache.mjs");
 process.exit(falhas ? 1 : 0);
