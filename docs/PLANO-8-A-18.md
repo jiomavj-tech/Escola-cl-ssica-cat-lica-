@@ -244,3 +244,7 @@ O conteúdo veio de fontes oficiais, não do GitHub: Caderno de Educação Finan
 ## Educação financeira — revisão 9-12
 - 16 missões e dois projetos em papel ou planilha offline de dados fictícios. Sem abertura de conta, uso de banco/corretora, compras, transferências, vendas, doações ou dados privados.
 - Assinatura cumulativa dos IDs, tipos e respostas de 64 lições/640 posições e 8 projetos legados.
+
+## Educação financeira — revisão 13-15
+- 16 missões e dois projetos em papel ou planilha offline de dados fictícios. Sem abertura de conta, uso de banco/corretora, compras, transferências, vendas, doações ou dados privados. MEI: exemplo 2026, alterações oficiais LC 238/2026 arts. 2–3 e limites com condição orçamentária, sem orientação de formalização.
+- Assinatura cumulativa dos IDs, tipos e respostas de 64 lições/640 posições e 8 projetos legados.
