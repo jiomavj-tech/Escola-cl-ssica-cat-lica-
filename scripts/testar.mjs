@@ -85,8 +85,8 @@ for(const [f,curso] of Object.entries(portugues.cursos)){
   }
   for(const p of portugues.projetos[f])if(!ls.some(l=>l.id===p.lib))throw Error("Português: projeto sem lição "+p.lib);
 }
-if(pn!==160||pids.size!==16)throw Error("Português: total inicial divergente");
-console.log("  ok: Português, 160 questões distintas, 16 lições, 4 alternativas por MC e projetos válidos.");
+if(pn!==320||pids.size!==32)throw Error("Português: total divergente");
+console.log("  ok: Português, 320 questões distintas, 32 lições, 4 alternativas por MC e projetos válidos.");
 const {metrologiaAvancada,projetosMetrologiaAvancada}=await import("./cursos/metrologia-16-18.mjs");
 const ms=new Set(), mi=new Set();
 let mn=0, mm=0, mv=0;
@@ -415,5 +415,18 @@ for(const k of Object.keys(R16)){
  for(const p of c.projetos){if(JSON.stringify([p.t,p.obj,p.pas.join("; "),p.des])!==JSON.stringify(P16[k][p.n])||p.mat!=="Papel e lápis"||p.seg!==SEG16)throw Error("16–18 projeto "+p.n);}
 }
 console.log("  ok: Oficina 16–18: 24 lições, 24 missões/8 projetos só papel; 240 posições de questões, F e gabaritos preservados.");
+}
+// A unidade inicial mantém exatamente conteúdo, IDs e projeto; hash de referência da V151.
+{
+const baseHashes=JSON.parse(readFileSync(new URL("./portugues-unidade1-hashes.json",import.meta.url),"utf8"));
+const h=readFileSync(new URL("../portugues/index.html",import.meta.url),"utf8");
+const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")));
+for(const [k,v] of Object.entries(c)){
+ const old=[v.unidades[0],v.projetos[0]];
+ if(v.unidades.length!==2||v.projetos.length!==2||createHash("sha256").update(JSON.stringify(old)).digest("hex")!==baseHashes[k])throw Error("Português: legado ou expansão "+k);
+ const u=v.unidades[1];
+ if(u.n!==2||u.licoes.length!==4||u.licoes[3].q.some(q=>!q[1].includes(u.licoes[3].ideia.split(". ")[0].replace(/^Leia: |^Texto original: /,"").replace(/^'/,""))))throw Error("Português: contexto de leitura "+k);
+}
+console.log("  ok: Português unidade 2: 160 questões novas, 16 lições, 16 missões, 4 projetos; unidade 1 literal e contexto de leitura.");
 }
 process.exit(falhas ? 1 : 0);

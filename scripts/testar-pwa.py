@@ -170,8 +170,8 @@ with sync_playwright() as p:
    assert page.locator('#nCurso').input_value()=='portugues-'+faixa
   page.locator('#nNome').fill('Português fictício')
   page.locator('#fNovo button[type=submit]').click()
-  assert page.locator('.unit:not(.soon)').count()==1
-  assert page.locator('[data-l]').count()==4
+  assert page.locator('.unit:not(.soon)').count()==2
+  assert page.locator('[data-l]').count()==8
   page.locator('[data-l="pa1.1"]').click()
   page.locator('[data-a="quiz"]').click()
   for ans in ['sem sujeito','simples','verbo-nominal','atenta','inexistente','indeterminado','verbal','Verdadeiro','composto','predicativo do objeto']:
@@ -208,6 +208,50 @@ with sync_playwright() as p:
   assert port_after['licoes']==port['licoes'] and port_after['xp']==port['xp']
   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==history
   print(width,'Português: quatro idades, duas provas 10/10, histórico novo e antigo separado offline',flush=True)
+  for curso,nome,prefix,lid,respostas,projeto in [
+   ('portugues-13-15','Português fictício','pa','pa2.4',['a biblioteca','a ficha de empréstimo','uma estrela desenhada','quem desenhou a estrela','a ficha','Verdadeiro','A ficha despertou interesse de Clara.','Invento que Clara encontrou outra ficha no dia seguinte.','mas','O nome desaparecera; a autoria da estrela continuava desconhecida.'],'2. Miniconto em duas versões'),
+   ('portugues-16-18','Português EM fictício','ps','ps2.4',['organização de espaço de leitura','ampliar iluminação do salão','orçamento final','Comparar as necessidades e os custos antes de escolher.','Cotações atuais e escopo equivalente.','Falso','contudo','Os dados disponíveis sustentam a tese?','O grupo ainda decidirá após registrar propostas.','A comparação depende de informações ainda ausentes.'],'2. Redação crítica com rubrica')
+  ]:
+   page.goto(url+'/academia/portugues/?faixa='+curso.removeprefix('portugues-'),wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()>0:page.locator('[data-a="perfis"]').click()
+   page.get_by_role('button',name=nome,exact=False).click()
+   todos=page.evaluate("()=>JSON.parse(localStorage.getItem('portugues.perfis'))")
+   old=next(p for p in todos.values() if p['curso']==curso)
+   assert old['licoes'][prefix+'1.1']['melhor']==10
+   page.evaluate("""([prefix,lid,id])=>{let ps=JSON.parse(localStorage.getItem('portugues.perfis')),p=ps[id];for(let n=1;n<=2;n++)for(let i=1;i<=4;i++){let id=prefix+n+'.'+i;if(id!==lid&&!p.licoes[id])p.licoes[id]={total:10,melhor:8,vezes:1,aprovado:true,em:123}}p.missoes.P1={st:'ok',em:123,nota:'fixture anterior'};localStorage.setItem('portugues.perfis',JSON.stringify(ps))}""",[prefix,lid,old['id']])
+   before=page.evaluate("(id)=>JSON.parse(localStorage.getItem('portugues.perfis'))[id]",old['id'])
+   page.reload(wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name=nome,exact=False).click()
+   assert page.locator('[data-l="'+lid+'"]').is_enabled()
+   page.locator('[data-l="'+lid+'"]').click()
+   page.locator('[data-a="quiz"]').click()
+   assert page.get_by_text('A biblioteca fechava ao entardecer.' if prefix=='pa' else 'Uma comunidade propôs organizar um espaço de leitura.',exact=False).count()>0
+   for ans in respostas:
+    page.get_by_role('button',name=ans,exact=True).click()
+    page.locator('[data-a="verificar"]').click()
+    assert page.get_by_text('Isso aí!',exact=True).is_visible()
+    page.locator('[data-a="seguir"]').click()
+   assert page.get_by_text('Lição completa!',exact=True).is_visible()
+   page.locator('[data-fiz="'+lid+'"]').click()
+   page.locator('[data-conf="'+lid+'"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.get_by_text('Já confirmada',exact=True).is_visible()
+   page.locator('[data-a="fim"]').click()
+   page.locator('[data-v="missoes"]').click()
+   p=page.get_by_text(projeto,exact=True).locator('xpath=../..')
+   p.locator('summary').click()
+   page.locator('[data-fiz="P2"]').click()
+   page.locator('[data-conf="P2"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   now=page.evaluate("()=>JSON.parse(localStorage.getItem('portugues.perfis'))")
+   after=now[old['id']]
+   assert all(after['licoes'][x]==v for x,v in before['licoes'].items())
+   assert after['missoes']['P1']==before['missoes']['P1'] and after['licoes'][lid]['melhor']==10 and after['missoes'][lid]['st']=='ok' and after['missoes']['P2']['st']=='ok' and after['xp']>before['xp']
+   assert all(now[x]==v for x,v in todos.items() if x!=old['id'])
+   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==history
+   print(width,curso,'unidade 2: quiz 10/10 com texto, missão/projeto e histórico anterior preservados offline',flush=True)
   # Metrologia: regressão de faixa anterior, depois home 16–18 e exercícios numéricos.
   page.goto(url+'/academia/metrologia/?faixa=9-12',wait_until='domcontentloaded')
   assert page.locator('#nCurso').input_value()=='metrologia-9-12'
