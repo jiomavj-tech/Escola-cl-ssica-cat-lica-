@@ -195,8 +195,8 @@ for(const [f,c] of Object.entries(logica.cursos)){
  }
  for(const p of logica.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("fictícias"))throw Error("Lógica: projeto inválido");
 }
-if(lsQ.size!==80||liQ.size!==8||Object.keys(logica.cursos).join(",")!=="13-15,16-18")throw Error("Lógica: total/faixas errados");
-console.log("  ok: Lógica, "+lm+" MC, "+lv+" VF, 80 questões/8 lições, projetos e privacidade.");
+if(lsQ.size!==160||liQ.size!==16||Object.values(logica.projetos).flat().length!==4||Object.keys(logica.cursos).join(",")!=="13-15,16-18")throw Error("Lógica: total/faixas errados");
+console.log("  ok: Lógica, "+lm+" MC, "+lv+" VF, 160 questões/16 lições, projetos e privacidade.");
 const {default: retorica}=await import("./cursos/retorica.mjs");
 const rtQ=new Set(),rtI=new Set();let rtm=0,rtv=0;
 for(const [f,c] of Object.entries(retorica.cursos)){
@@ -460,5 +460,15 @@ for(const [k,v] of Object.entries(c)){
  const u=v.unidades[1];if(u.n!==2||u.licoes.length!==4||u.licoes.some(l=>!l.m.seg.includes("não divulgue geolocalização pessoal"))||!v.projetos[1].seg.includes("sem dados pessoais"))throw Error("Geografia: privacidade "+k);
 }
 console.log("  ok: Geografia unidade 2: 160 questões, 16 lições, 16 missões, quatro projetos e quatro SVGs novos; legado literal.");
+}
+{
+const baseHashes=JSON.parse(readFileSync(new URL("./logica-unidade1-hashes.json",import.meta.url),"utf8"));
+const h=readFileSync(new URL("../logica/index.html",import.meta.url),"utf8");
+const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")));
+for(const [k,v] of Object.entries(c)){
+ if(v.unidades.length!==2||v.projetos.length!==2||createHash("sha256").update(JSON.stringify([v.unidades[0],v.projetos[0]])).digest("hex")!==baseHashes[k])throw Error("Lógica: legado ou expansão "+k);
+ const u=v.unidades[1];if(u.n!==2||u.licoes.length!==4||u.licoes.some(l=>!l.m.seg.includes("não divulgue conversas pessoais"))||!v.projetos[1].seg.includes("fictícias"))throw Error("Lógica: privacidade "+k);
+}
+console.log("  ok: Lógica unidade 2: 80 questões, 8 lições, 8 missões, dois projetos; legado literal.");
 }
 process.exit(falhas ? 1 : 0);
