@@ -32,6 +32,7 @@ function engrenagem() {
   return `<path fill="currentColor" fill-rule="evenodd" d="${p}M12 8.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 1 0 0-6.8z"/>`;
 }
 const ICONE = {
+  ciencias: '<path fill="currentColor" d="M11 2h2v8h4l-2 4 5 6H4l5-6-2-4h4z"/>',
   portugues: '<path fill="currentColor" d="M2 4h9v16H2zm11 0h9v16h-9z"/>',
   mecanica: engrenagem(),
   marcenaria: '<path fill="currentColor" d="M12 1.8 4.6 11.4h3.6L4.4 16.8h6.4V22h2.4v-5.2h6.4l-3.8-5.4h3.6z"/>',
@@ -165,7 +166,7 @@ document.addEventListener("keydown",e=>{`);
   troca(/<div class="card"><h3>Simulador de circuitos<\/h3>[\s\S]*?<\/a><\/div>/, `<div class="card"><h3>${escH(C.link.t)}</h3><p>${escH(C.link.txt)}</p><a href="\${PHET}" target="_blank" rel="noopener">${escH(C.link.a)}</a></div>`);
   troca(/<div class="card"><h3>Regras fixas de segurança<\/h3>[\s\S]*?(?=<div class="card"><h3>Notas para o pai<\/h3>)/,
     `<div class="card"><h3>${escH(C.regrasTitulo||"Regras fixas de segurança")}</h3><ul class="clean">\n${C.regras.map((r) => `  <li>${escH(r)}</li>`).join("\n")}</ul>\n  <p class="note">${escH(C.base)}</p></div>\n  `);
-  if (C.fontes?.length) troca('<div class="card"><h3>Notas para o pai</h3>', '<div class="card"><h3>Referências da trilha avançada</h3><p class="note">Consulte on-line as fontes originais. Os exemplos da trilha são didáticos.</p><ul class="clean">' + C.fontes.map(f => '<li><a href="' + escH(f.url) + '" target="_blank" rel="noopener">' + escH(f.t) + '</a></li>').join("") + '</ul></div><div class="card"><h3>Notas para o pai</h3>');
+  if (C.fontes?.length) troca('<div class="card"><h3>Notas para o pai</h3>', '<div class="card"><h3>' + escH(C.fontesTitulo||"Referências da trilha avançada") + '</h3><p class="note">Consulte on-line as fontes originais. Os exemplos da trilha são didáticos.</p><ul class="clean">' + C.fontes.map(f => '<li><a href="' + escH(f.url) + '" target="_blank" rel="noopener">' + escH(f.t) + '</a></li>').join("") + '</ul></div><div class="card"><h3>Notas para o pai</h3>');
   troca(/<p class="note">Material das Unidades 1 e 2:[^<]*<\/p>/, `<p class="note">${escH(C.material)}</p>`);
 
   return s;

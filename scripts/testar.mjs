@@ -121,4 +121,23 @@ for(const u of desenhoAvancado)for(const l of u.licoes){
 for(const p of projetosDesenhoAvancado)if(!di.has(p.lib)||!p.seg.includes("Somente estudo escolar fictício"))throw Error("Desenho: projeto inválido");
 if(ds.size!==160||di.size!==16||df.size!==8||projetosDesenhoAvancado.length!==4)throw Error("Desenho avançado: total errado");
 console.log("  ok: Desenho 16–18, "+dn+" numéricas, "+dm+" MC, "+dv+" V/F; oito SVGs originais, IDs, projetos e segurança.");
+const {default: ciencias}=await import("./cursos/ciencias.mjs");
+const cs=new Set(),ci=new Set();let cn=0,cm=0,cv=0;
+for(const [f,c] of Object.entries(ciencias.cursos)){
+  const ls=c.unidades.flatMap(u=>u.licoes);
+  for(const l of ls){
+    if(ci.has(l.id)||l.q.length!==10||!l.m.seg.includes("Sem tomadas"))throw Error("Ciências: lição ou segurança inválida "+l.id);
+    ci.add(l.id);
+    for(const q of l.q){
+      if(cs.has(q[1]))throw Error("Ciências: questão repetida "+q[1]);cs.add(q[1]);
+      if(q[0]==="num"){cn++;if(!Number.isFinite(Number(q[2].replace(",",".")))||!q[3]||!q[4])throw Error("Ciências: número ou unidade inválida");}
+      else if(q[0]==="mc"){cm++;if(q[2].length!==4||new Set(q[2]).size!==4||q[3]!==0||!q[4])throw Error("Ciências: múltipla escolha inválida");}
+      else if(q[0]==="vf"){cv++;if(typeof q[2]!=="boolean"||!q[3])throw Error("Ciências: V/F inválido");}
+      else throw Error("Ciências: tipo desconhecido");
+    }
+  }
+  for(const p of ciencias.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("Somente estudo seguro"))throw Error("Ciências: projeto inválido");
+}
+if(cs.size!==160||ci.size!==16)throw Error("Ciências: total errado");
+console.log("  ok: Ciências, "+cn+" numéricas, "+cm+" MC, "+cv+" V/F; 160 questões/16 lições, IDs, projetos e segurança.");
 process.exit(falhas ? 1 : 0);
