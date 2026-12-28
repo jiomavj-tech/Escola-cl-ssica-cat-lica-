@@ -1,3 +1,4 @@
+import etapa2 from "./logica-expansao.mjs";
 /** Dialética e lógica clássica elementar, com introdução formal moderna. Questões originais. */
 const Q=(q,a,b,c,d,e)=>["mc",q,[a,b,c,d],0,e];
 const V=(q,a,e)=>["vf",q,a,e];
@@ -120,8 +121,12 @@ export default{
  {t:"Open Logic Project — forall x: Calgary (lógica formal, CC BY 4.0)",url:"https://forallx.openlogicproject.org/html/"},
  {t:"Open Logic Project — regras básicas de dedução",url:"https://forallx.openlogicproject.org/bookml/Ch17.html"},
  {t:"BNCC — Ciências Humanas e Sociais Aplicadas",url:"https://www.gov.br/mec/pt-br/cne/bncc_ensino_medio.pdf#page=134"},
+ {t:"Aristóteles — Analíticos anteriores II",url:"https://classics.mit.edu/Aristotle/prior.2.ii.html"},
+ {t:"Aristóteles — Analíticos posteriores I",url:"https://classics.mit.edu/Aristotle/posterior.1.i.html"},
+ {t:"OpenStax — tipos de inferência",url:"https://openstax.org/books/introduction-philosophy/pages/5-4-types-of-inferences"},
+ {t:"OpenStax — falácias informais",url:"https://openstax.org/books/introduction-philosophy/pages/5-5-informal-fallacies"},
  {t:"Catecismo — verdade e respeito, §§2464–2478",url:"https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"}
  ],
- cursos:{"13-15":{faixa:"13 a 15 anos",unidades:[a]},"16-18":{faixa:"16 a 18 anos",unidades:[s]}},
- projetos:{"13-15":[P("loa1.4","Pequena disputa dialética","Distinguir verdade e validade; identificar falácias.",["Escrever tese e proposições.","Formar silogismo.","Buscar contraexemplo.","Responder objeção com respeito."])],"16-18":[P("los1.4","Caderno de raciocínio formal","Formalizar e avaliar argumentos com evidência.",["Montar tabela-verdade.","Demonstrar inferência válida.","Construir contraexemplo.","Realizar disputa e revisar tese."])]}
+ cursos:{"13-15":{faixa:"13 a 15 anos",unidades:[a,etapa2.unidades["13-15"]]},"16-18":{faixa:"16 a 18 anos",unidades:[s,etapa2.unidades["16-18"]]}},
+ projetos:{"13-15":[P("loa1.4","Pequena disputa dialética","Distinguir verdade e validade; identificar falácias.",["Escrever tese e proposições.","Formar silogismo.","Buscar contraexemplo.","Responder objeção com respeito."]),...etapa2.projetos["13-15"]],"16-18":[P("los1.4","Caderno de raciocínio formal","Formalizar e avaliar argumentos com evidência.",["Montar tabela-verdade.","Demonstrar inferência válida.","Construir contraexemplo.","Realizar disputa e revisar tese."]),...etapa2.projetos["16-18"]]}
 };
