@@ -503,4 +503,18 @@ const x=vm.runInContext('ppLer("matematica","matematica.perfis")',ctx),bad=vm.ru
 if(x.perfis.length!==2||x.perfis[0].xp!==10||x.perfis[1].xp!==20||x.perfis[0].aprovadas!==1||x.perfis[1].aprovadas!==0||bad.erro!==true||none.erro||writes||JSON.stringify(x).includes("secret"))throw Error("Painel: fixture de consulta falhou");
 console.log("  ok: painel central — 17 cursos, somente leitura, DOM textual, sem rede ou escrita.");
 }
+{
+const FIN_SIG=JSON.parse(readFileSync(new URL("./financas-ids-gabaritos.json",import.meta.url),"utf8"));
+const h=readFileSync(new URL("../financas/index.html",import.meta.url),"utf8");
+const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")));
+const sig=v=>[v.unidades.flatMap(u=>u.licoes.map(l=>[l.id,l.q.map(q=>[q[0],q[0]==="mc"?q[3]:q[2]])])),v.projetos.map(p=>[p.n,p.lib])];
+for(const[k,v]of Object.entries(c))if(createHash("sha256").update(JSON.stringify(sig(v))).digest("hex")!==FIN_SIG[k])throw Error("Finanças: IDs ou gabaritos legados "+k);
+console.log("  ok: Finanças, 64 lições/640 posições de questões e 8 IDs de projeto preservados.");
+}
+{
+const h=readFileSync(new URL("../financas/index.html",import.meta.url),"utf8");
+const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")))["financas-6-8"];
+const ls=c.unidades.flatMap(u=>u.licoes);if(ls.length!==16||c.projetos.length!==2||ls.some(l=>!l.m.seg.includes("Somente papel ou planilha offline com valores fictícios")||!l.m.mat.includes("Papel"))||c.projetos.some(p=>!p.seg.includes("Somente papel ou planilha offline com valores fictícios")))throw Error("Finanças 6-8: segurança");
+console.log("  ok: Finanças 6-8 — 16 missões e dois projetos somente papel/simulação, valores fictícios.");
+}
 process.exit(falhas ? 1 : 0);

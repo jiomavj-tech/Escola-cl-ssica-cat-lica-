@@ -124,3 +124,5 @@ Latim 15–18: faixa de leitura (6 unidades, 30 lições, 150 questões, 6 miss�
 
 ### Progresso dos cursos: painel local somente leitura
 A tela inicial oferece um painel dos 17 cursos, com cadastros separados por curso, faixa, quantidade de lições aprovadas e XP. Homônimos não são fundidos; não há sincronização, cadastro global, gravação, exportação ou restauração. Dados existentes são apenas consultados neste navegador quando o painel é aberto. A leitura parcial ou inválida é indicada e nenhum dado é corrigido automaticamente. Histórico antigo e Latim antigo continuam separados. PIN, erros, respostas e notas de missões não são exibidos.
+
+- Educação financeira 6-8: 16 missões e dois projetos revisados para papel/simulação e valores fictícios, sem conta/aplicação/compra real, dados familiares ou atividades físicas de risco. IDs, tipos e gabaritos preservados.

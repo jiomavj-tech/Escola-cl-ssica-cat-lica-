@@ -236,3 +236,7 @@ O conteúdo veio de fontes oficiais, não do GitHub: Caderno de Educação Finan
 
 ## Progresso dos cursos — visão local
 - Etapa conservadora do item 7: visão somente leitura dos 17 cursos, mantendo todos os cadastros e respectivos históricos separados. Não é cadastro único nem sincronização entre aparelhos. Homônimos permanecem distintos; dados privados de missões e PIN não aparecem. Teste offline com homônimos fictícios, dados inválidos, nomes contendo marcação tratada como texto e verificação de zero escritas no armazenamento. O cadastro único permanece pendente de um projeto de identidade e migração explícita, sem unir por nome.
+
+## Educação financeira — revisão 6-8
+- 16 missões e dois projetos em papel ou planilha offline de dados fictícios. Sem abertura de conta, uso de banco/corretora, compras, transferências, vendas, doações ou dados privados.
+- Assinatura cumulativa dos IDs, tipos e respostas de 64 lições/640 posições e 8 projetos legados.
