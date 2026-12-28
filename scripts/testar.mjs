@@ -289,4 +289,15 @@ for(const l of e6.unidades.flatMap(u=>u.licoes)){
 }
 if(e6.unidades.some(u=>u.soon)||elQ.size!==40||elFig.size!==3)throw Error("Elétrica K3: total/unidade");
 console.log("  ok: Elétrica 6–8, 8 missões antigas no papel, 4 lições/40 questões novas, 3 SVGs estáticos; IDs e gabaritos anteriores preservados.");
+const e18=new Function(eh.slice(eh.indexOf("const CURSOS="),eh.indexOf("(function(){const todas="))+"return CURSOS['eletrica-16-18'];")();
+const b4=new Function(readFileSync(new URL("./cursos/eletrica-b4.js",import.meta.url),"utf8")+"return B4;")();
+if(JSON.stringify(b4)!==JSON.stringify(e18.unidades[3])||b4.soon||b4.ins.id!=="b4"||b4.licoes.map(l=>l.id).join(",")!=="b4.1,b4.2,b4.3,b4.4")throw Error("CLP: fonte, unidade ou IDs");
+const clpQ=new Set(),clpFig=new Set();
+for(const l of b4.licoes){
+ if(l.q.length!==10||l.m.mat!=="Papel e lápis"||!l.m.seg.includes("Exclusivamente papel ou simulação sem equipamento")||!l.m.seg.includes("Não usar este modelo como função de segurança."))throw Error("CLP: missão/total");
+ if(!l.fig.includes('role="img"')||!l.fig.includes("aria-label=")||/<animate|<script|on\w+=|https?:/i.test(l.fig))throw Error("CLP: figura não estática");clpFig.add(l.fig);
+ for(const q of l.q){if(clpQ.has(q[1]))throw Error("CLP: duplicada");clpQ.add(q[1]);if(q[0]==="mc"&&(q[2].length!==4||new Set(q[2]).size!==4||q[3]!==0))throw Error("CLP: opções");}
+}
+if(clpQ.size!==40||clpFig.size!==4||!eh.includes('Automação e CLP: somente simulação'))throw Error("CLP: total/aviso");
+console.log("  ok: CLP 16–18, quatro lições, 40 questões únicas, quatro figuras estáticas, papel, fontes e IDs.");
 process.exit(falhas ? 1 : 0);
