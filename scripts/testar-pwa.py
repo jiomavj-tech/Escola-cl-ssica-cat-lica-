@@ -1934,5 +1934,45 @@ with sync_playwright() as p:
    assert page.get_by_text('Material: papel e lápis. Nenhuma compra ou equipamento necessário.',exact=True).is_visible()
    assert page.get_by_text('Ferramentas elétricas: estudo teórico',exact=True).is_visible()
    print(width,k,'16–18: quiz 10/10, 12 missões/4 projetos só papel, F e perfis anteriores preservados offline',flush=True)
+  # Painel central: consulta local somente leitura, dados fictícios e isolamento.
+  page.goto(url+'/academia/',wait_until='load')
+  page.wait_for_function("document.getElementById('pwaStatus').textContent.startsWith('Versão: ')",timeout=30000)
+  page.evaluate("""()=>{const m=JSON.parse(localStorage.getItem('matematica.perfis')||'{}'),g=JSON.parse(localStorage.getItem('geografia.perfis')||'{}');const fake=(curso,xp,licoes,nome='Homônimo fictício')=>({nome,curso,xp,licoes,pin:'SEGREDO_PIN_FIXTURE',missoes:{P1:{nota:'SEGREDO_MISSAO_FIXTURE'}}});m.ppTeste1=fake('matematica-13-15',31,{a:{aprovado:true},b:{aprovado:false}});m.ppTeste2=fake('matematica-13-15',52,{a:{aprovado:true},b:{aprovado:true}});m.ppTeste3=fake('matematica-16-18',1,{},'<img src=x onerror=alert(1)>');g.ppTeste4=fake('geografia-16-18',73,{a:{aprovado:true}});localStorage.setItem('matematica.perfis',JSON.stringify(m));localStorage.setItem('geografia.perfis',JSON.stringify(g));localStorage.setItem('financas.perfis','{JSON inválido');window.ppWrites=[];for(const x of ['setItem','removeItem','clear']){const old=Storage.prototype[x];Storage.prototype[x]=function(...args){window.ppWrites.push([x,args[0]||null]);return old.apply(this,args)}}}""")
+  pp_before=page.evaluate("()=>Object.fromEntries(Array.from({length:localStorage.length},(_,i)=>{const k=localStorage.key(i);return [k,localStorage.getItem(k)]}))")
+  page.locator('#btnPainelProgresso').click()
+  assert page.locator('#painelProgresso').is_visible()
+  assert page.locator('#ppLista .pp-card').count()==17
+  assert 'Não representa número de pessoas.' in page.locator('#ppResumo').inner_text()
+  assert 'leitura incompleta' in page.locator('#ppResumo').inner_text()
+  m=page.locator('[data-pp-curso="matematica"]')
+  g=page.locator('[data-pp-curso="geografia"]')
+  assert m.get_by_text('Homônimo fictício',exact=False).count()==2
+  assert not m.get_by_text('Homônimo fictício',exact=False).first.is_visible()
+  m.locator('summary').click()
+  assert m.get_by_text('Homônimo fictício',exact=False).first.is_visible()
+  assert m.get_by_text('Homônimo fictício',exact=False).nth(1).is_visible()
+  assert m.get_by_text('1 lição(ões) aprovada(s) · 31 XP',exact=False).is_visible()
+  assert m.get_by_text('2 lição(ões) aprovada(s) · 52 XP',exact=False).is_visible()
+  assert m.get_by_text('<img src=x onerror=alert(1)>',exact=False).is_visible()
+  assert m.locator('img').count()==0
+  g.locator('summary').click()
+  assert g.get_by_text('Homônimo fictício',exact=False).is_visible()
+  assert g.get_by_text('1 lição(ões) aprovada(s) · 73 XP',exact=False).is_visible()
+  assert page.locator('[data-pp-curso="financas"]').get_by_text('Não foi possível ler os cadastros.',exact=True).is_visible()
+  assert page.locator('#painelProgresso').get_by_text('SEGREDO_PIN_FIXTURE',exact=False).count()==0
+  assert page.locator('#painelProgresso').get_by_text('SEGREDO_MISSAO_FIXTURE',exact=False).count()==0
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2')
+  assert m.get_by_role('link',name='Abrir Matemática',exact=True).get_attribute('href')=='./matematica/'
+  page.locator('#ppAtualizar').click()
+  assert page.locator('[data-pp-curso="matematica"] details').get_attribute('open') is None
+  page.locator('#painelProgresso .voltar-inicio').click()
+  assert page.locator('#menu').is_visible()
+  assert page.evaluate('window.ppWrites')==[], page.evaluate('window.ppWrites')
+  assert page.evaluate("()=>Object.fromEntries(Array.from({length:localStorage.length},(_,i)=>{const k=localStorage.key(i);return [k,localStorage.getItem(k)]}))")==pp_before
+  page.locator('#btnPainelProgresso').click()
+  page.locator('[data-pp-curso="geografia"]').get_by_role('link',name='Abrir Geografia',exact=True).click()
+  page.wait_for_url('**/geografia/')
+  assert 'Curso de' in page.title()
+  print(width,'Painel de progresso: 17 cursos, homônimos separados, texto seguro, leitura parcial, zero escrita local e link offline',flush=True)
   ctx.close()
  browser.close()

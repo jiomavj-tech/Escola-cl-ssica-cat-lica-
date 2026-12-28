@@ -121,3 +121,6 @@ A faixa de 16 a 18 segue as habilidades selecionadas do [Ensino Médio da BNCC, 
 Latim: novo motor abre as 22 unidades existentes (110 lições, 616 perguntas). As doze unidades finais foram revisadas com referências de gramática e liturgia; ver [revisão de Latim](docs/REVISAO-LATIM.md). O progresso das dez primeiras unidades permanece compatível.
 
 Latim 15–18: faixa de leitura (6 unidades, 30 lições, 150 questões, 6 missões), com João, Magnificat, Salmo 22, Credo, Pai-Nosso e roteiro do Catecismo. Texto bíblico tradicional/domínio público, tradução didática própria, exercícios originais e link do Vaticano. O total de Latim, somadas as duas faixas, é de 28 unidades, 140 lições e 766 questões. A faixa antiga mantém o identificador latim-1 e a nova latim-2, progresso independente.
+
+### Progresso dos cursos: painel local somente leitura
+A tela inicial oferece um painel dos 17 cursos, com cadastros separados por curso, faixa, quantidade de lições aprovadas e XP. Homônimos não são fundidos; não há sincronização, cadastro global, gravação, exportação ou restauração. Dados existentes são apenas consultados neste navegador quando o painel é aberto. A leitura parcial ou inválida é indicada e nenhum dado é corrigido automaticamente. Histórico antigo e Latim antigo continuam separados. PIN, erros, respostas e notas de missões não são exibidos.
