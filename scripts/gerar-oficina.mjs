@@ -32,6 +32,7 @@ function engrenagem() {
   return `<path fill="currentColor" fill-rule="evenodd" d="${p}M12 8.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 1 0 0-6.8z"/>`;
 }
 const ICONE = {
+  filosofia: '<path fill="currentColor" d="M4 3h7v17H4zm9 0h7v17h-7zM2 21h20v1H2z"/>',
   retorica: '<path fill="currentColor" d="M3 4h18v13H11l-6 4v-4H3zm4 4v2h10V8zm0 4v2h7v-2z"/>',
   logica: '<path fill="currentColor" d="M4 4h16v3H4zm0 6h16v3H4zm0 8h16v3H4z"/><path fill="currentColor" d="M10 14h4v3h-4z"/>',
   geografia: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="m17 7-3 7-7 3 3-7z"/>',
