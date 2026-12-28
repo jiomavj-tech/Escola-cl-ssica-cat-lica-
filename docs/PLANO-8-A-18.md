@@ -111,3 +111,7 @@ O conteúdo veio de fontes oficiais, não do GitHub: Caderno de Educação Finan
 ## Atualização após V125
 
 - Matemática 13 a 15: 4 unidades, 16 lições, 160 perguntas e 3 projetos originais, preservando as faixas 6 a 12. Conteúdos selecionados: EF08MA01/02/06/07/08/12/13/20/21, EF09MA02/03/04/05/08/13/14/19, sem alegar cobertura integral. Referência: [BNCC, MEC, 8º/9º anos](https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=315). 16 a 18 permanece em breve.
+
+## Ampliação após V126
+
+- Matemática 16 a 18: 4 unidades, 16 lições, 160 perguntas e 4 projetos originais. Habilidades selecionadas EM13MAT101/102/103/202/302/304/305/307/308/309/310/311/312/313/314/316/401/402/403/404/406/407/503/504. [Referência oficial do Ensino Médio (MEC)](https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=538). Curso de Matemática agora abre todas as quatro faixas do plano; não é cobertura integral da BNCC.
