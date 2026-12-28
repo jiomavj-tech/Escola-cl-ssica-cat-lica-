@@ -76,7 +76,7 @@ with sync_playwright() as p:
   assert page.get_by_text('Lição completa!',exact=True).is_visible()
   page.locator('[data-a="fim"]').click()
   page.reload(wait_until='domcontentloaded')
-  assert page.locator('[data-l="s1.2"]').is_enabled()
+  # Com dois alunos, a tela de entrada pede seleção após recarga.\n  if page.locator('[data-l="s1.2"]').count()==0:\n   page.get_by_role('button',name='Aluno EM fictício',exact=False).click()\n  assert page.locator('[data-l="s1.2"]').is_enabled()
   old_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('matematica.perfis'))[id]",old_profile['id'])
   assert old_after['licoes']==old_profile['licoes'] and old_after['xp']==old_profile['xp']
   print(width,'Matemática 16–18: faixa, 4 unidades, 16 lições, quiz 10/10; dois perfis com progresso isolado offline',flush=True)
