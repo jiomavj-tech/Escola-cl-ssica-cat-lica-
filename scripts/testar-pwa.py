@@ -2022,6 +2022,50 @@ with sync_playwright() as p:
   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name='Finanças 9-12 fictício',exact=False).click()
   assert page.evaluate("()=>JSON.parse(localStorage.getItem('financas.perfis'))['fin-j'].licoes['j4.4'].melhor")==10
   print(width,'Finanças 9-12: quiz 10/10, missão/projeto fictícios, gabaritos, perfis e histórico preservados offline',flush=True)
+  # Educação Financeira 13-15: fixture de aluno legado, atividades só papel.
+  page.goto(url+'/academia/',wait_until='domcontentloaded')
+  fi_legacy=page.evaluate("()=>localStorage.getItem('classica_hist')")
+  page.evaluate("""([tag,prefix,lid,pn])=>{const ps=JSON.parse(localStorage.getItem('financas.perfis')||'{}'),mk=(id,nome,curso)=>({v:1,id,nome,curso,criado:123,atualizado:123,xp:100,dias:{},licoes:{},missoes:{},erros:{},insignias:{},treinos:0,pin:'2468',liberar:false,meta:30}),p=mk('fin-a','Finanças 13-15 fictício',tag);if(!ps['fin-outro'])ps['fin-outro']=mk('fin-outro','Finanças outro fictício','financas-6-8');for(let n=1;n<=4;n++)for(let i=1;i<=4;i++){let id=prefix+n+'.'+i;if(id!==lid)p.licoes[id]={total:10,melhor:8,vezes:1,aprovado:true,em:123}}p.missoes['P'+pn]={st:'ok',em:123,nota:'fixture anterior'};ps[p.id]=p;localStorage.setItem('financas.perfis',JSON.stringify(ps))}""",['financas-13-15','a','a3.4',3])
+  todos=page.evaluate("()=>JSON.parse(localStorage.getItem('financas.perfis'))")
+  before=todos['fin-a']
+  page.goto(url+'/academia/financas/?faixa=13-15',wait_until='domcontentloaded')
+  if page.locator('[data-a="perfis"]').count()>0:page.locator('[data-a="perfis"]').click()
+  page.get_by_role('button',name='Finanças 13-15 fictício',exact=False).click()
+  assert page.locator('[data-l="a3.4"]').is_enabled()
+  page.locator('[data-l="a3.4"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["Qual produto e para quem","R$ 30","R$ 15","Verdadeiro","4 tábuas","Identificar o defeito com honestidade e não oferecer como peça perfeita","Público imaginário adequado ao produto, sem contato real","Verdadeiro","R$ 90","R$ 9"]:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  assert page.get_by_text('Somente papel ou planilha offline com valores fictícios.',exact=False).is_visible()
+  page.locator('[data-fiz="a3.4"]').click()
+  page.locator('[data-conf="a3.4"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_text('Já confirmada',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.locator('[data-v="missoes"]').click()
+  p=page.get_by_text("4. Plano de negócio fictício",exact=True).locator('xpath=../..')
+  p.locator('summary').click()
+  assert p.get_by_text('Somente papel ou planilha offline com valores fictícios.',exact=False).is_visible()
+  page.locator('[data-fiz="P4"]').click()
+  page.locator('[data-conf="P4"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  now=page.evaluate("()=>JSON.parse(localStorage.getItem('financas.perfis'))")
+  after=now['fin-a']
+  assert all(after['licoes'][x]==v for x,v in before['licoes'].items())
+  assert after['missoes']['P3']==before['missoes']['P3'] and after['licoes']['a3.4']['melhor']==10 and after['missoes']['a3.4']['st']=='ok' and after['missoes']['P4']['st']=='ok' and after['xp']>before['xp']
+  assert all(now[x]==v for x,v in todos.items() if x!='fin-a')
+  assert page.evaluate("()=>localStorage.getItem('classica_hist')")==fi_legacy
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name='Finanças 13-15 fictício',exact=False).click()
+  assert page.evaluate("()=>JSON.parse(localStorage.getItem('financas.perfis'))['fin-a'].licoes['a3.4'].melhor")==10
+  print(width,'Finanças 13-15: quiz 10/10, missão/projeto fictícios, gabaritos, perfis e histórico preservados offline',flush=True)
   # Painel central: consulta local somente leitura, dados fictícios e isolamento.
   page.goto(url+'/academia/',wait_until='load')
   page.wait_for_function("document.getElementById('pwaStatus').textContent.startsWith('Versão: ')",timeout=30000)
