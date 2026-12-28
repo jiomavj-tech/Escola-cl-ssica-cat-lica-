@@ -216,7 +216,7 @@ function tarefa(p,id){if(id[0]==="P"){const d=id.endsWith("d");const pr=PROJ(p).
   const l=comConteudo(p).find(x=>x.id===id);return l&&{t:l.m.t,txt:l.m.txt,xp:l.boss?XP.chefao:XP.missao}}
 const qPorId=(p,qid)=>{const k=qid.lastIndexOf("-");const l=comConteudo(p).find(x=>x.id===qid.slice(0,k));return l?.q[+qid.slice(k+1)]};
 const saldo=p=>p.xp-(p.pedidos||[]).filter(x=>x.st!=="nao").reduce((a,x)=>a+x.custo,0);
-const pinConta=()=>Object.values(perfis).map(x=>x.pin).find(Boolean)||["faisca","latim","artes","desenho","filosofia","financas","geografia","historia","logica","marcenaria","matematica","mecanica","metrologia","portugues","retorica"].map(k=>Object.values(LS.get(k+".perfis")||{}).map(x=>x.pin).find(Boolean)).find(Boolean)||"";
+const pinConta=()=>Object.values(perfis).map(x=>x.pin).find(Boolean)||["faisca","latim","artes","catequese","desenho","filosofia","financas","geografia","historia","logica","marcenaria","matematica","mecanica","metrologia","portugues","retorica"].map(k=>Object.values(LS.get(k+".perfis")||{}).map(x=>x.pin).find(Boolean)).find(Boolean)||"";
 function setPinTodos(v){Object.values(perfis).forEach(x=>{x.pin=v;salvar(x)})}
 const curso=p=>CURSOS[p?.curso]||CURSOS["ciencias-9-12"];
 const todas=p=>curso(p).unidades.flatMap(u=>u.licoes.map(l=>({...l,u})));
