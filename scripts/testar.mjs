@@ -312,4 +312,15 @@ if(l.m.mat!=="Papel e lápis"||!l.m.seg.includes("Somente papel ou simulação s
 for(const q of [...l.q,...fsapp.EXTRA[id]]){if(fquestions.has(q[1]))throw Error("F220: duplicada");fquestions.add(q[1]);if(q[0]==="mc"&&(q[2].length!==4||new Set(q[2]).size!==4||q[3]!==0))throw Error("F220: alternativas");}}
 if(fquestions.size!==40||!eh.includes("Não é autorização para trabalho")||!eh.includes("não certificação, capacitação ou autorização profissional"))throw Error("F220: totais/aviso");
 console.log("  ok: F220, mesmas quatro lições/40 posições, três faixas, 4 missões teóricas, desbloqueio e nota de segurança.");
+const {SEG9,M9,P9,I9,Q9}=new Function(readFileSync(new URL("./cursos/eletrica-9-12-seg.js",import.meta.url),"utf8")+"return {SEG9,M9,P9,I9,Q9};")();
+const j9=fsapp.CURSOS["eletrica-9-12"],ju=j9.unidades.filter(u=>!u.f220),jl=ju.flatMap(u=>u.licoes);
+if(jl.length!==32||j9.projetos.length!==16)throw Error("Faísca 9–12: totais");
+for(const l of jl){const m=M9[l.id];if(!m||l.m.t!==m[0]||l.m.txt!==m[1]||l.m.seg!==SEG9||l.m.mat!=="Papel e lápis"||(I9[l.id]&&l.ideia!==I9[l.id]))throw Error("Faísca 9–12: missão/ideia "+l.id);}
+for(const p of j9.projetos){const v=P9[p.n];if(!v||JSON.stringify([p.t,p.obj,p.pas,p.des])!==JSON.stringify(v)||p.seg!==SEG9||p.mat!=="Papel e lápis")throw Error("Faísca 9–12: projeto "+p.n);}
+for(const [key,q] of Object.entries(Q9)){const [id,pool,i]=key.split(":");const arr=pool==="b"?jl.find(l=>l.id===id).q:fsapp.EXTRA[id];if(JSON.stringify(arr[+i])!==JSON.stringify(q))throw Error("Faísca 9–12: revisão "+key);}
+const sig9=q=>[q[0],q[0]==="mc"?q[3]:q[0]==="vf"?q[2]:q[2].findIndex(x=>x[1])];
+const signature9=[ju.map(u=>[u.n,u.ins.id,u.licoes.map(l=>[l.id,l.boss??null,l.sorteio??null,l.q.map(sig9),(fsapp.EXTRA[l.id]||[]).map(sig9)])]),j9.projetos.map(p=>[p.n,p.lib,p.n4??null])];
+const {createHash}=await import("node:crypto");
+if(createHash("sha256").update(JSON.stringify(signature9)).digest("hex")!=="1c2d248d292b2e381a9db136c63b238295b2e80864057dace8f6df96e0a9d01e")throw Error("Faísca 9–12: assinatura legado alterada");
+console.log("  ok: Faísca 9–12: 32 missões e 16 projetos só papel, "+Object.keys(Q9).length+" questões revisadas, assinatura de IDs, tipos e índices de respostas igual ao legado.");
 process.exit(falhas ? 1 : 0);
