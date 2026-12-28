@@ -119,3 +119,7 @@ O conteúdo veio de fontes oficiais, não do GitHub: Caderno de Educação Finan
 ## Latim — unidades 11–22 após V127
 
 - Abrir no motor novo as 12 unidades existentes com revisão gramatical, distinguir textos litúrgicos e bíblicos, 60 lições/336 questões e 12 missões de leitura. O total passa a 22 unidades, 110 lições e 616 questões. As 10 iniciais e seus IDs foram preservados. Faixa de 15 a 18 fica para lote separado.
+
+## Faixa avançada de Latim após V128
+
+- 15–18: seis unidades de leitura, 30 lições, 150 perguntas originais, seis missões; 28 unidades, 140 lições e 766 questões no total das duas faixas. João, Magnificat, salmo, Credo, Pai-Nosso e Catecismo guiado por links. As 22 unidades básicas não foram alteradas; progresso e insígnias da nova faixa separados.

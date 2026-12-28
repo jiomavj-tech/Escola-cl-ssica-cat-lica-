@@ -15,6 +15,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import LEITURA from "./latim-leitura.mjs";
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // Quantas unidades (lições antigas) ficam abertas. As demais aparecem como "em breve".
@@ -85,7 +86,7 @@ function unidade(l, i) {
   };
 }
 
-const CURSOS = { "latim-1": { nome: "Curso de Latim", faixa: "10 a 14 anos", unidades: CL.licoes.map(unidade) } };
+const CURSOS = { "latim-1": { nome: "Curso de Latim", faixa: "10 a 14 anos", unidades: CL.licoes.map(unidade) }, "latim-2": {nome:"Leitura de Latim",faixa:"15 a 18 anos",unidades:LEITURA} };
 
 // ── Identidade ────────────────────────────────────────────────────────────
 troca(/<title>[^<]*<\/title>/, "<title>Curso de Latim · Academia Clássica Católica</title>");
@@ -102,20 +103,22 @@ troca("</style>", `.ideia.cl{font-size:18px}.cl table{border-collapse:collapse;w
 </style>`);
 
 // ── Conteúdo ──────────────────────────────────────────────────────────────
-troca(/const PHET=[\s\S]*?(?=const XP=)/, `const PHET="";\n/* Gerado por scripts/gerar-latim.mjs a partir do CURSO_LATIM da Academia. Não edite à mão. */\nconst CURSOS=${JSON.stringify(CURSOS)};\n`);
+troca(/const PHET=[\s\S]*?(?=const XP=)/, `const PHET="";\n/* Gerado por scripts/gerar-latim.mjs a partir do CURSO_LATIM da Academia. Não edite à mão. */\nconst CURSOS=${JSON.stringify(CURSOS)};\nconst FAIXA_SUG=(function(){try{const q=new URLSearchParams(location.search).get("faixa");if(q==="15-18")return "latim-2";if(q==="10-14")return "latim-1";const idade=parseInt(localStorage.getItem("escolaCatolica.idade"),10);if(idade>=15&&idade<=18)return "latim-2"}catch(e){}return "latim-1"})();\n`);
 troca(/const NIVEIS=\[[^\n]*\];/, 'const NIVEIS=[[0,"Discípulo"],[600,"Leitor"],[1400,"Gramático"],[2400,"Mestre"]];');
 troca(/const APROVA=[^\n]*/, "const APROVA=0.8; /* a mesma regra do latim antigo: 80% */");
-troca(/const INS=\[[\s\S]*?\n\];/, `const INS=CURSOS["latim-1"].unidades.map(u=>({id:u.ins.id,t:u.ins.t,d:"Unidade "+u.n+(u.soon?" (em breve)":": vencer a Lectio, com o pai ou o professor confirmando"),cor:u.cor,i:"medal",ok:p=>unidadeOk(p,u.n)})).concat([
+troca(/const INS=\[[\s\S]*?\n\];/, `const INS=[
 {id:"seq7",t:"Sete Dias Seguidos",d:"Sequência de 7 dias",cor:"#e2470b",i:"flame",ok:p=>melhorSeq(p)>=7},
 {x:1,id:"prima",t:"Prima lectio",d:"Termine sua primeira lição",cor:"#a1661c",i:"star",ok:p=>nFeitas(p)>=1},
 {x:1,id:"perfeito",t:"Sem um erro",d:"Acerte tudo de primeira numa lição",cor:"#14a35a",i:"star",ok:p=>Object.values(p.licoes).some(l=>l.melhor>=l.total&&l.total>0)},
 {x:1,id:"seq3",t:"Três dias seguidos",d:"Sequência de 3 dias",cor:"#ff7a00",i:"flame",ok:p=>melhorSeq(p)>=3},
 {x:1,id:"lector3",t:"Leitor em voz alta",d:"3 Lectiones confirmadas pelo pai ou professor",cor:"#6f1d1b",i:"tool",ok:p=>nMissoes(p)>=3},
-{x:1,id:"treino3",t:"Memória firme",d:"Complete 3 treinos",cor:"#0e8c8c",i:"gym",ok:p=>(p.treinos||0)>=3}]);`);
-troca(/function insList\(p\)\{[\s\S]*?\n(?=function checaInsignias)/, "function insList(p){return INS}\n");
+{x:1,id:"treino3",t:"Memória firme",d:"Complete 3 treinos",cor:"#0e8c8c",i:"gym",ok:p=>(p.treinos||0)>=3}];`);
+troca(/function insList\(p\)\{[\s\S]*?\n(?=function checaInsignias)/, 'function insList(p){return curso(p).unidades.map(u=>({id:u.ins.id,t:u.ins.t,d:"Unidade "+u.n+(u.soon?" (em breve)":": vencer a Lectio, com o pai ou o professor confirmando"),cor:u.cor,i:"medal",ok:p=>unidadeOk(p,u.n)})).concat(INS)}\n');
 troca(/\$\{insList\(p\)===INS\?`<p class="note">[^<]*<\/p>`:""\}/, "");
 troca('CURSOS["eletrica-9-12"]', 'CURSOS["latim-1"]', true);
-troca('k==="eletrica-9-12"', 'k==="latim-1"', true);
+troca('k==="eletrica-9-12"', 'k===FAIXA_SUG', true);
+
+troca(/const PROX=\{[^\n]*\};/, "const PROX={};");
 
 // ── Armazenamento próprio, código do pai compartilhado com a elétrica ───────
 troca('"faisca.', '"latim.', true);
@@ -130,7 +133,7 @@ troca("cópia do Faísca", "cópia do Curso de Latim");
 troca("const novoPerfil=(nome,curso)=>(", "const novoPerfil0=(nome,curso)=>(");
 troca("const P_=()=>perfis[ativo];", `const chaveNome=n=>String(n||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/\\s+/g," ").trim();
 function latimAntigo(){try{return JSON.parse(localStorage.getItem("classica_curso_latim")||"null")?.alunos||{}}catch(e){return {}}}
-function importaAntigo(np){const al=latimAntigo();const k=Object.keys(al).find(x=>chaveNome(x)===chaveNome(np.nome));if(!k)return np;
+function importaAntigo(np){if(np.curso!=="latim-1")return np;const al=latimAntigo();const k=Object.keys(al).find(x=>chaveNome(x)===chaveNome(np.nome));if(!k)return np;
   Object.entries(al[k].licoes||{}).forEach(([id,r])=>{const n=parseInt(String(id).replace(/\\D/g,""),10);const u=CURSOS["latim-1"].unidades.find(x=>x.n===n&&!x.soon);if(!r||!r.aprovado||!u)return;
     u.licoes.forEach(l=>{if(l.q)np.licoes[l.id]={total:l.q.length,melhor:l.q.length,vezes:0,aprovado:true,em:Date.now(),importado:true}})});
   np.importado=k;return np}
@@ -141,8 +144,8 @@ const P_=()=>perfis[ativo];`);
 troca("const np=novoPerfil(p.nome,p.curso);np.id=p.id;", "const np=novoPerfil0(p.nome,p.curso);np.id=p.id;");
 
 // ── Telas ─────────────────────────────────────────────────────────────────
-troca(/<h1>Faísca<\/h1><p>Curso de elétrica com lições curtas[^<]*<\/p>/, "<h1>Curso de Latim</h1><p>Lições curtas, pontos, insígnias e a leitura em voz alta de textos da Bíblia e da liturgia.</p>");
-troca(/<h2>Quem vai estudar\?<\/h2><p class="lead">Cadastre o primeiro aluno\.[^<]*<\/p>/, '<h2>Quem vai estudar?</h2>${nomesConhecidos().length?`<p class="lead">Toque no seu nome para começar. Quem já estudou no Curso de Latim antigo continua de onde parou.</p><div class="opts" style="margin-bottom:22px">${nomesConhecidos().map(n=>`<button type="button" class="opt row" data-nome="${esc(n)}" style="justify-content:flex-start;gap:14px"><span class="av" style="width:48px;height:48px;font-size:24px">${esc(n.slice(0,1).toUpperCase())}</span><b style="font:800 22px \\\'Baloo 2\\\',sans-serif;flex:1;text-align:left">${esc(n)}</b><span aria-hidden="true">›</span></button>`).join("")}</div><h3 style="margin:0 0 8px">Ou cadastre um aluno novo</h3>`:`<p class="lead">Cadastre o primeiro aluno. Depois é só tocar em “Adicionar aluno” para cadastrar irmãos: cada um tem o seu progresso.</p>`}');
+troca(/<h1>Faísca<\/h1><p>Curso de elétrica com lições curtas[^<]*<\/p>/, "<h1>Curso de Latim</h1><p>Lições curtas para 10–14 anos e leitura avançada para 15–18: Bíblia, liturgia e roteiro do Catecismo. Progresso por aluno.</p>");
+troca(/<h2>Quem vai estudar\?<\/h2><p class="lead">Cadastre o primeiro aluno\.[^<]*<\/p>/, '<h2>Quem vai estudar?</h2>${nomesConhecidos().length?`<p class="lead">Toque no seu nome para começar. Na faixa 10–14, o histórico aprovado do curso antigo pode ser importado; 15–18 tem progresso próprio.</p><div class="opts" style="margin-bottom:22px">${nomesConhecidos().map(n=>`<button type="button" class="opt row" data-nome="${esc(n)}" style="justify-content:flex-start;gap:14px"><span class="av" style="width:48px;height:48px;font-size:24px">${esc(n.slice(0,1).toUpperCase())}</span><b style="font:800 22px \\\'Baloo 2\\\',sans-serif;flex:1;text-align:left">${esc(n)}</b><span aria-hidden="true">›</span></button>`).join("")}</div><h3 style="margin:0 0 8px">Ou cadastre um aluno novo</h3>`:`<p class="lead">Cadastre o primeiro aluno. Depois é só tocar em “Adicionar aluno” para cadastrar irmãos: cada um tem o seu progresso.</p>`}');
 troca(/<input id="pNome"([^>]*)>/, '<input id="pNome"$1>${nomesConhecidos().length?`<p class="note" style="margin:0 0 10px">Já estudam aqui: ${nomesConhecidos().map(n=>`<button type="button" class="chip" data-nome="${esc(n)}" data-alvo="pNome" style="min-height:36px;margin:2px">${esc(n)}</button>`).join(" ")}</p>`:""}');
 troca('"Lâmpada acesa!":"Acenda a lâmpada de hoje"', '"Meta cumprida!":"Sua lição de hoje"');
 troca("Mão na massa, sempre com o pai do lado. Depois de fazer, peça para ele confirmar com o código.", "Ao fim de cada unidade, leia a Lectio em voz alta para o pai ou o professor. Depois, peça para ele confirmar com o código.");
@@ -152,7 +155,7 @@ troca("${l&&aprov?`<div class=\"card\" style=\"border:3px solid ${l.u.cor}\">", 
 troca("<br><b>Segurança:</b> ${esc(l.m.seg)}", '${l.m.seg?`<br><b>Segurança:</b> ${esc(l.m.seg)}`:""}', true);
 troca(/<div class="card"><h3>Simulador de circuitos<\/h3>[\s\S]*?<\/a><\/div>/, "");
 troca(/<div class="card"><h3>Regras fixas de segurança<\/h3>[\s\S]*?(?=<div class="card"><h3>Cópia de segurança<\/h3>)/,
-  `<div class="card"><h3>Como funciona</h3><ul class="clean"><li>Cada unidade tem 5 lições: palavras novas, gramática, exercícios de escrever, frases e a Lectio, que é o chefão.</li><li>A próxima lição abre com 80% de acertos de primeira, a mesma regra do latim antigo.</li><li>Na Lectio, o aluno lê o texto em voz alta para você. Você confirma com o código e ele ganha ${"$"}{XP.chefao} XP e a insígnia da unidade.</li><li>O botão “Ouvir em latim” usa voz italiana do aparelho como aproximação didática da pronúncia eclesiástica, não uma gravação humana validada. Se não estiver disponível, usa a voz do aparelho.</li><li>O código do pai é o mesmo do Curso de Elétrica quando os dois estão no mesmo aparelho.</li></ul></div>
+  `<div class="card"><h3>Como funciona</h3><ul class="clean"><li>Cada unidade tem 5 lições. Na faixa 10–14: vocabulário, gramática, escrita, frases e Lectio. Na faixa 15–18: leitura, análise de formas, sintaxe, contexto e Lectio. Escolha a faixa com o pai, respeitando a preparação do aluno.</li><li>A próxima lição abre com 80% de acertos de primeira, a mesma regra do latim antigo.</li><li>Na Lectio, o aluno lê o texto em voz alta para você. Você confirma com o código e ele ganha ${"$"}{XP.chefao} XP e a insígnia da unidade.</li><li>O botão “Ouvir em latim” usa voz italiana do aparelho como aproximação didática da pronúncia eclesiástica, não uma gravação humana validada. Se não estiver disponível, usa a voz do aparelho.</li><li>O código do pai é o mesmo do Curso de Elétrica quando os dois estão no mesmo aparelho.</li></ul></div>
   `);
 
 // A lâmpada da meta vira uma vela.
@@ -185,5 +188,5 @@ troca(/<a href="\.\.\/"([^>]*)>\\u2190 Academia Clássica Católica<\/a>/, '<a h
 
 mkdirSync(resolve(RAIZ, "latim"), { recursive: true });
 writeFileSync(resolve(RAIZ, "latim/index.html"), s);
-const abertas = CURSOS["latim-1"].unidades.filter((u) => !u.soon);
-console.log(`latim/index.html: ${abertas.length} unidades abertas, ${abertas.reduce((a, u) => a + u.licoes.length, 0)} lições, ${abertas.reduce((a, u) => a + u.licoes.reduce((b, l) => b + l.q.length, 0), 0)} perguntas; ${CURSOS["latim-1"].unidades.length - abertas.length} unidades em breve.`);
+const abertas = Object.values(CURSOS).flatMap(c=>c.unidades.filter(u=>!u.soon));
+console.log(`latim/index.html: ${abertas.length} unidades abertas, ${abertas.reduce((a, u) => a + u.licoes.length, 0)} lições, ${abertas.reduce((a, u) => a + u.licoes.reduce((b, l) => b + l.q.length, 0), 0)} perguntas; ${Object.values(CURSOS).flatMap(c=>c.unidades).length - abertas.length} unidades em breve.`);
