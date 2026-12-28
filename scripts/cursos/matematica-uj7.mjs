@@ -25,7 +25,7 @@ export default {
           ["mc", "Cinco pessoas ganham 2, 2, 2, 2 e 92 mil reais. A média é 20 mil. Isso mostra que:", ["Um valor muito alto puxa a média para cima", "Todos ganham perto de 20 mil", "A conta está errada", "A média é sempre o valor mais comum"], 0, "Quatro ganham 2 mil; a média engana aqui."],
           ["num", "Choveu 10, 0, 5 e 25 mm em quatro dias. Qual foi a média por dia?", "10", "40 ÷ 4.", "mm"],
           ["num", "A média de idade de 4 primos é 9 anos. Qual é a soma das idades?", "36", "Média × quantidade = soma: 9 × 4."]],
-        m: { t: "Média da família", txt: "Anotar com o pai quantos minutos cada pessoa da casa leva para tomar banho num dia (ou quantos copos de água bebe). Calcular a média e ver quem está acima e quem está abaixo dela.", mat: "Caderno, relógio", seg: "Nenhum cuidado especial." } },
+        m: { t: "Média da família", txt: "Use cinco tempos fictícios de leitura: 12, 16, 20, 24 e 28 minutos. Calcule média, identifique acima/abaixo e compare com outro conjunto fictício.", mat: "Papel e lápis", seg: "Somente papel e dados fictícios, sem consultar contas da família, registros, endereços, documentos ou transações reais." } },
       { id: "j7.3", t: "Chance e probabilidade", ideia: "Probabilidade é a chance de algo acontecer: casos que interessam ÷ casos possíveis. Num dado de 6 faces, a chance de sair o 4 é 1/6. Numa moeda, a chance de cara é 1/2. Um saco com 3 bolas vermelhas e 2 azuis tem chance 3/5 de sair vermelha. O que nunca acontece tem chance 0 (impossível); o que sempre acontece tem chance 1 (certo).",
         q: [["num", "Num dado comum, qual a chance de sair o 4? (fração)", "1/6", "1 caso em 6 possíveis."],
           ["num", "Numa moeda, qual a chance de sair cara? (fração)", "1/2", "1 caso em 2."],
@@ -38,7 +38,7 @@ export default {
           ["vf", "Chance 1 quer dizer que vai acontecer com certeza.", true, "Todos os casos são os que interessam."],
           ["num", "Uma rifa vendeu 200 números. Você comprou 4. Qual a sua chance de ganhar? (fração simplificada)", "1/50", "4/200 = 1/50: é pouca."]],
         m: { t: "Experimento do dado", txt: "Jogar um dado 60 vezes e anotar quantas vezes sai cada número. Pela probabilidade, cada um deveria sair perto de 10 vezes. Comparar o resultado com o esperado e conversar com o pai sobre por que não dá exatamente 10.", mat: "Dado, caderno", seg: "Nenhum cuidado especial." } },
-      { id: "j7.4", t: "Pesquisa da família", boss: true, ideia: "Chefão: fazer uma pesquisa de verdade. Escolha uma pergunta (por exemplo: qual o santo preferido, o esporte, a fruta, o horário de dormir). Pergunte a pelo menos 10 pessoas da família e de amigos, anote com tracinhos, faça a tabela, calcule as porcentagens e desenhe um gráfico com título e legenda. No fim, escreva uma conclusão honesta: o que os dados mostram e o que eles não mostram.",
+      { id: "j7.4", t: "Pesquisa da família", boss: true, ideia: "Chefão: no papel, simule uma pesquisa fictícia de interesse. Escolha pergunta clara (por exemplo: cor preferida de personagens inventados), organize respostas, monte tabela, porcentagens e gráfico com título e legenda. Explique o alcance da amostra; não colete dados de pessoas reais.",
         q: [["mc", "O primeiro passo de uma pesquisa é:", ["Escolher uma pergunta clara", "Desenhar o gráfico", "Escrever a conclusão", "Calcular a média"], 0, "Sem pergunta clara, as respostas não se comparam."],
           ["num", "Perguntou-se a 10 pessoas e 4 preferem futebol. Que porcentagem é?", "40", "4/10 = 40/100.", "%"],
           ["num", "Outra pesquisa com 10 pessoas: vôlei teve 3 votos, natação 2 e o resto foi futebol. Quantos votos teve futebol?", "5", "10 − 3 − 2 = 5."],
@@ -49,12 +49,12 @@ export default {
           ["num", "Se 8 de 20 pessoas dormem antes das 22 h, que porcentagem é?", "40", "8/20 = 40/100.", "%"],
           ["num", "Idades dos entrevistados: 8, 12, 35, 40 e 60. Qual é a média?", "31", "155 ÷ 5."],
           ["mc", "Mudar a pergunta de \"Você gosta de verdura?\" para \"Você não gosta de verdura, né?\":", ["Empurra a resposta e estraga a pesquisa", "Deixa a pesquisa mais justa, porque a pessoa responde mais à vontade", "Não muda nada", "Ajuda quem responde"], 0, "Pergunta que induz a resposta não mede de verdade."]],
-        m: { t: "Minha pesquisa", txt: "Fazer a pesquisa com pelo menos 10 pessoas. Montar a tabela, calcular as porcentagens, desenhar o gráfico com título e legenda e escrever a conclusão em 3 frases. Apresentar à família.", mat: "Caderno quadriculado, régua, compasso, transferidor, lápis de cor", seg: "Perguntas só para pessoas conhecidas, com o pai sabendo." } },
+        m: { t: "Minha pesquisa", txt: "Inventar respostas anônimas de 10 personagens a uma questão fictícia sobre cores. Montar tabela, percentuais, gráfico e conclusão com limite da amostra.", mat: "Papel quadriculado, régua, lápis e transferidor sem ponta", seg: "Somente papel e dados fictícios, sem consultar contas da família, registros, endereços, documentos ou transações reais." } },
     ] },
   },
   projetos: {
     "9-12": [
-      { n: 5, lib: "j7.4", t: "Mural da pesquisa", obj: "Transformar a pesquisa da família num mural com tabela, gráfico de barras, gráfico de setores feito com transferidor e uma conclusão honesta.", mat: "Cartolina, régua, compasso, transferidor, canetinhas", pas: ["Repetir a pesquisa com 20 pessoas, se der.", "Fazer a tabela com os votos e as porcentagens.", "Desenhar o gráfico de barras.", "Calcular os ângulos (porcentagem × 360) e desenhar a pizza com o transferidor.", "Escrever a conclusão.", "Apresentar o mural para a família."], seg: "Compasso tem ponta: usar na mesa, com cuidado.", des: "Fazer a mesma pergunta de dois jeitos diferentes e ver se as respostas mudam." },
+      { n: 5, lib: "j7.4", t: "Mural da pesquisa", obj: "Transformar pesquisa fictícia em quadro com tabela, gráfico de barras, setores e conclusão.", mat: "Papel, régua, lápis, transferidor escolar", pas: ["Invente 20 respostas de personagens sobre cores.", "Faça tabela de votos e porcentagens.", "Desenhe gráfico de barras.", "Calcule ângulos dos setores e desenhe usando transferidor escolar.", "Escreva conclusão limitada ao conjunto fictício.", "Apresente os cálculos ao orientador."], seg: "Somente papel e dados fictícios, sem consultar contas da família, registros, endereços, documentos ou transações reais.", des: "Compare duas perguntas fictícias, uma neutra e outra que induz resposta." },
     ],
   },
 };

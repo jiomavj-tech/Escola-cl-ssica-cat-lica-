@@ -1,0 +1,24 @@
+{
+  "matematica-6-8": {
+    "n": 4,
+    "p": 2,
+    "sha": "cc9d2a606c6688e232647adf89449099c8dc3d77f2053c7665527de870cf02df",
+    "resto": "36b7ac3455abcce6e81ee23165d1a3fe439a87aecd3b9614f10f633e30c36e11"
+  },
+  "matematica-9-12": {
+    "n": 7,
+    "p": 3,
+    "sha": "4b279a8bb43689c800d52315844f1f87248c4d06f312bd01b632e2e87b3b2413",
+    "resto": "784bec4f5700e7a3d802bd75111eaf32c2d7dfca28ad5492498aa83fcb4bc60f"
+  },
+  "matematica-13-15": {
+    "n": 5,
+    "p": 4,
+    "sha": "5c074712c6181558ca70e56f4ed2fb613d2b1305331ee94c39b007d96f1626e5"
+  },
+  "matematica-16-18": {
+    "n": 5,
+    "p": 5,
+    "sha": "8e615fd013db0e55f6b135399866f353c654d7ad1455210d161b3f4938b6d4f0"
+  }
+}

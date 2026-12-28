@@ -2,7 +2,7 @@
 export default {
   unidades: {
     "6-8": { n: 1, t: "Números até 1000", cor: "#6d28d9", ins: { id: "k1", t: "Contador" }, licoes: [
-      { id: "k1.1", t: "Contar e agrupar de 10 em 10", ideia: "Para contar muitas coisas, a gente faz montinhos de 10. Dez palitos amarrados viram uma dezena. Depois é só contar os montinhos de 10 em 10 (10, 20, 30...) e somar os que sobraram soltos.",
+      { id: "k1.1", t: "Contar e agrupar de 10 em 10", ideia: "Para contar muitas coisas, a gente faz montinhos de 10. Dez bolinhas desenhadas formam uma dezena. Depois é só contar os montinhos de 10 em 10 (10, 20, 30...) e somar os que sobraram soltos.",
         q: [["num", "Quantos palitos tem um montinho de dezena?", "10", "Dezena é um grupo de 10."],
           ["mc", "Contando de 10 em 10: 10, 20, 30, ...", ["40", "31"], 0, "Depois de 30 vem 40."],
           ["num", "3 montinhos de 10 e mais 4 palitos soltos. Quantos palitos são?", "34", "30 + 4 = 34."],
@@ -13,7 +13,7 @@ export default {
           ["mc", "Dez dezenas formam:", ["Uma centena, que é 100", "Uma dezena"], 0, "10 × 10 = 100."],
           ["num", "Conte de 5 em 5: 5, 10, 15, 20, ... Qual vem depois de 20?", "25", "Cada passo soma 5."],
           ["mc", "Qual número vem logo depois de 99?", ["100", "910"], 0, "99 + 1 = 100: fecha uma centena."]],
-        m: { t: "Montinhos de dez", txt: "Pegar um punhado de feijões ou palitos (de 40 a 80). Fazer montinhos de 10 e contar de 10 em 10. Escrever o total e mostrar ao pai como contou.", mat: "Feijões ou palitos de picolé, elásticos, papel", seg: "Feijão não vai na boca nem no nariz." } },
+        m: { t: "Montinhos de dez", txt: "Desenhe de 40 a 80 bolinhas no papel. Circule grupos de dez, conte de dez em dez e some as que sobraram. Mostre a conta ao orientador.", mat: "Papel e lápis", seg: "Somente papel e lápis, sem objetos pequenos, alimentos, lâminas, pontas, ferramentas ou equipamentos." } },
       { id: "k1.2", t: "Unidade, dezena e centena", ideia: "Num número, cada lugar tem um valor. No 345, o 5 está no lugar das unidades (vale 5), o 4 no lugar das dezenas (vale 40) e o 3 no lugar das centenas (vale 300). Por isso 345 é 300 + 40 + 5.",
         q: [["mc", "No número 345, o 3 vale:", ["300", "3", "30"], 0, "Está no lugar das centenas."],
           ["mc", "No número 345, o 4 vale:", ["40", "4", "400"], 0, "Está no lugar das dezenas."],

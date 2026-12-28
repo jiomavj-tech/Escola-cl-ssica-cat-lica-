@@ -24,12 +24,12 @@ export default {
     "Primeiro a conta no papel, depois a calculadora para conferir.",
     "Mostre o caminho da conta, não só a resposta: o caminho é o que o pai corrige.",
     "Errou? Ache o passo errado e refaça. Errar faz parte de aprender.",
-    "Tesoura sem ponta. Estilete, serrote e furadeira só com o pai.",
-    "Missão na cozinha: fogão e forno só com um adulto.",
-    "Missão no mercado ou na rua: sempre com o pai ou a mãe.",
+    "Para 6 a 12 anos, use papel, lápis e régua escolar; sem pontas ou ferramentas. Nos anos posteriores, só materiais escolares de desenho e supervisão adequada; sem máquinas, lâminas ou obras reais.",
+    "Receitas e preços são exemplos fictícios; não acione fogão ou forno nem faça compras.",
+    "Use dados fictícios ou fontes públicas não identificáveis; sem registrar contas, endereços, placas ou informações pessoais.",
   ],
   base: "Base: Base Nacional Comum Curricular (BNCC), Matemática, do 1º ao 9º ano: números, álgebra, geometria, grandezas e medidas, probabilidade e estatística. A aritmética clássica entra junto: tabuada, cálculo mental, prova real e prova dos nove, algoritmo de Euclides e números romanos. Fatoração, MMC e MDC reaproveitam o banco de Matemática que já existia no app. Para os anos finais, o Portal da Matemática da OBMEP tem aulas gratuitas. Na trilha de 13 a 15 anos, as habilidades selecionadas de números, álgebra, proporção e geometria são do 8º e 9º anos; incluindo fatoração de expressões e equações quadráticas (EF08MA09 e EF09MA09); não é cobertura integral da BNCC. Na trilha de 16 a 18 anos, o roteiro inclui habilidades selecionadas do Ensino Médio em funções, relações métricas, estatística, progressões aritméticas e geométricas (EM13MAT507/508), e geometria analítica. Não equivale ao currículo integral. Consulte a BNCC no portal oficial do MEC.",
-  material: "Material: caderno quadriculado, lápis e borracha, régua de 30 cm, fita métrica, esquadro, transferidor, compasso escolar, dado, palitos de picolé ou feijões para contar, relógio de ponteiros, copo medidor e balança de cozinha.",
+  material: "Material: caderno quadriculado, lápis e borracha, régua de 30 cm, fita métrica, esquadro, transferidor escolar, desenhos de relógios e tabelas; compasso escolar apenas nos anos posteriores com orientação; exemplos em papel e dados fictícios.",
   cursos: {
     "6-8": { faixa: "6 a 8 anos", leitor: true, unidades: [
       SOON(1, "Números até 1000", "#6d28d9", ["k1", "Contador"], ["Contar e agrupar de 10 em 10", "Unidade, dezena e centena", "Maior, menor e igual", "Par e ímpar"]),

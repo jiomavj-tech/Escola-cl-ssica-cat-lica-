@@ -25,7 +25,7 @@ export default {
           ["num", "Arredonde 1 495 para a centena mais próxima.", "1500", "A dezena 9 manda subir: 1 400 vira 1 500."],
           ["mc", "No mercado, os produtos custam 4,90, 7,10 e 2,95 reais. A conta fica perto de:", ["15 reais", "12 reais", "20 reais", "10 reais"], 0, "5 + 7 + 3 = 15."],
           ["mc", "Um aluno fez 312 × 3 e achou 9 360. A estimativa mostra que:", ["Errou: 300 × 3 dá perto de 900", "Acertou: 312 × 3 é perto de 9 000", "Não dá para saber sem a calculadora", "Errou, porque 3 × 3 não é 9"], 0, "O certo é 936; sobrou um zero."]],
-        m: { t: "Chute de mercado", txt: "No mercado com o pai, estimar de cabeça o total de 5 produtos antes de chegar ao caixa. Escrever a estimativa e comparar com o total do cupom.", mat: "Papel, lápis, cupom do mercado", seg: "No mercado, sempre perto do pai." } },
+        m: { t: "Chute de mercado", txt: "Monte uma lista de cinco produtos fictícios com preços escolhidos; estime o total e confira com soma exata. Registre a diferença.", mat: "Papel e lápis", seg: "Somente papel e dados fictícios, sem consultar contas da família, registros, endereços, documentos ou transações reais." } },
       { id: "j1.3", t: "Números romanos", ideia: "Os romanos escreviam números com letras: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500 e M = 1000. Letra menor depois da maior soma (VI = 6); letra menor antes da maior subtrai (IV = 4). Só I, X e C podem vir antes para subtrair, e no máximo três letras iguais seguidas. Até hoje se usam nos nomes dos Papas (Leão XIV), nos séculos (século XXI), nos capítulos e nos relógios.",
         q: [["num", "Quanto vale XIV?", "14", "X = 10, IV = 4."],
           ["num", "O Papa Leão XIV leva o número:", "14", "XIV = 10 + 4."],
@@ -37,7 +37,7 @@ export default {
           ["num", "Quanto vale MCM?", "1900", "M = 1000, CM = 900."],
           ["mc", "O Concílio Vaticano II foi o:", ["Segundo concílio no Vaticano", "Décimo primeiro concílio", "Concílio de número 2000", "Concílio realizado no século II, logo depois dos apóstolos"], 0, "II = 2."],
           ["num", "Quanto vale XC?", "90", "X antes de C: 100 − 10."]],
-        m: { t: "Romanos pela casa", txt: "Procurar números romanos em casa e na igreja: relógio, capítulos de livro, nome do Papa, placas e na Bíblia. Anotar 5 e escrever o valor de cada um. Depois escrever em romanos o ano em que você nasceu.", mat: "Caderno, Bíblia ou livro com capítulos", seg: "Nenhum cuidado especial." } },
+        m: { t: "Romanos pela casa", txt: "Use cinco exemplos fictícios de numerais romanos (VI, XIV, XL, XXI e MMXXVI). Escreva o valor e converta 1987 para romanos, sem usar data pessoal.", mat: "Papel e lápis", seg: "Somente papel e dados fictícios, sem consultar contas da família, registros, endereços, documentos ou transações reais." } },
       { id: "j1.4", t: "Números no dia a dia", boss: true, ideia: "Chefão: ler e usar números de verdade. Na conta de luz, no hodômetro do carro, no preço de uma casa, na população de uma cidade: o número grande precisa ser lido certo, arredondado quando basta e escrito sem erro. Junte tudo o que aprendeu: classes, arredondamento, estimativa e romanos.",
         q: [["num", "O hodômetro do carro mostra 48 997 km. Depois de rodar 5 km, mostra:", "49002", "48 997 + 5 = 49 002."],
           ["num", "Uma cidade tem 537 213 habitantes. Arredonde para o milhar.", "537000", "A centena 2 manda descer."],
@@ -49,12 +49,12 @@ export default {
           ["mc", "Qual número romano é o maior?", ["MCD", "MCC", "MXC", "CMXC"], 0, "MCD = 1 400; MCC = 1 200; MXC = 1 090; CMXC = 990."],
           ["num", "Quantas centenas há em 5 000?", "50", "5 000 ÷ 100 = 50."],
           ["mc", "Um estádio tem 45 300 lugares e 39 870 pessoas foram ao jogo. Ficaram vazios cerca de:", ["5 mil lugares", "500 lugares", "50 mil lugares", "15 mil lugares"], 0, "45 000 − 40 000 = 5 000; a conta exata dá 5 430."]],
-        m: { t: "Ficha de números", txt: "Com o pai, ler a conta de luz e a de água da casa: achar o consumo do mês, o valor e a data. Escrever cada número por extenso e arredondado. Os números da casa ficam em casa.", mat: "Conta de luz e de água, caderno", seg: "Números da conta da família não se postam nem se contam fora de casa." } },
+        m: { t: "Ficha de números", txt: "Use uma conta fictícia: energia 145 kWh, água 8 m³, valores simulados de R$ 123,45 e R$ 67,80, vencimento 15/08. Escreva números por extenso, indique unidades e arredonde valores.", mat: "Papel e lápis", seg: "Somente papel e dados fictícios, sem consultar contas da família, registros, endereços, documentos ou transações reais." } },
     ] },
   },
   projetos: {
     "9-12": [
-      { n: 3, lib: "j1.3", t: "Relógio romano", obj: "Fazer um relógio de parede de papelão com os números em romanos e ponteiros que giram.", mat: "Papelão, compasso escolar, régua, transferidor, colchete, canetinhas", pas: ["Desenhar o círculo com o compasso.", "Marcar as 12 horas de 30 em 30 graus com o transferidor.", "Escrever as horas em romanos, de I a XII.", "Recortar os ponteiros e prender com o colchete.", "Treinar a leitura das horas com o pai."], seg: "O pai recorta o papelão grosso com estilete; você usa tesoura sem ponta.", des: "Descobrir por que muitos relógios escrevem IIII no lugar de IV." },
+      { n: 3, lib: "j1.3", t: "Relógio romano", obj: "Construir mostrador romano desenhado, sem ponteiros presos ou materiais pontiagudos.", mat: "Papel, régua, lápis, transferidor escolar", pas: ["Trace um círculo contornando uma forma larga segura ou use modelo desenhado.", "Marque as 12 horas a cada 30 graus.", "Escreva os numerais I a XII.", "Desenhe os ponteiros em seis mostradores diferentes.", "Leia cada hora e confira com orientador."], seg: "Somente papel e lápis, sem objetos pequenos, alimentos, lâminas, pontas, ferramentas ou equipamentos.", des: "Descobrir por que muitos relógios escrevem IIII no lugar de IV." },
     ],
   },
 };
