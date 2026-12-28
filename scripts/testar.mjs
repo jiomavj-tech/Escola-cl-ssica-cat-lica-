@@ -354,4 +354,17 @@ for(const k of Object.keys(OF)){
  if(!html.includes("Ferramentas elétricas: estudo teórico")||!html.includes("Não é autorização de uso.")||!html.includes("Decreto 6.481/2008"))throw Error(k+" F interface");
 }
 console.log("  ok: Oficina F: 20 lições, 200 posições de questões, 20 missões em papel, assinaturas legadas e interface somente teórica.");
+const {SEG6,W6,P6}=new Function(readFileSync(new URL("./cursos/oficina-6-8-seg.js",import.meta.url),"utf8")+"return {SEG6,W6,P6};")();
+const hash6={marcenaria:"26296cd04fb7f8576392889087aa8e4523087f89ad6a9a50ea28ba11cc78c383",mecanica:"0039f9a1b01006dc4a77ae3b766716d6ed198c238c49794014ac1b72e5b9a224"};
+for(const k of Object.keys(W6)){
+ const h=readFileSync(new URL("../"+k+"/index.html",import.meta.url),"utf8");
+ const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")))[k+"-6-8"];
+ const ls=c.unidades.flatMap(u=>u.licoes);
+ const sig=[c.unidades.map(u=>[u.n,u.ins.id,u.licoes.map(l=>[l.id,l.boss??null,l.q.map(q=>[q[0],q[0]==="mc"?q[3]:q[2]])])]),c.projetos.map(p=>[p.n,p.lib,p.n4??null])];
+ if(createHash("sha256").update(JSON.stringify(sig)).digest("hex")!==hash6[k]||ls.length!==16||c.projetos.length!==5||c.unidades.some(u=>u.f220||u.soon))throw Error(k+" 6–8 assinatura");
+ for(const l of ls){let v=W6[k][l.id];if(!v||l.t!==v[0]||l.ideia!==v[1]||l.m.t!==v[2]||l.m.txt!==v[3]||l.m.mat!=="Papel e lápis"||l.m.seg!==SEG6||JSON.stringify(l.q)!==JSON.stringify(v[4]))throw Error(k+" 6–8 fonte "+l.id);}
+ for(const p of c.projetos){if(JSON.stringify([p.t,p.obj,p.pas,p.des])!==JSON.stringify(P6[k][p.n])||p.mat!=="Papel e lápis"||p.seg!==SEG6)throw Error(k+" 6–8 projeto "+p.n);}
+ if(!h.includes("Regras da faixa: somente papel")||!h.includes("Projetos no papel (bônus)")||!h.includes("SES/SC — prevenção de acidentes com crianças"))throw Error(k+" 6–8 interface");
+}
+console.log("  ok: Oficina 6–8: 32 lições e 320 questões, 32 missões/10 projetos em papel; assinaturas de IDs, tipos e índices corretos preservadas.");
 process.exit(falhas ? 1 : 0);
