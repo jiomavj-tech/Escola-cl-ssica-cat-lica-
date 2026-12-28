@@ -1,3 +1,4 @@
+import etapa2 from "./artes-expansao.mjs";
 /** Artes: atividades visuais originais, teoria musical elementar e história da arte. */
 const Q=(q,a,b,c,d,e)=>["mc",q,[a,b,c,d],0,e];
 const V=(q,a,e)=>["vf",q,a,e];
@@ -224,6 +225,13 @@ export default{
  base:"BNCC/MEC Arte (artes visuais, música, teatro e integração), National Gallery of Art, Met, Iphan, Library of Congress, documentos da Igreja sobre arte e música sacra. Trilha inicial, não cobertura integral; não inclui áudio, partituras de obras ou reprodução de imagens de terceiros.",
  material:"Papel, lápis, lápis de cor e régua comum. Contagens silenciosas e palmas suaves opcionais; fontes externas só para consulta.",
  fontes:[
+ {"t":"Getty — análise formal e vocabulário visual","url":"https://www.getty.edu/education/k-12-learning/describe-listen-draw/vocabulary-for-describing-an-artwork/"},
+ {"t":"National Gallery of Art — elementos de arte","url":"https://www.nga.gov/educational-resources/elements-art"},
+ {"t":"Iphan — glossário dos bens culturais","url":"https://bcr.iphan.gov.br/o-acervo/glossario/"},
+ {"t":"Iphan — patrimônio imaterial","url":"https://bcr.iphan.gov.br/bem-cultural-imaterial/"},
+ {"t":"Library of Congress — Livro de Horas séc. XIV","url":"https://www.loc.gov/item/2021668184/"},
+ {"t":"Met — pintura italiana medieval, afresco e painel","url":"https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"},
+ {"t":"Met — pesquisa de proveniência","url":"https://www.metmuseum.org/pt/policies/about-the-mets-collecting-practices"},
  {t:"BNCC — Arte anos iniciais, elementos visuais",url:"https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=203"},
  {t:"BNCC — Arte anos iniciais, música e teatro",url:"https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=205"},
  {t:"BNCC — Arte anos finais, música e teatro",url:"https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=211"},
@@ -242,6 +250,6 @@ export default{
  {t:"Sacrosanctum Concilium — §§112–116, 122–130",url:"https://www.vatican.va/content/dam/wss/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_po.html"},
  {t:"São João Paulo II — Congresso Internacional de Música Sacra (2001)",url:"https://www.vatican.va/content/john-paul-ii/pt/speeches/2001/january/documents/hf_jp-ii_spe_20010127_religious-music.html"}
  ],
- cursos:{"6-8":{faixa:"6 a 8 anos",leitor:true,unidades:[k]},"9-12":{faixa:"9 a 12 anos",unidades:[j]},"13-15":{faixa:"13 a 15 anos",unidades:[a]},"16-18":{faixa:"16 a 18 anos",unidades:[s]}},
- projetos:{"6-8":[P("ark1.4","Cartaz de cuidado","Usar linhas, formas e símbolos próprios.",["Inventar desenho.","Escolher contraste.","Dar título.","Contar o sentido."])],"9-12":[P("arj1.4","Meu pequeno museu","Organizar fichas com obras próprias e consulta opcional.",["Desenhar duas composições.","Marcar técnica e material.","Listar fonte oficial.","Descrever cuidado."])],"13-15":[P("ara1.4","Cena e cenário em papel","Criar cena e perspectiva sem risco.",["Desenhar cenário.","Escrever diálogo próprio.","Marcar rubricas.","Revisar expressão e privacidade."])],"16-18":[P("ars1.4","Curadoria consciente","Criar exposição com três obras próprias e análise.",["Escolher tema e técnicas.","Produzir desenhos.","Criar fichas e fontes.","Separar fato, interpretação e direito de uso."])]}
+ cursos:{"6-8":{faixa:"6 a 8 anos",leitor:true,unidades:[k,etapa2.unidades["6-8"]]},"9-12":{faixa:"9 a 12 anos",unidades:[j,etapa2.unidades["9-12"]]},"13-15":{faixa:"13 a 15 anos",unidades:[a,etapa2.unidades["13-15"]]},"16-18":{faixa:"16 a 18 anos",unidades:[s,etapa2.unidades["16-18"]]}},
+ projetos:{"6-8":[P("ark1.4","Cartaz de cuidado","Usar linhas, formas e símbolos próprios.",["Inventar desenho.","Escolher contraste.","Dar título.","Contar o sentido."]),...etapa2.projetos["6-8"]],"9-12":[P("arj1.4","Meu pequeno museu","Organizar fichas com obras próprias e consulta opcional.",["Desenhar duas composições.","Marcar técnica e material.","Listar fonte oficial.","Descrever cuidado."]),...etapa2.projetos["9-12"]],"13-15":[P("ara1.4","Cena e cenário em papel","Criar cena e perspectiva sem risco.",["Desenhar cenário.","Escrever diálogo próprio.","Marcar rubricas.","Revisar expressão e privacidade."]),...etapa2.projetos["13-15"]],"16-18":[P("ars1.4","Curadoria consciente","Criar exposição com três obras próprias e análise.",["Escolher tema e técnicas.","Produzir desenhos.","Criar fichas e fontes.","Separar fato, interpretação e direito de uso."]),...etapa2.projetos["16-18"]]}
 };
