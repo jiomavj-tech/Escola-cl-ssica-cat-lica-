@@ -1186,5 +1186,58 @@ with sync_playwright() as p:
   assert page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",f_after['id'])==f_after
   assert page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",juvenile_f['id'])==juvenile_f
   print(width,'F220: 16–18 todas as quatro provas 10/10 e missão, 9–12 legado preservado, 13–15 liberação somente teórica, offline',flush=True)
+  # Perfil existente 9–12: simula registros antigos de missão e projeto, sem dados reais.
+  page.evaluate("""(id)=>{const ps=JSON.parse(localStorage.getItem('faisca.perfis')),p=ps[id];p.xp=1234;for(let n=1;n<=6;n++)for(let i=1;i<=4;i++)if(!(n===3&&i===4))p.licoes[n+'.'+i]={total:10,melhor:8,vezes:1,aprovado:true,em:123};p.missoes['P7']={st:'ok',em:123,nota:'fixture projeto antigo'};p.missoes['1.1']={st:'ok',em:123,nota:'fixture missão antiga'};p.insignias.imas=true;localStorage.setItem('faisca.perfis',JSON.stringify(ps))}""",juvenile_f['id'])
+  j9_before=page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",juvenile_f['id'])
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name='Faísca F220 fictício',exact=False).click()
+  page.locator('[data-a="perfis"]').click()
+  page.get_by_role('button',name='Faísca juvenil fictício',exact=False).click()
+  page.locator('[data-l="3.4"]').click()
+  assert page.locator('.play').get_by_text('Não usar o corpo como circuito',exact=False).is_visible()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["Caminho da corrente no corpo","Mais","127 V ou 220 V","Verdadeiro","Só papel ou simulação","Freia muito a corrente","Verdadeiro","Manter distância e chamar ajuda","A corrente não tem caminho pelo corpo dele","Afastar-se e avisar adulto"]:
+   page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-fiz="3.4"]').click()
+  page.locator('[data-conf="3.4"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_text('Já confirmada',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.locator('[data-v="missoes"]').click()
+  assert page.get_by_text('Projetos no papel (bônus)',exact=True).is_visible()
+  assert page.get_by_text('Montagens maiores, sempre com o pai.',exact=False).count()==0
+  assert page.get_by_text('24 V: só com o pai na bancada',exact=True).count()==0
+  assert page.get_by_text('24 V: conceito virtual',exact=True).count()>0
+  assert page.get_by_text('Cartaz de prevenção de choque',exact=True).is_visible()
+  assert page.get_by_text('Portão imaginário: estados',exact=True).is_visible()
+  assert page.get_by_text('16. Conexões: estudo visual',exact=True).is_visible()
+  pr16=page.get_by_text('16. Conexões: estudo visual',exact=True).locator('xpath=../..')
+  pr16.locator('summary').click()
+  assert pr16.get_by_text('Material:',exact=True).is_visible()
+  assert pr16.get_by_text('Papel e lápis',exact=False).count()>0
+  page.locator('[data-fiz="P16"]').click()
+  page.locator('[data-conf="P16"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  j9_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",j9_before['id'])
+  assert all(j9_after['licoes'][k]==v for k,v in j9_before['licoes'].items())
+  assert j9_after['missoes']['P7']==j9_before['missoes']['P7'] and j9_after['missoes']['1.1']==j9_before['missoes']['1.1']
+  assert j9_after['missoes']['P16']['st']=='ok' and j9_after['missoes']['3.4']['st']=='ok'
+  assert j9_after['licoes']['3.4']['melhor']==10 and j9_after['xp']>j9_before['xp']
+  assert j9_after['insignias']['imas'] and j9_after['insignias']['solda']
+  page.locator('[data-v="pai"]').click()
+  page.locator('[data-a="abrirPai"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_text('Regras da faixa 9–12',exact=True).is_visible()
+  assert page.get_by_text('Regras fixas de segurança',exact=True).count()==0
+  assert page.get_by_role('link',name='PhET — Kit para Montar Circuito DC',exact=True).is_visible()
+  assert page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",f_after['id'])==f_after
+  print(width,'Faísca 9–12: missão choque 10/10, projetos papel e confirmação, legado e outros perfis preservados offline',flush=True)
   ctx.close()
  browser.close()
