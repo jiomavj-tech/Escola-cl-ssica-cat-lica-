@@ -87,4 +87,21 @@ for(const [f,curso] of Object.entries(portugues.cursos)){
 }
 if(pn!==160||pids.size!==16)throw Error("Português: total inicial divergente");
 console.log("  ok: Português, 160 questões distintas, 16 lições, 4 alternativas por MC e projetos válidos.");
+const {metrologiaAvancada,projetosMetrologiaAvancada}=await import("./cursos/metrologia-16-18.mjs");
+const ms=new Set(), mi=new Set();
+let mn=0, mm=0, mv=0;
+for(const u of metrologiaAvancada)for(const l of u.licoes){
+  if(mi.has(l.id)||l.q.length!==10||!l.m.seg.includes("Somente dados simulados"))throw Error("Metrologia avançada: lição ou segurança inválida "+l.id);
+  mi.add(l.id);
+  for(const q of l.q){
+    if(ms.has(q[1]))throw Error("Metrologia avançada: questão repetida "+q[1]);ms.add(q[1]);
+    if(q[0]==="num"){mn++;if(!Number.isFinite(Number(q[2].replace(",",".")))||!q[3]||!q[4])throw Error("Metrologia avançada: número ou unidade inválida");}
+    else if(q[0]==="mc"){mm++;if(q[2].length!==4||new Set(q[2]).size!==4||q[3]!==0||!q[4])throw Error("Metrologia avançada: múltipla escolha inválida");}
+    else if(q[0]==="vf"){mv++;if(typeof q[2]!=="boolean"||!q[3])throw Error("Metrologia avançada: V/F inválido");}
+    else throw Error("Metrologia avançada: tipo desconhecido");
+  }
+}
+for(const p of projetosMetrologiaAvancada)if(!mi.has(p.lib)||!p.seg.includes("Simulação escolar"))throw Error("Metrologia avançada: projeto inválido");
+if(ms.size!==160||mi.size!==16||projetosMetrologiaAvancada.length!==4)throw Error("Metrologia avançada: total errado");
+console.log("  ok: Metrologia 16–18, "+mn+" numéricas, "+mm+" MC, "+mv+" V/F; IDs distintos, projetos e segurança.");
 process.exit(falhas ? 1 : 0);
