@@ -233,4 +233,23 @@ for(const [f,c] of Object.entries(filosofia.cursos)){
 }
 if(fiQ.size!==80||fiI.size!==8||Object.keys(filosofia.cursos).join(",")!=="16-18"||filosofia.projetos["16-18"].length!==2)throw Error("Filosofia: total/faixas errados");
 console.log("  ok: Filosofia, "+fim+" MC, "+fiv+" VF, 80 questões/8 lições, projetos, rubrica e privacidade.");
+const {default: artes}=await import("./cursos/artes.mjs");
+const arQ=new Set(),arI=new Set(),arF=new Set();let arm=0,arv=0;
+for(const [f,c] of Object.entries(artes.cursos)){
+ const ls=c.unidades.flatMap(u=>u.licoes);
+ for(const l of ls){
+  if(arI.has(l.id)||l.q.length!==10||!l.m.seg.includes("não copie música ou imagem protegida"))throw Error("Artes: lição inválida "+l.id);
+  arI.add(l.id);
+  if(l.fig){if(!l.fig.startsWith("<svg")||!l.fig.includes('role="img"')||!l.fig.includes("aria-label=")||/<script|<foreignObject|on\w+=|https?:/i.test(l.fig))throw Error("Artes: SVG inválido");arF.add(l.fig);}
+  for(const q of l.q){
+   if(arQ.has(q[1]))throw Error("Artes: questão repetida "+q[1]);arQ.add(q[1]);
+   if(q[0]==="mc"){arm++;if(q[2].length!==4||new Set(q[2]).size!==4||q[3]!==0||!q[4])throw Error("Artes: MC inválida");}
+   else if(q[0]==="vf"){arv++;if(typeof q[2]!=="boolean"||!q[3])throw Error("Artes: VF inválida");}
+   else throw Error("Artes: tipo inesperado");
+  }
+ }
+ for(const p of artes.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("sem copiar música/imagem protegida"))throw Error("Artes: projeto inválido");
+}
+if(arQ.size!==160||arI.size!==16||arF.size!==6||Object.values(artes.projetos).flat().length!==4)throw Error("Artes: total/faixas errados");
+console.log("  ok: Artes, "+arm+" MC, "+arv+" VF, 160 questões/16 lições, seis SVGs, projetos, direitos e segurança.");
 process.exit(falhas ? 1 : 0);
