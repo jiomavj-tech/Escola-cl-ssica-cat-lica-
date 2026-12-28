@@ -28,7 +28,7 @@ export default {
     "Missão na cozinha: fogão e forno só com um adulto.",
     "Missão no mercado ou na rua: sempre com o pai ou a mãe.",
   ],
-  base: "Base: Base Nacional Comum Curricular (BNCC), Matemática, do 1º ao 9º ano: números, álgebra, geometria, grandezas e medidas, probabilidade e estatística. A aritmética clássica entra junto: tabuada, cálculo mental, prova real e prova dos nove, algoritmo de Euclides e números romanos. Fatoração, MMC e MDC reaproveitam o banco de Matemática que já existia no app. Para os anos finais, o Portal da Matemática da OBMEP tem aulas gratuitas. Na trilha de 13 a 15 anos, as habilidades selecionadas de números, álgebra, proporção e geometria são do 8º e 9º anos; incluindo fatoração de expressões e equações quadráticas (EF08MA09 e EF09MA09); não é cobertura integral da BNCC. Na trilha de 16 a 18 anos, o roteiro inclui habilidades selecionadas do Ensino Médio em funções, relações métricas, estatística e geometria. Não equivale ao currículo integral. Consulte a BNCC no portal oficial do MEC.",
+  base: "Base: Base Nacional Comum Curricular (BNCC), Matemática, do 1º ao 9º ano: números, álgebra, geometria, grandezas e medidas, probabilidade e estatística. A aritmética clássica entra junto: tabuada, cálculo mental, prova real e prova dos nove, algoritmo de Euclides e números romanos. Fatoração, MMC e MDC reaproveitam o banco de Matemática que já existia no app. Para os anos finais, o Portal da Matemática da OBMEP tem aulas gratuitas. Na trilha de 13 a 15 anos, as habilidades selecionadas de números, álgebra, proporção e geometria são do 8º e 9º anos; incluindo fatoração de expressões e equações quadráticas (EF08MA09 e EF09MA09); não é cobertura integral da BNCC. Na trilha de 16 a 18 anos, o roteiro inclui habilidades selecionadas do Ensino Médio em funções, relações métricas, estatística, progressões aritméticas e geométricas (EM13MAT507/508), e geometria analítica. Não equivale ao currículo integral. Consulte a BNCC no portal oficial do MEC.",
   material: "Material: caderno quadriculado, lápis e borracha, régua de 30 cm, fita métrica, esquadro, transferidor, compasso escolar, dado, palitos de picolé ou feijões para contar, relógio de ponteiros, copo medidor e balança de cozinha.",
   cursos: {
     "6-8": { faixa: "6 a 8 anos", leitor: true, unidades: [
@@ -58,6 +58,7 @@ export default {
       SOON(2, "Trigonometria", "#b45309", ["s2", "Topógrafo"], ["Seno, cosseno e tangente", "Triângulos quaisquer", "Medir alturas", "Telhado e rampa"]),
       SOON(3, "Probabilidade e estatística", "#0f766e", ["s3", "Estatístico"], ["Contagem", "Probabilidade", "Média, moda e desvio", "Ler pesquisas sem ser enganado"]),
       SOON(4, "Matemática da oficina", "#1d4ed8", ["s4", "Projetista"], ["Áreas e volumes compostos", "Orçamento de material", "Escalas e plantas", "Projeto completo"]),
+      SOON(5, "Sequências e geometria analítica", "#be185d", ["s5", "Analista de padrões"], ["Progressão aritmética", "Progressão geométrica", "Distância e ponto médio", "Equação da reta e posição relativa"]),
     ] },
   },
   projetos: { "6-8": [], "9-12": [], "13-15": [], "16-18": [] },

@@ -262,3 +262,6 @@ O conteúdo veio de fontes oficiais, não do GitHub: Caderno de Educação Finan
 
 ## Matemática 13–15 — unidade 5
 - Quatro novas lições, 40 questões, quatro missões e um projeto fictício em papel: produtos notáveis/fatoração, produto nulo, equações ax²=b em R, discriminante e fórmula quadrática, problemas de áreas e validação contextual. Grande maioria de respostas numéricas digitadas. Referência BNCC MEC: [EF08MA09](https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=315) e [EF09MA09](https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=319), exercícios próprios. Preserva literalmente unidades, projetos e progresso anteriores nas quatro faixas.
+
+## Matemática 16–18 — unidade 5
+- Quatro novas lições, 40 questões, quatro missões e um projeto em papel: progressões aritméticas e geométricas, termos/somas e domínio discreto; distância/ponto médio, inclinação e equação da reta, paralelismo/perpendicularidade. Modelos abstratos, não investimento real ou projeto de obra. Fontes [BNCC MEC EM13MAT507/508](https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=546), [Portal da Matemática IMPA/OBMEP: geometria analítica](https://portaldaobmep.impa.br/uploads/material_teorico/deuyxwva6mg4c.pdf#page=2). Exercícios próprios e progresso anterior preservado.
