@@ -65,4 +65,26 @@ conferir(
 
 console.log(falhas ? `\n${falhas} teste(s) falharam.` : "\nTodos os testes passaram.");
 await import("./testar-cache.mjs");
+
+// A trilha de Português tem identidade e chaves próprias, sem colisão de IDs,
+// quatro alternativas válidas por questão, e referência a projetos existentes.
+const {default: portugues}=await import("./cursos/portugues.mjs");
+const pids=new Set(), pq=new Set();
+let pn=0;
+for(const [f,curso] of Object.entries(portugues.cursos)){
+  const ls=curso.unidades.flatMap(u=>u.licoes);
+  for(const l of ls){
+    if(pids.has(l.id)||l.q.length!==10)throw Error("Português: lição duplicada ou incompleta "+l.id);
+    pids.add(l.id);
+    for(const q of l.q){
+      if(pq.has(q[1]))throw Error("Português: questão repetida "+q[1]);
+      pq.add(q[1]);pn++;
+      if(q[0]==="mc"&&(q[2].length!==4||new Set(q[2]).size!==4||!Number.isInteger(q[3])||q[3]<0||q[3]>3||!q[4]))throw Error("Português: alternativas inválidas "+q[1]);
+      if(q[0]==="vf"&&(typeof q[2]!=="boolean"||!q[3]))throw Error("Português: V/F inválido");
+    }
+  }
+  for(const p of portugues.projetos[f])if(!ls.some(l=>l.id===p.lib))throw Error("Português: projeto sem lição "+p.lib);
+}
+if(pn!==160||pids.size!==16)throw Error("Português: total inicial divergente");
+console.log("  ok: Português, 160 questões distintas, 16 lições, 4 alternativas por MC e projetos válidos.");
 process.exit(falhas ? 1 : 0);
