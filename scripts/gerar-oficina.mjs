@@ -103,15 +103,15 @@ const FAIXA_SUG=(function(){const ok=k=>CURSOS[k]&&!CURSOS[k].soon;try{const q=n
 
   // Pergunta de resposta digitada: ["num", pergunta, "resposta", explicação, "unidade"?].
   // A criança escreve o número; não há opções para chutar. Aceita vírgula ou ponto
-  // nos decimais e ponto de milhar ("1.200"); fração ("3/4") é comparada como escrita.
+  // nos decimais e ponto de milhar ("1.200"); frações seguem a forma pedida, unidade explícita é validada.
   troca(".opts{display:grid;gap:12px}", ".opts{display:grid;gap:12px}.numq{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.numq input{font:inherit;font-size:28px;font-weight:800;width:min(260px,70vw);padding:12px 16px;border:3px solid var(--line);border-radius:16px;background:var(--card);color:inherit;text-align:center}.numq input:focus{outline:none;border-color:var(--blue)}.numq input.ok{border-color:#14a35a}.numq input.bad{border-color:var(--bad)}.numq span{font-size:22px;font-weight:700}");
   troca("    else corpo+=`<div class=\"opts\">${q[2].map((o,i)=>`<button class=\"opt ${marca(i)}\"",
     "    else if(q[0]===\"num\"){corpo+=`<div class=\"numq\"><input id=\"numIn\" inputmode=\"${/\\//.test(q[2])?\"text\":\"decimal\"}\" autocomplete=\"off\" aria-label=\"Sua resposta\" value=\"${esc(pl.sel??\"\")}\" ${res?`disabled class=\"${res}\"`:\"\"}>${q[4]?`<span>${esc(q[4])}</span>`:\"\"}</div><p class=\"note\">Escreva a resposta${/\\//.test(q[2])?\" como fração, por exemplo 2/3\":\"\"}${q[4]?\" em \"+esc(q[4]):\"\"}. Depois toque em Verificar.</p>`}\n    else corpo+=`<div class=\"opts\">${q[2].map((o,i)=>`<button class=\"opt ${marca(i)}\"");
-  troca("const certo=q=>", `const numNorm=t=>{t=String(t??"").replace(/R\\$|\\s/g,"").replace(/[−–]/g,"-").replace(/[a-zA-ZÀ-ÿ°%²³]+\\.?$/,"");if(/\\//.test(t))return t.replace(/^\\+/,"");if(/,/.test(t))t=t.replace(/\\./g,"").replace(",",".");else if(/^-?\\d{1,3}(\\.\\d{3})+$/.test(t))t=t.replace(/\\./g,"");return t};
-const numIgual=(a,b)=>{const x=numNorm(a),y=numNorm(b);if(!x)return false;if(/\\//.test(y))return x===y;const n=Number(x),m=Number(y);return x!==""&&!isNaN(n)&&Math.abs(n-m)<1e-9};
-const certo=q=>`);
+  // Código compartilhado entre a geração e testes do avaliador, sem alterar o banco de questões.
+  const respostaNumerica=readFileSync(resolve(RAIZ,"scripts/resposta-numerica.mjs"),"utf8").replace("export {numIgual};","");
+  troca("const certo=q=>", respostaNumerica+"\nconst certo=q=>");
   troca(`const textoCerto=q=>q[0]==="vf"`, `const textoCerto=q=>q[0]==="num"?q[2]+(q[4]?" "+q[4]:""):q[0]==="vf"`);
-  troca("ok=pl.sel===certo(item.q);", "ok=item.q[0]===\"num\"?numIgual(pl.sel,item.q[2]):pl.sel===certo(item.q);");
+  troca("ok=pl.sel===certo(item.q);", "ok=item.q[0]===\"num\"?numIgual(pl.sel,item.q):pl.sel===certo(item.q);");
   troca(`const ops=q[0]==="vf"?"Verdadeiro ou falso?"`, `const ops=q[0]==="num"?"Escreva a resposta.":q[0]==="vf"?"Verdadeiro ou falso?"`);
   troca(`document.addEventListener("keydown",e=>{`, `document.addEventListener("input",e=>{if(e.target.id==="numIn"&&player&&!player.res){const v=e.target.value;player.sel=v.trim()?v:null;const b=document.querySelector('[data-a="verificar"]');if(b)b.disabled=!v.trim()}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="numIn"){e.preventDefault();const b=document.querySelector('[data-a="verificar"]:not([disabled])');if(b)b.click();return}});
