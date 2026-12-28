@@ -1158,9 +1158,9 @@ with sync_playwright() as p:
   page.get_by_role('button',name='Faísca juvenil fictício',exact=False).click()
   assert page.locator('[data-l="f.2"]').is_enabled()
   page.locator('[data-l="f.2"]').click()
-  assert page.get_by_text('Desenergização: conceito e limites',exact=True).is_visible()
+  assert page.locator('.play').get_by_role('heading',name='Desenergização: conceito e limites',exact=True).is_visible()
   assert page.get_by_text('Desligar um interruptor ou disjuntor não prova',exact=False).is_visible()
-  page.locator('[data-a="fechar"]').click() if page.locator('[data-a="fechar"]').count() else page.reload(wait_until='domcontentloaded')
+  page.reload(wait_until='domcontentloaded')
   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name='Faísca juvenil fictício',exact=False).click()
   assert page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",juvenile_f['id'])==juvenile_f
   page.goto(url+'/academia/eletrica/?faixa=13-15',wait_until='domcontentloaded')
