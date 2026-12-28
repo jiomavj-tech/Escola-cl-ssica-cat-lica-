@@ -1,3 +1,4 @@
+import etapa2 from "./ciencias-expansao.mjs";
 /** Ciências: trilha inicial por idade, exemplos e questões originais, BNCC selecionada. */
 const Q=(q,a,b,c,d,e)=>["mc",q,[a,b,c,d],0,e];
 const N=(q,a,e,u)=>["num",q,String(a),e,u];
@@ -215,6 +216,22 @@ export default{
  base:"BNCC/MEC, Ciências da Natureza no Fundamental e Ensino Médio (habilidades selecionadas); NASA, USGS, EPE, NIH/NHGRI, OpenStax Biology 2e; Catecismo §§159, 283–284 para distinguir fé, razão e ciência. Conteúdo didático original, não cobertura integral nem orientação médica, ambiental ou técnica profissional.",
  material:"Caderno, lápis, régua comum e objetos seguros da casa quando indicados; todas as atividades têm alternativa em papel.",
  fontes:[
+ {t:"Convenção da Diversidade Biológica — art. 2, definições",url:"https://www.cbd.int/convention/articles?a=cbd-02"},
+ {t:"OpenStax — processos sensoriais",url:"https://openstax.org/books/biology-2e/pages/36-1-sensory-processes"},
+ {t:"OpenStax — som",url:"https://openstax.org/books/college-physics-2e/pages/17-1-sound"},
+ {t:"OpenStax — tipos de matéria e misturas",url:"https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter"},
+ {t:"OpenStax — ecologia de comunidades",url:"https://openstax.org/books/biology-2e/pages/45-6-community-ecology"},
+ {t:"OpenStax — dados, amostragem e variação",url:"https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling"},
+ {t:"MEC — BNCC EF03CI, luz e som",url:"https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=339"},
+ {t:"MEC — BNCC EF05CI, sistemas do corpo",url:"https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=343"},
+ {t:"OpenStax — sistemas digestórios",url:"https://openstax.org/books/biology-2e/pages/34-1-digestive-systems"},
+ {t:"OpenStax — circulação",url:"https://openstax.org/books/biology-2e/pages/40-introduction"},
+ {t:"OpenStax — dinâmica de Newton",url:"https://openstax.org/books/college-physics-2e/pages/4-introduction-to-dynamics-newtons-laws-of-motion"},
+ {t:"OpenStax — ondas e espectro",url:"https://openstax.org/books/college-physics-2e/pages/24-3-the-electromagnetic-spectrum"},
+ {t:"OpenStax — reflexão",url:"https://openstax.org/books/college-physics-2e/pages/25-2-the-law-of-reflection"},
+ {t:"OpenStax — refração",url:"https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction"},
+ {t:"OpenStax — tabela periódica",url:"https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table"},
+ {t:"OpenStax — equações químicas (conceitos, não experimento)",url:"https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations"},
  {t:"BNCC — anos iniciais, Ciências",url:"https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=335"},
  {t:"BNCC — Ciências da Natureza no Ensino Médio",url:"https://www.gov.br/mec/pt-br/cne/bncc_ensino_medio.pdf#page=119"},
  {t:"USGS — ciclo da água (português)",url:"https://www.usgs.gov/water-science-school/o-ciclo-da-agua-water-cycle-portuguese"},
@@ -231,10 +248,10 @@ export default{
  {t:"Catecismo §159 — fé e ciência",url:"https://www.vatican.va/archive/cathechism_po/index_new/p1s1c3_142-184_po.html"},
  {t:"Catecismo §§283–284 — investigação e criação",url:"https://www.vatican.va/content/dam/wss/archive/cathechism_po/index_new/p1s2c1_198-421_po.html"}
  ],
- cursos:{"6-8":{faixa:"6 a 8 anos",leitor:true,unidades:[k]},"9-12":{faixa:"9 a 12 anos",unidades:[j]},"13-15":{faixa:"13 a 15 anos",unidades:[a]},"16-18":{faixa:"16 a 18 anos",unidades:[s]}},
+ cursos:{"6-8":{faixa:"6 a 8 anos",leitor:true,unidades:[k,etapa2.unidades["6-8"]]},"9-12":{faixa:"9 a 12 anos",unidades:[j,etapa2.unidades["9-12"]]},"13-15":{faixa:"13 a 15 anos",unidades:[a,etapa2.unidades["13-15"]]},"16-18":{faixa:"16 a 18 anos",unidades:[s,etapa2.unidades["16-18"]]}},
  projetos:{
- "6-8":[P("ck1.4","Meu caderno da natureza","Registrar quatro observações e uma pergunta.",["Desenhar dois objetos seguros.","Observar uma planta de longe.","Desenhar dia/noite sem olhar ao Sol.","Separar observação e previsão."])],
- "9-12":[P("cj1.4","Água, vida e céu","Construir modelos simples de natureza.",["Desenhar ciclo da água.","Representar célula e cadeia alimentar.","Desenhar posições Terra, Lua e Sol.","Anotar limites dos modelos."])],
- "13-15":[P("ca1.4","Energia e ambiente em números","Analisar dados fictícios com unidade e contexto.",["Criar tabela fictícia de consumo.","Calcular energia em kWh.","Comparar uma série climática fictícia.","Distinguir simulação, evidência e decisão."])],
- "16-18":[P("cs1.4","Investigação e limites","Elaborar relatório com hipótese, evidência e domínio.",["Escolher pergunta empírica segura.","Criar tabela fictícia claramente rotulada.","Calcular e discutir limites.","Distinguir pergunta empírica, filosófica e teológica."])]
+ "6-8":[P("ck1.4","Meu caderno da natureza","Registrar quatro observações e uma pergunta.",["Desenhar dois objetos seguros.","Observar uma planta de longe.","Desenhar dia/noite sem olhar ao Sol.","Separar observação e previsão."]),...etapa2.projetos["6-8"]],
+ "9-12":[P("cj1.4","Água, vida e céu","Construir modelos simples de natureza.",["Desenhar ciclo da água.","Representar célula e cadeia alimentar.","Desenhar posições Terra, Lua e Sol.","Anotar limites dos modelos."]),...etapa2.projetos["9-12"]],
+ "13-15":[P("ca1.4","Energia e ambiente em números","Analisar dados fictícios com unidade e contexto.",["Criar tabela fictícia de consumo.","Calcular energia em kWh.","Comparar uma série climática fictícia.","Distinguir simulação, evidência e decisão."]),...etapa2.projetos["13-15"]],
+ "16-18":[P("cs1.4","Investigação e limites","Elaborar relatório com hipótese, evidência e domínio.",["Escolher pergunta empírica segura.","Criar tabela fictícia claramente rotulada.","Calcular e discutir limites.","Distinguir pergunta empírica, filosófica e teológica."]),...etapa2.projetos["16-18"]]
  }};

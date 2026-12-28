@@ -126,7 +126,7 @@ const cs=new Set(),ci=new Set();let cn=0,cm=0,cv=0;
 for(const [f,c] of Object.entries(ciencias.cursos)){
   const ls=c.unidades.flatMap(u=>u.licoes);
   for(const l of ls){
-    if(ci.has(l.id)||l.q.length!==10||!l.m.seg.includes("Sem tomadas"))throw Error("Ciências: lição ou segurança inválida "+l.id);
+    if(ci.has(l.id)||l.q.length!==10||(!l.m.seg.includes("Sem tomadas")&&!l.m.seg.includes("Somente papel e lápis ou simulação estática")))throw Error("Ciências: lição ou segurança inválida "+l.id);
     ci.add(l.id);
     for(const q of l.q){
       if(cs.has(q[1]))throw Error("Ciências: questão repetida "+q[1]);cs.add(q[1]);
@@ -136,10 +136,10 @@ for(const [f,c] of Object.entries(ciencias.cursos)){
       else throw Error("Ciências: tipo desconhecido");
     }
   }
-  for(const p of ciencias.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("Somente estudo seguro"))throw Error("Ciências: projeto inválido");
+  for(const p of ciencias.projetos[f])if(!ls.some(l=>l.id===p.lib)||(!p.seg.includes("Somente estudo seguro")&&!p.seg.includes("Somente papel e lápis ou simulação estática")))throw Error("Ciências: projeto inválido");
 }
-if(cs.size!==160||ci.size!==16)throw Error("Ciências: total errado");
-console.log("  ok: Ciências, "+cn+" numéricas, "+cm+" MC, "+cv+" V/F; 160 questões/16 lições, IDs, projetos e segurança.");
+if(cs.size!==320||ci.size!==32)throw Error("Ciências: total errado");
+console.log("  ok: Ciências, "+cn+" numéricas, "+cm+" MC, "+cv+" V/F; 320 questões/32 lições, IDs, projetos e segurança.");
 const {default: historia}=await import("./cursos/historia.mjs");
 const hs=new Set(),hi=new Set();let hn=0,hm=0,hv=0;
 for(const [f,c] of Object.entries(historia.cursos)){
@@ -428,5 +428,16 @@ for(const [k,v] of Object.entries(c)){
  if(u.n!==2||u.licoes.length!==4||u.licoes[3].q.some(q=>!q[1].includes(u.licoes[3].ideia.split(". ")[0].replace(/^Leia: |^Texto original: /,"").replace(/^'/,""))))throw Error("Português: contexto de leitura "+k);
 }
 console.log("  ok: Português unidade 2: 160 questões novas, 16 lições, 16 missões, 4 projetos; unidade 1 literal e contexto de leitura.");
+}
+{
+const baseHashes=JSON.parse(readFileSync(new URL("./ciencias-unidade1-hashes.json",import.meta.url),"utf8"));
+const h=readFileSync(new URL("../ciencias/index.html",import.meta.url),"utf8");
+const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")));
+for(const [k,v] of Object.entries(c)){
+ if(v.unidades.length!==2||v.projetos.length!==2||createHash("sha256").update(JSON.stringify([v.unidades[0],v.projetos[0]])).digest("hex")!==baseHashes[k])throw Error("Ciências: legado ou expansão "+k);
+ const u=v.unidades[1];
+ if(u.n!==2||u.licoes.length!==4||u.licoes.some(l=>l.m.mat!=="Papel e lápis"||!l.m.seg.includes("Não manipular substâncias"))||v.projetos[1].mat!=="Papel e lápis")throw Error("Ciências: segurança da unidade 2 "+k);
+}
+console.log("  ok: Ciências unidade 2: 160 questões, 16 lições, 16 missões, 4 projetos; unidade 1 literal e dados fictícios.");
 }
 process.exit(falhas ? 1 : 0);
