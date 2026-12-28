@@ -252,4 +252,22 @@ for(const [f,c] of Object.entries(artes.cursos)){
 }
 if(arQ.size!==160||arI.size!==16||arF.size!==6||Object.values(artes.projetos).flat().length!==4)throw Error("Artes: total/faixas errados");
 console.log("  ok: Artes, "+arm+" MC, "+arv+" VF, 160 questões/16 lições, seis SVGs, projetos, direitos e segurança.");
+const {default: catequese}=await import("./cursos/catequese.mjs");
+const ctQ=new Set(),ctI=new Set();let ctm=0,ctv=0;
+for(const [f,c] of Object.entries(catequese.cursos)){
+ const ls=c.unidades.flatMap(u=>u.licoes);
+ for(const l of ls){
+  if(ctI.has(l.id)||l.q.length!==10||!l.m.seg.includes("Não registre pecados, confissões"))throw Error("Catequese: lição/privacidade inválida "+l.id);
+  ctI.add(l.id);
+  for(const q of l.q){
+   if(ctQ.has(q[1]))throw Error("Catequese: questão repetida "+q[1]);ctQ.add(q[1]);
+   if(q[0]==="mc"){ctm++;if(q[2].length!==4||new Set(q[2]).size!==4||q[3]!==0||!q[4])throw Error("Catequese: MC inválida");}
+   else if(q[0]==="vf"){ctv++;if(typeof q[2]!=="boolean"||!q[3])throw Error("Catequese: VF inválida");}
+   else throw Error("Catequese: tipo inesperado");
+  }
+ }
+ for(const p of catequese.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("não registrar confissão"))throw Error("Catequese: projeto inválido");
+}
+if(ctQ.size!==160||ctI.size!==16||Object.values(catequese.projetos).flat().length!==4||catequese.fontes.length!==28||catequese.fontes.some(f=>!/^https:\/\/(www|press)\.vatican\.va\//.test(f.url)))throw Error("Catequese: total/faixas/fontes errados");
+console.log("  ok: Catequese, "+ctm+" MC, "+ctv+" VF, 160 questões/16 lições, projetos, 28 fontes oficiais e privacidade.");
 process.exit(falhas ? 1 : 0);
