@@ -159,7 +159,7 @@ with sync_playwright() as p:
   print(width,'Latim 15–18: home por idade, faixa própria, 30 lições, quiz 5/5 e progresso separado offline',flush=True)
   # Português: todas as faixas partem da home offline, depois duas provas reais.
   page.goto(url+'/academia/',wait_until='domcontentloaded')
-  page.evaluate("()=>localStorage.setItem('classica_hist',JSON.stringify([{id:'POR-V54-001',marcador:'legado-ficticio'}]))")
+  page.evaluate("()=>localStorage.setItem('classica_hist',JSON.stringify([{data:'27/12/2026',mat:'Português',acertos:7,total:10,nota:'7,0',vEstadoAtual:1}]))")
   history=page.evaluate("()=>localStorage.getItem('classica_hist')")
   for age,faixa in [(7,'6-8'),(11,'9-12'),(17,'16-18'),(14,'13-15')]:
    page.goto(url+'/academia/',wait_until='domcontentloaded')
