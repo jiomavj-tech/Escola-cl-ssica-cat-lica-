@@ -240,3 +240,7 @@ O conteúdo veio de fontes oficiais, não do GitHub: Caderno de Educação Finan
 ## Educação financeira — revisão 6-8
 - 16 missões e dois projetos em papel ou planilha offline de dados fictícios. Sem abertura de conta, uso de banco/corretora, compras, transferências, vendas, doações ou dados privados.
 - Assinatura cumulativa dos IDs, tipos e respostas de 64 lições/640 posições e 8 projetos legados.
+
+## Educação financeira — revisão 9-12
+- 16 missões e dois projetos em papel ou planilha offline de dados fictícios. Sem abertura de conta, uso de banco/corretora, compras, transferências, vendas, doações ou dados privados.
+- Assinatura cumulativa dos IDs, tipos e respostas de 64 lições/640 posições e 8 projetos legados.
