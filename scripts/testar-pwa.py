@@ -2066,6 +2066,50 @@ with sync_playwright() as p:
   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name='Finanças 13-15 fictício',exact=False).click()
   assert page.evaluate("()=>JSON.parse(localStorage.getItem('financas.perfis'))['fin-a'].licoes['a3.4'].melhor")==10
   print(width,'Finanças 13-15: quiz 10/10, missão/projeto fictícios, gabaritos, perfis e histórico preservados offline',flush=True)
+  # Educação Financeira 16-18: fixture de aluno legado, atividades só papel.
+  page.goto(url+'/academia/',wait_until='domcontentloaded')
+  fi_legacy=page.evaluate("()=>localStorage.getItem('classica_hist')")
+  page.evaluate("""([tag,prefix,lid,pn])=>{const ps=JSON.parse(localStorage.getItem('financas.perfis')||'{}'),mk=(id,nome,curso)=>({v:1,id,nome,curso,criado:123,atualizado:123,xp:100,dias:{},licoes:{},missoes:{},erros:{},insignias:{},treinos:0,pin:'2468',liberar:false,meta:30}),p=mk('fin-s','Finanças 16-18 fictício',tag);if(!ps['fin-outro'])ps['fin-outro']=mk('fin-outro','Finanças outro fictício','financas-6-8');for(let n=1;n<=4;n++)for(let i=1;i<=4;i++){let id=prefix+n+'.'+i;if(id!==lid)p.licoes[id]={total:10,melhor:8,vezes:1,aprovado:true,em:123}}p.missoes['P'+pn]={st:'ok',em:123,nota:'fixture anterior'};ps[p.id]=p;localStorage.setItem('financas.perfis',JSON.stringify(ps))}""",['financas-16-18','s','s2.4',6])
+  todos=page.evaluate("()=>JSON.parse(localStorage.getItem('financas.perfis'))")
+  before=todos['fin-s']
+  page.goto(url+'/academia/financas/?faixa=16-18',wait_until='domcontentloaded')
+  if page.locator('[data-a="perfis"]').count()>0:page.locator('[data-a="perfis"]').click()
+  page.get_by_role('button',name='Finanças 16-18 fictício',exact=False).click()
+  assert page.locator('[data-l="s2.4"]').is_enabled()
+  page.locator('[data-l="s2.4"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["Reserva planejada com disponibilidade adequada", "R$ 2.000", "2%", "Verdadeiro", "Para calcular o resultado da simulação", "R$ 3.030", "Rever dados, hipóteses, objetivo e risco sem impulso", "Falso", "Valor de cada parte, total, variação e o que aconteceu", "Pais ou responsáveis legais"]:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  assert page.get_by_text('Somente papel ou planilha offline com valores fictícios.',exact=False).is_visible()
+  page.locator('[data-fiz="s2.4"]').click()
+  page.locator('[data-conf="s2.4"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_text('Já confirmada',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.locator('[data-v="missoes"]').click()
+  p=page.get_by_text("5. Carteira de treino de 6 meses",exact=True).locator('xpath=../..')
+  p.locator('summary').click()
+  assert p.get_by_text('Somente papel ou planilha offline com valores fictícios.',exact=False).is_visible()
+  page.locator('[data-fiz="P5"]').click()
+  page.locator('[data-conf="P5"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  now=page.evaluate("()=>JSON.parse(localStorage.getItem('financas.perfis'))")
+  after=now['fin-s']
+  assert all(after['licoes'][x]==v for x,v in before['licoes'].items())
+  assert after['missoes']['P6']==before['missoes']['P6'] and after['licoes']['s2.4']['melhor']==10 and after['missoes']['s2.4']['st']=='ok' and after['missoes']['P5']['st']=='ok' and after['xp']>before['xp']
+  assert all(now[x]==v for x,v in todos.items() if x!='fin-s')
+  assert page.evaluate("()=>localStorage.getItem('classica_hist')")==fi_legacy
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name='Finanças 16-18 fictício',exact=False).click()
+  assert page.evaluate("()=>JSON.parse(localStorage.getItem('financas.perfis'))['fin-s'].licoes['s2.4'].melhor")==10
+  print(width,'Finanças 16-18: quiz 10/10, missão/projeto fictícios, gabaritos, perfis e histórico preservados offline',flush=True)
   # Painel central: consulta local somente leitura, dados fictícios e isolamento.
   page.goto(url+'/academia/',wait_until='load')
   page.wait_for_function("document.getElementById('pwaStatus').textContent.startsWith('Versão: ')",timeout=30000)

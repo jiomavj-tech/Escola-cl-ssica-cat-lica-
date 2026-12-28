@@ -529,4 +529,10 @@ const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa"
 const ls=c.unidades.flatMap(u=>u.licoes);if(ls.length!==16||c.projetos.length!==2||ls.some(l=>!l.m.seg.includes("Somente papel ou planilha offline com valores fictícios")||!l.m.mat.includes("Papel"))||c.projetos.some(p=>!p.seg.includes("Somente papel ou planilha offline com valores fictícios")))throw Error("Finanças 13-15: segurança");
 console.log("  ok: Finanças 13-15 — 16 missões e dois projetos somente papel/simulação, valores fictícios.");
 }
+{
+const h=readFileSync(new URL("../financas/index.html",import.meta.url),"utf8");
+const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")))["financas-16-18"];
+const ls=c.unidades.flatMap(u=>u.licoes);if(ls.length!==16||c.projetos.length!==2||ls.some(l=>!l.m.seg.includes("Somente papel ou planilha offline com valores fictícios")||!l.m.mat.includes("Papel"))||c.projetos.some(p=>!p.seg.includes("Somente papel ou planilha offline com valores fictícios")))throw Error("Finanças 16-18: segurança");
+console.log("  ok: Finanças 16-18 — 16 missões e dois projetos somente papel/simulação, valores fictícios.");
+}
 process.exit(falhas ? 1 : 0);

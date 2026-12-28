@@ -130,3 +130,5 @@ A tela inicial oferece um painel dos 17 cursos, com cadastros separados por curs
 - Educação financeira 9-12: 16 missões e dois projetos revisados para papel/simulação e valores fictícios, sem conta/aplicação/compra real, dados familiares ou atividades físicas de risco. IDs, tipos e gabaritos preservados.
 
 - Educação financeira 13-15: 16 missões e dois projetos revisados para papel/simulação e valores fictícios, sem conta/aplicação/compra real, dados familiares ou atividades físicas de risco. IDs, tipos e gabaritos preservados.
+
+- Educação financeira 16–18: 16 missões e dois projetos revisados para papel/simulação, sem contas, investimentos ou informação pessoal; risco, liquidez, FGC, tributos de 2026 e moradia em exemplos fictícios, fontes oficiais.
