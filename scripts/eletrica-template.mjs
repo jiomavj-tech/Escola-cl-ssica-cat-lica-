@@ -47,6 +47,38 @@ const VARIACOES=[
   [
     "${p.curso===\"eletrica-16-18\"?`<div class=\"card\"><h3>Automação e CLP: somente simulação</h3><p class=\"note\">Unidade 4: as orientações gerais de bancada abaixo não se aplicam aqui. Apenas papel ou simulação sem equipamento. Não conectar CLP, sensores, relés, motores, máquinas ou qualquer tensão. O exercício não substitui dispositivos de segurança, análise de riscos ou projeto profissional.</p><ul class=\"clean\"><li><a href=\"https://webstore.iec.ch/en/publication/68533\" target=\"_blank\" rel=\"noopener\">IEC 61131-3:2025 — descrição pública das linguagens</a></li><li><a href=\"https://content.helpme-codesys.com/en/CODESYS%20LD%20FBD/_cds_ld_element_contact.html\" target=\"_blank\" rel=\"noopener\">CODESYS — contatos LD</a></li><li><a href=\"https://content.helpme-codesys.com/en/libs/Standard/3.5.22.0/Timer/TON.html\" target=\"_blank\" rel=\"noopener\">CODESYS — TON</a></li><li><a href=\"https://content.helpme-codesys.com/en/libs/Standard/3.5.22.0/Counter/CTU.html\" target=\"_blank\" rel=\"noopener\">CODESYS — CTU</a></li><li><a href=\"https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12/\" target=\"_blank\" rel=\"noopener\">MTE — NR-12, segurança em máquinas</a></li></ul><p class=\"note\">Links para consulta teórica pelo responsável; não seguir tutoriais de instalação, não executar programas em equipamento.</p></div>`:\"\"}\n",
     ""
+  ],
+  [
+    "Fase 220: relatório teórico de riscos confirmado pelo responsável (sem instalação)",
+    "Fase 220: tomada na tábua com cores certas e continuidade sem curto, confirmada pelo pai"
+  ],
+  [
+    "Segurança elétrica: só papel ou simulação, sem instalação",
+    "Rede elétrica, sempre desligada e com o pai"
+  ],
+  [
+    "Trancada: responsável libera somente o estudo teórico",
+    "Trancada: só o pai libera, quando o aluno estiver pronto"
+  ],
+  [
+    "<b>Fase 220 (segurança e teoria)</b>",
+    "<b>Fase 220 (rede elétrica)</b>"
+  ],
+  [
+    "Somente teoria e papel; nenhuma montagem ou energização.",
+    "Toda prática é desligada; quem energiza é o pai."
+  ],
+  [
+    "Trancada. Libere quando ${esc(p.nome)} estiver pronto apenas para o estudo teórico. Não é autorização para trabalho.",
+    "Trancada. Libere só quando ${esc(p.nome)} estiver pronto: teoria primeiro, prática sempre desligada e com você."
+  ],
+  [
+    "Você confirma que a unidade é só teoria e papel, sem abrir quadro, montar, medir ou energizar instalações. Serviços reais são de profissionais autorizados.",
+    "Você confirma que vai supervisionar toda prática, sempre com o circuito desligado, travado e testado, e que só você energiza."
+  ],
+  [
+    "${p.curso!==\"eletrica-6-8\"?`<div class=\"card\"><h3>Fase 220: segurança e teoria</h3><p>As quatro lições da Fase 220 são exclusivamente em papel ou simulação, inclusive quando o responsável já liberou a fase em versões anteriores. Não abrir quadros, testar fios, montar tomadas nem energizar equipamentos nesta unidade. O selo Tomada Segura é apenas uma conquista didática, não certificação, capacitação ou autorização profissional.</p><ul class=\"clean\"><li><a href=\"https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-10-nr-10\" target=\"_blank\" rel=\"noopener\">MTE — NR-10 (vigente e transição de 2027)</a></li><li><a href=\"https://www.gov.br/inmetro/pt-br/acesso-a-informacao/perguntas-frequentes/avaliacao-da-conformidade/plugues-e-tomadas/o-que-sao-plugues-e-tomadas-padronizados\" target=\"_blank\" rel=\"noopener\">Inmetro — padrão brasileiro de plugues e tomadas</a></li></ul></div>`:\"\"}\n",
+    ""
   ]
 ];
 export function motorParaOutrosCursos(html){for(const [especial,base] of VARIACOES){if(html.split(especial).length!==2)throw Error("Motor Faísca: variação infantil não encontrada ou ambígua");html=html.replace(especial,base)}return html}
