@@ -1,3 +1,4 @@
+import {metrologiaAvancada,projetosMetrologiaAvancada} from "./metrologia-16-18.mjs";
 /**
  * Conteúdo do Curso de Metrologia. Lido por scripts/gerar-oficina.mjs.
  * Pergunta: ["mc", pergunta, [opções], índice certo, explicação] ou ["vf", afirmação, true/false, explicação].
@@ -16,6 +17,16 @@ export default {
   niveis: [[0, "Aprendiz"], [1200, "Medidor"], [2800, "Conferente"], [4800, "Inspetor Mirim"], [8000, "Metrologista Júnior"], [12000, "Mestre da Medida"]],
   meta: ["Meta cumprida!", "Faça a medida de hoje"],
   link: { t: "Apostila de metrologia (IFSC)", txt: "Apostila gratuita do antigo CEFET/SC, hoje IFSC, com régua, paquímetro, micrômetro, relógio comparador e tolerâncias. Boa para o pai preparar a aula.", url: "https://wiki.ifsc.edu.br/images/a/af/Apostila_metrologia.pdf", a: "Abrir a apostila (PDF)" },
+  fontes: [
+    {t:"VIM 2012 — Inmetro",url:"https://www.gov.br/inmetro/pt-br/assuntos/metrologia-cientifica/documentos-tecnicos-em-metrologia/vim_2012.pdf"},
+    {t:"Sistema Internacional de Unidades — Inmetro",url:"https://www.gov.br/inmetro/pt-br/assuntos/metrologia-cientifica/documentos-tecnicos-em-metrologia/si_versao_final.pdf"},
+    {t:"ISO 1101:2017 — tolerância geométrica (resumo oficial)",url:"https://www.iso.org/standard/66777.html"},
+    {t:"ISO 21920-1:2021 — indicação de textura (resumo oficial)",url:"https://www.iso.org/standard/72196.html"},
+    {t:"ISO 21920-2:2021 — parâmetros (resumo oficial)",url:"https://www.iso.org/standard/72226.html"},
+    {t:"GUM JCGM 100:2008 — BIPM",url:"https://www.bipm.org/en/doi/10.59161/JCGM100-2008E"},
+    {t:"JCGM 106:2012 — incerteza na avaliação de conformidade",url:"https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf/fe9537d2-e7d7-e146-5abb-2649c3450b25"},
+    {t:"Cartas de controle — NIST",url:"https://itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm"}
+  ],
   regras: [
     "Instrumento de medir não é ferramenta: paquímetro não risca, não bate, não aperta e não serve de chave.",
     "Só se mede peça parada: nunca encostar o instrumento em roda, broca ou eixo girando.",
@@ -24,8 +35,8 @@ export default {
     "Depois de usar: limpar, secar e guardar no estojo, longe de martelo e chaves.",
     "Medir alto (teto, prateleira) é com o pai segurando a escada ou fazendo a medida.",
   ],
-  base: "Base: Sistema Internacional de Unidades e Vocabulário Internacional de Metrologia (Inmetro), temperatura de referência de 20 °C para medir peças, e as apostilas de metrologia do Senai e do IFSC (régua, paquímetro, nônio, micrômetro, tolerâncias). 1 polegada = 25,4 mm exatos. Conferir na sua cópia antes de citar para terceiros. Na faixa de 13 a 15 anos, tolerâncias e ajustes seguem o sistema ISO 286, que no Brasil é a NBR 6158; os valores de H7, g6, h6, k6 e p6 conferem com as tabelas de ajustes das apostilas do IFSC.",
-  material: "Material da faixa de 9 a 12 anos: régua de aço de 30 cm, trena de 3 ou 5 m, paquímetro universal de 150 mm (de preferência analógico com nônio de 0,05 mm, e um digital para conferir), esquadro, caderno quadriculado, lápis, porcas, parafusos, buchas e pedaços de cano, moedas, brocas e chaves em milímetro e em polegada. Da faixa de 13 a 15 anos, além disso: micrômetro externo de 0 a 25 mm (e, se der, um de 25 a 50 mm com a haste-padrão), relógio comparador de 0,01 mm com curso de 10 mm, base magnética, esquadro de aço, goniômetro (transferidor universal), pente de rosca, calibrador de folga (jogo de lâminas) e verificador de raio. Para praticar: rolamentos e eixos usados, uma bicicleta e um móvel de casa.",
+  base: "Base: Sistema Internacional de Unidades e Vocabulário Internacional de Metrologia (Inmetro), temperatura de referência de 20 °C para medir peças, e as apostilas de metrologia do Senai e do IFSC (régua, paquímetro, nônio, micrômetro, tolerâncias). 1 polegada = 25,4 mm exatos. Conferir na sua cópia antes de citar para terceiros. Na faixa de 13 a 15 anos, tolerâncias e ajustes seguem o sistema ISO 286, que no Brasil é a NBR 6158; os valores de H7, g6, h6, k6 e p6 conferem com as tabelas de ajustes das apostilas do IFSC. Faixa 16 a 18: ISO 1101:2017 e ISO 21920-1/2:2021 (resumos públicos), VIM/Inmetro, GUM e JCGM 106/BIPM, NIST e-Handbook. Somente exercícios simulados; consulte norma e profissional para conformidade real.",
+  material: "Material da faixa de 9 a 12 anos: régua de aço de 30 cm, trena de 3 ou 5 m, paquímetro universal de 150 mm (de preferência analógico com nônio de 0,05 mm, e um digital para conferir), esquadro, caderno quadriculado, lápis, porcas, parafusos, buchas e pedaços de cano, moedas, brocas e chaves em milímetro e em polegada. Da faixa de 13 a 15 anos, além disso: micrômetro externo de 0 a 25 mm (e, se der, um de 25 a 50 mm com a haste-padrão), relógio comparador de 0,01 mm com curso de 10 mm, base magnética, esquadro de aço, goniômetro (transferidor universal), pente de rosca, calibrador de folga (jogo de lâminas) e verificador de raio. Para praticar: rolamentos e eixos usados, uma bicicleta e um móvel de casa. Faixa 16 a 18: papel, régua comum, lápis e calculadora; somente exemplos fictícios, nada de máquinas ou laudos reais.",
   cursos: {
     "9-12": { faixa: "9 a 12 anos", unidades: [
       { n: 1, t: "Medir é comparar", cor: "#0f766e", ins: { id: "j1", t: "Medidor Aprendiz" }, licoes: [
@@ -235,12 +246,7 @@ export default {
       SOON(3, "Tolerâncias e ajustes", "#1d4ed8", ["a3", "Ajustador"], ["Furo e eixo", "Folga e interferência", "O sistema ISO: H7, g6 e outros", "Escolher o ajuste do rolamento"]),
       SOON(4, "Ângulos", "#7c3aed", ["a4", "Mestre dos Ângulos"], ["Graus e minutos", "Transferidor e goniômetro", "Esquadro, gabaritos e verificadores", "Conferir um móvel no esquadro"]),
     ] },
-    "16-18": { faixa: "16 a 18 anos", soon: true, unidades: [
-      SOON(1, "Tolerância geométrica", "#0f766e", ["s1", "Geômetra"], ["Forma: planeza e circularidade", "Orientação: paralelismo e perpendicularidade", "Posição e simetria", "Batimento"]),
-      SOON(2, "Rugosidade e acabamento", "#b45309", ["s2", "Mão de Seda"], ["O que é rugosidade", "Ra e Rz", "O símbolo no desenho", "Comparar acabamentos"]),
-      SOON(3, "Calibração e incerteza", "#1d4ed8", ["s3", "Guardião do Padrão"], ["Calibrar é comparar com padrão", "Ler um certificado de calibração", "Incerteza de medição", "Rastreabilidade e o Inmetro"]),
-      SOON(4, "Controle de qualidade", "#7c3aed", ["s4", "Inspetor de Qualidade"], ["Amostragem", "Carta de controle", "Causa e efeito", "Relatório de qualidade"]),
-    ] },
+    "16-18": { faixa: "16 a 18 anos", unidades: metrologiaAvancada },
   },
   projetos: {
     "9-12": [
@@ -248,6 +254,6 @@ export default {
       { n: 2, lib: "j3.4", n4: 1, t: "Organizador de brocas", obj: "Furar um bloco de madeira para guardar as brocas, medindo cada uma com o paquímetro e etiquetando em milímetro e em polegada.", mat: "Bloco de madeira, brocas, paquímetro, etiquetas", pas: ["Medir cada broca no paquímetro.", "Escrever a medida em mm e a polegada mais próxima.", "O pai fura o bloco.", "Etiquetar cada furo."], seg: "Furadeira só com o pai." },
     ],
     "13-15": [],
-    "16-18": [],
+    "16-18": projetosMetrologiaAvancada,
   },
 };

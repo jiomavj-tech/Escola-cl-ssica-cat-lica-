@@ -163,6 +163,7 @@ document.addEventListener("keydown",e=>{`);
   troca(/<div class="card"><h3>Simulador de circuitos<\/h3>[\s\S]*?<\/a><\/div>/, `<div class="card"><h3>${escH(C.link.t)}</h3><p>${escH(C.link.txt)}</p><a href="\${PHET}" target="_blank" rel="noopener">${escH(C.link.a)}</a></div>`);
   troca(/<div class="card"><h3>Regras fixas de segurança<\/h3>[\s\S]*?(?=<div class="card"><h3>Notas para o pai<\/h3>)/,
     `<div class="card"><h3>${escH(C.regrasTitulo||"Regras fixas de segurança")}</h3><ul class="clean">\n${C.regras.map((r) => `  <li>${escH(r)}</li>`).join("\n")}</ul>\n  <p class="note">${escH(C.base)}</p></div>\n  `);
+  if (C.fontes?.length) troca('<div class="card"><h3>Notas para o pai</h3>', '<div class="card"><h3>Referências da trilha avançada</h3><p class="note">Consulte on-line as fontes originais. Os exemplos da trilha são didáticos.</p><ul class="clean">' + C.fontes.map(f => '<li><a href="' + escH(f.url) + '" target="_blank" rel="noopener">' + escH(f.t) + '</a></li>').join("") + '</ul></div><div class="card"><h3>Notas para o pai</h3>');
   troca(/<p class="note">Material das Unidades 1 e 2:[^<]*<\/p>/, `<p class="note">${escH(C.material)}</p>`);
 
   return s;
