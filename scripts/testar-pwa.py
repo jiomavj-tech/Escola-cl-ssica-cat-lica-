@@ -119,5 +119,43 @@ with sync_playwright() as p:
   assert lp['licoes']['11.1']['aprovado'] and lp['licoes']['11.3']['aprovado']
   assert page.locator('[data-l="22.5"]').is_enabled()
   print(width,'Latim: 22 unidades, 110 lições, 5/5 vocabulário e 5/5 escrita, progresso offline',flush=True)
+  # A home realmente encaminha a idade de 16 anos ao módulo de leitura.
+  page.goto(url+'/academia/',wait_until='domcontentloaded')
+  page.locator('#homeIdadeChips').get_by_role('button',name='16',exact=True).click()
+  page.locator('[data-curso="latim"]').click()
+  page.locator('#latimHub .menu-item.principal').click()
+  page.wait_for_url('**/latim/?faixa=15-18')
+  page.evaluate("()=>localStorage.setItem('classica_curso_latim',JSON.stringify({alunos:{'Latim avancado ficticio':{licoes:{L01:{aprovado:true}}}}}))")
+  page.locator('[data-a="perfis"]').click()
+  page.locator('[data-a="novoPerfil"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.locator('#pCurso').input_value()=='latim-2'
+  page.locator('#pNome').fill('Latim avancado ficticio')
+  page.locator('#fP button:not([type=button])').click()
+  assert page.locator('.unit:not(.soon)').count()==6
+  assert page.locator('[data-l]').count()==30
+  advanced=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('latim.perfis'))).find(p=>p.curso==='latim-2')")
+  assert advanced['licoes']=={} and 'importado' not in advanced
+  assert not page.locator('[data-l="r1.2"]').is_enabled()
+  page.locator('[data-l="r1.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['erat','apud','ablativo','erat','neutro']:
+   if page.locator('#txtResp').count():page.locator('#txtResp').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-l="r1.2"]').count()==0:
+   page.get_by_role('button',name='Latim avancado ficticio',exact=False).click()
+  assert page.locator('[data-l="r1.2"]').is_enabled()
+  updated=page.evaluate("(id)=>JSON.parse(localStorage.getItem('latim.perfis'))[id]",advanced['id'])
+  assert updated['licoes']['r1.1']['aprovado']
+  base_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('latim.perfis'))[id]",lp['id'])
+  assert base_after['licoes']==lp['licoes'] and base_after['xp']==lp['xp']
+  print(width,'Latim 15–18: home por idade, faixa própria, 30 lições, quiz 5/5 e progresso separado offline',flush=True)
   ctx.close()
  browser.close()
