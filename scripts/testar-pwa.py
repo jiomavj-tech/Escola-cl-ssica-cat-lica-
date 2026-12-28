@@ -1523,5 +1523,59 @@ with sync_playwright() as p:
    assert page.get_by_text('Material: papel e lápis. Nenhuma compra ou equipamento necessário.',exact=True).is_visible()
    assert page.get_by_role('link',name='SES/SC — prevenção de acidentes com crianças',exact=True).is_visible()
    print(width,k,'9–12: quiz 10/10, 16 missões/5 projetos só papel, confirmação e histórico/perfil 6–8 preservados offline',flush=True)
+  for k,lid,answers,ptitle in [
+   ("marcenaria","a3.3",["Penetrar na madeira","Aparência superficial","Produto autorizado para o uso","Verdadeiro","Afastar-se e avisar","Verdadeiro","Produto e condições","Riscos adicionais","Tabela no papel","Produto e finalidade"],"11. Gaveteiro em papel"),
+   ("mecanica","a3.4",["Afastar-se e avisar","Motor de ignição por centelha","Verdadeiro","Reter partículas","Incêndio e exposição","Verdadeiro","Profissional competente","Comunicada a profissional","Sintoma relatado e encaminhamento","Manter distância e avisar"],"11. Morsa em diagrama")
+  ]:
+   page.goto(url+'/academia/'+k+'/?faixa=13-15',wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()>0: page.locator('[data-a="perfis"]').click()
+   page.get_by_role('button',name=k+' 13 fictício',exact=False).click()
+   allprev=page.evaluate("(k)=>JSON.parse(localStorage.getItem(k+'.perfis'))",k)
+   old=next(v for v in allprev.values() if v['curso']==k+'-13-15')
+   assert old['licoes']['af.1']['melhor']==10 and old['fase220']
+   page.evaluate("""([k,lid,id])=>{const ps=JSON.parse(localStorage.getItem(k+'.perfis')),p=ps[id];for(let n=1;n<=3;n++)for(let i=1;i<=4;i++){let q='a'+n+'.'+i;if(q!==lid)p.licoes[q]={total:10,melhor:8,vezes:1,aprovado:true,em:123}}p.missoes.P5={st:'ok',em:123,nota:'fixture projeto antigo'};p.missoes['a1.1']={st:'ok',em:123,nota:'fixture missão antiga'};localStorage.setItem(k+'.perfis',JSON.stringify(ps))}""",[k,lid,old['id']])
+   before=page.evaluate("([k,id])=>JSON.parse(localStorage.getItem(k+'.perfis'))[id]",[k,old['id']])
+   page.reload(wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name=k+' 13 fictício',exact=False).click()
+   assert page.locator('[data-l="af.2"]').is_enabled()
+   page.locator('[data-l="'+lid+'"]').click()
+   page.locator('[data-a="quiz"]').click()
+   for a in answers:
+    page.get_by_role('button',name=a,exact=True).click()
+    page.locator('[data-a="verificar"]').click()
+    assert page.get_by_text('Isso aí!',exact=True).is_visible()
+    page.locator('[data-a="seguir"]').click()
+   assert page.get_by_text('Lição completa!',exact=True).is_visible()
+   page.locator('[data-fiz="'+lid+'"]').click()
+   page.locator('[data-conf="'+lid+'"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.get_by_text('Já confirmada',exact=True).is_visible()
+   page.locator('[data-a="fim"]').click()
+   page.locator('[data-v="missoes"]').click()
+   assert page.get_by_text('Projetos no papel (bônus)',exact=True).is_visible()
+   assert page.get_by_text('Somente papel e lápis ou simulação estática com responsável.',exact=False).count()==16
+   assert page.get_by_text('Somente papel ou simulação digital com responsável',exact=False).count()==5
+   p=page.get_by_text(ptitle,exact=True).locator('xpath=../..')
+   p.locator('summary').click()
+   assert p.get_by_text('Papel e lápis',exact=False).count()>0
+   page.locator('[data-fiz="P11"]').click()
+   page.locator('[data-conf="P11"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   now=page.evaluate("(k)=>JSON.parse(localStorage.getItem(k+'.perfis'))",k)
+   after=now[old['id']]
+   assert all(after['licoes'][x]==v for x,v in before['licoes'].items())
+   assert after['missoes']['P5']==before['missoes']['P5'] and after['missoes']['a1.1']==before['missoes']['a1.1']
+   assert after['licoes'][lid]['melhor']==10 and after['missoes'][lid]['st']=='ok' and after['missoes']['P11']['st']=='ok' and after['xp']>before['xp']
+   assert after['fase220']==before['fase220'] and all(now[x]==v for x,v in allprev.items() if x!=old['id'])
+   page.locator('[data-v="pai"]').click()
+   page.locator('[data-a="abrirPai"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.get_by_text('Regras da faixa: somente papel',exact=True).is_visible()
+   assert page.get_by_text('Material: papel e lápis. Nenhuma compra ou equipamento necessário.',exact=True).is_visible()
+   assert page.get_by_text('Ferramentas elétricas: estudo teórico',exact=True).is_visible()
+   print(width,k,'13–15: quiz 10/10, 12 missões/4 projetos só papel, F e perfis anteriores preservados offline',flush=True)
   ctx.close()
  browser.close()
