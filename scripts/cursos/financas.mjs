@@ -13,21 +13,25 @@ export default {
   chave: "financas",
   nome: "Educação financeira",
   titulo: "Curso de Educação Financeira",
-  subtitulo: "Ganhar com trabalho, gastar com cabeça, guardar, repartir e não cair em golpe: dinheiro tratado com honestidade, como ensina a Igreja, com missões de verdade em casa com o pai.",
+  subtitulo: "Ganhar com trabalho, gastar com cabeça, guardar, repartir e não cair em golpe: dinheiro tratado com honestidade, como ensina a Igreja, com atividades educativas em papel ou simulação, com orientação.",
   cores: { pri: "#15803d", pri2: "light-dark(#116a33,#86efac)", sombra: "#0e4f27", acc: "#eab308", bg: "light-dark(#f6faf7,#0d140f)", line: "light-dark(#d9e8de,#23332a)", card: "light-dark(#edf6f0,#16201a)" },
   niveis: [[0, "Aprendiz"], [1200, "Poupador"], [2800, "Planejador"], [4800, "Administrador Mirim"], [8000, "Gestor Júnior"], [12000, "Mordomo Fiel"]],
   meta: ["Meta cumprida!", "Faça a conta de hoje"],
   link: { t: "Caderno de educação financeira (Banco Central)", txt: "Caderno gratuito do Banco Central, \"Gestão de finanças pessoais\": orçamento, uso do crédito, consumo, poupança, investimento e prevenção. Bom para o pai preparar a aula.", url: "https://www.bcb.gov.br/pre/pef/port/caderno_cidadania_financeira.pdf", a: "Abrir o caderno (PDF)" },
   regras: [
-    "Dinheiro de verdade, cartão e celular com aplicativo de banco só com o pai junto.",
+    "Este curso não exige usar dinheiro real, cartão, abrir contas, investir, tomar crédito ou acessar aplicativos bancários.",
     "Senha, código que chega por mensagem e foto de documento não se passam para ninguém, nem para quem diz ser do banco.",
     "Compra pela internet, aposta, jogo com dinheiro e \"investimento que dobra o dinheiro\": nunca sem o pai, e aposta é proibida para menores de 18 anos.",
     "Nenhum dinheiro se pega emprestado, nem se empresta, sem falar com os pais.",
-    "Nas missões, o dinheiro da família é assunto da família: números da casa não se contam para colegas.",
+    "Nas missões, use valores fictícios; não registre CPF, saldos, contracheques, faturas, senhas ou dados de familiares.",
     "Erro com dinheiro se conta logo para o pai. Esconder piora.",
   ],
   base: "Base: Matriz de Competências de Letramento Financeiro do programa Aprender Valor, do Banco Central; Caderno de Educação Financeira do Banco Central; regras públicas do Banco Central, da CVM e do Tesouro Direto; Código de Defesa do Consumidor. Na parte da fé: Catecismo da Igreja Católica (7º mandamento, 2401 a 2463, e os mandamentos da Igreja, 2041 a 2043), a parábola dos talentos (Mt 25,14-30), a oferta da viúva (Mc 12,41-44) e a carta de São Paulo sobre dar com alegria (2Cor 9,7). Taxas, limites e leis mudam: confira o valor do ano antes de ensinar um número.",
-  material: "Material: cofrinho de 3 partes (ou 3 potes com etiqueta: gastar, guardar, doar), moedas e notas de verdade ou de brinquedo, caderno quadriculado, calculadora, encartes de mercado e notas fiscais da casa, uma conta poupança no nome da criança (aberta pelos pais) para a faixa de 9 anos em diante.",
+  material: "Material: três espaços desenhados (gastar, guardar, doar), valores fictícios, caderno, lápis, calculadora e modelos inventados. Não é necessário abrir conta nem usar dinheiro real.",
+  fontes:[
+ {t:"BCB — Caderno de cidadania financeira",url:"https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/cuidando_do_seu_dinheiro_gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf"},
+ {t:"BCB — cédulas produzidas, segunda família do real",url:"https://bcb.gov.br/cedulasemoedas/cedulasemitidas"}
+ ],
   cursos: {
     "6-8": { faixa: "6 a 8 anos", leitor: true, unidades: [
       SOON(1, "O dinheiro e o trabalho", "#15803d", ["k1", "Pequeno Trabalhador"], ["De onde vem o dinheiro", "Moedas e notas", "Preço e troco", "Feirinha de casa"]),
