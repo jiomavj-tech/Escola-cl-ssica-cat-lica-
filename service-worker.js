@@ -1,4 +1,4 @@
-const CACHE_NAME="academia-classica-v168";
+const CACHE_NAME="academia-classica-v169";
 const PREFIX="academia-classica-v";
 const SCOPE=new URL(self.registration.scope);
 const APP_SHELL=[
