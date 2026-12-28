@@ -22,7 +22,7 @@ with sync_playwright() as p:
   page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=30000)
   assert page.evaluate("async()=> (await caches.keys()).includes('outro-app-v7')")
   ctx.set_offline(True)
-  for course in ['','eletrica','latim','mecanica','marcenaria','metrologia','desenho','financas','matematica','portugues']:
+  for course in ['','eletrica','latim','mecanica','marcenaria','metrologia','desenho','financas','matematica','portugues','ciencias']:
    path='/academia/'+(course+'/' if course else '')
    page.goto(url+path,wait_until='domcontentloaded')
    print(width,course or 'home',page.title(), flush=True)
@@ -349,5 +349,76 @@ with sync_playwright() as p:
   assert draw_new['licoes']['s1.1']['aprovado'] and draw_new['licoes']['s2.1']['aprovado']
   assert draw_after['licoes']==draw_old['licoes'] and draw_after['xp']==draw_old['xp']
   print(width,'Desenho técnico: três provas 10/10, quatro figuras acessíveis, fontes, duas faixas/progresso separado offline',flush=True)
+  # Ciências: home por idade, duas faixas, ciência/fe e histórico legado.
+  page.goto(url+'/academia/',wait_until='domcontentloaded')
+  page.evaluate("()=>{const h=JSON.parse(localStorage.getItem('classica_hist')||'[]');h.push({data:'27/12/2026',mat:'Ciências',acertos:8,total:10,nota:'8,0',vEstadoAtual:1});localStorage.setItem('classica_hist',JSON.stringify(h))}")
+  science_history=page.evaluate("()=>localStorage.getItem('classica_hist')")
+  for age,faixa in [(7,'6-8'),(11,'9-12'),(17,'16-18'),(14,'13-15')]:
+   page.goto(url+'/academia/',wait_until='domcontentloaded')
+   if page.locator('#homeIdadeChips button.trocar').count():page.locator('#homeIdadeChips button.trocar').click()
+   page.locator('#homeIdadeChips').get_by_role('button',name=str(age),exact=True).click()
+   page.locator('[data-curso="ciencias"]').click()
+   page.wait_for_url('**/ciencias/?faixa='+faixa)
+   assert page.locator('#nCurso').input_value()=='ciencias-'+faixa
+  page.locator('#nNome').fill('Ciências fictício')
+  page.locator('#fNovo button[type=submit]').click()
+  assert page.locator('.unit:not(.soon)').count()==1
+  assert page.locator('[data-l]').count()==4
+  page.locator('[data-l="ca1.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['elemento químico','2','física','rearranjo de átomos','20','25','Verdadeiro','ar atmosférico','não necessariamente','Verdadeiro']:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  assert page.locator('[data-l="ca1.2"]').is_enabled()
+  sci_old=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('ciencias.perfis')))[0]")
+  page.goto(url+'/academia/ciencias/?faixa=16-18',wait_until='domcontentloaded')
+  page.locator('[data-a="perfis"]').click()
+  page.locator('[data-a="novoPerfil"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.locator('#pCurso').input_value()=='ciencias-16-18'
+  page.locator('#pNome').fill('Ciências EM fictício')
+  page.locator('#fP button:not([type=button])').click()
+  page.locator('[data-l="cs1.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['proposição testável','reprodutibilidade','avaliar o efeito estudado','Falso','10','4','registrar e revisar','explicação baseada em evidências','não','Verdadeiro']:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-l="cs1.2"]').count()==0:page.get_by_role('button',name='Ciências EM fictício',exact=False).click()
+  assert page.locator('[data-l="cs1.2"]').is_enabled()
+  page.locator('[data-v="pai"]').click()
+  page.locator('[data-a="abrirPai"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_role('link',name='Catecismo §159 — fé e ciência',exact=True).get_attribute('href').startswith('https://www.vatican.va/')
+  page.locator('#cLib').check()
+  page.locator('[data-a="fecharPai"]').click()
+  page.locator('[data-l="cs1.4"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['Como varia a temperatura medida?','Por que existe algo?','Revelação e razão','investigação rigorosa e honesta','Falso','enriquecer nosso conhecimento','evidências e método','Falso','conhecimento e prudência','declarar o domínio e os limites']:
+   page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  sci_new=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('ciencias.perfis'))).find(p=>p.curso==='ciencias-16-18')")
+  sci_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('ciencias.perfis'))[id]",sci_old['id'])
+  assert sci_new['licoes']['cs1.1']['aprovado'] and sci_new['licoes']['cs1.4']['aprovado']
+  assert sci_after['licoes']==sci_old['licoes'] and sci_after['xp']==sci_old['xp']
+  assert page.evaluate("()=>localStorage.getItem('classica_hist')")==science_history
+  print(width,'Ciências: quatro idades, três provas 10/10, fontes, fé e ciência, histórico separado offline',flush=True)
   ctx.close()
  browser.close()

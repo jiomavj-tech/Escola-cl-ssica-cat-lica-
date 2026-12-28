@@ -11,6 +11,7 @@ const APP_SHELL=[
   "./metrologia/index.html",
   "./desenho/index.html",
   "./financas/index.html",
+  "./ciencias/index.html",
   "./portugues/index.html",
   "./matematica/index.html"
 ];
