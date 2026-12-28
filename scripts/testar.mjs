@@ -104,4 +104,21 @@ for(const u of metrologiaAvancada)for(const l of u.licoes){
 for(const p of projetosMetrologiaAvancada)if(!mi.has(p.lib)||!p.seg.includes("Simulação escolar"))throw Error("Metrologia avançada: projeto inválido");
 if(ms.size!==160||mi.size!==16||projetosMetrologiaAvancada.length!==4)throw Error("Metrologia avançada: total errado");
 console.log("  ok: Metrologia 16–18, "+mn+" numéricas, "+mm+" MC, "+mv+" V/F; IDs distintos, projetos e segurança.");
+const {desenhoAvancado,projetosDesenhoAvancado}=await import("./cursos/desenho-16-18.mjs");
+const ds=new Set(),di=new Set(),df=new Set();let dn=0,dm=0,dv=0;
+for(const u of desenhoAvancado)for(const l of u.licoes){
+  if(di.has(l.id)||l.q.length!==10||!l.m.seg.includes("Somente representação escolar fictícia"))throw Error("Desenho avançado: lição ou segurança inválida "+l.id);
+  di.add(l.id);
+  if(l.fig){if(!l.fig.startsWith("<svg")||!l.fig.includes('role="img"')||!l.fig.includes("aria-label=")||/<script|<foreignObject|on\w+=|https?:/i.test(l.fig))throw Error("Desenho: SVG inválido");df.add(l.fig);}
+  for(const q of l.q){
+    if(ds.has(q[1]))throw Error("Desenho avançado: questão repetida "+q[1]);ds.add(q[1]);
+    if(q[0]==="num"){dn++;if(!Number.isFinite(Number(q[2].replace(",",".")))||!q[3]||!q[4])throw Error("Desenho: número ou unidade inválida");}
+    else if(q[0]==="mc"){dm++;if(q[2].length!==4||new Set(q[2]).size!==4||q[3]!==0||!q[4])throw Error("Desenho: múltipla escolha inválida");}
+    else if(q[0]==="vf"){dv++;if(typeof q[2]!=="boolean"||!q[3])throw Error("Desenho: V/F inválido");}
+    else throw Error("Desenho: tipo desconhecido");
+  }
+}
+for(const p of projetosDesenhoAvancado)if(!di.has(p.lib)||!p.seg.includes("Somente estudo escolar fictício"))throw Error("Desenho: projeto inválido");
+if(ds.size!==160||di.size!==16||df.size!==8||projetosDesenhoAvancado.length!==4)throw Error("Desenho avançado: total errado");
+console.log("  ok: Desenho 16–18, "+dn+" numéricas, "+dm+" MC, "+dv+" V/F; oito SVGs originais, IDs, projetos e segurança.");
 process.exit(falhas ? 1 : 0);

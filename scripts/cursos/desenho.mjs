@@ -1,3 +1,4 @@
+import {desenhoAvancado,projetosDesenhoAvancado} from "./desenho-16-18.mjs";
 /**
  * Conteúdo do Curso de Desenho Técnico. Lido por scripts/gerar-oficina.mjs.
  * Pergunta: ["mc", pergunta, [opções], índice certo, explicação] ou ["vf", afirmação, true/false, explicação].
@@ -16,6 +17,20 @@ export default {
   niveis: [[0, "Aprendiz"], [1200, "Copista"], [2800, "Desenhista"], [4800, "Projetista Mirim"], [8000, "Projetista Júnior"], [12000, "Mestre da Prancheta"]],
   meta: ["Meta cumprida!", "Faça o traço de hoje"],
   link: { t: "Apostila de projeções (UFRGS)", txt: "Material gratuito do Departamento de Desenho Técnico da UFRGS sobre sistemas de projeção e vistas. Bom para o pai preparar a aula.", url: "https://www.ufrgs.br/destec/wp-content/uploads/2020/07/1-SISTEMA-DE-PROJEÇÃO.pdf", a: "Abrir a apostila (PDF)" },
+  ilustracoes:true,
+  fontes:[
+    {t:"ISO 128-1:2020 — representação (resumo oficial)",url:"https://www.iso.org/standard/65296.html"},
+    {t:"ISO 128-3:2022 — vistas, seções e cortes",url:"https://www.iso.org/standard/83356.html"},
+    {t:"ISO 5456-2:1996 — projeções ortogonais",url:"https://www.iso.org/standard/11502.html"},
+    {t:"ISO 129-1:2018 — dimensões e tolerâncias",url:"https://www.iso.org/standard/64007.html"},
+    {t:"ISO 286-1:2010 — conceitos de ajustes",url:"https://www.iso.org/standard/45975.html"},
+    {t:"ISO 1101:2017 — geometria",url:"https://www.iso.org/standard/66777.html"},
+    {t:"ISO 21920-1:2021 — indicações de textura",url:"https://www.iso.org/standard/72196.html"},
+    {t:"Guia do Ibram — referência à NBR 6492:2021",url:"https://www.gov.br/museus/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/guia-para-projetos-de-arquitetura-de-museus-2a-edicao.pdf#page=53"},
+    {t:"ISO 216:2007 — série de folhas A",url:"https://www.iso.org/standard/36631.html"},
+    {t:"FreeCAD — documentação oficial",url:"https://www.freecad.org/docs/"},
+    {t:"FreeCAD — introdução oficial ao TechDraw",url:"https://www.freecad.org/news/tutorial-getting-started-with-techdraw/"}
+  ],
   regras: [
     "Compasso e ponta seca furam: não é brinquedo, e fica fechado na caixa.",
     "Estilete só com o pai, lâmina recolhida depois de cada corte e régua de aço como guia.",
@@ -24,8 +39,8 @@ export default {
     "Pausa de 5 minutos a cada meia hora, para a mão e para os olhos.",
     "Desenho no computador (CAD) a partir dos 13 anos, com tempo de tela combinado com o pai.",
   ],
-  base: "Base: normas ABNT de desenho técnico vigentes, como a NBR 16752:2020 (folhas de desenho), a NBR 16861:2020 (linhas e escrita) e a NBR 17006:2021 (métodos de projeção), que substituíram normas antigas como a NBR 10068, a NBR 8403 e a NBR 10067. Apostilas de desenho técnico do Senai, do IFSC e da UFRGS. Conferir o item exato na sua cópia da norma antes de citar para terceiros. Na faixa de 13 a 15 anos: cortes, seções e hachuras pela NBR 17067:2022 (que substituiu a NBR 12298) e cotagem pela NBR 17068:2022 (que substituiu a NBR 10126); símbolos de esquema pela IEC 60617; água fria e quente pela NBR 5626 e esgoto pela NBR 8160.",
-  material: "Material da faixa de 9 a 12 anos: lapiseira 0,5 mm com grafite HB ou 2B e outra com H ou 2H, borracha macia, régua de 30 cm, par de esquadros (45° e 30°/60°), compasso, transferidor, papel A4, papel quadriculado e papel isométrico impressos, fita crepe, mesa lisa ou prancheta, blocos de madeira e massinha para copiar e montar as vistas. Da faixa de 13 a 15 anos, além disso: compasso bom, gabarito de círculos, papel A3, paquímetro e micrômetro emprestados da Metrologia, pente de rosca, trena e peças da oficina para desenhar (polia, pino, bucha, parafuso e porca).",
+  base: "Base: normas ABNT de desenho técnico vigentes, como a NBR 16752:2020 (folhas de desenho), a NBR 16861:2020 (linhas e escrita) e a NBR 17006:2021 (métodos de projeção), que substituíram normas antigas como a NBR 10068, a NBR 8403 e a NBR 10067. Apostilas de desenho técnico do Senai, do IFSC e da UFRGS. Conferir o item exato na sua cópia da norma antes de citar para terceiros. Na faixa de 13 a 15 anos: cortes, seções e hachuras pela NBR 17067:2022 (que substituiu a NBR 12298) e cotagem pela NBR 17068:2022 (que substituiu a NBR 10126); símbolos de esquema pela IEC 60617; água fria e quente pela NBR 5626 e esgoto pela NBR 8160. Faixa 16 a 18: resumos oficiais ISO 128, 129, 5456, 286, 1101 e 21920, referência à NBR 6492:2021 em guia do Ibram e documentação oficial do FreeCAD. Estudos fictícios, sem execução de obras, fabricação ou instalações.",
+  material: "Material da faixa de 9 a 12 anos: lapiseira 0,5 mm com grafite HB ou 2B e outra com H ou 2H, borracha macia, régua de 30 cm, par de esquadros (45° e 30°/60°), compasso, transferidor, papel A4, papel quadriculado e papel isométrico impressos, fita crepe, mesa lisa ou prancheta, blocos de madeira e massinha para copiar e montar as vistas. Da faixa de 13 a 15 anos, além disso: compasso bom, gabarito de círculos, papel A3, paquímetro e micrômetro emprestados da Metrologia, pente de rosca, trena e peças da oficina para desenhar (polia, pino, bucha, parafuso e porca). Faixa 16 a 18: papel, lápis, régua comum e, opcionalmente, computador com FreeCAD junto dos pais; não manipular ferramentas ou executar projetos.",
   cursos: {
     "9-12": { faixa: "9 a 12 anos", unidades: [
       { n: 1, t: "Folha, lápis e traço", cor: "#1e3a8a", ins: { id: "j1", t: "Desenhista Aprendiz" }, licoes: [
@@ -235,12 +250,7 @@ export default {
       SOON(3, "Desenho de marcenaria", "#7c3aed", ["a3", "Projetista de Móveis"], ["Vistas de um móvel", "Encaixes no desenho", "Lista de corte e aproveitamento da chapa", "Projeto de um criado-mudo"]),
       SOON(4, "Esquemas e diagramas", "#e11d48", ["a4", "Leitor de Esquemas"], ["Símbolos elétricos", "Diagrama unifilar da casa", "Esquema de comando (relé e botoeira)", "Esquema hidráulico simples"]),
     ] },
-    "16-18": { faixa: "16 a 18 anos", soon: true, unidades: [
-      SOON(1, "Desenho de conjunto", "#1e3a8a", ["s1", "Projetista de Conjuntos"], ["Conjunto e detalhes", "Lista de peças e balões", "Elementos de máquinas no desenho", "Desenhar um mancal completo"]),
-      SOON(2, "Tolerâncias no desenho", "#0e7490", ["s2", "Projetista de Precisão"], ["Tolerância dimensional no desenho", "Ajustes ISO no desenho", "Tolerância geométrica no desenho", "Acabamento e rugosidade"]),
-      SOON(3, "Planta de casa", "#7c3aed", ["s3", "Projetista de Obras"], ["Planta baixa", "Cortes e fachadas", "Planta elétrica da casa", "Projeto de um cômodo"]),
-      SOON(4, "Desenho no computador (CAD)", "#e11d48", ["s4", "Projetista Digital"], ["Primeiros passos no CAD gratuito", "Peça em 3D", "Vistas e cotas tiradas do 3D", "Projeto final impresso em folha A3"]),
-    ] },
+    "16-18": { faixa: "16 a 18 anos", unidades: desenhoAvancado },
   },
   projetos: {
     "9-12": [
@@ -248,6 +258,6 @@ export default {
       { n: 2, lib: "j4.4", t: "Pasta de projetos", obj: "Montar uma pasta com todos os desenhos do curso, cada um com legenda assinada, para mostrar como portfólio.", mat: "Pasta com plásticos A4, desenhos do curso, etiquetas", pas: ["Juntar os desenhos.", "Conferir se toda legenda está preenchida e assinada.", "Ordenar pelo número do desenho.", "Fazer um índice na primeira folha."], seg: "Nenhum cuidado especial." },
     ],
     "13-15": [],
-    "16-18": [],
+    "16-18": projetosDesenhoAvancado,
   },
 };
