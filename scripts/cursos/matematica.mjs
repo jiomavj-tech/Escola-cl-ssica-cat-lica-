@@ -3,9 +3,9 @@
  * Pergunta: ["mc", pergunta, [opções], índice certo, explicação], ["vf", afirmação, true/false, explicação]
  * ou ["num", pergunta, "resposta", explicação, "unidade"?] (a criança digita a resposta: não dá para chutar).
  * A opção certa fica em primeiro aqui; o gerador embaralha na hora de montar o app.
- * As unidades de verdade ficam em matematica-u<faixa><n>.mjs (k = 6 a 8, j = 9 a 12)
+ * As unidades de verdade ficam em matematica-u<faixa><n>.mjs (k = 6 a 8, j = 9 a 12, a = 13 a 15)
  * e substituem as unidades "em breve" de mesmo número.
- * Roteiro: Base Nacional Comum Curricular (BNCC), Matemática, 1º ao 7º ano, com a aritmética
+ * Roteiro: Base Nacional Comum Curricular (BNCC), Matemática, 1º ao 9º ano, com a aritmética
  * clássica (tabuada, prova real, prova dos nove, algoritmo de Euclides, números romanos).
  * Os temas de 11 e 12 anos (fatoração, MMC e MDC) vêm do banco de Matemática que já existia no app.
  */
@@ -15,7 +15,7 @@ export default {
   chave: "matematica",
   nome: "Matemática",
   titulo: "Curso de Matemática",
-  subtitulo: "Contas de cabeça e no papel, frações, medidas e geometria, com problemas da casa e da oficina. Na prova, boa parte das respostas se escreve: não dá para chutar. \"Tudo dispuseste com medida, número e peso\" (Sb 11,20).",
+  subtitulo: "Contas de cabeça e no papel, frações, equações, proporções, medidas e geometria, com problemas da casa e da oficina. Na prova, boa parte das respostas se escreve: não dá para chutar. \"Tudo dispuseste com medida, número e peso\" (Sb 11,20).",
   cores: { pri: "#6d28d9", pri2: "light-dark(#5b21b6,#c4b5fd)", sombra: "#4c1d95", acc: "#f59e0b", bg: "light-dark(#f8f6fd,#100d17)", line: "light-dark(#e2dcf3,#2b2438)", card: "light-dark(#f1edfb,#1a1524)" },
   niveis: [[0, "Contador"], [1200, "Calculista"], [2800, "Medidor"], [4800, "Geômetra"], [8000, "Aritmético"], [12000, "Discípulo de Euclides"]],
   meta: ["Meta cumprida!", "Resolva os problemas de hoje"],
@@ -28,7 +28,7 @@ export default {
     "Missão na cozinha: fogão e forno só com um adulto.",
     "Missão no mercado ou na rua: sempre com o pai ou a mãe.",
   ],
-  base: "Base: Base Nacional Comum Curricular (BNCC), Matemática, do 1º ao 7º ano: números, álgebra, geometria, grandezas e medidas, probabilidade e estatística. A aritmética clássica entra junto: tabuada, cálculo mental, prova real e prova dos nove, algoritmo de Euclides e números romanos. Fatoração, MMC e MDC reaproveitam o banco de Matemática que já existia no app. Para os temas de 11 e 12 anos, o Portal da Matemática da OBMEP tem aulas gratuitas.",
+  base: "Base: Base Nacional Comum Curricular (BNCC), Matemática, do 1º ao 9º ano: números, álgebra, geometria, grandezas e medidas, probabilidade e estatística. A aritmética clássica entra junto: tabuada, cálculo mental, prova real e prova dos nove, algoritmo de Euclides e números romanos. Fatoração, MMC e MDC reaproveitam o banco de Matemática que já existia no app. Para os anos finais, o Portal da Matemática da OBMEP tem aulas gratuitas. Na trilha de 13 a 15 anos, as habilidades selecionadas de números, álgebra, proporção e geometria são do 8º e 9º anos; não é cobertura integral da BNCC. Consulte a BNCC no portal oficial do MEC.",
   material: "Material: caderno quadriculado, lápis e borracha, régua de 30 cm, fita métrica, esquadro, transferidor, compasso escolar, dado, palitos de picolé ou feijões para contar, relógio de ponteiros, copo medidor e balança de cozinha.",
   cursos: {
     "6-8": { faixa: "6 a 8 anos", leitor: true, unidades: [
@@ -46,7 +46,7 @@ export default {
       SOON(6, "Geometria", "#15803d", ["j6", "Geômetra"], ["Ângulos", "Triângulos e quadriláteros", "Perímetro e área", "Planta do quarto"]),
       SOON(7, "Dados e chances", "#9a3412", ["j7", "Pesquisador"], ["Tabelas e gráficos", "Média", "Chance e probabilidade", "Pesquisa da família"]),
     ] },
-    "13-15": { faixa: "13 a 15 anos", soon: true, unidades: [
+    "13-15": { faixa: "13 a 15 anos", unidades: [
       SOON(1, "Números inteiros e racionais", "#6d28d9", ["a1", "Mestre dos Sinais"], ["Negativos e a reta numérica", "Contas com sinais", "Potências e raízes", "Notação científica"]),
       SOON(2, "Equações", "#b45309", ["a2", "Equacionador"], ["Letra no lugar do número", "Equação do 1º grau", "Problemas com equação", "Sistemas simples"]),
       SOON(3, "Razão e proporção", "#0f766e", ["a3", "Proporcional"], ["Razão e escala", "Regra de três", "Grandezas inversas", "Porcentagem e juros"]),
