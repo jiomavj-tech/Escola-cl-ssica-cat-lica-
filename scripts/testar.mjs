@@ -300,4 +300,16 @@ for(const l of b4.licoes){
 }
 if(clpQ.size!==40||clpFig.size!==4||!eh.includes('Automação e CLP: somente simulação'))throw Error("CLP: total/aviso");
 console.log("  ok: CLP 16–18, quatro lições, 40 questões únicas, quatro figuras estáticas, papel, fontes e IDs.");
+const fsrc=new Function(readFileSync(new URL("./cursos/eletrica-f220.js",import.meta.url),"utf8")+"return {F220,F220_EXTRA};")();
+const fsapp=new Function(eh.slice(eh.indexOf("const CURSOS="),eh.indexOf("(function(){const todas="))+"return {CURSOS,F220,EXTRA};")();
+if(JSON.stringify(fsrc.F220)!==JSON.stringify(fsapp.F220)||!fsapp.F220.f220||fsapp.F220.ins.id!=="f220")throw Error("F220: fonte ou identidade");
+for(const k of ["eletrica-9-12","eletrica-13-15","eletrica-16-18"]){if(fsapp.CURSOS[k].unidades.find(u=>u.f220)!==fsapp.F220)throw Error("F220 não compartilhada");}
+if(fsapp.CURSOS["eletrica-6-8"].unidades.some(u=>u.f220))throw Error("F220 exposta a 6–8");
+const ftypes=["mc,mc,vf,mc,mc,mc,vf,mc,mc,mc","mc,mc,vf,mc,mc,mc,vf,mc,mc,mc","mc,mc,mc,mc,mc,mc,vf,mc,mc,mc","mc,mc,mc,vf,mc,mc,vf,mc,mc,mc"];
+const fquestions=new Set();
+for(let i=0;i<4;i++){const l=fsapp.F220.licoes[i],id="f."+(i+1);if(l.id!==id||l.q.length!==5||fsapp.EXTRA[id].length!==5||JSON.stringify(fsapp.EXTRA[id])!==JSON.stringify(fsrc.F220_EXTRA[id])||[...l.q,...fsapp.EXTRA[id]].map(q=>q[0]).join(",")!==ftypes[i])throw Error("F220: IDs, tipos ou questões");
+if(l.m.mat!=="Papel e lápis"||!l.m.seg.includes("Somente papel ou simulação sem equipamento")||!l.m.seg.includes("Não tocar, abrir, medir, montar ou energizar"))throw Error("F220: missão insegura");
+for(const q of [...l.q,...fsapp.EXTRA[id]]){if(fquestions.has(q[1]))throw Error("F220: duplicada");fquestions.add(q[1]);if(q[0]==="mc"&&(q[2].length!==4||new Set(q[2]).size!==4||q[3]!==0))throw Error("F220: alternativas");}}
+if(fquestions.size!==40||!eh.includes("Não é autorização para trabalho")||!eh.includes("não certificação, capacitação ou autorização profissional"))throw Error("F220: totais/aviso");
+console.log("  ok: F220, mesmas quatro lições/40 posições, três faixas, 4 missões teóricas, desbloqueio e nota de segurança.");
 process.exit(falhas ? 1 : 0);
