@@ -107,3 +107,7 @@ O conteúdo veio de fontes oficiais, não do GitHub: Caderno de Educação Finan
 - Banco Central, Caderno de Educação Financeira: https://www.bcb.gov.br/pre/pef/port/caderno_cidadania_financeira.pdf
 - Banco Central, Matriz de Competências do Aprender Valor: https://www.bcb.gov.br/content/config/aprendervalor/docs_aprender_valor/Matriz%20de%20Compet%C3%AAncias%20Completa.pdf
 - CNBB, Documento 106, "O dízimo na comunidade de fé".
+
+## Atualização após V125
+
+- Matemática 13 a 15: 4 unidades, 16 lições, 160 perguntas e 3 projetos originais, preservando as faixas 6 a 12. Conteúdos selecionados: EF08MA01/02/06/07/08/12/13/20/21, EF09MA02/03/04/05/08/13/14/19, sem alegar cobertura integral. Referência: [BNCC, MEC, 8º/9º anos](https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=315). 16 a 18 permanece em breve.

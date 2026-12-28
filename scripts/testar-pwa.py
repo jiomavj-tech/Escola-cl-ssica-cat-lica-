@@ -15,7 +15,7 @@ server=ThreadingHTTPServer(('127.0.0.1',0),Handler); threading.Thread(target=ser
 with sync_playwright() as p:
  browser=p.chromium.launch(args=['--no-sandbox'])
  for width in (360,400):
-  ctx=browser.new_context(viewport={'width':width,'height':820},is_mobile=True,has_touch=True)
+  ctx=browser.new_context(viewport={'width':width,'height':820},is_mobile=True,has_touch=True,reduced_motion='reduce')
   page=ctx.new_page();page.goto(url+'/outro')
   page.evaluate("async()=>{await (await caches.open('outro-app-v7')).put('/outro',new Response('intacto'));localStorage.setItem('classica_test_fixture','intacto')}")
   page.goto(url+'/academia/',wait_until='domcontentloaded')
@@ -32,5 +32,25 @@ with sync_playwright() as p:
    assert page.evaluate("localStorage.getItem('classica_test_fixture')")=='intacto'
    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
   assert page.evaluate("async()=>await (await (await caches.open('outro-app-v7')).match('/outro')).text()")=='intacto'
+  page.goto(url+'/academia/matematica/?faixa=13-15',wait_until='domcontentloaded')
+  assert page.locator('#nCurso').input_value()=='matematica-13-15'
+  assert not page.locator('#nCurso option[value="matematica-13-15"]').is_disabled()
+  page.locator('#nNome').fill('Aluno fictício')
+  page.locator('#fNovo button[type=submit]').click()
+  assert page.locator('.unit:not(.soon)').count()==4
+  assert page.locator('[data-l]').count()==16
+  page.locator('[data-l="a1.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["9","17","-8","6","−12","9","Verdadeiro","Falso","-0,75","-3"]:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  assert page.locator('[data-l="a1.2"]').is_enabled()
+  print(width,'Matemática 13–15: faixa, 4 unidades, 16 lições, quiz 10/10, histórico preservado offline',flush=True)
   ctx.close()
  browser.close()
