@@ -22,7 +22,7 @@ with sync_playwright() as p:
   page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=30000)
   assert page.evaluate("async()=> (await caches.keys()).includes('outro-app-v7')")
   ctx.set_offline(True)
-  for course in ['','eletrica','latim','mecanica','marcenaria','metrologia','desenho','financas','matematica','portugues','ciencias','historia','geografia','logica','retorica']:
+  for course in ['','eletrica','latim','mecanica','marcenaria','metrologia','desenho','financas','matematica','portugues','ciencias','historia','geografia','logica','retorica','filosofia']:
    path='/academia/'+(course+'/' if course else '')
    page.goto(url+path,wait_until='domcontentloaded')
    print(width,course or 'home',page.title(), flush=True)
@@ -729,5 +729,92 @@ with sync_playwright() as p:
   assert rt_after['licoes']==rt_old['licoes'] and rt_after['xp']==rt_old['xp']
   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==rt_legacy
   print(width,'Retórica: faixa 16–18, três provas 10/10, fontes, gêneros e persuasão, legado e perfis separados offline',flush=True)
+  # Filosofia: faixa 16–18, métodos e metafísica.
+  page.goto(url+'/academia/',wait_until='domcontentloaded')
+  page.evaluate("()=>{const h=JSON.parse(localStorage.getItem('classica_hist')||'[]');h.push({data:'27/12/2026',mat:'Filosofia',acertos:6,total:10,nota:'6,0',vEstadoAtual:1});localStorage.setItem('classica_hist',JSON.stringify(h))}")
+  if page.locator('#homeIdadeChips button.trocar').count():page.locator('#homeIdadeChips button.trocar').click()
+  page.locator('#homeIdadeChips').get_by_role('button',name='14',exact=True).click()
+  assert page.locator('[data-curso="filosofia"] small').inner_text()=='A partir de 16 anos'
+  fi_legacy=page.evaluate("()=>localStorage.getItem('classica_hist')")
+  for age,faixa in [(17,'16-18')]:
+   page.goto(url+'/academia/',wait_until='domcontentloaded')
+   if page.locator('#homeIdadeChips button.trocar').count():page.locator('#homeIdadeChips button.trocar').click()
+   page.locator('#homeIdadeChips').get_by_role('button',name=str(age),exact=True).click()
+   page.locator('[data-curso="filosofia"]').click()
+   page.wait_for_url('**/filosofia/?faixa='+faixa)
+   assert page.locator('#nCurso').input_value()=='filosofia-'+faixa
+  page.locator('#nNome').fill('Filosofia fictício')
+  page.locator('#fNovo button[type=submit]').click()
+  assert page.locator('.unit:not(.soon)').count()==2
+  assert page.locator('[data-l]').count()==8
+  page.locator('[data-l="ft1.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["filosófica","observação e teste","Revelação acolhida na fé","Quanto mede a distância?","distinção e diálogo","Verdadeiro","o texto de sua obra","examinar premissas e inferência","medição com unidade e condições","Falso"]:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  assert page.locator('[data-l="ft1.2"]').is_enabled()
+  fi_old=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('filosofia.perfis')))[0]")
+  page.goto(url+'/academia/filosofia/?faixa=16-18',wait_until='domcontentloaded')
+  page.locator('[data-a="perfis"]').click()
+  page.locator('[data-a="novoPerfil"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.locator('#pCurso').input_value()=='filosofia-16-18'
+  page.locator('#pNome').fill('Filosofia EM fictício')
+  page.locator('#fP button:not([type=button])').click()
+  assert not page.locator('[data-l="ft1.2"]').is_enabled()
+  page.locator('[data-l="ft1.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["filosófica","observação e teste","Revelação acolhida na fé","Quanto mede a distância?","distinção e diálogo","Verdadeiro","o texto de sua obra","examinar premissas e inferência","medição com unidade e condições","Falso"]:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-l="ft1.2"]').count()==0:page.get_by_role('button',name='Filosofia EM fictício',exact=False).click()
+  assert page.locator('[data-l="ft1.2"]').is_enabled()
+  assert page.locator('[data-l="ft1.2"]').is_enabled()
+  page.locator('[data-l="ft1.2"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["essência ou definição","não, são questões distintas","ato de ser","essência e ato de ser","duas peças materiais","Verdadeiro","identificam-se","Há triângulos neste desenho?","verificar termo e contexto","Falso"]:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.locator('[data-v="pai"]').click()
+  page.locator('[data-a="abrirPai"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_role('link',name='Aristóteles — Metafísica IX (tr. W. D. Ross)',exact=True).get_attribute('href').startswith('https://classics.mit.edu/')
+  assert page.get_by_role('link',name='São Tomás — Suma I, q.2: existência de Deus',exact=True).get_attribute('href').startswith('https://www.corpusthomisticum.org/')
+  page.locator('#cLib').check()
+  page.locator('[data-a="fecharPai"]').click()
+  page.locator('[data-l="ft2.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["I, q.2, a.3","mudança, ato e potência","causalidade eficiente","contingência e necessidade","graus de perfeição","ordenação a fins","Falso","deduzir todos os dogmas","examinar premissas e conclusão","Verdadeiro"]:
+   page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  fi_new=page.evaluate("(id)=>Object.values(JSON.parse(localStorage.getItem('filosofia.perfis'))).find(p=>p.id!==id)",fi_old['id'])
+  fi_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('filosofia.perfis'))[id]",fi_old['id'])
+  assert fi_new['licoes']['ft1.1']['aprovado'] and fi_new['licoes']['ft1.2']['aprovado'] and fi_new['licoes']['ft2.1']['aprovado']
+  assert fi_after['licoes']==fi_old['licoes'] and fi_after['xp']==fi_old['xp']
+  assert page.evaluate("()=>localStorage.getItem('classica_hist')")==fi_legacy
+  print(width,'Filosofia: faixa 16–18, quatro provas 10/10, fontes, ser, métodos e cinco vias, legado e perfis separados offline',flush=True)
   ctx.close()
  browser.close()

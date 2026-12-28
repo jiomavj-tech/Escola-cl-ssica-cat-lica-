@@ -215,4 +215,22 @@ for(const [f,c] of Object.entries(retorica.cursos)){
 }
 if(rtQ.size!==80||rtI.size!==8||Object.keys(retorica.cursos).join(",")!=="16-18"||retorica.projetos["16-18"].length!==2)throw Error("Retórica: total/faixas errados");
 console.log("  ok: Retórica, "+rtm+" MC, "+rtv+" VF, 80 questões/8 lições, projetos, rubrica e privacidade.");
+const {default: filosofia}=await import("./cursos/filosofia.mjs");
+const fiQ=new Set(),fiI=new Set();let fim=0,fiv=0;
+for(const [f,c] of Object.entries(filosofia.cursos)){
+ const ls=c.unidades.flatMap(u=>u.licoes);
+ for(const l of ls){
+  if(fiI.has(l.id)||l.q.length!==10||!l.m.seg.includes("respeite pessoas e crenças"))throw Error("Filosofia: lição inválida "+l.id);
+  fiI.add(l.id);
+  for(const q of l.q){
+   if(fiQ.has(q[1]))throw Error("Filosofia: questão repetida "+q[1]);fiQ.add(q[1]);
+   if(q[0]==="mc"){fim++;if(q[2].length!==4||new Set(q[2]).size!==4||q[3]!==0||!q[4])throw Error("Filosofia: MC inválida");}
+   else if(q[0]==="vf"){fiv++;if(typeof q[2]!=="boolean"||!q[3])throw Error("Filosofia: VF inválida");}
+   else throw Error("Filosofia: tipo inesperado");
+  }
+ }
+ for(const p of filosofia.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("Casos fictícios")||!p.des.includes("máximo 10"))throw Error("Filosofia: projeto inválido");
+}
+if(fiQ.size!==80||fiI.size!==8||Object.keys(filosofia.cursos).join(",")!=="16-18"||filosofia.projetos["16-18"].length!==2)throw Error("Filosofia: total/faixas errados");
+console.log("  ok: Filosofia, "+fim+" MC, "+fiv+" VF, 80 questões/8 lições, projetos, rubrica e privacidade.");
 process.exit(falhas ? 1 : 0);

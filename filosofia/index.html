@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso de Filosofia e Tomismo · Academia Clássica Católica</title>
+<meta name="theme-color" content="#4338ca">
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2ff,#151725);--ink:light-dark(#15171d,#eef0f5);--mut:light-dark(#5b6270,#9aa3b2);
+--line:light-dark(#c7d2fe,#383c5c);--card:light-dark(#e0e7ff,#262a41);
+--blue:#4338ca;--blue2:light-dark(#3730a3,#a5b4fc);--yel:#f59e0b;--cop:#c8642a;
+--ok:#14a35a;--okbg:light-dark(#e3f7ec,#0f2a1c);--bad:#e0383b;--badbg:light-dark(#fde8e8,#2e1416);
+--lock:light-dark(#cfd4de,#353b48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+a{color:var(--blue2);font-weight:700}
+svg{display:block}
+.ic{width:24px;height:24px;flex:none}
+#app{max-width:760px;margin:0 auto;min-height:100%;padding-bottom:96px}
+/* topo */
+.top{background:var(--blue);color:#fff;padding:14px max(16px,4vw) 18px;position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.voltar{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-weight:800;text-decoration:none;flex:none}.voltar:hover{background:rgba(255,255,255,.28)}
+.who{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 0;border-radius:999px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--yel);color:#1a1a1a;display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif}
+.who b{font:700 18px "Baloo 2",sans-serif}
+.stats{display:flex;gap:6px}
+.st{display:flex;align-items:center;gap:4px;font:800 18px "Baloo 2",sans-serif;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px}
+.st .ic{width:20px;height:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;margin-top:12px}
+.hero h1{font-size:clamp(28px,6vw,40px)}
+.hero p{margin:6px 0 0;opacity:.9;font-size:16px}
+.goal{height:12px;background:rgba(255,255,255,.2);border-radius:99px;margin-top:10px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--yel);border-radius:99px;transition:width .6s}
+.lvl{font-size:14px;margin-top:8px;opacity:.95}
+/* trilha */
+.unit{padding:22px max(16px,4vw) 8px}
+.uban{border-radius:20px;padding:16px 18px;color:#fff;display:flex;gap:14px;align-items:center}
+.uban h2{font-size:24px}
+.uban p{margin:2px 0 0;font-size:15px;opacity:.95}
+.uban .ub{margin-left:auto;flex:none}
+.soon .uban{background:var(--lock)!important;color:var(--mut)}
+.path{display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 0 8px}
+.node{display:flex;flex-direction:column;align-items:center;gap:6px;width:150px}
+.nb{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#fff;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.nb .ic{width:34px;height:34px}
+.node.boss .nb{width:92px;height:92px}
+.node.lk .nb{background:var(--lock)!important;color:var(--mut);box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.node.cur .nb{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.node span{font-weight:700;font-size:15px;text-align:center;line-height:1.2}
+.node small{font-size:13px;color:var(--mut)}
+.mdot{position:absolute;right:-4px;top:-4px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--bg)}
+.mdot .ic{width:15px;height:15px}
+.stars{display:flex;gap:2px;color:var(--yel)}.stars .ic{width:16px;height:16px}
+.stars .off{color:var(--lock)}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:flex;max-width:760px;width:100%}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;font-size:13px;font-weight:700;color:var(--mut);position:relative}
+nav button[aria-current=page]{color:var(--blue2)}
+nav .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--bad);color:#fff;border-radius:99px;font-size:12px;padding:0 6px;line-height:18px}
+/* seções */
+.sec{padding:20px max(16px,4vw)}
+.sec h2{font-size:30px;margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
+.card h3{font-size:20px;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--blue2);color:#fff;font-weight:800;border-radius:16px;padding:12px 20px;box-shadow:0 4px 0 #312e81;font-size:17px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0f2f8f}
+.btn.y{background:var(--yel);color:#1a1a1a;box-shadow:0 4px 0 #b88700}
+.btn.g{background:var(--ok);box-shadow:0 4px 0 #0b6b3a}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.red{background:var(--bad);box-shadow:0 4px 0 #8f1f21}
+.btn:disabled{background:var(--lock);color:var(--mut);box-shadow:none;cursor:default}
+.wide{width:100%}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.wait{background:light-dark(#fff4d1,#2e2508);color:light-dark(#8a6100,#ffd25a)}
+.note{font-size:15px;color:var(--mut)}
+details{background:var(--card);border-radius:14px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:800;min-height:28px}
+/* lição */
+.play{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;overflow:auto}
+.ph{display:flex;align-items:center;gap:12px;padding:12px max(16px,4vw);max-width:760px;width:100%;margin:0 auto}
+.prog{flex:1;height:16px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .4s}
+.pb{flex:1;max-width:760px;width:100%;margin:0 auto;padding:8px max(16px,4vw) 24px;display:flex;flex-direction:column;gap:16px}
+.pb h2{font-size:clamp(26px,5vw,34px)}
+.ideia{font-size:19px;line-height:1.6}
+.opts{display:grid;gap:12px}.numq{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.numq input{font:inherit;font-size:28px;font-weight:800;width:min(260px,70vw);padding:12px 16px;border:3px solid var(--line);border-radius:16px;background:var(--card);color:inherit;text-align:center}.numq input:focus{outline:none;border-color:var(--blue)}.numq input.ok{border-color:#14a35a}.numq input.bad{border-color:var(--bad)}.numq span{font-size:22px;font-weight:700}
+.opt{border:2px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;font-weight:700;font-size:18px;box-shadow:0 4px 0 var(--line);background:var(--bg)}
+.opt[aria-pressed=true]{border-color:var(--blue2);background:light-dark(#e8eeff,#16204a);box-shadow:0 4px 0 var(--blue2)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg);box-shadow:0 4px 0 var(--bad)}
+.vf{grid-template-columns:1fr 1fr}
+.foot{position:sticky;bottom:0;padding:14px max(16px,4vw) calc(14px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line);background:var(--bg)}
+.foot.ok{background:var(--okbg);border-color:transparent}.foot.bad{background:var(--badbg);border-color:transparent}
+.foot>div{max-width:760px;margin:0 auto}
+.fb h3{font-size:24px}.foot.ok h3{color:var(--ok)}.foot.bad h3{color:var(--bad)}
+.fb p{margin:4px 0 12px}
+.big{font:800 clamp(52px,12vw,80px)/1 "Baloo 2",sans-serif;color:var(--yel);-webkit-text-stroke:2px #b88700}
+.circ{max-width:340px;width:100%;margin:0 auto}
+.lamp-on .glow{opacity:1}.glow{opacity:0;transition:opacity .4s}
+/* conquistas */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.bdg{background:var(--card);border-radius:18px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bdg b{font-size:15px;line-height:1.2}.bdg small{font-size:13px;color:var(--mut);line-height:1.3}
+.bdg.off svg{filter:grayscale(1);opacity:.35}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.kpi div{background:var(--card);border-radius:16px;padding:12px 14px}
+.kpi b{display:block;font:800 32px/1 "Baloo 2",sans-serif}
+.kpi span{font-size:14px;color:var(--mut)}
+.week{display:grid;gap:6px}
+.wk{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px}
+.wk i{display:block;height:14px;border-radius:99px;background:var(--yel);min-width:2px}
+.lbar{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.lbar i{display:block;height:100%;background:var(--blue2)}
+/* modal */
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:30;padding:16px}
+.dlg>div{background:var(--bg);border-radius:22px;padding:22px;max-width:420px;width:100%}
+.dlg h3{font-size:26px;margin-bottom:6px}
+.pin{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.pin input{width:100%;text-align:center;font:800 28px "Baloo 2",sans-serif;letter-spacing:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:800;z-index:40;max-width:90vw;text-align:center}
+.sync{font-size:13px;color:var(--mut);text-align:center;padding:16px}
+ul.clean{padding-left:20px;margin:6px 0}ul.clean li{margin:4px 0}
+.leitor .ideia{font-size:24px}.leitor .opt{font-size:22px;padding:18px}.leitor .pb h2{font-size:30px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:480px){.hero{grid-template-columns:minmax(0,1fr) 110px}.stats .st{padding:4px 8px;font-size:16px}}
+</style>
+</head>
+<body>
+<div id="app"><div class="top"><div class="hero"><div><h1>Curso de Filosofia e Tomismo</h1><p>Carregando…</p></div></div></div></div>
+<nav id="nav" aria-label="Menu"></nav>
+<div id="layer"></div>
+<script>
+{
+/* ================= CONTEÚDO =================
+   Cada curso é uma faixa etária. Para criar outra, copie a estrutura
+   de "eletrica-9-12" e mude o conteúdo. Pergunta:
+   ["mc", pergunta, [opções], índice certo, explicação]
+   ["vf", afirmação, true/false, explicação]
+   ["peca", pergunta, [[nome, conduz 1/0], ...], explicação]   */
+const PHET="https://www.corpusthomisticum.org/sth1001.html";
+/* Gerado por scripts/gerar-oficina.mjs a partir de scripts/cursos/filosofia.mjs. Não edite à mão. */
+const CURSOS={"filosofia-16-18":{"nome":"Filosofia e Tomismo 16 a 18 anos","faixa":"16 a 18 anos","unidades":[{"n":1,"t":"Razão, ser e causas","cor":"#4338ca","ins":{"id":"ft1","t":"Investigador"},"licoes":[{"id":"ft1.1","t":"Filosofia, teologia e ciência","ideia":"Filosofia busca compreender questões fundamentais por investigação racional e argumentação. Teologia católica investiga a fé a partir da Revelação, empregando a razão; ciência empírica examina fenômenos por observação, medição e hipóteses testáveis. Métodos podem dialogar sem serem idênticos. Em Suma Teológica I, q.1, Tomás distingue a doutrina sagrada das disciplinas filosóficas. Fides et ratio reafirma distinção e unidade da verdade.","q":[["mc","‘O que é o conhecimento?’ é antes de tudo questão:",["filosófica","geodésica","estatística","química experimental"],0,"Investiga noções fundamentais e suas justificações."],["mc","Uma investigação empírica exige, quando aplicável:",["observação e teste","revelação","silogismo isolado","definição sem teste"],0,"Evidência observável permite confrontar hipóteses."],["mc","Na teologia católica, o ponto de partida próprio inclui:",["Revelação acolhida na fé","experiência pessoal como fonte única","opinião religiosa popular","observação de fenômenos"],0,"A razão aprofunda a inteligibilidade do que é revelado."],["mc","Qual questão pode ser investigada empiricamente?",["Quanto mede a distância?","O que torna um ato moralmente justo?","Que é a verdade?","Por que há ser?"],0,"A distância pode ser medida com método e unidade."],["mc","A relação fé–razão em Fides et ratio propõe:",["distinção e diálogo","identidade de método","separação sem diálogo","mera oposição"],0,"O documento reconhece domínios e cooperação."],["vf","Uma tese filosófica não se torna hipótese empírica apenas por ser chamada científica.",true,"Testabilidade depende do método e objeto."],["mc","Que fonte é primária para saber o que Tomás escreveu?",["o texto de sua obra","a biografia moderna do autor","um comentário crítico","uma resenha de edição recente"],0,"A própria obra permite verificar o argumento."],["mc","Um argumento filosófico deve permitir:",["examinar premissas e inferência","avaliar a fama do autor","proibir contraexemplos","ocultar pressupostos"],0,"A avaliação racional explicita a relação entre afirmações."],["mc","A frase ‘Esta água está a 20 °C’ pede:",["medição com unidade e condições","explicação conceitual sem medir a amostra","definição de calor","tradição oral"],0,"A afirmação tem caráter empírico."],["vf","Respeitar a crença de uma pessoa impede examinar argumentos com ela.",false,"Respeito e investigação racional são compatíveis."]],"boss":false,"m":{"t":"Caderno de filosofia","txt":"Classifique nove perguntas próprias como filosóficas, teológicas ou empíricas; justifique a classificação e anote dois casos de interação entre métodos.","mat":"Papel, lápis e leituras opcionais com orientador","seg":"Discuta casos fictícios e respeite pessoas e crenças. Não exponha dados pessoais; não substitua orientação médica, jurídica ou pastoral por exercício."}},{"id":"ft1.2","t":"Ser, essência e existência","ideia":"Na metafísica tomista, ente é aquilo que é; essência responde ao que algo é; ato de ser (esse) diz respeito ao existir. Em De ente et essentia, Tomás distingue conceitualmente e, nas criaturas, metafisicamente o que algo é de seu ato de existir; em Deus, segundo a doutrina tomista, essência e ser se identificam. Não se trata de duas peças físicas, nem de confundir definição com existência real.","q":[["mc","A pergunta ‘o que é um triângulo?’ diz respeito principalmente à:",["essência ou definição","origem do nome","vida útil","distância do objeto"],0,"A definição responde ao que é."],["mc","Conhecer uma definição implica que o objeto exista realmente?",["não, são questões distintas","sim, porque a existência decorre da definição","sim, desde que seja possível","não, pois não há essências"],0,"Uma definição não estabelece existência concreta."],["mc","O termo esse em Tomás designa neste contexto:",["ato de ser","tipo de matéria","predicado lógico","ato de medir"],0,"É o existir, não uma medida física."],["mc","Em De ente et essentia, Tomás distingue nas criaturas:",["essência e ato de ser","gênero e espécie como único contraste","matéria e massa","forma e posição"],0,"A distinção é metafísica."],["mc","Na metafísica tomista, essência e esse não são:",["duas peças materiais","conceitos técnicos","distinções metafísicas","termos de análise"],0,"Não se desmonta uma criatura para achar seu ato de ser."],["vf","A mera possibilidade de definir um objeto fictício não comprova sua existência real.",true,"Conceito não é prova de instância existente."],["mc","Segundo Tomás, em Deus a essência e o ser:",["identificam-se","separam-se","dependem de matéria","mudam no tempo"],0,"É tese tomista de simplicidade, não medição empírica."],["mc","Qual é questão de existência, não apenas definição?",["Há triângulos neste desenho?","Qual é a definição formal de polígono?","O que é um lado?","Que é um ângulo reto?"],0,"Pergunta se há instância concreta."],["mc","Qual leitura de texto filosófico é mais rigorosa?",["verificar termo e contexto","ler só a conclusão","ignorar termos técnicos","seguir apenas comentários"],0,"Termos técnicos pedem contexto."],["vf","A definição filosófica de esse equivale a energia em joules.",false,"A analogia com grandezas físicas seria erro de categoria."]],"boss":false,"m":{"t":"Caderno de filosofia","txt":"Descreva figura geométrica e objeto fictício. Separe definição, afirmação de existência e observação que pode confirmar exemplos particulares.","mat":"Papel, lápis e leituras opcionais com orientador","seg":"Discuta casos fictícios e respeite pessoas e crenças. Não exponha dados pessoais; não substitua orientação médica, jurídica ou pastoral por exercício."}},{"id":"ft1.3","t":"Ato e potência","ideia":"Aristóteles, Metafísica IX, e Tomás usam ato e potência para compreender mudança. Potência é capacidade real de ser ou agir de determinado modo; ato é realização ou atualidade correspondente. Uma semente viável é potencial planta adulta, mas não qualquer coisa imaginável. Uma capacidade passiva não se atualiza por si no mesmo aspecto sem algo atual. É análise metafísica, não fórmula de energia elétrica nem explicação biológica completa.","q":[["mc","Em ato e potência, potência significa:",["capacidade real de mudança ou ação","possibilidade lógica sem fundamento na coisa","potência em watts","ausência de capacidade"],0,"É possibilidade fundada na natureza/capacidade."],["mc","Uma pessoa que aprendeu a ler, lendo agora, exemplifica:",["exercício atual de capacidade","mera capacidade ociosa","potência não adquirida","impossibilidade de exercer"],0,"A capacidade se exerce no ato."],["mc","Uma semente viável é potencialmente:",["planta da sua espécie","qualquer ser vivo","matéria sem limites","outra espécie por definição"],0,"A potência tem limites reais."],["mc","Qual exemplo distingue ato e potência corretamente?",["argila moldável e vaso moldado","argila e a medida de sua massa em gramas","vaso e seu preço","vaso e seu endereço"],0,"Moldabilidade é capacidade; forma realizada é atualidade."],["mc","A passagem de capacidade a realização é:",["atualização","possibilidade","abstração","generalização"],0,"É tornar atual algo antes potencial."],["vf","Ato e potência são sinônimos de energia e potência da engenharia elétrica.",false,"São noções metafísicas; unidades físicas têm outro domínio."],["mc","Um mesmo objeto pode estar em ato e potência:",["em aspectos diferentes","no mesmo aspecto contraditório","nunca em conjunto","só em objetos artificiais"],0,"Ex.: atualmente frio, potencialmente quente."],["mc","Segundo análise aristotélico-tomista, uma capacidade passiva de receber mudança requer:",["algo em ato que a atualize","a simples descrição abstrata da capacidade","condição impossível","potência sem atualizador"],0,"O atualizador deve estar em ato no aspecto relevante."],["mc","Uma explicação biológica de germinação exige:",["evidência e mecanismos biológicos","apenas uma definição da natureza da semente","somente metafísica","opinião sobre plantas"],0,"A análise metafísica não substitui mecanismos empíricos."],["vf","Compreender a causa biológica e perguntar pelo sentido metafísico são tarefas distinguíveis.",true,"Podem dialogar sem reduzir uma à outra."]],"boss":false,"m":{"t":"Caderno de filosofia","txt":"Cite três capacidades reais e suas realizações. Discuta um exemplo impossível e um processo empírico que exige explicação científica própria.","mat":"Papel, lápis e leituras opcionais com orientador","seg":"Discuta casos fictícios e respeite pessoas e crenças. Não exponha dados pessoais; não substitua orientação médica, jurídica ou pastoral por exercício."}},{"id":"ft1.4","t":"Quatro causas e explicação","ideia":"Na Física II, Aristóteles diferencia quatro sentidos de causa: material (de que), formal (o que/estrutura), eficiente (origem da mudança ou produção), final (para quê). Exemplo de artefato: madeira, forma da mesa, trabalho do marceneiro, função de apoio. As quatro causas são perspectivas explicativas, não necessariamente quatro eventos. Finalidade em artefatos planejados não autoriza concluir intenção de cada processo natural; mecanismos científicos exigem observação.","q":[["mc","Num banco de madeira, a madeira é causa:",["material","formal","eficiente","final"],0,"É aquilo de que o banco é feito."],["mc","A estrutura que define um banco como banco exemplifica causa:",["formal","material","eficiente","final"],0,"Indica configuração/forma."],["mc","O trabalho do artesão que produziu o banco é causa:",["eficiente","formal","material","final"],0,"É princípio de produção ou mudança."],["mc","A função de oferecer assento exemplifica causa:",["final","formal","eficiente","material"],0,"Diz respeito ao fim do artefato."],["mc","As quatro causas aristotélicas são:",["sentidos de explicação","eventos exclusivamente sucessivos no tempo","unidades de medida","causas só temporais"],0,"Podem complementar-se."],["vf","O propósito de um artefato basta por si só para explicar como ele foi produzido.",false,"A causa final não substitui o processo eficiente."],["mc","Qual pergunta procura causa material?",["De que é feito?","Para que serve?","Quem produziu?","Qual é a forma?"],0,"Busca matéria constitutiva."],["mc","Ao estudar uma planta empiricamente, a finalidade aristotélica:",["não substitui mecanismos testáveis","é uma hipótese que descreve, sozinha, todo o mecanismo","dispensa observação","prova intenção consciente"],0,"As explicações têm domínios distintos."],["mc","Uma questão sobre causa eficiente de um desenho é:",["Qual ação o produziu?","De que é feito?","Para que serve?","Qual é a forma?"],0,"Investiga origem da produção."],["vf","Duas causas distintas podem explicar a mesma coisa sob aspectos diferentes.",true,"As causas não se excluem automaticamente."]],"boss":true,"m":{"t":"Caderno de filosofia","txt":"Desenhe uma mesa fictícia e anote as quatro causas. Depois compare com germinação, destacando o que exigiria investigação científica.","mat":"Papel, lápis e leituras opcionais com orientador","seg":"Discuta casos fictícios e respeite pessoas e crenças. Não exponha dados pessoais; não substitua orientação médica, jurídica ou pastoral por exercício."}}]},{"n":2,"t":"Teologia natural, ética e disputatio","cor":"#3730a3","ins":{"id":"ft2","t":"Estudioso do tomismo"},"licoes":[{"id":"ft2.1","t":"As cinco vias e seus limites","ideia":"Em Suma Teológica I, q.2, a.3, Tomás articula cinco vias para afirmar a existência de Deus: mudança (ato/potência), causas eficientes, possibilidade/necessidade (contingência), graus de perfeição e ordenação a fins. São argumentos metafísicos com premissas discutíveis racionalmente, não cinco experimentos de laboratório, não uma prova de que cada coisa tem causa e não demonstração de todos os dogmas. A análise introdutória identifica tema, premissas e conclusão, sem pretender esgotar debates.","q":[["mc","Onde Tomás apresenta as cinco vias na Suma?",["I, q.2, a.3","I-II, q.90, a.1","I, q.1, a.1","II-II, q.47, a.1"],0,"Referência primária precisa."],["mc","A primeira via parte da:",["mudança, ato e potência","ordenação de causas eficientes como tema central","graus de perfeição","ordenação a fins"],0,"Movimento no sentido amplo de mudança."],["mc","A segunda via trata de:",["causalidade eficiente","distinção entre contingência e necessidade","mudança em ato","ordenação a fins"],0,"Discute ordem de causas eficientes."],["mc","A terceira via trata de:",["contingência e necessidade","causalidade eficiente","graus de perfeição","ordenação a fins"],0,"Parte de possíveis e necessários."],["mc","A quarta via considera:",["graus de perfeição","contingência","causalidade eficiente","mudança e potência"],0,"Discute graus de ser/bondade/verdade etc."],["mc","A quinta via discute:",["ordenação a fins","causas eficientes","graus de perfeição","contingência"],0,"Interpreta ordenação natural na metafísica tomista."],["vf","As cinco vias constituem experimentos laboratoriais que medem Deus.",false,"São raciocínios filosóficos/metafísicos."],["mc","A conclusão da Suma I, q.2, a.3 não equivale a:",["deduzir todos os dogmas","apresentar raciocínios sobre a causalidade metafísica","investigar o ser","propor argumentos"],0,"Trindade e outros mistérios exigem Revelação."],["mc","Ao avaliar uma via, convém:",["examinar premissas e conclusão","avaliar a fama do autor","contar adesões","aceitar sem examinar"],0,"A análise deve representar fielmente o argumento."],["vf","Reconhecer que uma via é filosófica não é por si mesmo refutá-la nem comprová-la.",true,"A força argumentativa demanda exame."]],"boss":false,"m":{"t":"Caderno de filosofia","txt":"Faça cinco fichas, uma por via, com tema, referência, pergunta filosófica e uma dúvida que deseja estudar. Não confundir causas metafísicas com cronologia física.","mat":"Papel, lápis e leituras opcionais com orientador","seg":"Discuta casos fictícios e respeite pessoas e crenças. Não exponha dados pessoais; não substitua orientação médica, jurídica ou pastoral por exercício."}},{"id":"ft2.2","t":"Bem, finalidade e virtudes","ideia":"Aristóteles Ética a Nicômaco II relaciona virtude moral a hábitos formados por atos; Tomás I–II q.55–70 desenvolve o tema na perspectiva cristã. Virtude não é mero hábito repetitivo, mas disposição estável para agir bem. Prudência orienta a ação pela razão prática; justiça dá a cada um o devido; fortaleza sustenta o bem diante de dificuldades; temperança modera desejos e prazeres. Na tradição católica, fé, esperança e caridade são virtudes teologais, distintas das cardeais.","q":[["mc","Virtude moral, na tradição estudada, é:",["disposição estável para agir bem","qualquer disposição estável, mesmo voltada a um fim mau","emoção agradável","vantagem pessoal"],0,"A virtude aperfeiçoa a ação orientada ao bem."],["mc","Avaliar meios e consequências antes de agir exemplifica:",["prudência","justiça distributiva","fortaleza","temperança"],0,"A prudência orienta decisão concreta."],["mc","Dar a cada pessoa o que lhe é devido exemplifica:",["justiça","fortaleza","temperança","prudência"],0,"Justiça ordena relação com os outros."],["mc","Manter-se no bem apesar de dificuldades exemplifica:",["fortaleza","justiça","prudência","temperança"],0,"Fortaleza sustenta firmeza diante de obstáculos."],["mc","Moderar desejos e prazeres conforme razão exemplifica:",["temperança","fortaleza","justiça","prudência"],0,"Temperança ordena apetites."],["mc","Quais são virtudes teologais segundo ensino católico?",["fé, esperança e caridade","prudência, justiça, fortaleza e temperança","ciência e gramática","retórica e música"],0,"Explicitamente distintas das quatro cardeais."],["vf","Toda repetição de uma ação, mesmo orientada a dano, é virtude moral.",false,"Hábito e disposição virtuosa não são sinônimos."],["mc","Para Aristóteles, o meio virtuoso é:",["adequação orientada pela razão","média aritmética invariável em qualquer situação","ausência de emoção","compromisso sem critério"],0,"O meio é relativo à situação, com critério racional."],["mc","A perspectiva católica das virtudes inclui:",["graça e vida moral","mera repetição mecânica","desprezo das virtudes humanas","só habilidade retórica"],0,"Distingue virtudes humanas e teologais."],["vf","Uma atividade escolar fictícia pode ilustrar virtude, mas não julga automaticamente a pessoa real.",true,"A avaliação moral concreta exige contexto e discernimento."]],"boss":false,"m":{"t":"Caderno de filosofia","txt":"Escreva quatro situações fictícias, uma por virtude cardeal, indicando escolha, motivo e consequência. Distinga cardeais e teologais.","mat":"Papel, lápis e leituras opcionais com orientador","seg":"Discuta casos fictícios e respeite pessoas e crenças. Não exponha dados pessoais; não substitua orientação médica, jurídica ou pastoral por exercício."}},{"id":"ft2.3","t":"Lei natural, razão e bem comum","ideia":"Em Suma I–II q.90–94, Tomás considera a lei como ordenação da razão ao bem comum, promulgada por quem cuida da comunidade. Lei natural: participação da lei eterna na criatura racional; a razão prática reconhece princípios do bem e os aplica prudentemente. Distingue lei eterna, natural, humana e divina. Não equivale a lei física, costume de maioria ou Código Civil; exemplos são filosóficos, não aconselhamento jurídico.","q":[["mc","Em Tomás, a lei se ordena principalmente ao:",["bem comum","prazer privado","vontade individual","conveniência de um grupo"],0,"Lei compreendida como ordenação racional do bem comum."],["mc","Lei natural tomista refere-se à:",["razão prática e bem humano","regularidade física da natureza observada empiricamente","costume majoritário","código civil vigente"],0,"É noção de ética filosófica, não lei física."],["mc","Qual classificação aparece na análise tomista da lei?",["eterna, natural, humana e divina","causas material, formal, eficiente e final","gêneros retóricos","categorias de proposição"],0,"São tipos de lei discutidos nas questões 90–94."],["mc","Uma lei humana concreta requer, na visão de Tomás:",["ordenação racional e promulgação","simples vontade privada","fama do legislador","observação física"],0,"A lei envolve autoridade competente e bem comum."],["mc","Bem comum não é simplesmente:",["soma de interesses egoístas","bem compartilhado","convivência ordenada","finalidade coletiva"],0,"Distingue-se da soma de conveniências privadas."],["mc","A lei natural na tradição tomista não substitui:",["análise jurídica competente","investigação racional dos princípios da moralidade","prudência prática","discernimento ético"],0,"Filosofia escolar não determina norma jurídica aplicável."],["vf","Leis físicas e lei natural moral são conceitos idênticos na Suma.",false,"Uma descreve regularidades; outra diz respeito à razão prática."],["mc","Na proposta de regra de biblioteca, considerar acesso de todos é exemplo de:",["buscar o bem comum","favorecer um grupo","ignorar usuários","maximizar vantagem própria"],0,"A regra pode favorecer uso compartilhado."],["mc","A aplicação de princípio moral a caso concreto requer:",["prudência e circunstâncias","cálculo automático","preferências da maioria","regras sem contexto"],0,"O discernimento considera contexto."],["vf","Uma regra escolhida pela maioria pode ser discutida racionalmente quanto à justiça.",true,"Popularidade não resolve, por si, a questão normativa."]],"boss":false,"m":{"t":"Caderno de filosofia","txt":"Simule regra de uso comum de biblioteca. Discuta finalidade, pessoas afetadas, autoridade competente, justificações e revisão. Não dê parecer jurídico.","mat":"Papel, lápis e leituras opcionais com orientador","seg":"Discuta casos fictícios e respeite pessoas e crenças. Não exponha dados pessoais; não substitua orientação médica, jurídica ou pastoral por exercício."}},{"id":"ft2.4","t":"Disputatio e leitura filosófica","ideia":"O método de muitos artigos da Suma apresenta questões/objeções, argumento em sentido contrário (sed contra), resposta principal (respondeo), e resposta a cada objeção (ad...); nem todo texto filosófico segue essa forma. O exercício escolar deve distinguir citação, paráfrase, interpretação e argumento próprio. Avalie premissa, inferência e objeção; classifique tese de autor, ensinamento de fé ou hipótese empírica. A honestidade intelectual pede respeito, fontes e limites.","q":[["mc","No formato típico de questão da Suma, respondeo indica:",["resposta principal","objeção inicial","argumento contrário","resposta à objeção"],0,"Tomás desenvolve sua solução do artigo."],["mc","Sed contra normalmente introduz:",["consideração em sentido contrário","resposta principal desenvolvida em seguida às objeções","objeção inicial","resposta a cada objeção"],0,"É um contraponto às objeções iniciais."],["mc","Ad primum normalmente introduz:",["resposta à primeira objeção","segunda objeção","resposta principal","contraponto inicial"],0,"Responde à objeção previamente apresentada."],["mc","Uma paráfrase de autor deve:",["indicar fonte e fidelidade","omitir autoria","inventar citações","trocar o sentido"],0,"Paráfrase usa palavras próprias e mantém referência."],["mc","Ao encontrar tese divergente, a atitude filosófica é:",["representar e examinar razões","ignorar objeções","avaliar reputação","atribuir intenção oculta"],0,"Caridade intelectual e rigor caminham juntos."],["mc","Uma afirmação revelada da fé católica e hipótese empírica:",["têm critérios distintos","são critérios idênticos","só usam medição","dispensam fundamentos"],0,"Métodos e objetos devem ser distinguidos."],["vf","Uma conclusão verdadeira torna automaticamente válida qualquer inferência que a anteceda.",false,"Validade é vínculo formal, não só conclusão."],["mc","Antes de concordar com comentário sobre Tomás, verifique:",["obra, questão e contexto","fama do comentarista","número de seguidores","beleza do texto"],0,"A referência permite conferir."],["mc","Uma resposta caridosa a objeção pode:",["conceder ponto válido e revisar tese","transformar o argumento contrário em uma versão mais fraca","negar sem examinar","recusar pontos válidos"],0,"Crítica justa busca a verdade."],["vf","Dizer ‘não sei’ quando necessário é compatível com investigação filosófica.",true,"Reconhecer limites favorece pesquisa e honestidade."]],"boss":true,"m":{"t":"Caderno de filosofia","txt":"Produza disputatio fictícia: ‘É prudente revisar uma decisão quando surgem razões novas?’ Escreva duas objeções, sed contra, respondeo e respostas. Marque fonte ou argumento próprio. Avalie clareza, premissas, inferência, objeções e limites (0–2 cada, máximo 10).","mat":"Papel, lápis e leituras opcionais com orientador","seg":"Discuta casos fictícios e respeite pessoas e crenças. Não exponha dados pessoais; não substitua orientação médica, jurídica ou pastoral por exercício."}}]}],"projetos":[{"n":1,"lib":"ft1.4","t":"Caderno de conceitos","obj":"Distinguir noções e explicações filosóficas.","mat":"Papel, lápis e links opcionais","pas":["Classificar questões por método.","Distinguir essência e existência.","Identificar ato e potência.","Aplicar quatro causas a artefato fictício."],"seg":"Casos fictícios, respeito a crenças, sem dados pessoais ou orientação profissional.","des":"Rubrica 0–2 em cinco critérios: clareza, premissas, inferência, objeções, limites; máximo 10."},{"n":2,"lib":"ft2.4","t":"Disputatio de iniciação","obj":"Investigar questão com rigor e respeito.","mat":"Papel, lápis e links opcionais","pas":["Formular questão e duas objeções.","Consultar fonte primária.","Elaborar resposta e responder objeções.","Aplicar rubrica e indicar limites."],"seg":"Casos fictícios, respeito a crenças, sem dados pessoais ou orientação profissional.","des":"Rubrica 0–2 em cinco critérios: clareza, premissas, inferência, objeções, limites; máximo 10."}]}};
+/* Faixa já marcada ao criar o aluno: a do link (?faixa=9-12) ou a da idade escolhida na tela inicial. */
+const FAIXA_SUG=(function(){const ok=k=>CURSOS[k]&&!CURSOS[k].soon;try{const q=new URLSearchParams(location.search).get("faixa");if(q&&ok("filosofia-"+q))return "filosofia-"+q;const id=parseInt(localStorage.getItem("escolaCatolica.idade"),10);if(id){const f=Object.keys(CURSOS).find(k=>{const m=/(\d+)-(\d+)$/.exec(k);return m&&id>=+m[1]&&id<=+m[2]&&ok(k)});if(f)return f}}catch(e){}return "filosofia-9-12"})();
+(function(){/* embaralha as opções de forma fixa, para a certa não ficar sempre em primeiro */
+  let sem=7;const rnd=()=>(sem=(sem*9301+49297)%233280)/233280;
+  const mistura=q=>{if(q[0]==="mc"){const ok=q[2][q[3]];const o=q[2].slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}q[2]=o;q[3]=o.indexOf(ok)}return q};
+  Object.values(CURSOS).forEach(c=>c.unidades.forEach(u=>u.licoes.forEach(l=>{if(l.q)l.q.forEach(mistura)})))})();
+const XP={q:10,qTreino:5,missao:30,chefao:100,projeto:50,desafio:20};
+const NIVEIS=[[0,"Aprendiz"],[1200,"Investigador"],[2800,"Estudioso"],[4800,"Filósofo"]];
+const APROVA=2/3;const aprovaDe=id=>/^k/.test(String(id||""))?APROVA:0.8; /* mesma regra do livro: 2 de 3 (no app, 7 de 10) */
+
+/* ================= ÍCONES ================= */
+const P={
+bolt:'<path fill="currentColor" d="M4 3h7v17H4zm9 0h7v17h-7zM2 21h20v1H2z"/>',
+flame:'<path fill="currentColor" d="M12 2c.6 3.6 5.5 6 5.5 11.2A5.5 5.5 0 0 1 6.5 13c0-3 1.6-4.4 2.4-6.6.9 1.3 1.6 2.6 1.6 4.4C12 9 12.4 5.6 12 2z"/>',
+bulb:'<path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5z"/>',
+lock:'<path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/>',
+check:'<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/>',
+star:'<path fill="currentColor" d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/>',
+crown:'<path fill="currentColor" d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+tool:'<path fill="currentColor" d="M21 7.5a5.5 5.5 0 0 1-7.3 5.2l-7.3 7.3a2 2 0 1 1-2.9-2.9l7.3-7.3A5.5 5.5 0 0 1 17.5 2.5L14.5 5.5l1 3 3 1z"/>',
+map:'<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z M9 4v13.5 M15 6.5V20"/>',
+gym:'<path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
+medal:'<path fill="currentColor" d="M7 2h4l1 4 1-4h4l-3 7.2A6 6 0 1 1 9.9 9.2zM12 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>',
+dad:'<path fill="currentColor" d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 10c4.4 0 8 2.2 8 5v2H4v-2c0-2.8 3.6-5 8-5z"/>',
+sound:'<path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+x:'<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/>',
+atom:'<g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="2" fill="currentColor"/>',
+batt:'<path fill="currentColor" d="M9 2h6v2h2a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2zm2 7v3H8v2h3v3h2v-3h3v-2h-3V9z"/>',
+cal:'<path fill="currentColor" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zm-2 8v9h14v-9z"/>'
+};
+const ic=(n,c="ic")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||""}</svg>`;
+const hexBadge=(cor,icon,size=64)=>`<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="${cor}"/><path d="M32 9 52 20.5v23L32 55 12 43.5v-23z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/><g transform="translate(18 18) scale(1.17)" color="#fff">${P[icon]}</g></svg>`;
+
+/* ================= INSÍGNIAS ================= */
+const INS=[
+{id:"seq7",t:"Sete Dias Seguidos",d:"Sequência de 7 dias",cor:"#e2470b",i:"flame",ok:p=>melhorSeq(p)>=7},
+{x:1,id:"primeira",t:"Primeira peça",d:"Termine sua primeira lição",cor:"#f59e0b",i:"bolt",ok:p=>nFeitas(p)>=1},
+{x:1,id:"perfeito",t:"Sem um erro",d:"Acerte tudo de primeira numa lição",cor:"#14a35a",i:"star",ok:p=>Object.values(p.licoes).some(l=>l.melhor>=l.total&&l.total>0)},
+{x:1,id:"seq3",t:"Três dias na bancada",d:"Sequência de 3 dias",cor:"#ff7a00",i:"flame",ok:p=>melhorSeq(p)>=3},
+{x:1,id:"ajuda3",t:"Ajudante do pai",d:"3 missões confirmadas pelo pai",cor:"#4338ca",i:"tool",ok:p=>nMissoes(p)>=3},
+{x:1,id:"proj2",t:"Mão na massa",d:"2 projetos confirmados pelo pai",cor:"#8a3d12",i:"tool",ok:p=>Object.keys(p.missoes).filter(k=>/^P\d+$/.test(k)&&p.missoes[k].st==="ok").length>=2},
+{x:1,id:"treino3",t:"Cabeça fresca",d:"Complete 3 treinos",cor:"#0e8c8c",i:"gym",ok:p=>(p.treinos||0)>=3}
+];
+
+/* ================= ESTADO ================= */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hoje=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let perfis=LS.get("filosofia.perfis")||{};
+let ativo=LS.get("filosofia.ativo");
+let escolhendo=false, view="trilha", player=null, paiAberto=false, somOn=LS.get("filosofia.som")!==false;
+let store={db:null,col:null,lido:false,modo:"local"};
+const novoPerfil=(nome,curso)=>({v:1,id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome,curso,criado:Date.now(),atualizado:Date.now(),xp:0,dias:{},licoes:{},missoes:{},erros:{},insignias:{},treinos:0,pin:pinConta(),liberar:false,meta:30});
+const P_=()=>perfis[ativo];
+const PROJ=p=>curso(p).projetos||[];
+const projLib=(p,pr)=>p.liberar||!!p.licoes[pr.lib]?.aprovado;
+function tarefa(p,id){if(id[0]==="P"){const d=id.endsWith("d");const pr=PROJ(p).find(x=>"P"+x.n===id.replace(/d$/,""));return pr&&{t:d?`Desafio do projeto ${pr.n}`:`Projeto ${pr.n}: ${pr.t}`,txt:d?pr.des:pr.obj,xp:d?XP.desafio:XP.projeto}}
+  const l=comConteudo(p).find(x=>x.id===id);return l&&{t:l.m.t,txt:l.m.txt,xp:l.boss?XP.chefao:XP.missao}}
+const qPorId=(p,qid)=>{const k=qid.lastIndexOf("-");const l=comConteudo(p).find(x=>x.id===qid.slice(0,k));return l?.q[+qid.slice(k+1)]};
+const saldo=p=>p.xp-(p.pedidos||[]).filter(x=>x.st!=="nao").reduce((a,x)=>a+x.custo,0);
+const pinConta=()=>Object.values(perfis).map(x=>x.pin).find(Boolean)||["faisca","latim","ciencias","desenho","financas","geografia","historia","logica","marcenaria","matematica","mecanica","metrologia","portugues","retorica"].map(k=>Object.values(LS.get(k+".perfis")||{}).map(x=>x.pin).find(Boolean)).find(Boolean)||"";
+function setPinTodos(v){Object.values(perfis).forEach(x=>{x.pin=v;salvar(x)})}
+const curso=p=>CURSOS[p?.curso]||CURSOS["filosofia-9-12"];
+const todas=p=>curso(p).unidades.flatMap(u=>u.licoes.map(l=>({...l,u})));
+const comConteudo=p=>todas(p).filter(l=>l.q);
+const nFeitas=p=>Object.values(p.licoes).filter(l=>l.aprovado).length;
+const nMissoes=p=>Object.values(p.missoes).filter(m=>m.st==="ok").length;
+const unidadeOk=(p,n)=>{const u=curso(p).unidades.find(x=>x.n===n);if(!u||u.soon)return false;const b=u.licoes.find(l=>l.boss);return !!(p.licoes[b.id]?.aprovado&&p.missoes[b.id]?.st==="ok")};
+const nivel=xp=>{let i=0;NIVEIS.forEach((n,k)=>{if(xp>=n[0])i=k});return{i,nome:NIVEIS[i][1],de:NIVEIS[i][0],ate:NIVEIS[i+1]?.[0]??null}};
+const diaMenos=(k,n)=>{const [y,m,d]=k.split("-").map(Number);return hoje(new Date(y,m-1,d-n))};
+function seqDe(p,k){let s=0,folga=null;for(;;){if(p.dias[k]>0){s++;k=diaMenos(k,1);continue}
+  const ant=diaMenos(k,1);if(s>0&&p.dias[ant]>0&&(folga===null||difDias(k,folga)>=7)){folga=k;k=ant;continue}break}return s}
+const difDias=(a,b)=>{const t=x=>{const [y,m,d]=x.split("-").map(Number);return Date.UTC(y,m-1,d)};return Math.round(Math.abs(t(a)-t(b))/864e5)};
+function seqAtual(p){let k=hoje();if(!(p.dias[k]>0))k=diaMenos(k,1);return seqDe(p,k)}
+function melhorSeq(p){return Object.keys(p.dias).filter(k=>p.dias[k]>0).reduce((b,k)=>Math.max(b,seqDe(p,k)),0)}
+function liberada(p,id){const l=comConteudo(p);const a=l.find(x=>x.id===id);if(!a)return false;if(a.u.f220&&!p.fase220)return false;if(p.liberar)return true;const g=l.filter(x=>!!x.u.f220===!!a.u.f220);const i=g.findIndex(x=>x.id===id);return i===0||!!p.licoes[g[i-1].id]?.aprovado} /* a Fase 220 tem sequência própria: o pai libera e ela começa na f.1 */
+function ganhaXP(p,n){p.xp+=n;const k=hoje();p.dias[k]=(p.dias[k]||0)+n}
+function insList(p){const c=curso(p);
+  return c.unidades.map(u=>({id:u.ins.id,t:u.ins.t,d:u.f220?"Ferramentas elétricas"+(u.soon?" (em breve)":": vencer o chefão, com o pai confirmando"):`Unidade ${u.n}`+(u.soon?" (em breve)":": vencer o chefão, com o pai confirmando"),cor:u.cor,i:u.f220?"lock":"medal",ok:p=>unidadeOk(p,u.n)})).concat(INS.filter(b=>!b.x))}
+function checaInsignias(p){const novas=[];insList(p).forEach(b=>{if(!p.insignias[b.id]&&b.ok(p)){p.insignias[b.id]=Date.now();novas.push(b)}});return novas}
+
+/* ================= SALVAR ================= */
+let fila=Promise.resolve();const pend=new Set();
+function salvar(p){p.atualizado=Date.now();LS.set("filosofia.perfis",perfis);pend.add(p.id);flush()}
+function flush(){if(!store.col||!store.lido)return;[...pend].forEach(id=>{pend.delete(id);const dados=JSON.parse(JSON.stringify(perfis[id]));fila=fila.then(()=>store.col.doc(id).set(dados)).then(()=>{store.modo="conta";syncMsg()}).catch(e=>{store.modo=e?.code==="quota_exceeded"?"cheio":"local";syncMsg()})})}
+function syncMsg(){const el=document.getElementById("sync");if(!el)return;const t=store.modo==="conta"?"Progresso salvo na sua conta: abre igual no celular e no tablet.":store.modo==="cheio"?"O armazenamento encheu. O progresso fica só neste aparelho.":"O progresso fica salvo só neste aparelho. Na Área do pai, use \u201cSalvar cópia\u201d de vez em quando para não perder.";el.innerHTML=esc(t)+'<br><a href="../" style="color:inherit;font-weight:700">\u2190 Academia Clássica Católica</a>'}
+async function iniciarStore(){
+  try{
+    if(!window.claude?.use)return;
+    const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+    const uid=db&&user?await user.id():null;
+    if(!db||!uid)return;
+    store.db=db;store.col=db.collection("data/users/"+uid);
+    const t=setTimeout(()=>{syncMsg()},10000);
+    store.col.onSnapshot(snap=>{
+      clearTimeout(t);
+      let mudou=false;
+      snap.docs.forEach(d=>{const r=d.data();if(!r||!r.id)return;const l=perfis[r.id];if(!l||(r.atualizado||0)>(l.atualizado||0)){perfis[r.id]=JSON.parse(JSON.stringify(r));mudou=true}else if((l.atualizado||0)>(r.atualizado||0)){pend.add(l.id)}});
+      if(!snap.metadata.fromCache){if(!store.lido){store.lido=true;Object.keys(perfis).forEach(id=>{if(!snap.docs.some(d=>d.id===id))pend.add(id)})}store.modo="conta";flush()}
+      if(mudou){LS.set("filosofia.perfis",perfis);if(!perfis[ativo])ativo=Object.keys(perfis)[0];if(!store.vistoQuem&&Object.keys(perfis).length>1&&!player){escolhendo=true}store.vistoQuem=true;if(!player)render()}
+      syncMsg();
+    },()=>{clearTimeout(t);store.modo="local";syncMsg()});
+  }catch(e){}
+}
+
+/* ================= SOM E VOZ ================= */
+let actx=null;
+function bip(ok){if(!somOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const now=actx.currentTime;(ok?[660,880]:[300,220]).forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type=ok?"triangle":"sawtooth";g.gain.setValueAtTime(.0001,now+i*.12);g.gain.exponentialRampToValueAtTime(ok?.2:.08,now+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,now+i*.12+.18);o.connect(g).connect(actx.destination);o.start(now+i*.12);o.stop(now+i*.12+.2)})}catch(e){}}
+let tts=null;
+/* Voz: no Claude usa a voz do Claude; no site escolhe a voz mais natural do aparelho
+   (Natural, Neural, Premium, Aprimorada, Google...). O pai pode trocar a voz e a velocidade. */
+const VOZ_BOA=/natural|neural|online|premium|enhanced|aprimorad|melhorad|siri/i;
+function notaVoz(v,lang){const l=(v.lang||"").replace("_","-").toLowerCase(),q=lang.toLowerCase();let n;
+  if(l===q)n=100;else if(l.slice(0,2)===q.slice(0,2))n=50;else return -1;
+  if(VOZ_BOA.test(v.name))n+=40;if(/google/i.test(v.name))n+=30;
+  if(/francisca|thalita|luciana|antonio|felipe|fernanda|alice|camila|vitória|vitoria/i.test(v.name))n+=10;
+  if(/eloquence|compact|espeak|maria|daniel/i.test(v.name))n-=10;return n}
+function vozesLang(lang){const vs=window.speechSynthesis?.getVoices?.()||[];return vs.map(v=>[notaVoz(v,lang),v]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
+function melhorVoz(lang="pt-BR"){const vs=vozesLang(lang);if(lang==="pt-BR"){const n=LS.get("voz.nome");const e=n&&vs.find(v=>v.name===n);if(e)return e}return vs[0]||null}
+function vozAparelho(){return melhorVoz("pt-BR")}
+function opcoesVoz(){const vs=vozesLang("pt-BR");if(!vs.length)return '<option value="">Nenhuma voz em português neste aparelho</option>';const at=melhorVoz()?.name;
+  return vs.map((v,i)=>`<option value="${esc(v.name)}" ${v.name===at?"selected":""}>${esc(v.name)}${i===0?" (recomendada)":""}</option>`).join("")}
+function dicaVoz(){const u=navigator.userAgent;return /iPhone|iPad|Mac/i.test(u)?"No iPhone, a voz fica bem melhor baixando a Luciana Aprimorada: Ajustes > Acessibilidade > Conteúdo Falado > Vozes > Português (Brasil).":/Android/i.test(u)?"No Android, instale ou atualize os Serviços de fala do Google e escolha a voz em Configurações > Acessibilidade > Conversão de texto em voz.":"No computador, o navegador Edge tem vozes naturais (Francisca, Thalita, Antonio)."}
+window.speechSynthesis?.getVoices?.();
+window.speechSynthesis?.addEventListener?.("voiceschanged",()=>{if(typeof view!=="undefined"&&view==="pai"&&paiAberto&&!document.getElementById("dlg"))render()});
+async function falar(txt,btn,lang="pt-BR"){
+  if(window.claude?.use&&lang==="pt-BR"){try{tts=tts||await claude.use("tts");if(tts){await tts.speak(txt,{language:lang});return}}catch(e){if(e?.code==="not_granted"){btn.hidden=true;return}}}
+  const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){btn.hidden=true;return}
+  ss.cancel();const v=melhorVoz(lang);const u=new SpeechSynthesisUtterance(txt);u.lang=v?.lang||lang;if(v)u.voice=v;u.rate=(+LS.get("voz.vel")||1)*(lang==="pt-BR"?.95:.85);ss.speak(u)}
+
+/* ================= DESENHOS ================= */
+function circuito(estado,label){ // estado: "on" | "off" | "gap"
+  const on=estado==="on";
+  return `<svg class="circ ${on?"lamp-on":""}" viewBox="0 0 320 190" role="img" aria-label="${esc(label||"Circuito com pilha e lâmpada")}">
+  <path d="M60 150 H20 V40 H140 M180 40 H300 V150 H200" fill="none" stroke="#c8642a" stroke-width="6" stroke-linecap="round"/>
+  ${estado==="gap"?`<path d="M100 150 H60 M200 150 H150" stroke="#c8642a" stroke-width="6" stroke-linecap="round"/><rect x="104" y="136" width="42" height="28" rx="6" fill="none" stroke="var(--mut)" stroke-width="3" stroke-dasharray="6 5"/><text x="125" y="181" text-anchor="middle" font-size="14" fill="var(--mut)" font-family="Nunito">?</text>`:`<path d="M60 150 H200" stroke="#c8642a" stroke-width="6" stroke-linecap="round"/>`}
+  <g transform="translate(70 128)"><rect width="0" height="0"/></g>
+  <circle class="glow" cx="160" cy="40" r="44" fill="#ffc21a" opacity=".35"/>
+  <circle cx="160" cy="40" r="20" fill="${on?"#ffe27a":"var(--card)"}" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M152 46 l4-10 4 8 4-8 4 10" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="150" y="58" width="20" height="10" rx="2" fill="var(--mut)"/>
+  <g transform="translate(206 128)"><rect width="78" height="44" rx="8" fill="#1f4fe0"/><rect x="78" y="14" width="8" height="16" rx="2" fill="#1f4fe0"/><rect x="0" width="26" height="44" rx="8" fill="#15171d"/><text x="52" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Nunito">3 V</text><text x="13" y="28" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">−</text></g>
+  </svg>`}
+function heroLamp(frac){const f=Math.max(0,Math.min(1,frac));return `<svg viewBox="0 0 150 150" aria-label="Meta do dia, ${Math.round(f*100)}% cumprida" role="img">
+  <circle cx="75" cy="75" r="62" fill="#f59e0b" opacity="${(f*0.45).toFixed(2)}"/>
+  <g transform="translate(15 15) scale(5)" color="${f>=1?"#fff":"rgba(255,255,255,.35)"}">${P.bolt}</g>
+  <g transform="translate(15 15) scale(5)" color="#f59e0b" opacity="${f>0&&f<1?(0.3+f*0.6).toFixed(2):0}">${P.bolt}</g>
+  </svg>`}
+
+/* ================= TELAS ================= */
+const app=document.getElementById("app"),nav=document.getElementById("nav"),layer=document.getElementById("layer");
+function topo(p){
+  const n=nivel(p.xp),meta=p.meta||30,hojeXP=p.dias[hoje()]||0,frac=hojeXP/meta;
+  return `<header class="top"><div class="bar">
+  <a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a><button class="who" style="margin-right:auto" data-a="perfis" aria-label="Trocar aluno"><span class="av">${esc(p.nome.slice(0,1).toUpperCase())}</span><b>${esc(p.nome)}</b></button>
+  <div class="stats"><span class="st" title="Sequência de dias">${ic("flame")}${seqAtual(p)}</span><span class="st" title="XP total">${ic("bolt")}${p.xp}</span></div></div>
+  <div class="hero"><div><h1>${frac>=1?"Meta cumprida!":"Questione com rigor hoje"}</h1><p>Meta do dia: ${Math.min(hojeXP,meta)} de ${meta} XP</p>
+  <div class="goal"><i style="width:${Math.min(100,frac*100)}%"></i></div>
+  <div class="lvl">Nível ${esc(n.nome)}${n.ate?` · faltam ${n.ate-p.xp} XP para ${esc(NIVEIS[n.i+1][1])}`:""}</div></div>${heroLamp(frac)}</div></header>`}
+function navHTML(p){const pend=Object.values(p.missoes).filter(m=>m.st==="pend").length;
+  const t=[["trilha","Trilha","map"],["missoes","Missões","tool"],["treino","Treino","gym"],["conquistas","Conquistas","medal"],["pai","Pai","dad"]];
+  return `<div>${t.map(([v,l,i])=>`<button data-v="${v}" ${view===v?'aria-current="page"':""}>${ic(i)}${l}${v==="missoes"&&pend?`<span class="badge">${pend}</span>`:""}</button>`).join("")}</div>`}
+function render(){
+  const p=P_();
+  if(!p){nav.innerHTML="";app.innerHTML=telaBoasVindas();return}
+  if(escolhendo){nav.innerHTML="";app.innerHTML=telaQuem();return}
+  nav.innerHTML=navHTML(p);
+  const corpo={trilha:telaTrilha,missoes:telaMissoes,treino:telaTreino,conquistas:telaConquistas,pai:telaPai}[view]||telaTrilha;
+  app.innerHTML=topo(p)+corpo(p)+`<p class="sync" id="sync"></p>`;syncMsg();
+}
+function telaQuem(){const ps=Object.values(perfis).sort((a,b)=>a.criado-b.criado);
+  return `<div class="top" style="padding-bottom:24px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a></div><div class="hero"><div><h1>Quem vai estudar agora?</h1><p>Toque no seu nome.</p></div>${heroLamp(1)}</div></div>
+  <section class="sec"><div class="opts">${ps.map(x=>`<button class="opt row" data-usar="${x.id}" style="justify-content:flex-start;gap:14px"><span class="av" style="width:52px;height:52px;font-size:26px">${esc(x.nome.slice(0,1).toUpperCase())}</span><span style="flex:1"><b style="font:800 22px 'Baloo 2',sans-serif">${esc(x.nome)}</b><br><span class="note">${esc(nivel(x.xp).nome)} · ${x.xp} XP · ${seqAtual(x)} dias seguidos</span></span></button>`).join("")}</div>
+  <button class="btn y wide" data-a="novoPerfil" style="margin-top:16px">Adicionar aluno</button></section><p class="sync" id="sync"></p>`}
+function telaBoasVindas(){
+  return `<div class="top" style="padding-bottom:28px"><div style="margin-bottom:10px"><a href="../" class="voltar" aria-label="Voltar ao início da Academia">← Início</a></div><div class="hero"><div><h1>Curso de Filosofia e Tomismo</h1><p>Razão, ser, causas, virtudes e leitura orientada de Aristóteles e São Tomás.</p></div>${heroLamp(1)}</div></div>
+  <form class="sec" id="fNovo"><h2>Quem vai estudar?</h2><p class="lead">Cadastre o primeiro aluno. Depois é só tocar em “Adicionar aluno” para cadastrar irmãos: cada um tem o seu progresso.</p>
+  <label for="nNome"><b>Nome</b></label><input id="nNome" class="wide" maxlength="24" required autocomplete="off" style="margin:6px 0 14px">
+  <label for="nCurso"><b>Faixa de idade</b></label><select id="nCurso" class="wide" style="margin:6px 0 18px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${c.soon?"disabled":""} ${k===FAIXA_SUG?"selected":""}>${esc(c.faixa)}${c.soon?" (em breve)":""}</option>`).join("")}</select>
+  <button class="btn y wide" type="submit">Começar</button></form>`}
+/* ================= MODO DESAFIO =================
+   Quem fecha uma unidade inteira com 90% ou mais de acertos de primeira pode
+   abrir as lições da faixa seguinte. O progresso de cada faixa fica guardado.
+   A Fase 220 continua trancada pelo pai. */
+const PROX={};
+function voando(p){return curso(p).unidades.some(u=>!u.soon&&!u.f220&&u.licoes.every(l=>{const s=p.licoes[l.id];return s&&s.aprovado&&s.total&&s.melhor/s.total>=.9}))}
+function podeDesafio(p){const prox=PROX[p.curso];if(!prox||!CURSOS[prox]||CURSOS[prox].unidades.every(u=>u.soon))return null;return (voando(p)||(p.desafios||[]).includes(prox))?prox:null}
+function desafioHTML(p){const base=p.cursoBase&&CURSOS[p.cursoBase];const prox=podeDesafio(p);
+  let h="";
+  if(base)h+=`<section class="sec" style="padding-bottom:0"><div class="card" style="border:3px solid var(--yel)"><h3>🚀 Modo desafio: ${esc(curso(p).faixa)}</h3><p class="note" style="margin:6px 0 10px">Você está nas lições de uma faixa acima da sua. O que você fez em ${esc(base.faixa)} continua guardado.</p><button class="btn ghost" data-a="voltaFaixa">Voltar para ${esc(base.faixa)}</button></div></section>`;
+  if(prox)h+=`<section class="sec" style="padding-bottom:0"><div class="card" style="border:3px solid var(--yel)"><h3>🚀 Você está voando!</h3><p class="note" style="margin:6px 0 10px">Fechou uma unidade com 90% ou mais de acertos. Quer lições mais difíceis, da faixa de ${esc(CURSOS[prox].faixa)}? Dá para voltar quando quiser.</p><button class="btn y" data-a="desafio">Abrir o desafio</button></div></section>`;
+  return h}
+function telaTrilha(p){
+  return desafioHTML(p)+curso(p).unidades.map(u=>{
+    const feitas=u.licoes.filter(l=>p.licoes[l.id]?.aprovado).length;
+    return `<section class="unit ${u.soon?"soon":""}"><div class="uban" style="background:${u.cor}"><div><h2>${u.f220?"Ferramentas elétricas":"Unidade "+u.n}</h2><p>${u.f220?(p.fase220?esc(u.t)+" · sempre com o pai":"Trancada: só o pai libera, quando o aluno estiver pronto"):esc(u.t)}${u.soon?" · em breve":` · ${feitas} de ${u.licoes.length} lições`}</p></div><div class="ub">${hexBadge(p.insignias[u.ins.id]?u.cor:"rgba(255,255,255,.25)","bolt",48)}</div></div>
+    <div class="path">${u.licoes.map((l,i)=>{
+      const st=p.licoes[l.id],ok=!u.soon&&l.q&&liberada(p,l.id),m=p.missoes[l.id];
+      const cur=ok&&!st?.aprovado;const off=[0,1,0,-1][i%4]*60;
+      const estrelas=st?Math.round(3*st.melhor/st.total):0;
+      return `<div class="node ${l.boss?"boss":""} ${ok?"":"lk"} ${cur?"cur":""}" style="transform:translateX(${off}px)">
+      <button class="nb" style="background:${u.cor}" data-l="${l.id}" ${ok?"":"disabled"} aria-label="Lição ${l.id}: ${esc(l.t)}${ok?"":" (bloqueada)"}">${ic(!ok?"lock":st?.aprovado?"check":l.boss?"crown":"bolt")}
+      ${ok&&m?`<span class="mdot" style="background:${m.st==="ok"?"var(--ok)":"var(--yel)"};color:${m.st==="ok"?"#fff":"#1a1a1a"}" title="${m.st==="ok"?"Missão confirmada":"Missão aguardando o pai"}">${ic(m.st==="ok"?"check":"tool")}</span>`:""}</button>
+      <span>${esc(l.t)}</span>${st?`<span class="stars">${[0,1,2].map(k=>`<span class="${k<estrelas?"":"off"}">${ic("star")}</span>`).join("")}</span>`:`<small>${l.boss?"Chefão":"Lição "+l.id.replace(/^[a-z]+\.?/,"")}</small>`}</div>`}).join("")}</div></section>`}).join("")}
+function telaMissoes(p){
+  const us=curso(p).unidades.filter(u=>!u.soon);
+  return `<section class="sec"><h2>Missões com o pai</h2><p class="lead">Mão na massa, sempre com o pai do lado. Depois de fazer, peça para ele confirmar com o código. Missão vale ${XP.missao} XP; missão de chefão vale ${XP.chefao} XP.</p>
+  ${us.map(u=>`<h3 style="font-size:22px;margin:18px 0 8px;color:${u.cor==="#15171d"?"var(--ink)":u.cor}">${u.f220?esc(u.t):`Unidade ${u.n}: ${esc(u.t)}`}</h3>${u.licoes.map(l=>{const m=p.missoes[l.id],lib=liberada(p,l.id);
+    return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(l.m.t)}</h3>${m?.st==="ok"?`<span class="chip ok">${ic("check","ic")} Confirmada</span>`:m?.st==="pend"?`<span class="chip wait">Esperando o pai</span>`:lib?`<span class="chip">A fazer</span>`:`<span class="chip">${ic("lock")} Bloqueada</span>`}</div>
+    <p style="margin:6px 0">${esc(l.m.txt)} <button class="btn ghost" data-a="ouvirTxt" data-txt="${esc(l.m.t+". "+l.m.txt)}" style="padding:4px 12px;min-height:36px" aria-label="Ouvir a missão">${ic("sound")}</button></p><p class="note"><b>Material:</b> ${esc(l.m.mat)}<br><b>Segurança:</b> ${esc(l.m.seg)}</p>
+    ${m?.nota?`<p class="note"><b>Recado do pai:</b> ${esc(m.nota)}</p>`:""}
+    ${lib&&m?.st!=="ok"?`<div class="row">${m?.st!=="pend"?`<button class="btn y" data-fiz="${l.id}">Fiz a missão</button>`:""}<button class="btn ghost" data-conf="${l.id}">${ic("dad")} Pai: confirmar</button></div>`:""}
+    ${l.sim?`<p class="note">Antes da bancada, dá para testar no <a href="${PHET}" target="_blank" rel="noopener">simulador PhET</a>.</p>`:""}</div>`}).join("")}`).join("")}
+  ${PROJ(p).length?`<h2 style="margin-top:28px">Projetos práticos (bônus)</h2><p class="lead">Montagens maiores, sempre com o pai. Projeto vale ${XP.projeto} XP e o desafio extra de cada um vale mais ${XP.desafio} XP.</p>
+  ${PROJ(p).map(pr=>{const id="P"+pr.n,m=p.missoes[id],md=p.missoes[id+"d"],lib=projLib(p,pr);const lt=todas(p).find(x=>x.id===pr.lib);
+  const bt=(k,st,rot)=>st?.st==="ok"?`<span class="chip ok">${ic("check")} ${rot} confirmado</span>`:`<div class="row">${st?.st!=="pend"?`<button class="btn y" data-fiz="${k}">Fiz o ${rot.toLowerCase()}</button>`:`<span class="chip wait">Esperando o pai</span>`}<button class="btn ghost" data-conf="${k}">${ic("dad")} Pai: confirmar</button></div>`;
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${pr.n}. ${esc(pr.t)}</h3>${pr.n4?`<span class="chip wait">Só com o pai na bancada</span>`:""}${lib?"":`<span class="chip">${ic("lock")} Abre depois da lição ${pr.lib}</span>`}</div>
+  <p style="margin:6px 0">${esc(pr.obj)}</p>${lib?`<details><summary>Passo a passo</summary><ol>${pr.pas.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="note"><b>Material:</b> ${esc(pr.mat)}</p><button class="btn ghost" data-a="ouvirTxt" data-txt="${esc(pr.t+". "+pr.obj+" "+pr.pas.join(" "))}">${ic("sound")} Ouvir</button></details>
+  <p class="note"><b>Segurança:</b> ${esc(pr.seg)}</p>${bt(id,m,"Projeto")}
+  ${m?.st==="ok"?`<p style="margin:12px 0 6px"><b>Desafio extra:</b> ${esc(pr.des)}</p>${bt(id+"d",md,"Desafio")}`:""}`:""}</div>`}).join("")}`:""}</section>`}
+function telaTreino(p){
+  const feitas=comConteudo(p).filter(l=>p.licoes[l.id]?.aprovado);
+  const nErr=Object.values(p.erros).filter(n=>n>0).length;
+  return `<section class="sec"><h2>Treino</h2><p class="lead">Cinco perguntas das lições que você já fez. As que você errou antes aparecem mais. Cada acerto de primeira vale ${XP.qTreino} XP.</p>
+  ${feitas.length?`<div class="card"><h3>${nErr?`${nErr} pergunta${nErr>1?"s":""} para caprichar`:"Tudo em dia"}</h3><p class="note">Treinos feitos: ${p.treinos||0}</p><button class="btn y wide" data-a="treinar">Começar treino</button></div>`:`<div class="card"><h3>Ainda não tem o que treinar</h3><p>Termine a primeira lição da trilha e o treino abre aqui.</p><button class="btn" data-v="trilha">Ir para a trilha</button></div>`}
+  <div class="card"><h3>Corpus Thomisticum — Suma Teológica I, q.1</h3><p>Texto latino de Tomás de Aquino em edição de consulta acadêmica. Leitura opcional com orientador; atividades próprias.</p><a href="${PHET}" target="_blank" rel="noopener">Consultar texto primário</a></div></section>`}
+function telaConquistas(p){
+  const n=nivel(p.xp),pc=n.ate?(p.xp-n.de)/(n.ate-n.de)*100:100;
+  const dias=[...Array(7)].map((_,i)=>diaMenos(hoje(),6-i)),mx=Math.max(p.meta||30,...dias.map(d=>p.dias[d]||0));
+  const nomes=["dom","seg","ter","qua","qui","sex","sáb"];
+  return `<section class="sec"><h2>Conquistas</h2>
+  <div class="card"><h3>Nível ${esc(n.nome)}</h3><div class="lbar"><i style="width:${pc}%"></i></div><p class="note">${n.ate?`${p.xp} de ${n.ate} XP para ${esc(NIVEIS[n.i+1][1])}`:"Nível máximo desta faixa"}</p></div>
+  <div class="kpi"><div><b>${p.xp}</b><span>XP total</span></div><div><b>${seqAtual(p)}</b><span>dias seguidos (recorde ${melhorSeq(p)})</span></div><div><b>${nFeitas(p)}</b><span>lições aprovadas</span></div><div><b>${nMissoes(p)}</b><span>missões confirmadas</span></div></div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Últimos 7 dias</h3><div class="week">${dias.map(d=>{const v=p.dias[d]||0;const [y,m,dd]=d.split("-").map(Number);return `<div class="wk"><span>${nomes[new Date(y,m-1,dd).getDay()]}</span><span><i style="width:${v/mx*100}%;${v>=(p.meta||30)?"":"opacity:.55"}"></i></span><b>${v}</b></div>`}).join("")}</div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Loja de prêmios</h3><div class="card"><p style="margin:0 0 8px"><b>Saldo: ${saldo(p)} XP</b> <span class="note">(gastar não baixa o seu nível)</span></p>
+  ${(p.premios||[]).length?(p.premios||[]).map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:6px 0"><span>${esc(x.t)} · <b>${x.custo} XP</b></span><button class="btn y" data-pedir="${x.id}" ${saldo(p)<x.custo?"disabled":""}>Pedir</button></div>`).join(""):`<p class="note">O pai ainda não colocou prêmios. Ele faz isso na Área do pai.</p>`}
+  ${(p.pedidos||[]).filter(x=>x.st==="pend").map(x=>`<p class="chip wait" style="margin-top:8px">Pedido: ${esc(x.t)}, esperando o pai</p>`).join(" ")}</div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Insígnias do curso</h3><div class="bgrid">${insList(p).filter(b=>!b.x).map(b=>{const g=p.insignias[b.id];return `<div class="bdg ${g?"":"off"}">${hexBadge(b.cor,b.i,64)}<b>${esc(b.t)}</b><small>${esc(b.d)}</small></div>`}).join("")}</div>
+  <h3 style="font-size:22px;margin:22px 0 10px">Extras do app</h3><div class="bgrid">${INS.filter(b=>b.x).map(b=>{const g=p.insignias[b.id];return `<div class="bdg ${g?"":"off"}">${hexBadge(b.cor,b.i,64)}<b>${esc(b.t)}</b><small>${esc(b.d)}</small></div>`}).join("")}</div></section>`}
+function telaPai(p){
+  if(!paiAberto)return `<section class="sec"><h2>Área do pai</h2><p class="lead">Confirmar missões, configurar o perfil e ver as regras de segurança. Protegida pelo código do pai.</p><button class="btn wide" data-a="abrirPai">${pinConta()?"Digitar código":"Criar código do pai"}</button></section>`;
+  const pend=Object.keys(p.missoes).filter(id=>p.missoes[id].st==="pend").map(id=>({id,...tarefa(p,id)})).filter(x=>x.t);
+  const ped=(p.pedidos||[]).filter(x=>x.st==="pend");
+  return `<section class="sec"><h2>Área do pai</h2>
+  <div class="card"><h3>Esperando confirmação</h3>${pend.length?pend.map(l=>`<div style="border-top:2px solid var(--line);padding-top:10px;margin-top:10px"><b>${esc(l.t)}</b><p class="note" style="margin:4px 0 8px">${esc(l.txt)}</p><input id="nota-${l.id}" class="wide" placeholder="Recado para o aluno (opcional)" maxlength="120" style="margin-bottom:8px"><div class="row"><button class="btn g" data-ok="${l.id}">${ic("check")} Confirmar (+${l.xp} XP)</button><button class="btn ghost" data-refaz="${l.id}">Pedir para refazer</button></div></div>`).join(""):`<p class="note">Nada pendente. Quando o aluno tocar em “Fiz”, aparece aqui.</p>`}</div>
+  <div class="card"><h3>Loja de prêmios</h3><p class="note">Você define os prêmios e o preço em XP. Gastar não baixa o nível: o nível conta todo o XP ganho.</p>
+  ${ped.map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:8px 0"><span><b>Pedido:</b> ${esc(x.t)} (${x.custo} XP)</span><span class="row"><button class="btn g" data-entrega="${x.id}">Entregue</button><button class="btn ghost" data-recusa="${x.id}">Recusar</button></span></div>`).join("")}
+  ${(p.premios||[]).map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:6px 0"><span>${esc(x.t)} · ${x.custo} XP</span><button class="btn ghost" data-tirapremio="${x.id}">Tirar</button></div>`).join("")}
+  <form id="fPremio" class="row" style="margin-top:10px"><input id="prT" placeholder="Prêmio (ex.: escolher o filme)" maxlength="40" required style="flex:2"><input id="prC" type="number" min="10" step="10" value="200" required style="flex:1;width:90px" aria-label="Preço em XP"><button class="btn y">Adicionar</button></form></div></div>
+  <div class="card"><h3>Perfil: ${esc(p.nome)}</h3>
+  <label for="cCurso"><b>Faixa de idade</b></label><select id="cCurso" class="wide" style="margin:6px 0 12px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${p.curso===k?"selected":""}>${esc(c.faixa)}</option>`).join("")}</select>
+  <label for="cMeta"><b>Meta diária</b></label><select id="cMeta" class="wide" style="margin:6px 0 12px">${[20,30,50,80].map(v=>`<option value="${v}" ${p.meta==v?"selected":""}>${v} XP por dia</option>`).join("")}</select>
+  ${curso(p).unidades.some(u=>u.f220)?`<div class="card" style="background:var(--bg);border:2px solid var(--line)"><b>Ferramentas elétricas</b><p class="note" style="margin:4px 0 8px">${p.fase220?`Liberada em ${new Date(p.fase220).toLocaleDateString("pt-BR")}. Toda prática é com você do lado, peça presa, óculos e protetor auricular.`:`Trancada. Libere só quando ${esc(p.nome)} estiver pronto: teoria primeiro, depois a prática sempre com você. Serra de bancada, tupia, torno e esmeril de bancada ficam fora em todas as idades.`}</p>${p.fase220?`<button class="btn ghost" data-a="tranca220">Trancar de novo</button>`:`<button class="btn" data-a="libera220">Liberar ferramentas elétricas</button>`}</div>`:""}
+  <label class="row" style="margin-bottom:12px"><input type="checkbox" id="cLib" ${p.liberar?"checked":""} style="width:24px;min-height:24px"> <span>Modo instrutor: liberar todas as lições (para o pai conferir antes)</span></label>
+  <div class="row"><button class="btn ghost" data-a="trocaPin">Trocar código</button><button class="btn ghost" data-a="som">${somOn?"Desligar som":"Ligar som"}</button><button class="btn red" data-a="zerar">Apagar progresso</button></div></div>
+  <div class="card"><h3>Perfis</h3>${Object.values(perfis).map(x=>`<div class="row" style="justify-content:space-between;border-top:2px solid var(--line);padding:6px 0"><span><b>${esc(x.nome)}</b> · ${esc(curso(x).faixa)} · ${x.xp} XP</span>${x.id===ativo?`<span class="chip ok">em uso</span>`:`<button class="btn ghost" data-usar="${x.id}">Usar</button>`}</div>`).join("")}<button class="btn y" data-a="novoPerfil" style="margin-top:10px">Adicionar aluno</button></div>
+  <div class="card"><h3>Regras de investigação filosófica</h3><ul class="clean">
+  <li>Identificar termos, premissas, conclusões e limites de argumentos.</li>
+  <li>Distinguir investigação filosófica, teologia católica e teste empírico; respeitar os métodos.</li>
+  <li>Reconhecer contexto histórico, tese de autor e ensinamento de fé sem caricaturas.</li>
+  <li>Não usar questões escolares para julgar pessoas ou substituir orientação profissional.</li></ul>
+  <p class="note">Introdução aristotélico-tomista: Aristóteles Metafísica IX, Física II, Ética a Nicômaco II; Tomás de Aquino De ente et essentia e Suma Teológica I q.1–2, I–II q.55–70 e q.90–94; Fides et ratio, Catecismo e BNCC EM13CHS103. Trilha inicial da tradição clássica católica, não apresentação integral de toda a filosofia.</p></div>
+  <div class="card"><h3>Referências de Filosofia e Tomismo</h3><p class="note">Consulte on-line as fontes originais. Os exemplos da trilha são didáticos.</p><ul class="clean"><li><a href="https://classics.mit.edu/Aristotle/metaphysics.9.ix.html" target="_blank" rel="noopener">Aristóteles — Metafísica IX (tr. W. D. Ross)</a></li><li><a href="https://classics.mit.edu/Aristotle/physics.2.ii.html" target="_blank" rel="noopener">Aristóteles — Física II (tr. R. P. Hardie e R. K. Gaye)</a></li><li><a href="https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html" target="_blank" rel="noopener">Aristóteles — Ética a Nicômaco II (tr. W. D. Ross)</a></li><li><a href="https://www.corpusthomisticum.org/oee.html" target="_blank" rel="noopener">São Tomás — De ente et essentia</a></li><li><a href="https://www.corpusthomisticum.org/sth1001.html" target="_blank" rel="noopener">São Tomás — Suma I, q.1: doutrina sagrada</a></li><li><a href="https://www.corpusthomisticum.org/sth1002.html" target="_blank" rel="noopener">São Tomás — Suma I, q.2: existência de Deus</a></li><li><a href="https://www.newadvent.org/summa/1002.htm" target="_blank" rel="noopener">São Tomás — Suma I, q.2 (tradução inglesa histórica)</a></li><li><a href="https://www.corpusthomisticum.org/sth2055.html" target="_blank" rel="noopener">São Tomás — Suma I-II, q.55–70: virtudes</a></li><li><a href="https://www.corpusthomisticum.org/sth2090.html" target="_blank" rel="noopener">São Tomás — Suma I-II, q.90–92: lei</a></li><li><a href="https://www.corpusthomisticum.org/sth2093.html" target="_blank" rel="noopener">São Tomás — Suma I-II, q.93: lei eterna</a></li><li><a href="https://www.corpusthomisticum.org/sth2094.html" target="_blank" rel="noopener">São Tomás — Suma I-II, q.94: lei natural</a></li><li><a href="https://www.corpusthomisticum.org/sth2095.html" target="_blank" rel="noopener">São Tomás — Suma I-II, q.95–97: lei humana</a></li><li><a href="https://www.corpusthomisticum.org/sth1003.html" target="_blank" rel="noopener">São Tomás — Suma I, q.3–14: simplicidade e ser</a></li><li><a href="https://www.vatican.va/content/john-paul-ii/pt/encyclicals/documents/hf_jp-ii_enc_14091998_fides-et-ratio.html" target="_blank" rel="noopener">São João Paulo II — Fides et ratio (1998)</a></li><li><a href="https://www.vatican.va/archive/cathechism_po/index_new/p3s1cap1_1699-1876_po.html" target="_blank" rel="noopener">Catecismo — virtudes humanas e teologais</a></li><li><a href="https://www.gov.br/mec/pt-br/cne/bncc_ensino_medio.pdf#page=134" target="_blank" rel="noopener">BNCC — Ciências Humanas no Ensino Médio</a></li></ul></div><div class="card"><h3>Notas para o pai</h3>${comConteudo(p).filter(l=>l.pai).map(l=>`<p><b>${l.id}:</b> ${esc(l.pai)}</p>`).join("")}
+  <p class="note">Papel e lápis, leitura opcional de fontes legítimas. Sem experimentos físicos ou exposição de dados.</p></div>
+  <div class="card"><h3>Cópia de segurança</h3><p class="note">O progresso de todos os alunos fica guardado só neste aparelho. Se o navegador for limpo ou o celular for trocado, ele se perde. Salve uma cópia de vez em quando (por exemplo, uma vez por semana) e guarde o arquivo no Drive ou no WhatsApp. Para levar para outro aparelho, abra o curso lá e use Restaurar.</p>
+  <div class="row"><button class="btn y" data-a="backup">Salvar cópia</button><button class="btn ghost" data-a="restaurar">Restaurar cópia</button></div><input type="file" id="fRestaura" accept=".json,application/json" hidden></div>
+<div class="card"><h3>Voz do app</h3><p class="note">O app escolhe sozinho a voz mais natural deste aparelho. Se quiser, troque aqui e toque em Testar.</p>
+  <label for="selVoz"><b>Voz</b></label><select id="selVoz" class="wide" style="margin:6px 0 10px">${opcoesVoz()}</select>
+  <label for="selVel"><b>Velocidade</b></label><select id="selVel" class="wide" style="margin:6px 0 12px">${[[.85,"Mais devagar"],[1,"Normal"],[1.15,"Mais rápida"]].map(([v,t])=>`<option value="${v}" ${(+LS.get("voz.vel")||1)===v?"selected":""}>${t}</option>`).join("")}</select>
+  <button class="btn ghost" data-a="testarVoz">Testar voz</button><p class="note" style="margin-top:10px">${esc(dicaVoz())}</p></div>
+  <button class="btn ghost wide" data-a="fecharPai">Sair da área do pai</button></section>`}
+
+/* ================= LIÇÃO / QUIZ ================= */
+function abrirLicao(id){const p=P_();const l=comConteudo(p).find(x=>x.id===id);if(!l)return;
+  let qs;
+  if(l.sorteio){const pool=comConteudo(p).filter(x=>x.id!==id).flatMap(x=>x.q.map((q,i)=>({q,qid:x.id+"-"+i})));qs=pool.sort(()=>Math.random()-.5).slice(0,l.sorteio)}
+  else{qs=l.q.map((q,i)=>({q,qid:id+"-"+i}));
+    const rev=Object.keys(p.erros).filter(k=>p.erros[k]>0&&!k.startsWith(id+"-")).sort((a,b)=>p.erros[b]-p.erros[a]).slice(0,2).map(k=>({q:qPorId(p,k),qid:k,rev:true})).filter(x=>x.q);
+    qs=rev.concat(qs)}
+  player={modo:"licao",id,fase:"ideia",qs,ordem:qs.map((_,i)=>i),pos:0,feitas:0,primeira:{},tentou:{},sel:null,res:null,xp:0};drawPlayer()}
+function abrirTreino(){const p=P_();const pool=comConteudo(p).filter(l=>p.licoes[l.id]?.aprovado).flatMap(l=>l.q.map((q,i)=>({q,qid:l.id+"-"+i})));
+  if(!pool.length)return;const peso=x=>Math.random()+(p.erros[x.qid]||0);
+  const qs=pool.sort((a,b)=>peso(b)-peso(a)).slice(0,5);
+  player={modo:"treino",fase:"quiz",qs,ordem:qs.map((_,i)=>i),pos:0,feitas:0,primeira:{},tentou:{},sel:null,res:null,xp:0};drawPlayer()}
+function drawPlayer(){
+  if(!player){layer.innerHTML="";document.body.style.overflow="";return}
+  document.body.style.overflow="hidden";
+  const p=P_(),pl=player,total=pl.qs.filter(x=>!x.rev).length,totalTudo=pl.qs.length;
+  const l=pl.modo==="licao"?comConteudo(p).find(x=>x.id===pl.id):null;
+  let corpo="",foot="";
+  if(pl.fase==="ideia"){
+    corpo=`<p class="chip" style="align-self:flex-start;background:${l.u.cor};color:#fff">${l.u.f220?"Ferramentas elétricas":"Unidade "+l.u.n} · ${l.boss?"Chefão":"Lição "+l.id.replace(/^[a-z]+\.?/,"")}</p><h2>${esc(l.t)}</h2>
+    <div style="color:${l.u.cor};display:grid;place-items:center">${hexBadge(l.u.cor,"bolt",120)}</div>
+    <p class="ideia">${esc(l.ideia)}</p><button class="btn ${curso(p).leitor?"y":"ghost"}" data-a="ouvir" style="align-self:flex-start">${ic("sound")} Ouvir</button>
+    ${l.pai?`<details><summary>Nota para o pai</summary><p>${esc(l.pai)}</p></details>`:""}`;
+    foot=`<button class="btn y wide" data-a="quiz">Começar o quiz</button>`;
+  }else if(pl.fase==="quiz"){
+    const item=pl.qs[pl.ordem[pl.pos]],q=item.q,res=pl.res;
+    const marca=(i)=>res?(i===certo(q)?"ok":(i===pl.sel?"bad":"")):"";
+    corpo=`<div class="row">${item.rev?`<span class="chip wait">Revisão: você errou esta antes</span>`:""}<button class="btn ghost" data-a="ouvirQ" style="padding:6px 14px;margin-left:auto">${ic("sound")} Ouvir</button></div><h2 style="font-size:clamp(22px,4.5vw,28px)">${esc(q[1])}</h2>`;
+    if(q[0]==="peca"){const lig=res&&q[2][pl.sel]?.[1]===1;corpo+=circuito(lig?"on":"gap",lig?"Circuito fechado, lâmpada acesa":"Circuito com um pedaço faltando");
+      corpo+=`<div class="opts">${q[2].map((o,i)=>`<button class="opt ${marca(i)}" data-o="${i}" aria-pressed="${pl.sel===i}" ${res?"disabled":""}>${esc(o[0])}</button>`).join("")}</div>`}
+    else if(q[0]==="vf"){corpo+=`<div class="opts vf">${["Verdadeiro","Falso"].map((o,i)=>`<button class="opt ${marca(i)}" data-o="${i}" aria-pressed="${pl.sel===i}" ${res?"disabled":""} style="text-align:center">${o}</button>`).join("")}</div>`}
+    else if(q[0]==="num"){corpo+=`<div class="numq"><input id="numIn" inputmode="${/\//.test(q[2])?"text":"decimal"}" autocomplete="off" aria-label="Sua resposta" value="${esc(pl.sel??"")}" ${res?`disabled class="${res}"`:""}>${q[4]?`<span>${esc(q[4])}</span>`:""}</div><p class="note">Escreva a resposta${/\//.test(q[2])?" como fração, por exemplo 2/3":""}${q[4]?" em "+esc(q[4]):""}. Depois toque em Verificar.</p>`}
+    else corpo+=`<div class="opts">${q[2].map((o,i)=>`<button class="opt ${marca(i)}" data-o="${i}" aria-pressed="${pl.sel===i}" ${res?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
+    if(!res)foot=`<button class="btn g wide" data-a="verificar" ${pl.sel==null?"disabled":""}>Verificar</button>`;
+    else foot=`<div class="fb"><h3>${res==="ok"?"Isso aí!":"Quase!"}</h3><p>${res==="ok"?"":`Resposta certa: <b>${esc(textoCerto(q))}</b>. `}${esc(q[q[0]==="mc"?4:3])}${res==="bad"?" Essa pergunta volta no fim.":""}</p><button class="btn ${res==="ok"?"g":"red"} wide" data-a="seguir">Continuar</button></div>`;
+  }else{
+    const acertos=pl.qs.filter(x=>!x.rev&&pl.primeira[x.qid]).length;
+    const aprov=pl.modo==="treino"||acertos/total>=aprovaDe(pl.id);
+    const m=l?p.missoes[l.id]:null;
+    corpo=`<div style="text-align:center;display:grid;gap:10px;justify-items:center;padding-top:10px">${hexBadge(aprov?"#14a35a":"#e0383b",aprov?"star":"bolt",96)}
+    <h2>${pl.modo==="treino"?"Treino completo!":aprov?"Lição completa!":"Falta pouco!"}</h2>
+    <div class="big">+${pl.xp} XP</div><p>Acertou de primeira <b>${acertos} de ${total}</b>.${pl.modo==="licao"&&!aprov?` Para liberar a próxima lição, acerte ${Math.ceil(aprovaDe(pl.id)*total)} de primeira. Tente de novo.`:""}</p>
+    ${(pl.novas||[]).map(b=>`<div class="card" style="display:flex;gap:12px;align-items:center;text-align:left;width:100%">${hexBadge(b.cor,b.i,56)}<div><b>Nova insígnia!</b><br>${esc(b.t)}</div></div>`).join("")}</div>
+    ${l&&aprov?`<div class="card" style="border:3px solid ${l.u.cor}"><p class="chip" style="background:${l.u.cor};color:#fff">Missão com o pai · ${l.boss?XP.chefao:XP.missao} XP</p><h3 style="margin-top:8px">${esc(l.m.t)}</h3><p>${esc(l.m.txt)}</p><p class="note"><b>Material:</b> ${esc(l.m.mat)}<br><b>Segurança:</b> ${esc(l.m.seg)}</p>
+    ${m?.st==="ok"?`<span class="chip ok">${ic("check")} Já confirmada</span>`:`<div class="row">${m?.st!=="pend"?`<button class="btn y" data-fiz="${l.id}">Fiz a missão</button>`:`<span class="chip wait">Esperando o pai</span>`}<button class="btn ghost" data-conf="${l.id}">${ic("dad")} Pai: confirmar</button></div>`}
+    ${l.sim?`<p class="note">Quer testar antes? <a href="${PHET}" target="_blank" rel="noopener">Simulador PhET</a></p>`:""}</div>`:""}`;
+    foot=`<div class="row">${l&&!aprov?`<button class="btn y" style="flex:1" data-a="denovo">Tentar de novo</button>`:""}<button class="btn ${l&&!aprov?"ghost":"g"}" style="flex:1" data-a="fim">Voltar para a trilha</button></div>`;
+  }
+  const pc=pl.fase==="ideia"?0:pl.fase==="fim"?100:pl.feitas/totalTudo*100;
+  layer.innerHTML=`<div class="play ${curso(p).leitor?"leitor":""}" role="dialog" aria-label="Lição"><div class="ph"><button data-a="sair" aria-label="Sair da lição">${ic("x")}</button><div class="prog"><i style="width:${pc}%"></i></div></div>
+  <div class="pb">${corpo}</div><div class="foot ${pl.res==="ok"&&pl.fase==="quiz"?"ok":pl.res==="bad"&&pl.fase==="quiz"?"bad":""}"><div>${foot}</div></div></div>`;
+}
+const numNorm=t=>{t=String(t??"").replace(/R\$|\s/g,"").replace(/[−–]/g,"-").replace(/[a-zA-ZÀ-ÿ°%²³]+\.?$/,"");if(/\//.test(t))return t.replace(/^\+/,"");if(/,/.test(t))t=t.replace(/\./g,"").replace(",",".");else if(/^-?\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,"");return t};
+const numIgual=(a,b)=>{const x=numNorm(a),y=numNorm(b);if(!x)return false;if(/\//.test(y))return x===y;const n=Number(x),m=Number(y);return x!==""&&!isNaN(n)&&Math.abs(n-m)<1e-9};
+const certo=q=>q[0]==="vf"?(q[2]?0:1):q[0]==="peca"?q[2].findIndex(o=>o[1]===1):q[3];
+const textoCerto=q=>q[0]==="num"?q[2]+(q[4]?" "+q[4]:""):q[0]==="vf"?(q[2]?"Verdadeiro":"Falso"):q[0]==="peca"?q[2].find(o=>o[1]===1)[0]:q[2][q[3]];
+function verificar(){const pl=player,p=P_(),item=pl.qs[pl.ordem[pl.pos]],ok=item.q[0]==="num"?numIgual(pl.sel,item.q[2]):pl.sel===certo(item.q);
+  pl.res=ok?"ok":"bad";bip(ok);
+  if(!(item.qid in pl.primeira)){pl.primeira[item.qid]=ok;if(ok){const g=pl.modo==="treino"?XP.qTreino:XP.q;pl.xp+=g}}
+  if(ok){pl.feitas++;if(p.erros[item.qid])p.erros[item.qid]=Math.max(0,p.erros[item.qid]-1)}
+  else{p.erros[item.qid]=(p.erros[item.qid]||0)+1;pl.ordem.push(pl.ordem[pl.pos])}
+  drawPlayer()}
+function seguir(){const pl=player;pl.pos++;pl.sel=null;pl.res=null;if(pl.pos>=pl.ordem.length)terminar();drawPlayer()}
+function terminar(){const pl=player,p=P_();pl.fase="fim";
+  const total=pl.qs.filter(x=>!x.rev).length,acertos=pl.qs.filter(x=>!x.rev&&pl.primeira[x.qid]).length;
+  if(pl.modo==="licao"){const s=p.licoes[pl.id]||{melhor:0,vezes:0};const aprov=acertos/total>=aprovaDe(pl.id);
+    p.licoes[pl.id]={total,melhor:Math.max(s.melhor||0,acertos),vezes:(s.vezes||0)+1,aprovado:s.aprovado||aprov,em:Date.now()}}
+  else p.treinos=(p.treinos||0)+1;
+  ganhaXP(p,pl.xp);pl.novas=checaInsignias(p);salvar(p)}
+
+/* ================= MISSÕES E PAI ================= */
+function fizMissao(id){const p=P_();p.missoes[id]={st:"pend",em:Date.now()};salvar(p);toast("Agora chame o pai para confirmar!");refresh()}
+function confirmarMissao(id,nota){const p=P_();const tf=tarefa(p,id);if(!tf||p.missoes[id]?.st==="ok")return;
+  p.missoes[id]={st:"ok",em:Date.now(),nota:nota||""};ganhaXP(p,tf.xp);const novas=checaInsignias(p);salvar(p);bip(true);
+  toast(`Confirmado! +${tf.xp} XP${novas.length?" · Nova insígnia: "+novas.map(b=>b.t).join(", "):""}`);refresh()}
+function refresh(){if(player)drawPlayer();render()}
+function pedirPin(titulo,cb,forcaCriar){const criar=forcaCriar||!pinConta();
+  dialog(`<h3>${criar?"Criar código do pai":esc(titulo)}</h3><p class="note">${criar?"Escolha 4 números que só o pai sabe. O mesmo código vale para todos os alunos: confirmar missões, cadastrar aluno e abrir a área do pai.":"Digite o código do pai."}</p>
+  <form id="fPin"><div class="pin"><input id="pinIn" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required aria-label="Código de 4 números"></div><p id="pinErr" class="note" style="color:var(--bad);min-height:1.4em"></p>
+  <div class="row"><button type="button" class="btn ghost" data-a="fechaDlg" style="flex:1">Cancelar</button><button class="btn" style="flex:1">${criar?"Salvar":"Confirmar"}</button></div></form>`);
+  setTimeout(()=>document.getElementById("pinIn")?.focus(),50);
+  document.getElementById("fPin").onsubmit=e=>{e.preventDefault();const v=document.getElementById("pinIn").value;
+    if(!/^\d{4}$/.test(v)){document.getElementById("pinErr").textContent="São 4 números.";return}
+    if(criar){setPinTodos(v);fechaDlg();cb();return}
+    if(v!==pinConta()){document.getElementById("pinErr").textContent="Código errado.";bip(false);return}
+    fechaDlg();cb()}}
+function dialog(html){const d=document.createElement("div");d.className="dlg";d.id="dlg";d.innerHTML=`<div role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(d)}
+function fechaDlg(){document.getElementById("dlg")?.remove()}
+function confirma(txt,cb){dialog(`<h3>Tem certeza?</h3><p>${esc(txt)}</p><div class="row"><button class="btn ghost" data-a="fechaDlg" style="flex:1">Cancelar</button><button class="btn red" id="simDlg" style="flex:1">Sim</button></div>`);document.getElementById("simDlg").onclick=()=>{fechaDlg();cb()}}
+function formPerfil(){dialog(`<h3>Novo aluno</h3><form id="fP"><label for="pNome"><b>Nome</b></label><input id="pNome" class="wide" maxlength="24" required style="margin:6px 0 12px"><label for="pCurso"><b>Faixa de idade</b></label><select id="pCurso" class="wide" style="margin:6px 0 16px">${Object.entries(CURSOS).map(([k,c])=>`<option value="${k}" ${c.soon?"disabled":""} ${k===FAIXA_SUG?"selected":""}>${esc(c.faixa)}${c.soon?" (em breve)":""}</option>`).join("")}</select><div class="row"><button type="button" class="btn ghost" data-a="fechaDlg" style="flex:1">Cancelar</button><button class="btn" style="flex:1">Criar</button></div></form>`);
+  document.getElementById("fP").onsubmit=e=>{e.preventDefault();const n=document.getElementById("pNome").value.trim();if(!n)return;const np=novoPerfil(n,document.getElementById("pCurso").value);perfis[np.id]=np;ativo=np.id;escolhendo=false;LS.set("filosofia.ativo",ativo);salvar(np);fechaDlg();view="trilha";paiAberto=false;render()}}
+function escolherPerfil(){const ps=Object.values(perfis);dialog(`<h3>Quem está estudando?</h3>${ps.map(x=>`<button class="opt wide" data-usar="${x.id}" style="margin-bottom:10px">${esc(x.nome)} · ${x.xp} XP</button>`).join("")}<button class="btn ghost wide" data-a="fechaDlg">Fechar</button>`)}
+let tt;function toast(t){document.querySelector(".toast")?.remove();const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),3200)}
+
+/* ================= EVENTOS ================= */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,[data-v]");if(!b)return;const d=b.dataset;const p=P_();
+  if(d.v){view=d.v;render();window.scrollTo(0,0);return}
+  if(d.l){abrirLicao(d.l);return}
+  if(d.o!=null&&player&&!player.res){player.sel=+d.o;drawPlayer();return}
+  if(d.fiz){fizMissao(d.fiz);return}
+  if(d.conf){const id=d.conf;pedirPin("Confirmar missão",()=>confirmarMissao(id,""));return}
+  if(d.ok){const n=document.getElementById("nota-"+d.ok)?.value.trim();confirmarMissao(d.ok,n);return}
+  if(d.refaz){p.missoes[d.refaz]={st:"novo",em:Date.now()};salvar(p);render();return}
+  if(d.pedir){const pr=(p.premios||[]).find(x=>x.id===d.pedir);if(pr&&saldo(p)>=pr.custo){p.pedidos=(p.pedidos||[]).concat({id:"r"+Date.now().toString(36),t:pr.t,custo:pr.custo,st:"pend",em:Date.now()});salvar(p);toast("Pedido feito! Agora fale com o pai.");render()}return}
+  if(d.entrega||d.recusa){const x=(p.pedidos||[]).find(y=>y.id===(d.entrega||d.recusa));if(x){x.st=d.entrega?"ok":"nao";salvar(p);render()}return}
+  if(d.tirapremio){p.premios=(p.premios||[]).filter(x=>x.id!==d.tirapremio);salvar(p);render();return}
+  if(d.usar){escolhendo=false;ativo=d.usar;LS.set("filosofia.ativo",ativo);fechaDlg();paiAberto=false;view="trilha";render();return}
+  switch(d.a){
+    case "quiz":player.fase="quiz";drawPlayer();break;
+    case "ouvir":{const l=comConteudo(p).find(x=>x.id===player.id);falar(l.t+". "+l.ideia,b);break}
+    case "ouvirQ":{const q=player.qs[player.ordem[player.pos]].q;const ops=q[0]==="num"?"Escreva a resposta.":q[0]==="vf"?"Verdadeiro ou falso?":q[0]==="peca"?"Opções: "+q[2].map(o=>o[0]).join(". "):"Opções: "+q[2].join(". ");falar(q[1]+" "+ops,b);break}
+    case "ouvirTxt":falar(b.dataset.txt,b);break;
+    case "verificar":if(player.sel!=null)verificar();break;
+    case "seguir":seguir();break;
+    case "sair":player=null;drawPlayer();render();break;
+    case "fim":player=null;drawPlayer();view="trilha";render();break;
+    case "denovo":abrirLicao(player.id);break;
+    case "treinar":abrirTreino();break;
+    case "abrirPai":pedirPin("Área do pai",()=>{paiAberto=true;render()});break;
+    case "fecharPai":paiAberto=false;view="trilha";render();break;
+    case "trocaPin":pedirPin("Código atual",()=>setTimeout(()=>pedirPin("",()=>toast("Código trocado"),true),60));break;
+    case "som":somOn=!somOn;LS.set("filosofia.som",somOn);render();break;
+    case "zerar":confirma(`Apagar todo o progresso de ${p.nome}? XP, lições, missões e insígnias voltam para zero.`,()=>{const np=novoPerfil(p.nome,p.curso);np.id=p.id;np.criado=p.criado;perfis[p.id]=np;salvar(np);render();toast("Progresso apagado")});break;
+    case "libera220":confirma(`Liberar as ferramentas elétricas para ${p.nome}? Você confirma que vai estar do lado em toda prática, com a peça presa, óculos e protetor auricular, e que a ferramenta fica guardada fora do alcance quando você não estiver.`,()=>{p.fase220=Date.now();salvar(p);render();toast("Ferramentas elétricas liberadas")});break;
+    case "tranca220":p.fase220=0;salvar(p);render();break;
+    case "novoPerfil":pedirPin("Adicionar aluno",()=>setTimeout(formPerfil,60));break;
+    case "perfis":escolhendo=true;player=null;drawPlayer();paiAberto=false;render();window.scrollTo(0,0);break;
+    case "fechaDlg":fechaDlg();break;
+    case "backup":salvarCopia();break;
+    case "restaurar":document.getElementById("fRestaura")?.click();break;
+    case "testarVoz":falar("Olá! Esta é a voz do curso.",b);break;
+    case "desafio":{const prox=podeDesafio(p);if(!prox)break;p.desafios=[...new Set([...(p.desafios||[]),prox])];if(!p.cursoBase)p.cursoBase=p.curso;p.curso=prox;salvar(p);view="trilha";render();window.scrollTo(0,0);toast("Modo desafio aberto: "+CURSOS[prox].faixa);break}
+    case "voltaFaixa":if(p.cursoBase){p.curso=p.cursoBase;delete p.cursoBase;salvar(p);render();window.scrollTo(0,0)}break;
+  }
+});
+function salvarCopia(){const dados={app:"filosofia",versao:1,salvo:new Date().toISOString(),ativo,perfis};
+  const blob=new Blob([JSON.stringify(dados)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="filosofia-copia-"+hoje()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast("Cópia salva em Downloads")}
+function restaurarCopia(arq){const r=new FileReader();r.onload=()=>{let d=null;try{d=JSON.parse(r.result)}catch(e){}
+  if(!d||d.app!=="filosofia"||!d.perfis||typeof d.perfis!=="object"){toast("Este arquivo não é uma cópia do Curso de Filosofia e Tomismo");return}
+  const ps=Object.values(d.perfis).filter(x=>x&&x.id&&x.nome);if(!ps.length){toast("A cópia não tem alunos");return}
+  confirma(`Restaurar a cópia de ${new Date(d.salvo||Date.now()).toLocaleDateString("pt-BR")} com ${ps.length} aluno${ps.length>1?"s":""} (${ps.map(x=>x.nome).join(", ")})? Os alunos com o mesmo cadastro ficam com o progresso da cópia.`,()=>{
+    ps.forEach(x=>{x.atualizado=Date.now();perfis[x.id]=x;salvar(x)});if(!perfis[ativo])ativo=ps[0].id;LS.set("filosofia.ativo",ativo);render();toast("Cópia restaurada")})};r.readAsText(arq)}
+document.addEventListener("change",e=>{if(e.target.id==="fRestaura"){const f=e.target.files?.[0];e.target.value="";if(f)restaurarCopia(f);return}
+  if(e.target.id==="selVoz"){LS.set("voz.nome",e.target.value);falar("Esta é a nova voz.",e.target);return}
+  if(e.target.id==="selVel"){LS.set("voz.vel",+e.target.value);falar("Esta é a nova velocidade.",e.target);return}});
+document.addEventListener("change",e=>{const p=P_();if(!p)return;
+  if(e.target.id==="cCurso"){p.curso=e.target.value;delete p.cursoBase;salvar(p);toast("Faixa trocada. O progresso de cada faixa fica guardado.");render()}
+  if(e.target.id==="cMeta"){p.meta=+e.target.value;salvar(p);render()}
+  if(e.target.id==="cLib"){p.liberar=e.target.checked;salvar(p);render()}});
+document.addEventListener("submit",e=>{if(e.target.id==="fPremio"){e.preventDefault();const p=P_();const t=document.getElementById("prT").value.trim(),c=Math.max(10,+document.getElementById("prC").value||0);if(t){p.premios=(p.premios||[]).concat({id:"g"+Date.now().toString(36),t,custo:c});salvar(p);render()}return}
+  if(e.target.id!=="fNovo")return;e.preventDefault();
+  const n=document.getElementById("nNome").value.trim();if(!n)return;const np=novoPerfil(n,document.getElementById("nCurso").value);perfis[np.id]=np;ativo=np.id;LS.set("filosofia.ativo",ativo);salvar(np);render()});
+document.addEventListener("input",e=>{if(e.target.id==="numIn"&&player&&!player.res){const v=e.target.value;player.sel=v.trim()?v:null;const b=document.querySelector('[data-a="verificar"]');if(b)b.disabled=!v.trim()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="numIn"){e.preventDefault();const b=document.querySelector('[data-a="verificar"]:not([disabled])');if(b)b.click();return}});
+{const _dp=drawPlayer;drawPlayer=function(){_dp();const n=document.getElementById("numIn");if(n&&!n.disabled)setTimeout(()=>n.focus(),30)}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("dlg"))fechaDlg()});
+
+/* ================= VOLTAR DO CELULAR =================
+   O botão voltar do Android fecha a janela, a lição ou a aba aberta;
+   na trilha, volta para o menu da Academia. */
+try{history.replaceState({fx:0},"");history.pushState({fx:1},"")}catch(e){}
+addEventListener("popstate",()=>{let fez=true;
+  if(document.getElementById("dlg"))fechaDlg();
+  else if(player){player=null;drawPlayer();render()}
+  else if(view!=="trilha"||paiAberto){paiAberto=false;view="trilha";render();window.scrollTo(0,0)}
+  else fez=false;
+  if(fez)history.pushState({fx:1},"");else history.back()});
+/* ================= INÍCIO ================= */
+if(!perfis[ativo])ativo=Object.keys(perfis)[0]||null;
+escolhendo=Object.keys(perfis).length>1;
+window.claude?.hot?.snapshot?.(()=>({view,player,escolhendo}));
+const start=(h)=>{if(h&&h.view)view=h.view;if(h&&"escolhendo" in h)escolhendo=h.escolhendo;if(h&&h.player&&P_())player=h.player;render();drawPlayer()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+iniciarStore();
+}
+</script>
+</body>
+</html>
