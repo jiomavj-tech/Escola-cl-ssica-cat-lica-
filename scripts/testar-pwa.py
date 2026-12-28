@@ -890,8 +890,8 @@ with sync_playwright() as p:
    assert page.locator('#nCurso').input_value()=='retorica-'+faixa
   page.locator('#nNome').fill('Retórica fictício')
   page.locator('#fNovo button[type=submit]').click()
-  assert page.locator('.unit:not(.soon)').count()==2
-  assert page.locator('[data-l]').count()==8
+  assert page.locator('.unit:not(.soon)').count()==3
+  assert page.locator('[data-l]').count()==12
   page.locator('[data-l="rt1.1"]').click()
   page.locator('[data-a="quiz"]').click()
   for ans in ["comunicação adequada e persuasiva","deliberativo","judicial","epidítico","tornar fenômeno compreensível","Verdadeiro","público, objetivo e ocasião","corrigida, mesmo que persuasiva","examinar razões e comunicá-las respectivamente","Falso"]:
@@ -952,6 +952,46 @@ with sync_playwright() as p:
   assert rt_after['licoes']==rt_old['licoes'] and rt_after['xp']==rt_old['xp']
   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==rt_legacy
   print(width,'Retórica: faixa 16–18, três provas 10/10, fontes, gêneros e persuasão, legado e perfis separados offline',flush=True)
+  page.goto(url+'/academia/retorica/?faixa=16-18',wait_until='domcontentloaded')
+  if page.locator('[data-a="perfis"]').count()>0:page.locator('[data-a="perfis"]').click()
+  page.get_by_role('button',name='Retórica EM fictício',exact=False).click()
+  todos=page.evaluate("()=>JSON.parse(localStorage.getItem('retorica.perfis'))")
+  old=todos[rt_new['id']]
+  assert old['licoes']['rt1.1']['melhor']==10
+  page.evaluate("""(id)=>{let ps=JSON.parse(localStorage.getItem('retorica.perfis')),p=ps[id];for(let n=1;n<=3;n++)for(let i=1;i<=4;i++){let id='rt'+n+'.'+i;if(id!=='rt3.4'&&!p.licoes[id])p.licoes[id]={total:10,melhor:8,vezes:1,aprovado:true,em:123}}for(let n=1;n<=2;n++)p.missoes['P'+n]={st:'ok',em:123,nota:'fixture anterior'};localStorage.setItem('retorica.perfis',JSON.stringify(ps))}""",old['id'])
+  before=page.evaluate("(id)=>JSON.parse(localStorage.getItem('retorica.perfis'))[id]",old['id'])
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name='Retórica EM fictício',exact=False).click()
+  assert page.locator('[data-l="rt3.4"]').is_enabled()
+  page.locator('[data-l="rt3.4"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["Conferir fonte e contexto","Corrigir com clareza e explicar o erro","Dado pessoal identificável","Manter sentido e indicar fonte","Clareza, evidência, estrutura e respeito","Verdadeiro","Mencionar ano, unidade, fonte e limite","Omiti-lo com discrição","Apresento razões; podemos revisá-las juntos.","Verdadeiro"]:
+   page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-fiz="rt3.4"]').click()
+  page.locator('[data-conf="rt3.4"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_text('Já confirmada',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.locator('[data-v="missoes"]').click()
+  p=page.get_by_text("3. Projeto: edição de discurso",exact=True).locator('xpath=../..')
+  p.locator('summary').click()
+  page.locator('[data-fiz="P3"]').click()
+  page.locator('[data-conf="P3"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  now=page.evaluate("()=>JSON.parse(localStorage.getItem('retorica.perfis'))")
+  after=now[old['id']]
+  assert all(after['licoes'][x]==v for x,v in before['licoes'].items())
+  assert all(after['missoes'][x]==before['missoes'][x] for x in ['P1','P2'])
+  assert after['licoes']['rt3.4']['melhor']==10 and after['missoes']['rt3.4']['st']=='ok' and after['missoes']['P3']['st']=='ok' and after['xp']>before['xp']
+  assert all(now[x]==v for x,v in todos.items() if x!=old['id'])
+  assert page.evaluate("()=>localStorage.getItem('classica_hist')")==rt_legacy
+  print(width,'Retórica unidade 3: quiz 10/10, missão/projeto, dois projetos e histórico anteriores preservados offline',flush=True)
   # Filosofia: faixa 16–18, métodos e metafísica.
   page.goto(url+'/academia/',wait_until='domcontentloaded')
   page.evaluate("()=>{const h=JSON.parse(localStorage.getItem('classica_hist')||'[]');h.push({data:'27/12/2026',mat:'Filosofia',acertos:6,total:10,nota:'6,0',vEstadoAtual:1});localStorage.setItem('classica_hist',JSON.stringify(h))}")

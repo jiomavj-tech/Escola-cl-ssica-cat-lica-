@@ -1,3 +1,4 @@
+import etapa3 from "./retorica-expansao.mjs";
 /** Retórica clássica 16–18: explicações e atividades próprias com fontes primárias. */
 const Q=(q,a,b,c,d,e)=>["mc",q,[a,b,c,d],0,e];
 const V=(q,a,e)=>["vf",q,a,e];
@@ -120,10 +121,11 @@ export default{
  {t:"Santo Agostinho — De doctrina christiana IV (latim)",url:"https://www.augustinus.it/latino/dottrina_cristiana/dottrina_cristiana_4_libro.htm"},
  {t:"Santo Agostinho — De doctrina christiana IV (espanhol, referência)",url:"https://www.augustinus.it/spagnolo/dottrina_cristiana/dottrina_cristiana_4_libro.htm"},
  {t:"Catecismo — verdade, respeito e discrição",url:"https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"},
+ {t:"Catecismo §§2488–2491 — respeito à verdade e discrição",url:"https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_8/iv_respect_for_the_truth.html"},
  {t:"Compêndio do Catecismo — oitavo mandamento",url:"https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_po.html"},
  {t:"BNCC — Linguagens no Ensino Médio",url:"https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=509"},
  {t:"BNCC — Ciências Humanas no Ensino Médio",url:"https://www.gov.br/mec/pt-br/cne/bncc_ensino_medio.pdf#page=134"}
  ],
- cursos:{"16-18":{faixa:"16 a 18 anos",unidades:[u1,u2]}},
- projetos:{"16-18":[P(1,"rt1.4","Projeto: razões e evidência","Planejar proposta fundamentada.",["Delimitar tese e público.","Organizar ethos, pathos, logos.","Usar dado fictício marcado e limite.","Revisar clareza e fontes."]),P(2,"rt2.4","Projeto: discurso e refutação","Apresentar discurso de dois minutos e revisar com rubrica.",["Escrever duas razões pertinentes.","Apresentar objeção justa/concessão.","Preparar ficha e ensaiar.","Avaliar cinco critérios, revisar e apresentar novamente."])]}
+ cursos:{"16-18":{faixa:"16 a 18 anos",unidades:[u1,u2,etapa3.unidade]}},
+ projetos:{"16-18":[P(1,"rt1.4","Projeto: razões e evidência","Planejar proposta fundamentada.",["Delimitar tese e público.","Organizar ethos, pathos, logos.","Usar dado fictício marcado e limite.","Revisar clareza e fontes."]),P(2,"rt2.4","Projeto: discurso e refutação","Apresentar discurso de dois minutos e revisar com rubrica.",["Escrever duas razões pertinentes.","Apresentar objeção justa/concessão.","Preparar ficha e ensaiar.","Avaliar cinco critérios, revisar e apresentar novamente."]),etapa3.projeto]}
 };
