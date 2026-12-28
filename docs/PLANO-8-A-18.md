@@ -233,3 +233,6 @@ O conteúdo veio de fontes oficiais, não do GitHub: Caderno de Educação Finan
 ## Filosofia — unidade 3
 - 16–18: Conhecimento, abstração e verdade; corpo-alma e dignidade; objeto, intenção e circunstâncias; prudência e consciência. Fontes São Tomás, Suma I q.16, 75–76, 84–89; I-II q.6–21; II-II q.47–56. Distinguir perspectiva tomista de investigação empírica, sem juízo pessoal.
 - 4 lições, 40 questões, 4 missões e um projeto novos. Questões próprias, simulações em papel, sem informações privadas. As duas unidades e projetos anteriores permanecem idênticos por hash.
+
+## Progresso dos cursos — visão local
+- Etapa conservadora do item 7: visão somente leitura dos 17 cursos, mantendo todos os cadastros e respectivos históricos separados. Não é cadastro único nem sincronização entre aparelhos. Homônimos permanecem distintos; dados privados de missões e PIN não aparecem. Teste offline com homônimos fictícios, dados inválidos, nomes contendo marcação tratada como texto e verificação de zero escritas no armazenamento. O cadastro único permanece pendente de um projeto de identidade e migração explícita, sem unir por nome.

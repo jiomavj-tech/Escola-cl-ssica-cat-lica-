@@ -491,4 +491,16 @@ for(const [k,v] of Object.entries(c)){
 }
 console.log("  ok: Filosofia unidade 3: 40 questões, 4 lições, 4 missões, um projeto; legado literal.");
 }
+{
+const h=readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const m=h.match(/<script id="painelProgressoScript">([\s\S]*?)<\/script>/);if(!m)throw Error("Painel: script ausente");
+const js=m[1];if(/localStorage\.(setItem|removeItem|clear)|innerHTML|fetch\(|XMLHttpRequest/.test(js))throw Error("Painel: deve ser consulta local e renderização textual");
+for(const c of ["latim","faisca","mecanica","marcenaria","metrologia","desenho","financas","catequese","artes","filosofia","retorica","logica","geografia","historia","ciencias","portugues","matematica"])if(!js.includes(c+".perfis"))throw Error("Painel: curso ausente "+c);
+const vm=await import("node:vm");let writes=0;
+const fake={a:{nome:"Homônimo",curso:"matematica-13-15",licoes:{x:{aprovado:true}},xp:10,pin:"secret"},b:{nome:"Homônimo",curso:"matematica-13-15",licoes:{y:{aprovado:false}},xp:20,missoes:{x:{nota:"secret"}}}};
+const ctx=vm.createContext({HOME_CURSOS:{matematica:{aberto:[[13,15]]}},localStorage:{getItem(k){return k==="matematica.perfis"?JSON.stringify(fake):k==="broken"?"nope":null},setItem(){writes++;throw Error("write")},removeItem(){writes++;throw Error("remove")},clear(){writes++;throw Error("clear")}}});vm.runInContext(js,ctx);
+const x=vm.runInContext('ppLer("matematica","matematica.perfis")',ctx),bad=vm.runInContext('ppLer("matematica","broken")',ctx),none=vm.runInContext('ppLer("matematica","none")',ctx);
+if(x.perfis.length!==2||x.perfis[0].xp!==10||x.perfis[1].xp!==20||x.perfis[0].aprovadas!==1||x.perfis[1].aprovadas!==0||bad.erro!==true||none.erro||writes||JSON.stringify(x).includes("secret"))throw Error("Painel: fixture de consulta falhou");
+console.log("  ok: painel central — 17 cursos, somente leitura, DOM textual, sem rede ou escrita.");
+}
 process.exit(falhas ? 1 : 0);
