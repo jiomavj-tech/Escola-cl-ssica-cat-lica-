@@ -1463,5 +1463,65 @@ with sync_playwright() as p:
    assert page.get_by_text('Material: papel e lápis. Nenhuma compra ou equipamento necessário.',exact=True).is_visible()
    assert page.get_by_role('link',name='SES/SC — prevenção de acidentes com crianças',exact=True).is_visible()
    print(width,k,'6–8: quiz 10/10, 16 missões/5 projetos só papel, confirmação e histórico/perfil F preservados offline',flush=True)
+  for k,lid,answers,ptitle in [
+   ("marcenaria","j2.2",["Sentidos de rotação","Efeito de giro","Distância ao eixo","Falso","Cruz","Verdadeiro","Avisar e afastar-se","Geometrias de encaixe","Falso","Comparar desenhos"],"10. Prateleira em desenho"),
+   ("mecanica","j4.1",["O aro da roda","O disco","Comando de frenagem","Falso","Perda de material","Não usar; avisar adulto","Verdadeiro","Transmissão de comando","Efeito de frenagem e calor","Falso"],"10. Inventário ilustrado")
+  ]:
+   page.goto(url+'/academia/'+k+'/?faixa=9-12',wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name=k+' 6 fictício',exact=False).click()
+   prev=page.evaluate("(k)=>Object.values(JSON.parse(localStorage.getItem(k+'.perfis'))).find(p=>p.curso===k+'-6-8')",k)
+   page.locator('[data-a="perfis"]').click()
+   page.locator('[data-a="novoPerfil"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.locator('#pCurso').input_value()==k+'-9-12'
+   name6=k+' 9 fictício'
+   page.locator('#pNome').fill(name6)
+   page.locator('#fP button:not([type=button])').click()
+   assert page.locator('[data-l="af.1"]').count()==0 and page.locator('[data-l="sf.1"]').count()==0
+   page.evaluate("""([k,lid])=>{const ps=JSON.parse(localStorage.getItem(k+'.perfis')),p=Object.values(ps).find(p=>p.curso===k+'-9-12');p.xp=1234;for(let n=1;n<=4;n++)for(let i=1;i<=4;i++){let id='j'+n+'.'+i;if(id!==lid)p.licoes[id]={total:10,melhor:8,vezes:1,aprovado:true,em:123}}p.missoes.P3={st:'ok',em:123,nota:'fixture projeto antigo'};p.missoes['j1.1']={st:'ok',em:123,nota:'fixture missão antiga'};localStorage.setItem(k+'.perfis',JSON.stringify(ps))}""",[k,lid])
+   b6=page.evaluate("(k)=>Object.values(JSON.parse(localStorage.getItem(k+'.perfis'))).find(p=>p.curso===k+'-9-12')",k)
+   page.reload(wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name=name6,exact=False).click()
+   page.locator('[data-l="'+lid+'"]').click()
+   page.locator('[data-a="quiz"]').click()
+   for ans in answers:
+    page.get_by_role('button',name=ans,exact=True).click()
+    page.locator('[data-a="verificar"]').click()
+    assert page.get_by_text('Isso aí!',exact=True).is_visible()
+    page.locator('[data-a="seguir"]').click()
+   assert page.get_by_text('Lição completa!',exact=True).is_visible()
+   page.locator('[data-fiz="'+lid+'"]').click()
+   page.locator('[data-conf="'+lid+'"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.get_by_text('Já confirmada',exact=True).is_visible()
+   page.locator('[data-a="fim"]').click()
+   page.locator('[data-v="missoes"]').click()
+   assert page.get_by_text('Projetos no papel (bônus)',exact=True).is_visible()
+   assert page.get_by_text('Montagens maiores, sempre com o pai.',exact=False).count()==0
+   assert page.get_by_text('Só com o pai na bancada',exact=True).count()==0
+   assert page.get_by_text('Somente papel e lápis, ou simulação estática com adulto.',exact=False).count()==21
+   pr=page.get_by_text(ptitle,exact=True).locator('xpath=../..')
+   pr.locator('summary').click()
+   assert pr.get_by_text('Papel e lápis',exact=False).count()>0
+   page.locator('[data-fiz="P10"]').click()
+   page.locator('[data-conf="P10"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   a6=page.evaluate("([k,id])=>JSON.parse(localStorage.getItem(k+'.perfis'))[id]",[k,b6['id']])
+   assert all(a6['licoes'][x]==v for x,v in b6['licoes'].items())
+   assert a6['missoes']['P3']==b6['missoes']['P3'] and a6['missoes']['j1.1']==b6['missoes']['j1.1']
+   assert a6['licoes'][lid]['melhor']==10 and a6['missoes'][lid]['st']=='ok' and a6['missoes']['P10']['st']=='ok' and a6['xp']>b6['xp']
+   assert page.evaluate("([k,id])=>JSON.parse(localStorage.getItem(k+'.perfis'))[id]",[k,prev['id']])==prev
+   page.locator('[data-v="pai"]').click()
+   page.locator('[data-a="abrirPai"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.get_by_text('Regras da faixa: somente papel',exact=True).is_visible()
+   assert page.get_by_text('Regras fixas de segurança',exact=True).count()==0
+   assert page.get_by_text('Material: papel e lápis. Nenhuma compra ou equipamento necessário.',exact=True).is_visible()
+   assert page.get_by_role('link',name='SES/SC — prevenção de acidentes com crianças',exact=True).is_visible()
+   print(width,k,'9–12: quiz 10/10, 16 missões/5 projetos só papel, confirmação e histórico/perfil 6–8 preservados offline',flush=True)
   ctx.close()
  browser.close()
