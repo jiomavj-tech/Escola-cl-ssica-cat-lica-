@@ -63,8 +63,8 @@ with sync_playwright() as p:
   assert not page.locator('#pCurso option[value="matematica-16-18"]').is_disabled()
   page.locator('#pNome').fill('Aluno EM fictício')
   page.locator('#fP button:not([type=button])').click()
-  assert page.locator('.unit:not(.soon)').count()==4
-  assert page.locator('[data-l]').count()==16
+  assert page.locator('.unit:not(.soon)').count()==5
+  assert page.locator('[data-l]').count()==20
   page.locator('[data-l="s1.1"]').click()
   page.locator('[data-a="quiz"]').click()
   for ans in ["10","7","3","3","10","13","3","2","Falso","3"]:
@@ -82,7 +82,7 @@ with sync_playwright() as p:
   assert page.locator('[data-l="s1.2"]').is_enabled()
   old_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('matematica.perfis'))[id]",old_profile['id'])
   assert old_after['licoes']==old_profile['licoes'] and old_after['xp']==old_profile['xp']
-  print(width,'Matemática 16–18: faixa, 4 unidades, 16 lições, quiz 10/10; dois perfis com progresso isolado offline',flush=True)
+  print(width,'Matemática 16–18: faixa, 5 unidades, 20 lições, quiz 10/10; dois perfis com progresso isolado offline',flush=True)
   # Matemática U5: novo conteúdo em perfil existente, aprovação e missão/projeto sem alterar o outro.
   math_old_hist=page.evaluate("()=>localStorage.getItem('classica_hist')")
   page.goto(url+'/academia/matematica/?faixa=13-15',wait_until='domcontentloaded')
@@ -121,6 +121,44 @@ with sync_playwright() as p:
   assert all(now[x]==v for x,v in todos.items() if x!=old['id'])
   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==math_old_hist
   print(width,'Matemática 13–15 U5: quiz 10/10 de áreas, missão e projeto, perfis e legado preservados offline',flush=True)
+  # Matemática U5: novo conteúdo em perfil existente, aprovação e missão/projeto sem alterar o outro.
+  math_old_hist=page.evaluate("()=>localStorage.getItem('classica_hist')")
+  page.goto(url+'/academia/matematica/?faixa=16-18',wait_until='domcontentloaded')
+  if page.locator('[data-a="perfis"]').count():page.locator('[data-a="perfis"]').click()
+  page.get_by_role('button',name='Aluno EM fictício',exact=False).click()
+  todos=page.evaluate("()=>JSON.parse(localStorage.getItem('matematica.perfis'))")
+  old=next(p for p in todos.values() if p['curso']=='matematica-16-18')
+  assert old['licoes']['s1.1']['melhor']==10
+  page.evaluate("""(id)=>{let ps=JSON.parse(localStorage.getItem('matematica.perfis')),p=ps[id];for(let n=1;n<=5;n++)for(let i=1;i<=4;i++){let lid='s'+n+'.'+i;if(lid!=='s5.4'&&!p.licoes[lid])p.licoes[lid]={total:10,melhor:8,vezes:1,aprovado:true,em:123}}p.missoes.P1={st:'ok',em:123,nota:'fixture anterior'};localStorage.setItem('matematica.perfis',JSON.stringify(ps))}""",old['id'])
+  before=page.evaluate("(id)=>JSON.parse(localStorage.getItem('matematica.perfis'))[id]",old['id'])
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name='Aluno EM fictício',exact=False).click()
+  page.locator('[data-l="s5.4"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["3","-2","-4","-3","3","1","-3","-2","x=4","Verdadeiro"]:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  page.locator('[data-fiz="s5.4"]').click()
+  page.locator('[data-conf="s5.4"]').click()
+  page.locator('#pinIn').fill('1234')
+  page.locator('#fPin button:not([type=button])').click()
+  page.locator('[data-a="fim"]').click()
+  page.locator('[data-v="missoes"]').click()
+  page.get_by_text('5. Atlas de sequências e retas',exact=True).locator('xpath=../..').locator('summary').click()
+  page.locator('[data-fiz="P5"]').click()
+  page.locator('[data-conf="P5"]').click()
+  page.locator('#pinIn').fill('1234')
+  page.locator('#fPin button:not([type=button])').click()
+  now=page.evaluate("()=>JSON.parse(localStorage.getItem('matematica.perfis'))")
+  after=now[old['id']]
+  assert after['licoes']['s5.4']['melhor']==10 and after['missoes']['s5.4']['st']=='ok' and after['missoes']['P5']['st']=='ok'
+  assert all(after['licoes'][x]==v for x,v in before['licoes'].items()) and after['missoes']['P1']==before['missoes']['P1']
+  assert all(now[x]==v for x,v in todos.items() if x!=old['id'])
+  assert page.evaluate("()=>localStorage.getItem('classica_hist')")==math_old_hist
+  print(width,'Matemática 16–18 U5: quiz 10/10 de retas, missão e projeto, perfis e legado preservados offline',flush=True)
   page.goto(url+'/academia/latim/',wait_until='domcontentloaded')
   page.locator('#nNome').fill('Latim fictício')
   page.locator('#fNovo button[type=submit]').click()
