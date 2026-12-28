@@ -213,8 +213,8 @@ for(const [f,c] of Object.entries(retorica.cursos)){
  }
  for(const p of retorica.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("simulação escolar")||!p.des.includes("máximo 10"))throw Error("Retórica: projeto inválido");
 }
-if(rtQ.size!==80||rtI.size!==8||Object.keys(retorica.cursos).join(",")!=="16-18"||retorica.projetos["16-18"].length!==2)throw Error("Retórica: total/faixas errados");
-console.log("  ok: Retórica, "+rtm+" MC, "+rtv+" VF, 80 questões/8 lições, projetos, rubrica e privacidade.");
+if(rtQ.size!==120||rtI.size!==12||Object.keys(retorica.cursos).join(",")!=="16-18"||retorica.projetos["16-18"].length!==3)throw Error("Retórica: total/faixas errados");
+console.log("  ok: Retórica, "+rtm+" MC, "+rtv+" VF, 120 questões/12 lições, projetos, rubrica e privacidade.");
 const {default: filosofia}=await import("./cursos/filosofia.mjs");
 const fiQ=new Set(),fiI=new Set();let fim=0,fiv=0;
 for(const [f,c] of Object.entries(filosofia.cursos)){
@@ -470,5 +470,15 @@ for(const [k,v] of Object.entries(c)){
  const u=v.unidades[1];if(u.n!==2||u.licoes.length!==4||u.licoes.some(l=>!l.m.seg.includes("não divulgue conversas pessoais"))||!v.projetos[1].seg.includes("fictícias"))throw Error("Lógica: privacidade "+k);
 }
 console.log("  ok: Lógica unidade 2: 80 questões, 8 lições, 8 missões, dois projetos; legado literal.");
+}
+{
+const baseHashes=JSON.parse(readFileSync(new URL("./retorica-unidades1-2-hashes.json",import.meta.url),"utf8"));
+const h=readFileSync(new URL("../retorica/index.html",import.meta.url),"utf8");
+const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")));
+for(const [k,v] of Object.entries(c)){
+ if(v.unidades.length!==3||v.projetos.length!==3||createHash("sha256").update(JSON.stringify([v.unidades.slice(0,2),v.projetos.slice(0,2)])).digest("hex")!==baseHashes[k])throw Error("Retórica: legado ou expansão "+k);
+ const u=v.unidades[2];if(u.n!==3||u.licoes.length!==4||u.licoes.some(l=>!l.m.seg.includes("Não publique nomes"))||!v.projetos[2].des.includes("máximo 10"))throw Error("Retórica: privacidade e rubrica "+k);
+}
+console.log("  ok: Retórica unidade 3: 40 questões, 4 lições, 4 missões, um projeto; legado literal.");
 }
 process.exit(falhas ? 1 : 0);

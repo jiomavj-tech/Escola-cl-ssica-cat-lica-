@@ -225,3 +225,7 @@ O conteúdo veio de fontes oficiais, não do GitHub: Caderno de Educação Finan
 ## Lógica — unidade 2
 - 13–15: relações de classes, condições necessárias/suficientes, dedução/indução/abdução, reconstrução e contraexemplos. 16–18: equivalências de De Morgan, regras de dedução natural, escopo/ordem de quantificadores e contra-modelos. 8 lições, 80 questões, 8 missões e 2 projetos novos. Universais sem importação existencial, ou inclusivo e domínio não vazio no modelo formal adotado.
 - Referências: Aristóteles, Analíticos anteriores II e posteriores I; Open Logic Project; OpenStax 5.4 e 5.5. Questões próprias, problemas fictícios, sem divulgação de conversas pessoais. As duas unidades iniciais de cada faixa e respectivos projetos são preservados por hash (uma unidade e um projeto por faixa).
+
+## Retórica — unidade 3
+- 16–18: Exemplo, analogia e entimema; estrutura do discurso, adequação ao público e revisão responsável com rubrica. Fontes Aristóteles, Retórica I e III; Agostinho, De doctrina christiana IV; Catecismo §§2488–2491.
+- 4 lições, 40 questões, 4 missões e um projeto novos. Questões próprias, simulações em papel, sem informações privadas. As duas unidades e projetos anteriores permanecem idênticos por hash.
