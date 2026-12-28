@@ -1935,8 +1935,9 @@ with sync_playwright() as p:
    assert page.get_by_text('Ferramentas elétricas: estudo teórico',exact=True).is_visible()
    print(width,k,'16–18: quiz 10/10, 12 missões/4 projetos só papel, F e perfis anteriores preservados offline',flush=True)
   # Painel central: consulta local somente leitura, dados fictícios e isolamento.
-  page.goto(url+'/academia/',wait_until='domcontentloaded')
-  page.evaluate("""()=>{const m=JSON.parse(localStorage.getItem('matematica.perfis')||'{}'),g=JSON.parse(localStorage.getItem('geografia.perfis')||'{}');const fake=(curso,xp,licoes,nome='Homônimo fictício')=>({nome,curso,xp,licoes,pin:'SEGREDO_PIN_FIXTURE',missoes:{P1:{nota:'SEGREDO_MISSAO_FIXTURE'}}});m.ppTeste1=fake('matematica-13-15',31,{a:{aprovado:true},b:{aprovado:false}});m.ppTeste2=fake('matematica-13-15',52,{a:{aprovado:true},b:{aprovado:true}});m.ppTeste3=fake('matematica-16-18',1,{},'<img src=x onerror=alert(1)>');g.ppTeste4=fake('geografia-16-18',73,{a:{aprovado:true}});localStorage.setItem('matematica.perfis',JSON.stringify(m));localStorage.setItem('geografia.perfis',JSON.stringify(g));localStorage.setItem('financas.perfis','{JSON inválido');window.ppWrites=[];for(const x of ['setItem','removeItem','clear']){const old=Storage.prototype[x];Storage.prototype[x]=function(...args){window.ppWrites.push(x);return old.apply(this,args)}}}""")
+  page.goto(url+'/academia/',wait_until='load')
+  page.wait_for_function("document.getElementById('pwaStatus').textContent.startsWith('Versão: ')",timeout=30000)
+  page.evaluate("""()=>{const m=JSON.parse(localStorage.getItem('matematica.perfis')||'{}'),g=JSON.parse(localStorage.getItem('geografia.perfis')||'{}');const fake=(curso,xp,licoes,nome='Homônimo fictício')=>({nome,curso,xp,licoes,pin:'SEGREDO_PIN_FIXTURE',missoes:{P1:{nota:'SEGREDO_MISSAO_FIXTURE'}}});m.ppTeste1=fake('matematica-13-15',31,{a:{aprovado:true},b:{aprovado:false}});m.ppTeste2=fake('matematica-13-15',52,{a:{aprovado:true},b:{aprovado:true}});m.ppTeste3=fake('matematica-16-18',1,{},'<img src=x onerror=alert(1)>');g.ppTeste4=fake('geografia-16-18',73,{a:{aprovado:true}});localStorage.setItem('matematica.perfis',JSON.stringify(m));localStorage.setItem('geografia.perfis',JSON.stringify(g));localStorage.setItem('financas.perfis','{JSON inválido');window.ppWrites=[];for(const x of ['setItem','removeItem','clear']){const old=Storage.prototype[x];Storage.prototype[x]=function(...args){window.ppWrites.push([x,args[0]||null]);return old.apply(this,args)}}}""")
   pp_before=page.evaluate("()=>Object.fromEntries(Array.from({length:localStorage.length},(_,i)=>{const k=localStorage.key(i);return [k,localStorage.getItem(k)]}))")
   page.locator('#btnPainelProgresso').click()
   assert page.locator('#painelProgresso').is_visible()
@@ -1966,7 +1967,7 @@ with sync_playwright() as p:
   assert page.locator('[data-pp-curso="matematica"] details').get_attribute('open') is None
   page.locator('#painelProgresso .voltar-inicio').click()
   assert page.locator('#menu').is_visible()
-  assert page.evaluate('window.ppWrites')==[]
+  assert page.evaluate('window.ppWrites')==[], page.evaluate('window.ppWrites')
   assert page.evaluate("()=>Object.fromEntries(Array.from({length:localStorage.length},(_,i)=>{const k=localStorage.key(i);return [k,localStorage.getItem(k)]}))")==pp_before
   page.locator('#btnPainelProgresso').click()
   page.locator('[data-pp-curso="geografia"]').get_by_role('link',name='Abrir Geografia',exact=True).click()
