@@ -1008,8 +1008,8 @@ with sync_playwright() as p:
    assert page.locator('#nCurso').input_value()=='filosofia-'+faixa
   page.locator('#nNome').fill('Filosofia fictício')
   page.locator('#fNovo button[type=submit]').click()
-  assert page.locator('.unit:not(.soon)').count()==2
-  assert page.locator('[data-l]').count()==8
+  assert page.locator('.unit:not(.soon)').count()==3
+  assert page.locator('[data-l]').count()==12
   page.locator('[data-l="ft1.1"]').click()
   page.locator('[data-a="quiz"]').click()
   for ans in ["filosófica","observação e teste","Revelação acolhida na fé","Quanto mede a distância?","distinção e diálogo","Verdadeiro","o texto de sua obra","examinar premissas e inferência","medição com unidade e condições","Falso"]:
@@ -1079,6 +1079,46 @@ with sync_playwright() as p:
   assert fi_after['licoes']==fi_old['licoes'] and fi_after['xp']==fi_old['xp']
   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==fi_legacy
   print(width,'Filosofia: faixa 16–18, quatro provas 10/10, fontes, ser, métodos e cinco vias, legado e perfis separados offline',flush=True)
+  page.goto(url+'/academia/filosofia/?faixa=16-18',wait_until='domcontentloaded')
+  if page.locator('[data-a="perfis"]').count()>0:page.locator('[data-a="perfis"]').click()
+  page.get_by_role('button',name='Filosofia EM fictício',exact=False).click()
+  todos=page.evaluate("()=>JSON.parse(localStorage.getItem('filosofia.perfis'))")
+  old=todos[fi_new['id']]
+  assert old['licoes']['ft1.1']['melhor']==10
+  page.evaluate("""(id)=>{let ps=JSON.parse(localStorage.getItem('filosofia.perfis')),p=ps[id];for(let n=1;n<=3;n++)for(let i=1;i<=4;i++){let id='ft'+n+'.'+i;if(id!=='ft3.4'&&!p.licoes[id])p.licoes[id]={total:10,melhor:8,vezes:1,aprovado:true,em:123}}for(let n=1;n<=2;n++)p.missoes['P'+n]={st:'ok',em:123,nota:'fixture anterior'};localStorage.setItem('filosofia.perfis',JSON.stringify(ps))}""",old['id'])
+  before=page.evaluate("(id)=>JSON.parse(localStorage.getItem('filosofia.perfis'))[id]",old['id'])
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name='Filosofia EM fictício',exact=False).click()
+  assert page.locator('[data-l="ft3.4"]').is_enabled()
+  page.locator('[data-l="ft3.4"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["Razão prática reta","Juízo da razão sobre ato concreto","Correto ou equivocado","Informar-se e deliberar","Consideração do bem e contexto","Falso","Como distinguir intenção boa de meio injusto?","Suma II-II q.47","Evitar juízo temerário","Verdadeiro"]:
+   page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-fiz="ft3.4"]').click()
+  page.locator('[data-conf="ft3.4"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_text('Já confirmada',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.locator('[data-v="missoes"]').click()
+  p=page.get_by_text("3. Dossiê de conhecimento e razão prática",exact=True).locator('xpath=../..')
+  p.locator('summary').click()
+  page.locator('[data-fiz="P3"]').click()
+  page.locator('[data-conf="P3"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  now=page.evaluate("()=>JSON.parse(localStorage.getItem('filosofia.perfis'))")
+  after=now[old['id']]
+  assert all(after['licoes'][x]==v for x,v in before['licoes'].items())
+  assert all(after['missoes'][x]==before['missoes'][x] for x in ['P1','P2'])
+  assert after['licoes']['ft3.4']['melhor']==10 and after['missoes']['ft3.4']['st']=='ok' and after['missoes']['P3']['st']=='ok' and after['xp']>before['xp']
+  assert all(now[x]==v for x,v in todos.items() if x!=old['id'])
+  assert page.evaluate("()=>localStorage.getItem('classica_hist')")==fi_legacy
+  print(width,'Filosofia unidade 3: quiz 10/10, missão/projeto, dois projetos e histórico anteriores preservados offline',flush=True)
   # Artes: quatro idades, duas faixas, arte e patrimônio.
   page.goto(url+'/academia/',wait_until='domcontentloaded')
   page.evaluate("()=>{const h=JSON.parse(localStorage.getItem('classica_hist')||'[]');h.push({data:'27/12/2026',mat:'Artes',acertos:6,total:10,nota:'6,0',vEstadoAtual:1});localStorage.setItem('classica_hist',JSON.stringify(h))}")

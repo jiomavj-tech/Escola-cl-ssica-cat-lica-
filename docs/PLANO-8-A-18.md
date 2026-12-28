@@ -229,3 +229,7 @@ O conteúdo veio de fontes oficiais, não do GitHub: Caderno de Educação Finan
 ## Retórica — unidade 3
 - 16–18: Exemplo, analogia e entimema; estrutura do discurso, adequação ao público e revisão responsável com rubrica. Fontes Aristóteles, Retórica I e III; Agostinho, De doctrina christiana IV; Catecismo §§2488–2491.
 - 4 lições, 40 questões, 4 missões e um projeto novos. Questões próprias, simulações em papel, sem informações privadas. As duas unidades e projetos anteriores permanecem idênticos por hash.
+
+## Filosofia — unidade 3
+- 16–18: Conhecimento, abstração e verdade; corpo-alma e dignidade; objeto, intenção e circunstâncias; prudência e consciência. Fontes São Tomás, Suma I q.16, 75–76, 84–89; I-II q.6–21; II-II q.47–56. Distinguir perspectiva tomista de investigação empírica, sem juízo pessoal.
+- 4 lições, 40 questões, 4 missões e um projeto novos. Questões próprias, simulações em papel, sem informações privadas. As duas unidades e projetos anteriores permanecem idênticos por hash.
