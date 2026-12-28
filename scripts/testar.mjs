@@ -270,4 +270,23 @@ for(const [f,c] of Object.entries(catequese.cursos)){
 }
 if(ctQ.size!==160||ctI.size!==16||Object.values(catequese.projetos).flat().length!==4||catequese.fontes.length!==28||catequese.fontes.some(f=>!/^https:\/\/(www|press)\.vatican\.va\//.test(f.url)))throw Error("Catequese: total/faixas/fontes errados");
 console.log("  ok: Catequese, "+ctm+" MC, "+ctv+" VF, 160 questões/16 lições, projetos, 28 fontes oficiais e privacidade.");
+const {readFileSync}=await import("node:fs");
+const eh=readFileSync(new URL("../eletrica/index.html",import.meta.url),"utf8");
+const e6=new Function(eh.slice(eh.indexOf("const CURSOS="),eh.indexOf("(function(){const todas="))+"return CURSOS['eletrica-6-8'];")();
+const k3=new Function(readFileSync(new URL("./cursos/eletrica-k3.js",import.meta.url),"utf8")+"return K3;")();
+if(JSON.stringify(k3)!==JSON.stringify(e6.unidades[2]))throw Error("Elétrica K3: fonte diferente do conteúdo offline");
+const sig=e6.unidades.slice(0,2).flatMap(u=>u.licoes.map(l=>[l.id,l.q.map(q=>[q[0],q[0]==="mc"?q[3]:q[0]==="vf"?q[2]:q[2].findIndex(x=>x[1])])]));
+const legacySig=[["k1.1",[["vf",true],["mc",0],["vf",false],["mc",0]]],["k1.2",[["mc",1],["vf",true],["mc",0],["vf",false]]],["k1.3",[["peca",0],["vf",false],["peca",1],["mc",0]]],["k1.4",[["vf",true],["mc",0],["peca",0],["vf",false]]],["k2.1",[["vf",true],["mc",0],["mc",0],["vf",false],["mc",0],["vf",true]]],["k2.2",[["vf",true],["mc",0],["vf",false],["mc",0],["mc",0],["vf",true]]],["k2.3",[["mc",0],["mc",0],["vf",true],["mc",0],["vf",false],["mc",0]]],["k2.4",[["vf",true],["mc",0],["mc",0],["vf",false],["mc",0],["mc",0]]]];
+if(JSON.stringify(sig)!==JSON.stringify(legacySig))throw Error("Elétrica 6–8: IDs, tipos ou respostas legadas alterados");
+const elQ=new Set(),elFig=new Set();
+for(const l of e6.unidades.flatMap(u=>u.licoes)){
+ if(!l.m.seg.includes("Somente papel ou simulação com adulto")||!/^Papel e lápis/.test(l.m.mat))throw Error("Elétrica 6–8: missão não segura "+l.id);
+ if(l.id.startsWith("k3.")){
+  if(l.q.length!==10)throw Error("Elétrica K3: total incorreto");
+  if(l.fig){if(!l.fig.includes('role="img"')||!l.fig.includes("aria-label=")||/<animate|<script|on\w+=|https?:/i.test(l.fig))throw Error("Elétrica K3 SVG não estático");elFig.add(l.fig);}
+  for(const q of l.q){if(elQ.has(q[1]))throw Error("Elétrica K3: duplicada");elQ.add(q[1]);if(q[0]==="mc"&&(q[2].length!==4||new Set(q[2]).size!==4||q[3]!==0))throw Error("Elétrica K3 opções");}
+ }
+}
+if(e6.unidades.some(u=>u.soon)||elQ.size!==40||elFig.size!==3)throw Error("Elétrica K3: total/unidade");
+console.log("  ok: Elétrica 6–8, 8 missões antigas no papel, 4 lições/40 questões novas, 3 SVGs estáticos; IDs e gabaritos anteriores preservados.");
 process.exit(falhas ? 1 : 0);

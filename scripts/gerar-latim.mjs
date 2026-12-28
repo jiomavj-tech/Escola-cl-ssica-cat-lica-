@@ -17,6 +17,8 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import LEITURA from "./latim-leitura.mjs";
 
+import { motorParaOutrosCursos } from "./eletrica-template.mjs";
+
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // Quantas unidades (lições antigas) ficam abertas. As demais aparecem como "em breve".
 const LIBERADAS = Number(process.env.LATIM_UNIDADES || 22);
@@ -26,7 +28,7 @@ const m = academia.match(/const CURSO_LATIM = (\{.*?\});\n/s);
 if (!m) throw new Error("Não achei CURSO_LATIM no index.html");
 const CL = JSON.parse(m[1]);
 
-let s = readFileSync(resolve(RAIZ, "eletrica/index.html"), "utf8");
+let s = motorParaOutrosCursos(readFileSync(resolve(RAIZ, "eletrica/index.html"), "utf8"));
 
 function troca(de, para, todas = false) {
   const n = typeof de === "string" ? s.split(de).length - 1 : (s.match(new RegExp(de.source, de.flags.includes("g") ? de.flags : de.flags + "g")) || []).length;
