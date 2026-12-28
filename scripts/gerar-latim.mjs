@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // Quantas unidades (lições antigas) ficam abertas. As demais aparecem como "em breve".
-const LIBERADAS = Number(process.env.LATIM_UNIDADES || 10);
+const LIBERADAS = Number(process.env.LATIM_UNIDADES || 22);
 
 const academia = readFileSync(resolve(RAIZ, "index.html"), "utf8");
 const m = academia.match(/const CURSO_LATIM = (\{.*?\});\n/s);
@@ -54,10 +54,11 @@ function unidade(l, i) {
   const voc = l.vocab;
   const qVoc = voc.slice(0, 5).map((v, k) => {
     const latParaPt = k < 3;
-    const certo = latParaPt ? v[1] : palavra(v[0]);
-    const outros = voc.filter((x) => x !== v).map((x) => (latParaPt ? x[1] : palavra(x[0]))).filter((x, j, a) => x !== certo && a.indexOf(x) === j);
-    const ops = embaralha([certo, ...embaralha(outros, n * 31 + k).slice(0, 2)], n * 17 + k);
-    return ["mc", latParaPt ? `O que significa “${palavra(v[0])}”?` : `Como se diz “${v[1]}” em latim?`, ops, ops.indexOf(certo), `${v[0]}: ${v[1]}.`];
+    const forma = x => n <= 10 ? palavra(x[0]) : x[0];
+    const certo = latParaPt ? v[1] : forma(v);
+    const outros = voc.filter((x) => x !== v).map((x) => (latParaPt ? x[1] : forma(x))).filter((x, j, a) => x !== certo && a.indexOf(x) === j);
+    const ops = embaralha([certo, ...embaralha(outros, n * 31 + k).slice(0, n <= 10 ? 2 : 3)], n * 17 + k);
+    return ["mc", latParaPt ? `O que significa “${forma(v)}”?` : `Como se diz “${v[1]}” em latim?`, ops, ops.indexOf(certo), `${v[0]}: ${v[1]}.`];
   });
   const tabVoc = `<table><tr><th>Latim</th><th>Português</th></tr>${voc.map((v) => `<tr><td><i>${escH(v[0])}</i></td><td>${escH(v[1])}</td></tr>`).join("")}</table>`;
   // 4 · Frases: tradução (múltipla escolha) e uma pergunta de análise (escrever)
@@ -151,7 +152,7 @@ troca("${l&&aprov?`<div class=\"card\" style=\"border:3px solid ${l.u.cor}\">", 
 troca("<br><b>Segurança:</b> ${esc(l.m.seg)}", '${l.m.seg?`<br><b>Segurança:</b> ${esc(l.m.seg)}`:""}', true);
 troca(/<div class="card"><h3>Simulador de circuitos<\/h3>[\s\S]*?<\/a><\/div>/, "");
 troca(/<div class="card"><h3>Regras fixas de segurança<\/h3>[\s\S]*?(?=<div class="card"><h3>Cópia de segurança<\/h3>)/,
-  `<div class="card"><h3>Como funciona</h3><ul class="clean"><li>Cada unidade tem 5 lições: palavras novas, gramática, exercícios de escrever, frases e a Lectio, que é o chefão.</li><li>A próxima lição abre com 80% de acertos de primeira, a mesma regra do latim antigo.</li><li>Na Lectio, o aluno lê o texto em voz alta para você. Você confirma com o código e ele ganha ${"$"}{XP.chefao} XP e a insígnia da unidade.</li><li>O botão “Ouvir em latim” usa a voz italiana do aparelho, a mais próxima da pronúncia eclesiástica. Se o aparelho não tiver essa voz, ele lê com a voz que tiver.</li><li>O código do pai é o mesmo do Curso de Elétrica quando os dois estão no mesmo aparelho.</li></ul></div>
+  `<div class="card"><h3>Como funciona</h3><ul class="clean"><li>Cada unidade tem 5 lições: palavras novas, gramática, exercícios de escrever, frases e a Lectio, que é o chefão.</li><li>A próxima lição abre com 80% de acertos de primeira, a mesma regra do latim antigo.</li><li>Na Lectio, o aluno lê o texto em voz alta para você. Você confirma com o código e ele ganha ${"$"}{XP.chefao} XP e a insígnia da unidade.</li><li>O botão “Ouvir em latim” usa voz italiana do aparelho como aproximação didática da pronúncia eclesiástica, não uma gravação humana validada. Se não estiver disponível, usa a voz do aparelho.</li><li>O código do pai é o mesmo do Curso de Elétrica quando os dois estão no mesmo aparelho.</li></ul></div>
   `);
 
 // A lâmpada da meta vira uma vela.

@@ -76,9 +76,48 @@ with sync_playwright() as p:
   assert page.get_by_text('Lição completa!',exact=True).is_visible()
   page.locator('[data-a="fim"]').click()
   page.reload(wait_until='domcontentloaded')
-  # Com dois alunos, a tela de entrada pede seleção após recarga.\n  if page.locator('[data-l="s1.2"]').count()==0:\n   page.get_by_role('button',name='Aluno EM fictício',exact=False).click()\n  assert page.locator('[data-l="s1.2"]').is_enabled()
+  # Com dois alunos, a tela de entrada pede seleção após recarga.
+  if page.locator('[data-l="s1.2"]').count()==0:
+   page.get_by_role('button',name='Aluno EM fictício',exact=False).click()
+  assert page.locator('[data-l="s1.2"]').is_enabled()
   old_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('matematica.perfis'))[id]",old_profile['id'])
   assert old_after['licoes']==old_profile['licoes'] and old_after['xp']==old_profile['xp']
   print(width,'Matemática 16–18: faixa, 4 unidades, 16 lições, quiz 10/10; dois perfis com progresso isolado offline',flush=True)
+  page.goto(url+'/academia/latim/',wait_until='domcontentloaded')
+  page.locator('#nNome').fill('Latim fictício')
+  page.locator('#fNovo button[type=submit]').click()
+  assert page.locator('.unit:not(.soon)').count()==22
+  assert page.locator('[data-l]').count()==110
+  # Não altera dados reais: abre o modo instrutor num aluno fictício.
+  page.locator('[data-v="pai"]').click()
+  page.locator('[data-a="abrirPai"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  page.locator('#cLib').check()
+  page.locator('[data-a="fecharPai"]').click()
+  assert page.locator('[data-l="22.5"]').is_enabled()
+  page.locator('[data-l="11.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["palavra","templo","céu","regnum, -i (n.)","donum, -i (n.)"]:
+   page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.locator('[data-l="11.3"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["templa","regnum","verborum","dona bona","para sempre"]:
+   page.locator('#txtResp').fill(ans)
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  lp=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('latim.perfis')))[0]")
+  assert lp['licoes']['11.1']['aprovado'] and lp['licoes']['11.3']['aprovado']
+  assert page.locator('[data-l="22.5"]').is_enabled()
+  print(width,'Latim: 22 unidades, 110 lições, 5/5 vocabulário e 5/5 escrita, progresso offline',flush=True)
   ctx.close()
  browser.close()
