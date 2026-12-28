@@ -1577,5 +1577,59 @@ with sync_playwright() as p:
    assert page.get_by_text('Material: papel e lápis. Nenhuma compra ou equipamento necessário.',exact=True).is_visible()
    assert page.get_by_text('Ferramentas elétricas: estudo teórico',exact=True).is_visible()
    print(width,k,'13–15: quiz 10/10, 12 missões/4 projetos só papel, F e perfis anteriores preservados offline',flush=True)
+  for k,lid,answers,ptitle in [
+   ("marcenaria","s1.4",["Uso, desenho, lista e orçamento","Chapa, ferragens, cola, acabamento e uma margem","Verdadeiro","370 mm","Substrato, instalações e carga","Verdadeiro","Produto e especificação","Fora da atividade","R$ 99","Alinhamento"],"12. Armário em desenho"),
+   ("mecanica","s2.4",["Afastar-se e avisar","Não","Energizar componente","Verdadeiro","1","0","Encaminhar avaliação","Campo magnético variável","Verdadeiro","8 N"],"12. Tabela lógica sem máquina")
+  ]:
+   page.goto(url+'/academia/'+k+'/?faixa=16-18',wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()>0: page.locator('[data-a="perfis"]').click()
+   page.get_by_role('button',name=k+' 18 fictício',exact=False).click()
+   allprev=page.evaluate("(k)=>JSON.parse(localStorage.getItem(k+'.perfis'))",k)
+   old=next(v for v in allprev.values() if v['curso']==k+'-16-18')
+   assert old['licoes']['sf.5']['melhor']==10 and old['fase220']
+   page.evaluate("""([k,lid,id])=>{const ps=JSON.parse(localStorage.getItem(k+'.perfis')),p=ps[id];for(let n=1;n<=3;n++)for(let i=1;i<=4;i++){let q='s'+n+'.'+i;if(q!==lid)p.licoes[q]={total:10,melhor:8,vezes:1,aprovado:true,em:123}}p.missoes.P7={st:'ok',em:123,nota:'fixture projeto antigo'};p.missoes['s1.1']={st:'ok',em:123,nota:'fixture missão antiga'};localStorage.setItem(k+'.perfis',JSON.stringify(ps))}""",[k,lid,old['id']])
+   before=page.evaluate("([k,id])=>JSON.parse(localStorage.getItem(k+'.perfis'))[id]",[k,old['id']])
+   page.reload(wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name=k+' 18 fictício',exact=False).click()
+   assert page.locator('[data-l="sf.5"]').is_enabled()
+   page.locator('[data-l="'+lid+'"]').click()
+   page.locator('[data-a="quiz"]').click()
+   for a in answers:
+    page.get_by_role('button',name=a,exact=True).click()
+    page.locator('[data-a="verificar"]').click()
+    assert page.get_by_text('Isso aí!',exact=True).is_visible()
+    page.locator('[data-a="seguir"]').click()
+   assert page.get_by_text('Lição completa!',exact=True).is_visible()
+   page.locator('[data-fiz="'+lid+'"]').click()
+   page.locator('[data-conf="'+lid+'"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.get_by_text('Já confirmada',exact=True).is_visible()
+   page.locator('[data-a="fim"]').click()
+   page.locator('[data-v="missoes"]').click()
+   assert page.get_by_text('Projetos no papel (bônus)',exact=True).is_visible()
+   assert page.get_by_text('Somente papel e lápis ou simulação estática com responsável.',exact=False).count()==16
+   assert page.get_by_text('Somente papel ou simulação digital com responsável',exact=False).count()==5
+   p=page.get_by_text(ptitle,exact=True).locator('xpath=../..')
+   p.locator('summary').click()
+   assert p.get_by_text('Papel e lápis',exact=False).count()>0
+   page.locator('[data-fiz="P12"]').click()
+   page.locator('[data-conf="P12"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   now=page.evaluate("(k)=>JSON.parse(localStorage.getItem(k+'.perfis'))",k)
+   after=now[old['id']]
+   assert all(after['licoes'][x]==v for x,v in before['licoes'].items())
+   assert after['missoes']['P7']==before['missoes']['P7'] and after['missoes']['s1.1']==before['missoes']['s1.1']
+   assert after['licoes'][lid]['melhor']==10 and after['missoes'][lid]['st']=='ok' and after['missoes']['P12']['st']=='ok' and after['xp']>before['xp']
+   assert after['fase220']==before['fase220'] and all(now[x]==v for x,v in allprev.items() if x!=old['id'])
+   page.locator('[data-v="pai"]').click()
+   page.locator('[data-a="abrirPai"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.get_by_text('Regras da faixa: somente papel',exact=True).is_visible()
+   assert page.get_by_text('Material: papel e lápis. Nenhuma compra ou equipamento necessário.',exact=True).is_visible()
+   assert page.get_by_text('Ferramentas elétricas: estudo teórico',exact=True).is_visible()
+   print(width,k,'16–18: quiz 10/10, 12 missões/4 projetos só papel, F e perfis anteriores preservados offline',flush=True)
   ctx.close()
  browser.close()
