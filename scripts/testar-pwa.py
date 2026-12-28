@@ -33,6 +33,9 @@ with sync_playwright() as p:
    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
   assert page.evaluate("async()=>await (await (await caches.open('outro-app-v7')).match('/outro')).text()")=='intacto'
   page.goto(url+'/academia/matematica/?faixa=13-15',wait_until='domcontentloaded')
+  assert page.evaluate("""()=>numIgual('10 cm',['num','Calcule.','10','explica','cm']) && !numIgual('10 kg',['num','Calcule.','10','explica','cm']) && !numIgual('10abc',['num','Calcule.','10','explica','cm']) && numIgual('0,25',['num','Calcule.','0,25','explica']) && numIgual('1/4',['num','Calcule.','0,25','explica']) && !numIgual('1/4',['num','Responda em decimal.','0,25','explica']) && !numIgual('6/8',['num','Simplifique.','3/4','explica'])""")
+  print(width,'Avaliador numérico offline: unidade explícita, decimal/fração e forma simplificada',flush=True)
+
   assert page.locator('#nCurso').input_value()=='matematica-13-15'
   assert not page.locator('#nCurso option[value="matematica-13-15"]').is_disabled()
   page.locator('#nNome').fill('Aluno fictício')

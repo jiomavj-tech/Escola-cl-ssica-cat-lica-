@@ -590,4 +590,5 @@ for(const[k,v]of Object.entries(c)){
 }
 console.log("  ok: Matemática 6–12, 25 missões/5 projetos revisados, 840 questões completas e 14 IDs de projetos intactos.");
 }
+await import("./testar-resposta-numerica.mjs");
 process.exit(falhas ? 1 : 0);
