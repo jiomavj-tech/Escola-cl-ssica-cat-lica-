@@ -22,7 +22,7 @@ with sync_playwright() as p:
   page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=30000)
   assert page.evaluate("async()=> (await caches.keys()).includes('outro-app-v7')")
   ctx.set_offline(True)
-  for course in ['','eletrica','latim','mecanica','marcenaria','metrologia','desenho','financas','matematica','portugues','ciencias']:
+  for course in ['','eletrica','latim','mecanica','marcenaria','metrologia','desenho','financas','matematica','portugues','ciencias','historia']:
    path='/academia/'+(course+'/' if course else '')
    page.goto(url+path,wait_until='domcontentloaded')
    print(width,course or 'home',page.title(), flush=True)
@@ -420,5 +420,85 @@ with sync_playwright() as p:
   assert sci_after['licoes']==sci_old['licoes'] and sci_after['xp']==sci_old['xp']
   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==science_history
   print(width,'Ciências: quatro idades, três provas 10/10, fontes, fé e ciência, histórico separado offline',flush=True)
+  # História: todas idades, duas faixas, crítica/cronologia e fé.
+  page.goto(url+'/academia/',wait_until='domcontentloaded')
+  page.evaluate("()=>{const h=JSON.parse(localStorage.getItem('classica_hist')||'[]');h.push({data:'27/12/2026',mat:'História',acertos:6,total:10,nota:'6,0',vEstadoAtual:1});localStorage.setItem('classica_hist',JSON.stringify(h))}")
+  hist_legacy=page.evaluate("()=>localStorage.getItem('classica_hist')")
+  for age,faixa in [(7,'6-8'),(11,'9-12'),(17,'16-18'),(14,'13-15')]:
+   page.goto(url+'/academia/',wait_until='domcontentloaded')
+   if page.locator('#homeIdadeChips button.trocar').count():page.locator('#homeIdadeChips button.trocar').click()
+   page.locator('#homeIdadeChips').get_by_role('button',name=str(age),exact=True).click()
+   page.locator('[data-curso="historia"]').click()
+   page.wait_for_url('**/historia/?faixa='+faixa)
+   assert page.locator('#nCurso').input_value()=='historia-'+faixa
+  page.locator('#nNome').fill('História fictício')
+  page.locator('#fNovo button[type=submit]').click()
+  assert page.locator('.unit:not(.soon)').count()==1
+  assert page.locator('[data-l]').count()==4
+  page.locator('[data-l="ha1.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['sim, diversos povos indígenas','a de Pedro Álvares Cabral','Pero Vaz de Caminha','portuguesa do escrivão','tradições orais e relatos indígenas','Verdadeiro','diversidade de línguas e culturas','ocupação e materiais','identificar autor e finalidade','Verdadeiro']:
+   page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  assert page.locator('[data-l="ha1.2"]').is_enabled()
+  h_old=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('historia.perfis')))[0]")
+  page.goto(url+'/academia/historia/?faixa=16-18',wait_until='domcontentloaded')
+  page.locator('[data-a="perfis"]').click()
+  page.locator('[data-a="novoPerfil"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.locator('#pCurso').input_value()=='historia-16-18'
+  page.locator('#pNome').fill('História EM fictício')
+  page.locator('#fP button:not([type=button])').click()
+  page.locator('[data-l="hs1.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['manuscrito da lei de 1888','artigo historiográfico posterior','autor, data e finalidade','Falso','o ato legal documentado','declarar limite','comparar fontes independentes','fonte contextualizada','Verdadeiro','evidências e argumentação']:
+   page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-l="hs1.2"]').count()==0:page.get_by_role('button',name='História EM fictício',exact=False).click()
+  assert page.locator('[data-l="hs1.2"]').is_enabled()
+  page.locator('[data-l="hs1.2"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['1824','Constituição de 1891','católica','separação Estado-Igreja','liberdade de consciência e crença','67','97','Falso','acervo oficial do Senado','distinguir doutrina e norma estatal']:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.locator('[data-v="pai"]').click()
+  page.locator('[data-a="abrirPai"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_role('link',name='Vaticano — Niceia 325 e Constantinopla 381',exact=True).get_attribute('href').startswith('https://www.vatican.va/')
+  assert page.get_by_role('link',name='Planalto — Lei Áurea de 1888',exact=True).get_attribute('href').endswith('lim3353.htm')
+  page.locator('#cLib').check()
+  page.locator('[data-a="fecharPai"]').click()
+  page.locator('[data-l="hs1.4"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['Niceia ocorreu em 325.','Jesus é verdadeiro Deus e verdadeiro homem.','interpretação eclesial contemporânea','Library of Congress','381','Verdadeiro','contexto e finalidade','investigar a divergência','fato e juízo ético','Verdadeiro']:
+   page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  h_new=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('historia.perfis'))).find(p=>p.curso==='historia-16-18')")
+  h_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('historia.perfis'))[id]",h_old['id'])
+  assert h_new['licoes']['hs1.1']['aprovado'] and h_new['licoes']['hs1.2']['aprovado'] and h_new['licoes']['hs1.4']['aprovado']
+  assert h_after['licoes']==h_old['licoes'] and h_after['xp']==h_old['xp']
+  assert page.evaluate("()=>localStorage.getItem('classica_hist')")==hist_legacy
+  print(width,'História: quatro idades, quatro provas 10/10, fontes, cronologia e fé, legado e perfis separados offline',flush=True)
   ctx.close()
  browser.close()
