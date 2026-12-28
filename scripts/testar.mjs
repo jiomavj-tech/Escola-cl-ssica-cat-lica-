@@ -179,4 +179,22 @@ for(const [f,c] of Object.entries(geografia.cursos)){
 }
 if(gs.size!==160||gi.size!==16||gf.size!==6||Object.values(geografia.projetos).flat().length!==4)throw Error("Geografia: total errado");
 console.log("  ok: Geografia, "+gn+" numéricas, "+gm+" MC, "+gv+" V/F; 160 questões/16 lições, seis SVGs, IDs, projetos e privacidade.");
+const {default: logica}=await import("./cursos/logica.mjs");
+const lsQ=new Set(),liQ=new Set();let lm=0,lv=0;
+for(const [f,c] of Object.entries(logica.cursos)){
+ const ls=c.unidades.flatMap(u=>u.licoes);
+ for(const l of ls){
+  if(liQ.has(l.id)||l.q.length!==10||!l.m.seg.includes("Critique a inferência"))throw Error("Lógica: lição inválida "+l.id);
+  liQ.add(l.id);
+  for(const q of l.q){
+   if(lsQ.has(q[1]))throw Error("Lógica: questão repetida "+q[1]);lsQ.add(q[1]);
+   if(q[0]==="mc"){lm++;if(q[2].length!==4||new Set(q[2]).size!==4||q[3]!==0||!q[4])throw Error("Lógica: MC inválida");}
+   else if(q[0]==="vf"){lv++;if(typeof q[2]!=="boolean"||!q[3])throw Error("Lógica: VF inválida");}
+   else throw Error("Lógica: tipo inesperado");
+  }
+ }
+ for(const p of logica.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("fictícias"))throw Error("Lógica: projeto inválido");
+}
+if(lsQ.size!==80||liQ.size!==8||Object.keys(logica.cursos).join(",")!=="13-15,16-18")throw Error("Lógica: total/faixas errados");
+console.log("  ok: Lógica, "+lm+" MC, "+lv+" VF, 80 questões/8 lições, projetos e privacidade.");
 process.exit(falhas ? 1 : 0);

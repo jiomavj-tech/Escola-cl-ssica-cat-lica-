@@ -22,7 +22,7 @@ with sync_playwright() as p:
   page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=30000)
   assert page.evaluate("async()=> (await caches.keys()).includes('outro-app-v7')")
   ctx.set_offline(True)
-  for course in ['','eletrica','latim','mecanica','marcenaria','metrologia','desenho','financas','matematica','portugues','ciencias','historia','geografia']:
+  for course in ['','eletrica','latim','mecanica','marcenaria','metrologia','desenho','financas','matematica','portugues','ciencias','historia','geografia','logica']:
    path='/academia/'+(course+'/' if course else '')
    page.goto(url+path,wait_until='domcontentloaded')
    print(width,course or 'home',page.title(), flush=True)
@@ -575,5 +575,81 @@ with sync_playwright() as p:
   assert g_after['licoes']==g_old['licoes'] and g_after['xp']==g_old['xp']
   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==geo_legacy
   print(width,'Geografia: quatro idades, três provas 10/10, fontes, cartografia e indicadores, legado e perfis separados offline',flush=True)
+  # Lógica: duas faixas, proposições e validade.
+  page.goto(url+'/academia/',wait_until='domcontentloaded')
+  page.evaluate("()=>{const h=JSON.parse(localStorage.getItem('classica_hist')||'[]');h.push({data:'27/12/2026',mat:'Lógica',acertos:6,total:10,nota:'6,0',vEstadoAtual:1});localStorage.setItem('classica_hist',JSON.stringify(h))}")
+  if page.locator('#homeIdadeChips button.trocar').count():page.locator('#homeIdadeChips button.trocar').click()
+  page.locator('#homeIdadeChips').get_by_role('button',name='11',exact=True).click()
+  assert page.locator('[data-curso="logica"] small').inner_text()=='A partir de 13 anos'
+  lo_legacy=page.evaluate("()=>localStorage.getItem('classica_hist')")
+  for age,faixa in [(17,'16-18'),(14,'13-15')]:
+   page.goto(url+'/academia/',wait_until='domcontentloaded')
+   if page.locator('#homeIdadeChips button.trocar').count():page.locator('#homeIdadeChips button.trocar').click()
+   page.locator('#homeIdadeChips').get_by_role('button',name=str(age),exact=True).click()
+   page.locator('[data-curso="logica"]').click()
+   page.wait_for_url('**/logica/?faixa='+faixa)
+   assert page.locator('#nCurso').input_value()=='logica-'+faixa
+  page.locator('#nNome').fill('Lógica fictício')
+  page.locator('#fNovo button[type=submit]').click()
+  assert page.locator('.unit:not(.soon)').count()==1
+  assert page.locator('[data-l]').count()==4
+  page.locator('[data-l="loa1.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["Alguns pássaros não voam.","verdadeira ou falsa","ser pública","esta figura tem quatro lados","premissa","Falso","árvore","proposição negativa","premissa implícita","Verdadeiro"]:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  assert page.locator('[data-l="loa1.2"]').is_enabled()
+  lo_old=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('logica.perfis')))[0]")
+  page.goto(url+'/academia/logica/?faixa=16-18',wait_until='domcontentloaded')
+  page.locator('[data-a="perfis"]').click()
+  page.locator('[data-a="novoPerfil"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.locator('#pCurso').input_value()=='logica-16-18'
+  page.locator('#pNome').fill('Lógica EM fictício')
+  page.locator('#fP button:not([type=button])').click()
+  page.locator('[data-l="los1.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["F","F","V","F","V","V","Falso","¬(P ∧ Q)","P ∧ ¬Q","Verdadeiro"]:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-l="los1.2"]').count()==0:page.get_by_role('button',name='Lógica EM fictício',exact=False).click()
+  assert page.locator('[data-l="los1.2"]').is_enabled()
+  page.locator('[data-l="los1.2"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["4","8","tautologia","contradição","contingência","¬P ∨ ¬Q","¬P ∧ ¬Q","Verdadeiro","invalidade","Verdadeiro"]:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.locator('[data-v="pai"]').click()
+  page.locator('[data-a="abrirPai"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_role('link',name='Aristóteles — Da interpretação, tradução E. M. Edghill',exact=True).get_attribute('href').startswith('https://classics.mit.edu/')
+  assert page.get_by_role('link',name='Open Logic Project — regras básicas de dedução',exact=True).get_attribute('href').startswith('https://forallx.openlogicproject.org/')
+  page.locator('#cLib').check()
+  page.locator('[data-a="fecharPai"]').click()
+  lo_new=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('logica.perfis'))).find(p=>p.curso==='logica-16-18')")
+  lo_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('logica.perfis'))[id]",lo_old['id'])
+  assert lo_new['licoes']['los1.1']['aprovado'] and lo_new['licoes']['los1.2']['aprovado']
+  assert lo_after['licoes']==lo_old['licoes'] and lo_after['xp']==lo_old['xp']
+  assert page.evaluate("()=>localStorage.getItem('classica_hist')")==lo_legacy
+  print(width,'Lógica: duas faixas, três provas 10/10, fontes, validade e tabelas-verdade, legado e perfis separados offline',flush=True)
   ctx.close()
  browser.close()
