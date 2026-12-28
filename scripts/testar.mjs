@@ -157,8 +157,8 @@ for(const [f,c] of Object.entries(historia.cursos)){
   }
   for(const p of historia.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("Não publique dados pessoais"))throw Error("História: projeto inválido");
 }
-if(hs.size!==160||hi.size!==16)throw Error("História: total errado");
-console.log("  ok: História, "+hn+" numéricas, "+hm+" MC, "+hv+" V/F; 160 questões/16 lições, IDs, projetos e privacidade.");
+if(hs.size!==320||hi.size!==32)throw Error("História: total errado");
+console.log("  ok: História, "+hn+" numéricas, "+hm+" MC, "+hv+" V/F; 320 questões/32 lições, IDs, projetos e privacidade.");
 const {default: geografia}=await import("./cursos/geografia.mjs");
 const gs=new Set(),gi=new Set(),gf=new Set();let gn=0,gm=0,gv=0;
 for(const [f,c] of Object.entries(geografia.cursos)){
@@ -439,5 +439,16 @@ for(const [k,v] of Object.entries(c)){
  if(u.n!==2||u.licoes.length!==4||u.licoes.some(l=>l.m.mat!=="Papel e lápis"||!l.m.seg.includes("Não manipular substâncias"))||v.projetos[1].mat!=="Papel e lápis")throw Error("Ciências: segurança da unidade 2 "+k);
 }
 console.log("  ok: Ciências unidade 2: 160 questões, 16 lições, 16 missões, 4 projetos; unidade 1 literal e dados fictícios.");
+}
+{
+const baseHashes=JSON.parse(readFileSync(new URL("./historia-unidade1-hashes.json",import.meta.url),"utf8"));
+const h=readFileSync(new URL("../historia/index.html",import.meta.url),"utf8");
+const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")));
+for(const [k,v] of Object.entries(c)){
+ if(v.unidades.length!==2||v.projetos.length!==2||createHash("sha256").update(JSON.stringify([v.unidades[0],v.projetos[0]])).digest("hex")!==baseHashes[k])throw Error("História: legado ou expansão "+k);
+ const u=v.unidades[1];if(u.n!==2||u.licoes.length!==4||u.licoes.some(l=>!l.m.seg.includes("Não invente fonte"))||!v.projetos[1].seg.includes("Não publique dados pessoais"))throw Error("História: fonte e privacidade "+k);
+}
+if(!h.includes("Rerum Novarum (1891)")||!h.includes("Dignitatis Humanae (1965)")||!h.includes("Jikji, Memória do Mundo"))throw Error("História: referências de unidade 2");
+console.log("  ok: História unidade 2: 160 questões, 16 lições, 16 missões e quatro projetos; legado literal e referências.");
 }
 process.exit(falhas ? 1 : 0);

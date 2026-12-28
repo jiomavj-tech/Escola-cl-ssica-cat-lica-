@@ -1,3 +1,4 @@
+import etapa2 from "./historia-expansao.mjs";
 /** História: trilha inicial por idade, estudo de fontes públicas, textos e exercícios originais. */
 const Q=(q,a,b,c,d,e)=>["mc",q,[a,b,c,d],0,e];
 const V=(q,a,e)=>["vf",q,a,e];
@@ -215,6 +216,21 @@ export default{
  base:"BNCC/MEC História (habilidades selecionadas), Iphan, Arquivo Nacional, Biblioteca Nacional Digital, Planalto e Senado, acervos Met/British Museum, Perseus (Tucídides II.37, tradução histórica), Vaticano/Library of Congress, ONU. Conteúdo didático original, links para fontes e estudos; sem copiar materiais protegidos ou alegar cobertura integral.",
  material:"Caderno, papel, lápis, calendário e fontes públicas consultadas com adulto; não usar documentos pessoais ou material histórico original.",
  fontes:[
+ {t:"Iphan — Arquivo Central e patrimônio",url:"https://www.gov.br/iphan/pt-br/unidades-especiais/centro-de-documentacao-do-patrimonio/arquivo-central-do-iphan"},
+ {t:"Iphan — Rede de Bibliotecas",url:"https://www.gov.br/iphan/pt-br/unidades-especiais/centro-de-documentacao-do-patrimonio/rede-de-bibliotecas"},
+ {t:"Met — cronologia medieval dos Países Baixos",url:"https://www.metmuseum.org/toah/ht/07/euwl.html"},
+ {t:"Vaticano — São Tomás de Aquino (audiência de 2/6/2010)",url:"https://www.vatican.va/content/benedict-xvi/pt/audiences/2010/documents/hf_ben-xvi_aud_20100602.html"},
+ {t:"UNESCO — Jikji, Memória do Mundo",url:"https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests?hub=915"},
+ {t:"Library of Congress — Bíblia de Gutenberg",url:"https://www.loc.gov/item/2021666734/"},
+ {t:"BN Digital — origens da imprensa brasileira",url:"https://bndigital.bn.gov.br/dossies/coordenacao-de-publicacoes-seriadas/acervo/origens-da-imprensa-no-brasil/"},
+ {t:"BN Digital — periódicos religiosos na historiografia",url:"https://bndigital.bn.gov.br/dossies/periodicos-religiosos-na-hemeroteca-digital-brasileira/o-papel-dos-periodicos-na-historiografia/"},
+ {t:"National Archives — Declaração de Independência de 1776",url:"https://www.archives.gov/milestone-documents/declaration-of-independence"},
+ {t:"FUNAG — correspondência diplomática de 1825 (p. 183)",url:"https://funag.gov.br/loja/download/592-Brasil_-_Estados_Unidos_1824-1829_v.1.pdf#page=183"},
+ {t:"IBGE — 60 anos de transformações sociais",url:"https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/13300-asi-estudo-revela-60-anos-de-transformacoes-sociais-no-pais"},
+ {t:"TSE — Código Eleitoral e voto feminino de 1932",url:"https://www.tse.jus.br/comunicacao/noticias/2022/Fevereiro/90-anos-da-justica-eleitoral-codigo-eleitoral-de-1932-trouxe-importantes-avancos-como-o-voto-feminino"},
+ {t:"Senado — Carlota Pereira de Queiroz, 1933",url:"https://www12.senado.leg.br/noticias/especiais/especial-cidadania/projeto-incentiva-presenca-das-mulheres-na-politica/medica-paulista-foi-a-pioneira-em-1933"},
+ {t:"Vaticano — Rerum Novarum (1891)",url:"https://www.vatican.va/content/leo-xiii/pt/encyclicals/documents/hf_l-xiii_enc_15051891_rerum-novarum.html"},
+ {t:"Vaticano — Dignitatis Humanae (1965)",url:"https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651207_dignitatis-humanae_po.html"},
  {t:"Iphan — patrimônio material",url:"https://www.gov.br/iphan/pt-br/patrimonio-cultural/patrimonio-material/"},
  {t:"Iphan — patrimônio imaterial",url:"https://www.gov.br/iphan/pt-br/patrimonio-cultural/patrimonio-imaterial"},
  {t:"Arquivo Nacional — acervo",url:"https://www.gov.br/arquivonacional/pt-br/acesso-a-informacao/institucional/acervo"},
@@ -239,10 +255,10 @@ export default{
  {t:"Planalto — Constituição de 1988, publicação original",url:"https://www.planalto.gov.br/ccivil_03/constituicao/douconstituicao88.pdf"},
  {t:"Senado — história das constituições",url:"https://www.senado.leg.br/noticias/especiais/constituicao25anos/historia-das-constituicoes.htm"}
  ],
- cursos:{"6-8":{faixa:"6 a 8 anos",leitor:true,unidades:[k]},"9-12":{faixa:"9 a 12 anos",unidades:[j]},"13-15":{faixa:"13 a 15 anos",unidades:[a]},"16-18":{faixa:"16 a 18 anos",unidades:[s]}},
+ cursos:{"6-8":{faixa:"6 a 8 anos",leitor:true,unidades:[k,etapa2.unidades["6-8"]]},"9-12":{faixa:"9 a 12 anos",unidades:[j,etapa2.unidades["9-12"]]},"13-15":{faixa:"13 a 15 anos",unidades:[a,etapa2.unidades["13-15"]]},"16-18":{faixa:"16 a 18 anos",unidades:[s,etapa2.unidades["16-18"]]}},
  projetos:{
- "6-8":[P("hk1.4","Museu de papel","Registrar memórias fictícias e patrimônio.",["Desenhar quatro acontecimentos imaginados.","Identificar objeto e relato.","Marcar antes e depois.","Desenhar bem material ou tradição."])],
- "9-12":[P("hj1.4","Linha do tempo e acervos antigos","Situar Antiguidade e cristianismo histórico.",["Ordenar datas a.C. e d.C.","Escolher dois registros antigos em catálogos públicos.","Identificar dados e limites.","Separar datas e significado confessional."])],
- "13-15":[P("ha1.4","Dossiê de fontes brasileiras","Comparar fontes coloniais, independência, abolição e república.",["Identificar Caminha e perspectiva.","Selecionar fonte pública indígena ou de resistência.","Ordenar 1808, 1822, 1824, 1888 e 1889.","Explicar alcance e limites das leis."])],
- "16-18":[P("hs1.4","História, interpretação e fé","Redigir ficha histórica em três colunas.",["Escolher documento público datado.","Registrar autoria e finalidade.","Distinguir fato, inferência e significado da fé.","Comparar com outra fonte e declarar limites."])]
+ "6-8":[P("hk1.4","Museu de papel","Registrar memórias fictícias e patrimônio.",["Desenhar quatro acontecimentos imaginados.","Identificar objeto e relato.","Marcar antes e depois.","Desenhar bem material ou tradição."]),...etapa2.projetos["6-8"]],
+ "9-12":[P("hj1.4","Linha do tempo e acervos antigos","Situar Antiguidade e cristianismo histórico.",["Ordenar datas a.C. e d.C.","Escolher dois registros antigos em catálogos públicos.","Identificar dados e limites.","Separar datas e significado confessional."]),...etapa2.projetos["9-12"]],
+ "13-15":[P("ha1.4","Dossiê de fontes brasileiras","Comparar fontes coloniais, independência, abolição e república.",["Identificar Caminha e perspectiva.","Selecionar fonte pública indígena ou de resistência.","Ordenar 1808, 1822, 1824, 1888 e 1889.","Explicar alcance e limites das leis."]),...etapa2.projetos["13-15"]],
+ "16-18":[P("hs1.4","História, interpretação e fé","Redigir ficha histórica em três colunas.",["Escolher documento público datado.","Registrar autoria e finalidade.","Distinguir fato, inferência e significado da fé.","Comparar com outra fonte e declarar limites."]),...etapa2.projetos["16-18"]]
  }};

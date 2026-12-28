@@ -521,8 +521,8 @@ with sync_playwright() as p:
    assert page.locator('#nCurso').input_value()=='historia-'+faixa
   page.locator('#nNome').fill('História fictício')
   page.locator('#fNovo button[type=submit]').click()
-  assert page.locator('.unit:not(.soon)').count()==1
-  assert page.locator('[data-l]').count()==4
+  assert page.locator('.unit:not(.soon)').count()==2
+  assert page.locator('[data-l]').count()==8
   page.locator('[data-l="ha1.1"]').click()
   page.locator('[data-a="quiz"]').click()
   for ans in ['sim, diversos povos indígenas','a de Pedro Álvares Cabral','Pero Vaz de Caminha','portuguesa do escrivão','tradições orais e relatos indígenas','Verdadeiro','diversidade de línguas e culturas','ocupação e materiais','identificar autor e finalidade','Verdadeiro']:
@@ -588,6 +588,50 @@ with sync_playwright() as p:
   assert h_after['licoes']==h_old['licoes'] and h_after['xp']==h_old['xp']
   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==hist_legacy
   print(width,'História: quatro idades, quatro provas 10/10, fontes, cronologia e fé, legado e perfis separados offline',flush=True)
+  for curso,nome,prefix,lid,respostas,projeto in [
+   ('historia-13-15','História fictício','ha','ha2.4',['1932','Justiça Eleitoral','1934','Assembleia Constituinte de 1933','Falso','2','Aspectos diferentes a investigar','Legislação histórica e acervo eleitoral','Verdadeiro','Quem podia votar e em que condições na época?'],'2. Dossiê: imprensa, população e direitos'),
+   ('historia-16-18','História EM fictício','hs','hs2.4',['Vaticano II','1965','Liberdade religiosa e dignidade humana','Sociedade civil','Imunidade de coerção e compromisso com a verdade','Falso','Promulgação em 7 de dezembro de 1965.','Quem promulgou e em que contexto?','Comparar fonte, ensinamento e aplicação civil documentada','Verdadeiro'],'2. Dossiê de documentos e sociedade')
+  ]:
+   page.goto(url+'/academia/historia/?faixa='+curso.removeprefix('historia-'),wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()>0:page.locator('[data-a="perfis"]').click()
+   page.get_by_role('button',name=nome,exact=False).click()
+   todos=page.evaluate("()=>JSON.parse(localStorage.getItem('historia.perfis'))")
+   old=next(p for p in todos.values() if p['curso']==curso)
+   assert old['licoes'][prefix+'1.1']['melhor']==10
+   page.evaluate("""([prefix,lid,id])=>{let ps=JSON.parse(localStorage.getItem('historia.perfis')),p=ps[id];for(let n=1;n<=2;n++)for(let i=1;i<=4;i++){let id=prefix+n+'.'+i;if(id!==lid&&!p.licoes[id])p.licoes[id]={total:10,melhor:8,vezes:1,aprovado:true,em:123}}p.missoes.P1={st:'ok',em:123,nota:'fixture anterior'};localStorage.setItem('historia.perfis',JSON.stringify(ps))}""",[prefix,lid,old['id']])
+   before=page.evaluate("(id)=>JSON.parse(localStorage.getItem('historia.perfis'))[id]",old['id'])
+   page.reload(wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name=nome,exact=False).click()
+   assert page.locator('[data-l="'+lid+'"]').is_enabled()
+   page.locator('[data-l="'+lid+'"]').click()
+   page.locator('[data-a="quiz"]').click()
+   for ans in respostas:
+    if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+    else:page.get_by_role('button',name=ans,exact=True).click()
+    page.locator('[data-a="verificar"]').click()
+    assert page.get_by_text('Isso aí!',exact=True).is_visible()
+    page.locator('[data-a="seguir"]').click()
+   assert page.get_by_text('Lição completa!',exact=True).is_visible()
+   page.locator('[data-fiz="'+lid+'"]').click()
+   page.locator('[data-conf="'+lid+'"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.get_by_text('Já confirmada',exact=True).is_visible()
+   page.locator('[data-a="fim"]').click()
+   page.locator('[data-v="missoes"]').click()
+   p=page.get_by_text(projeto,exact=True).locator('xpath=../..')
+   p.locator('summary').click()
+   page.locator('[data-fiz="P2"]').click()
+   page.locator('[data-conf="P2"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   now=page.evaluate("()=>JSON.parse(localStorage.getItem('historia.perfis'))")
+   after=now[old['id']]
+   assert all(after['licoes'][x]==v for x,v in before['licoes'].items())
+   assert after['missoes']['P1']==before['missoes']['P1'] and after['licoes'][lid]['melhor']==10 and after['missoes'][lid]['st']=='ok' and after['missoes']['P2']['st']=='ok' and after['xp']>before['xp']
+   assert all(now[x]==v for x,v in todos.items() if x!=old['id'])
+   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==hist_legacy
+   print(width,curso,'unidade 2: quiz 10/10 cronologia e fontes, missão/projeto e histórico anterior preservados offline',flush=True)
   # Geografia: quatro idades, duas faixas, cartografia e indicadores.
   page.goto(url+'/academia/',wait_until='domcontentloaded')
   page.evaluate("()=>{const h=JSON.parse(localStorage.getItem('classica_hist')||'[]');h.push({data:'27/12/2026',mat:'Geografia',acertos:6,total:10,nota:'6,0',vEstadoAtual:1});localStorage.setItem('classica_hist',JSON.stringify(h))}")
