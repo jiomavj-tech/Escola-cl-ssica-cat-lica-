@@ -188,6 +188,22 @@ document.addEventListener("keydown",e=>{`);
   if (C.fontes?.length) troca('<div class="card"><h3>Notas para o pai</h3>', '<div class="card"><h3>' + escH(C.fontesTitulo||"Referências da trilha avançada") + '</h3><p class="note">Consulte on-line as fontes originais. Os exemplos da trilha são didáticos.</p><ul class="clean">' + C.fontes.map(f => '<li><a href="' + escH(f.url) + '" target="_blank" rel="noopener">' + escH(f.t) + '</a></li>').join("") + '</ul></div><div class="card"><h3>Notas para o pai</h3>');
   troca(/<p class="note">Material das Unidades 1 e 2:[^<]*<\/p>/, `<p class="note">${escH(C.material)}</p>`);
 
+  if (C.papelFaixas?.length) {
+    const papel = JSON.stringify(C.papelFaixas.map(K))+".includes(p.curso)";
+    troca("Mão na massa, sempre com o pai do lado.", '${'+papel+'?"Somente papel ou simulação acompanhada; nenhuma ferramenta real.":"Mão na massa, sempre com o pai do lado."}');
+    troca("Antes da bancada, dá para testar no", '${'+papel+'?"Apenas na tela, com responsável:":"Antes da bancada, dá para testar no"}');
+    troca("Projetos práticos (bônus)", '${'+papel+'?"Projetos no papel (bônus)":"Projetos práticos (bônus)"}');
+    troca("Montagens maiores, sempre com o pai.", '${'+papel+'?"Desenhos e modelos estáticos sem montagem.":"Montagens maiores, sempre com o pai."}');
+    troca(">Só com o pai na bancada<", '>${'+papel+'?"Somente papel":"Só com o pai na bancada"}<');
+    const card = '<div class="card"><h3>'+escH(C.regrasTitulo||"Regras fixas de segurança")+'</h3><ul class="clean">\n'+C.regras.map(r=>'  <li>'+escH(r)+'</li>').join("\n")+'</ul>\n  <p class="note">'+escH(C.base)+'</p></div>\n  ';
+    const safe = '<div class="card"><h3>Regras da faixa: somente papel</h3><p>Atividades, missões e projetos da faixa selecionada são somente papel e lápis, ou simulação estática acompanhada. Não usar ferramentas, pregos, partes pequenas, ímãs, elásticos, molas, máquinas, tinta/cola, materiais cortantes, carga ou força física. Não observar demonstração perigosa. Se encontrar objeto de risco, não toque e avise o responsável. Conquistas e confirmações não constituem certificação.</p></div>';
+    troca(card, '${'+papel+'?`'+safe+'`:`'+card+'`}');
+    const mat = '<p class="note">'+escH(C.material)+'</p>';
+    troca(mat,'${'+papel+'?`<p class="note">Material: papel e lápis. Nenhuma compra ou equipamento necessário.</p>`:`'+mat+'`}');
+    const treino = '<div class="card"><h3>'+escH(C.link.t)+'</h3><p>'+escH(C.link.txt)+'</p><a href="${PHET}" target="_blank" rel="noopener">'+escH(C.link.a)+'</a></div>';
+    troca(treino,'${'+papel+'?`<div class="card"><h3>Estudo no papel</h3><p>As atividades funcionam sem ferramentas, compras ou links externos.</p></div>`:`'+treino+'`}');
+  }
+
   return s;
 }
 
