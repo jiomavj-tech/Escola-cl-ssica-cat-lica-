@@ -1,3 +1,4 @@
+import etapa2 from "./geografia-expansao.mjs";
 /** Geografia: trilha introdutória, questões e esquemas originais, fontes públicas. */
 const Q=(q,a,b,c,d,e)=>["mc",q,[a,b,c,d],0,e];
 const N=(q,a,e,u)=>["num",q,String(a),e,u];
@@ -225,6 +226,12 @@ export default{
  base:"BNCC/MEC, Geografia no Ensino Fundamental e Ciências Humanas no Ensino Médio; IBGE (cartografia, regiões, biomas, Censo, REGIC), ANA (bacias), INMET (normais climatológicas) e Cemaden Educação. Exemplos e esquemas próprios, não cobertura integral nem mapa executivo, alerta real ou orientação de navegação.",
  material:"Papel, lápis, régua comum e mapas públicos opcionais com adulto. Todas as atividades podem ser feitas em papel.",
  fontes:[
+ {t:"Prefeitura de Florianópolis — configuração insular e continental (p. 24)",url:"https://strapi.redeplanejamento.pmf.sc.gov.br/uploads/Rios_Urbanos_Etapa_6_7d591b95f6.pdf#page=24"},
+ {t:"INMET — gráficos climatológicos de referência",url:"https://portal.inmet.gov.br/servicos/gr%C3%A1ficos-climatol%C3%B3gicos"},
+ {t:"IBGE — cartografia temática (Atlas Escolar, p. 15)",url:"https://www.ibge.gov.br/biblioteca/visualizacao/livros/liv44152_cap2.pdf#page=15"},
+ {t:"ANA — usos consuntivos e não consuntivos",url:"https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/usos-da-agua"},
+ {t:"IBGE — o que é PIB e PIB per capita",url:"https://www.ibge.gov.br/explica/pib.php"},
+ {t:"Cemaden Educação — glossário de riscos e vulnerabilidade",url:"https://educacao.cemaden.gov.br/glossario/"},
  {t:"BNCC — Geografia anos iniciais",url:"https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=373"},
  {t:"BNCC — Geografia anos finais",url:"https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=387"},
  {t:"BNCC — Ciências Humanas e Sociais Aplicadas no Ensino Médio",url:"https://www.gov.br/mec/pt-br/cne/bncc_ensino_medio.pdf#page=134"},
@@ -245,10 +252,10 @@ export default{
  {t:"INMET — Normais Climatológicas 1991–2020",url:"https://portal.inmet.gov.br/normais"},
  {t:"Cemaden Educação — estudos de risco",url:"https://educacao.cemaden.gov.br/inscricoes/educacao-ambiental-ciencia-cidada-e-alertas-para-desastres-socioambientais/"}
  ],
- cursos:{"6-8":{faixa:"6 a 8 anos",leitor:true,unidades:[k]},"9-12":{faixa:"9 a 12 anos",unidades:[j]},"13-15":{faixa:"13 a 15 anos",unidades:[a]},"16-18":{faixa:"16 a 18 anos",unidades:[s]}},
+ cursos:{"6-8":{faixa:"6 a 8 anos",leitor:true,unidades:[k,etapa2.unidades["6-8"]]},"9-12":{faixa:"9 a 12 anos",unidades:[j,etapa2.unidades["9-12"]]},"13-15":{faixa:"13 a 15 anos",unidades:[a,etapa2.unidades["13-15"]]},"16-18":{faixa:"16 a 18 anos",unidades:[s,etapa2.unidades["16-18"]]}},
  projetos:{
- "6-8":[P("gk1.4","Meu croqui fictício","Representar lugar e paisagem sem endereço real.",["Desenhar um parque fictício.","Marcar quatro pontos cardeais.","Criar legenda e título.","Indicar cuidado ambiental."])],
- "9-12":[P("gj1.4","Caderno de mapas do Brasil","Comparar território, escalas e biomas.",["Consultar mapa público IBGE.","Listar regiões e SC.","Desenhar bacia fictícia.","Fazer fichas de seis biomas e costa."])],
- "13-15":[P("ga1.4","População e fluxos em mapas","Construir mapa e cálculos simulados.",["Indicar coordenadas fictícias.","Calcular densidades.","Desenhar rede de centros.","Criar gráfico de dados fictícios com unidade."])],
- "16-18":[P("gs1.4","Leitura crítica do território","Comparar dados e representar relações sem confundir modelos e fatos.",["Escolher indicador ou período público.","Elaborar mapa temático fictício com legenda.","Calcular indicadores com dados simulados.","Discutir limitações e consultar fonte institucional."])]
+ "6-8":[P("gk1.4","Meu croqui fictício","Representar lugar e paisagem sem endereço real.",["Desenhar um parque fictício.","Marcar quatro pontos cardeais.","Criar legenda e título.","Indicar cuidado ambiental."]),...etapa2.projetos["6-8"]],
+ "9-12":[P("gj1.4","Caderno de mapas do Brasil","Comparar território, escalas e biomas.",["Consultar mapa público IBGE.","Listar regiões e SC.","Desenhar bacia fictícia.","Fazer fichas de seis biomas e costa."]),...etapa2.projetos["9-12"]],
+ "13-15":[P("ga1.4","População e fluxos em mapas","Construir mapa e cálculos simulados.",["Indicar coordenadas fictícias.","Calcular densidades.","Desenhar rede de centros.","Criar gráfico de dados fictícios com unidade."]),...etapa2.projetos["13-15"]],
+ "16-18":[P("gs1.4","Leitura crítica do território","Comparar dados e representar relações sem confundir modelos e fatos.",["Escolher indicador ou período público.","Elaborar mapa temático fictício com legenda.","Calcular indicadores com dados simulados.","Discutir limitações e consultar fonte institucional."]),...etapa2.projetos["16-18"]]
  }};

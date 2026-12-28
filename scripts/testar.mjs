@@ -177,8 +177,8 @@ for(const [f,c] of Object.entries(geografia.cursos)){
   }
   for(const p of geografia.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("sem dados pessoais"))throw Error("Geografia: projeto inválido");
 }
-if(gs.size!==160||gi.size!==16||gf.size!==6||Object.values(geografia.projetos).flat().length!==4)throw Error("Geografia: total errado");
-console.log("  ok: Geografia, "+gn+" numéricas, "+gm+" MC, "+gv+" V/F; 160 questões/16 lições, seis SVGs, IDs, projetos e privacidade.");
+if(gs.size!==320||gi.size!==32||gf.size!==10||Object.values(geografia.projetos).flat().length!==8)throw Error("Geografia: total errado");
+console.log("  ok: Geografia, "+gn+" numéricas, "+gm+" MC, "+gv+" V/F; 320 questões/32 lições, dez SVGs, IDs, projetos e privacidade.");
 const {default: logica}=await import("./cursos/logica.mjs");
 const lsQ=new Set(),liQ=new Set();let lm=0,lv=0;
 for(const [f,c] of Object.entries(logica.cursos)){
@@ -450,5 +450,15 @@ for(const [k,v] of Object.entries(c)){
 }
 if(!h.includes("Rerum Novarum (1891)")||!h.includes("Dignitatis Humanae (1965)")||!h.includes("Jikji, Memória do Mundo"))throw Error("História: referências de unidade 2");
 console.log("  ok: História unidade 2: 160 questões, 16 lições, 16 missões e quatro projetos; legado literal e referências.");
+}
+{
+const baseHashes=JSON.parse(readFileSync(new URL("./geografia-unidade1-hashes.json",import.meta.url),"utf8"));
+const h=readFileSync(new URL("../geografia/index.html",import.meta.url),"utf8");
+const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")));
+for(const [k,v] of Object.entries(c)){
+ if(v.unidades.length!==2||v.projetos.length!==2||createHash("sha256").update(JSON.stringify([v.unidades[0],v.projetos[0]])).digest("hex")!==baseHashes[k])throw Error("Geografia: legado ou expansão "+k);
+ const u=v.unidades[1];if(u.n!==2||u.licoes.length!==4||u.licoes.some(l=>!l.m.seg.includes("não divulgue geolocalização pessoal"))||!v.projetos[1].seg.includes("sem dados pessoais"))throw Error("Geografia: privacidade "+k);
+}
+console.log("  ok: Geografia unidade 2: 160 questões, 16 lições, 16 missões, quatro projetos e quatro SVGs novos; legado literal.");
 }
 process.exit(falhas ? 1 : 0);
