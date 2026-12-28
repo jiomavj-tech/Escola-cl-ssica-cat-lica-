@@ -15,7 +15,7 @@ server=ThreadingHTTPServer(('127.0.0.1',0),Handler); threading.Thread(target=ser
 with sync_playwright() as p:
  browser=p.chromium.launch(args=['--no-sandbox'])
  for width in (360,400):
-  ctx=browser.new_context(viewport={'width':width,'height':820},is_mobile=True,has_touch=True)
+  ctx=browser.new_context(viewport={'width':width,'height':820},is_mobile=True,has_touch=True,reduced_motion='reduce')
   page=ctx.new_page();page.goto(url+'/outro')
   page.evaluate("async()=>{await (await caches.open('outro-app-v7')).put('/outro',new Response('intacto'));localStorage.setItem('classica_test_fixture','intacto')}")
   page.goto(url+'/academia/',wait_until='domcontentloaded')
