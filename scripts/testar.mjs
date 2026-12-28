@@ -159,4 +159,24 @@ for(const [f,c] of Object.entries(historia.cursos)){
 }
 if(hs.size!==160||hi.size!==16)throw Error("História: total errado");
 console.log("  ok: História, "+hn+" numéricas, "+hm+" MC, "+hv+" V/F; 160 questões/16 lições, IDs, projetos e privacidade.");
+const {default: geografia}=await import("./cursos/geografia.mjs");
+const gs=new Set(),gi=new Set(),gf=new Set();let gn=0,gm=0,gv=0;
+for(const [f,c] of Object.entries(geografia.cursos)){
+  const ls=c.unidades.flatMap(u=>u.licoes);
+  for(const l of ls){
+    if(gi.has(l.id)||l.q.length!==10||!l.m.seg.includes("não divulgue geolocalização pessoal"))throw Error("Geografia: lição/privacidade inválida "+l.id);
+    gi.add(l.id);
+    if(l.fig){if(!l.fig.startsWith("<svg")||!l.fig.includes('role="img"')||!l.fig.includes("aria-label=")||/<script|<foreignObject|on\w+=|https?:/i.test(l.fig))throw Error("Geografia: SVG inválido");gf.add(l.fig);}
+    for(const q of l.q){
+      if(gs.has(q[1]))throw Error("Geografia: questão repetida "+q[1]);gs.add(q[1]);
+      if(q[0]==="num"){gn++;if(!Number.isFinite(Number(q[2].replace(",",".")))||!q[3]||!q[4])throw Error("Geografia: número ou unidade inválida");}
+      else if(q[0]==="mc"){gm++;if(q[2].length!==4||new Set(q[2]).size!==4||q[3]!==0||!q[4])throw Error("Geografia: múltipla escolha inválida");}
+      else if(q[0]==="vf"){gv++;if(typeof q[2]!=="boolean"||!q[3])throw Error("Geografia: V/F inválido");}
+      else throw Error("Geografia: tipo desconhecido");
+    }
+  }
+  for(const p of geografia.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("sem dados pessoais"))throw Error("Geografia: projeto inválido");
+}
+if(gs.size!==160||gi.size!==16||gf.size!==6||Object.values(geografia.projetos).flat().length!==4)throw Error("Geografia: total errado");
+console.log("  ok: Geografia, "+gn+" numéricas, "+gm+" MC, "+gv+" V/F; 160 questões/16 lições, seis SVGs, IDs, projetos e privacidade.");
 process.exit(falhas ? 1 : 0);

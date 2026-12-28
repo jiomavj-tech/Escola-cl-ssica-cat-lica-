@@ -20,6 +20,7 @@ on:
       - "matematica/**"
       - "portugues/**"
       - "ciencias/**"
+      - "geografia/**"
       - "historia/**"
       - "manifest.webmanifest"
       - "service-worker.js"
