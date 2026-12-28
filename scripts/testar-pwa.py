@@ -1978,6 +1978,50 @@ with sync_playwright() as p:
   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name='Finanças 6-8 fictício',exact=False).click()
   assert page.evaluate("()=>JSON.parse(localStorage.getItem('financas.perfis'))['fin-k'].licoes['k1.4'].melhor")==10
   print(width,'Finanças 6-8: quiz 10/10, missão/projeto fictícios, gabaritos, perfis e histórico preservados offline',flush=True)
+  # Educação Financeira 9-12: fixture de aluno legado, atividades só papel.
+  page.goto(url+'/academia/',wait_until='domcontentloaded')
+  fi_legacy=page.evaluate("()=>localStorage.getItem('classica_hist')")
+  page.evaluate("""([tag,prefix,lid,pn])=>{const ps=JSON.parse(localStorage.getItem('financas.perfis')||'{}'),mk=(id,nome,curso)=>({v:1,id,nome,curso,criado:123,atualizado:123,xp:100,dias:{},licoes:{},missoes:{},erros:{},insignias:{},treinos:0,pin:'2468',liberar:false,meta:30}),p=mk('fin-j','Finanças 9-12 fictício',tag);if(!ps['fin-outro'])ps['fin-outro']=mk('fin-outro','Finanças outro fictício','financas-6-8');for(let n=1;n<=4;n++)for(let i=1;i<=4;i++){let id=prefix+n+'.'+i;if(id!==lid)p.licoes[id]={total:10,melhor:8,vezes:1,aprovado:true,em:123}}p.missoes['P'+pn]={st:'ok',em:123,nota:'fixture anterior'};ps[p.id]=p;localStorage.setItem('financas.perfis',JSON.stringify(ps))}""",['financas-9-12','j','j4.4',1])
+  todos=page.evaluate("()=>JSON.parse(localStorage.getItem('financas.perfis'))")
+  before=todos['fin-j']
+  page.goto(url+'/academia/financas/?faixa=9-12',wait_until='domcontentloaded')
+  if page.locator('[data-a="perfis"]').count()>0:page.locator('[data-a="perfis"]').click()
+  page.get_by_role('button',name='Finanças 9-12 fictício',exact=False).click()
+  assert page.locator('[data-l="j4.4"]').is_enabled()
+  page.locator('[data-l="j4.4"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ["R$ 1,00","R$ 36","R$ 75","R$ 39","Falso","R$ 60","R$ 24","Verdadeiro","O custo de cada um e o preço que se cobra por aí","R$ 3,90"]:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  assert page.get_by_text('Somente papel ou planilha offline com valores fictícios.',exact=False).is_visible()
+  page.locator('[data-fiz="j4.4"]').click()
+  page.locator('[data-conf="j4.4"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_text('Já confirmada',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.locator('[data-v="missoes"]').click()
+  p=page.get_by_text("2. Banca de doces no papel",exact=True).locator('xpath=../..')
+  p.locator('summary').click()
+  assert p.get_by_text('Somente papel ou planilha offline com valores fictícios.',exact=False).is_visible()
+  page.locator('[data-fiz="P2"]').click()
+  page.locator('[data-conf="P2"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  now=page.evaluate("()=>JSON.parse(localStorage.getItem('financas.perfis'))")
+  after=now['fin-j']
+  assert all(after['licoes'][x]==v for x,v in before['licoes'].items())
+  assert after['missoes']['P1']==before['missoes']['P1'] and after['licoes']['j4.4']['melhor']==10 and after['missoes']['j4.4']['st']=='ok' and after['missoes']['P2']['st']=='ok' and after['xp']>before['xp']
+  assert all(now[x]==v for x,v in todos.items() if x!='fin-j')
+  assert page.evaluate("()=>localStorage.getItem('classica_hist')")==fi_legacy
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name='Finanças 9-12 fictício',exact=False).click()
+  assert page.evaluate("()=>JSON.parse(localStorage.getItem('financas.perfis'))['fin-j'].licoes['j4.4'].melhor")==10
+  print(width,'Finanças 9-12: quiz 10/10, missão/projeto fictícios, gabaritos, perfis e histórico preservados offline',flush=True)
   # Painel central: consulta local somente leitura, dados fictícios e isolamento.
   page.goto(url+'/academia/',wait_until='load')
   page.wait_for_function("document.getElementById('pwaStatus').textContent.startsWith('Versão: ')",timeout=30000)

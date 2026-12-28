@@ -17,7 +17,7 @@ export default {
   cores: { pri: "#15803d", pri2: "light-dark(#116a33,#86efac)", sombra: "#0e4f27", acc: "#eab308", bg: "light-dark(#f6faf7,#0d140f)", line: "light-dark(#d9e8de,#23332a)", card: "light-dark(#edf6f0,#16201a)" },
   niveis: [[0, "Aprendiz"], [1200, "Poupador"], [2800, "Planejador"], [4800, "Administrador Mirim"], [8000, "Gestor Júnior"], [12000, "Mordomo Fiel"]],
   meta: ["Meta cumprida!", "Faça a conta de hoje"],
-  link: { t: "Caderno de educação financeira (Banco Central)", txt: "Caderno gratuito do Banco Central, \"Gestão de finanças pessoais\": orçamento, uso do crédito, consumo, poupança, investimento e prevenção. Bom para o pai preparar a aula.", url: "https://www.bcb.gov.br/pre/pef/port/caderno_cidadania_financeira.pdf", a: "Abrir o caderno (PDF)" },
+  link: { t: "Caderno de educação financeira (Banco Central)", txt: "Caderno de Educação Financeira do Banco Central, 2ª edição revisada de 2026: orçamento, crédito, consumo, poupança e prevenção. Referência ao orientador, sem atividade financeira real.", url: "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/cuidando_do_seu_dinheiro_gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf", a: "Abrir o caderno (PDF)" },
   regras: [
     "Este curso não exige usar dinheiro real, cartão, abrir contas, investir, tomar crédito ou acessar aplicativos bancários.",
     "Senha, código que chega por mensagem e foto de documento não se passam para ninguém, nem para quem diz ser do banco.",
@@ -29,6 +29,8 @@ export default {
   base: "Base: Matriz de Competências de Letramento Financeiro do programa Aprender Valor, do Banco Central; Caderno de Educação Financeira do Banco Central; regras públicas do Banco Central, da CVM e do Tesouro Direto; Código de Defesa do Consumidor. Na parte da fé: Catecismo da Igreja Católica (7º mandamento, 2401 a 2463, e os mandamentos da Igreja, 2041 a 2043), a parábola dos talentos (Mt 25,14-30), a oferta da viúva (Mc 12,41-44) e a carta de São Paulo sobre dar com alegria (2Cor 9,7). Taxas, limites e leis mudam: confira o valor do ano antes de ensinar um número.",
   material: "Material: três espaços desenhados (gastar, guardar, doar), valores fictícios, caderno, lápis, calculadora e modelos inventados. Não é necessário abrir conta nem usar dinheiro real.",
   fontes:[
+ {t:"BCB — regra de remuneração da poupança",url:"https://www.bcb.gov.br/estatisticas/remuneradepositospoupanca"},
+ {t:"BCB — segurança no Pix",url:"https://www.bcb.gov.br/estabilidadefinanceira/pix-seguranca"},
  {t:"BCB — Caderno de cidadania financeira",url:"https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/cuidando_do_seu_dinheiro_gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf"},
  {t:"BCB — cédulas produzidas, segunda família do real",url:"https://bcb.gov.br/cedulasemoedas/cedulasemitidas"}
  ],
