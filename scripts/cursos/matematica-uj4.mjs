@@ -25,7 +25,7 @@ export default {
           ["vf", "Somar o mesmo número em cima e embaixo dá uma fração equivalente.", false, "Só multiplicar ou dividir; 1/2 virando 2/3 muda o valor."],
           ["num", "Simplifique 25/100.", "1/4", "Divide os dois por 25."],
           ["mc", "Qual fração está na forma mais simples?", ["5/7", "6/9", "4/10", "8/12"], 0, "5 e 7 só têm o 1 como divisor comum."]],
-        m: { t: "Régua das frações", txt: "Recortar 5 tiras de papel do mesmo tamanho. Deixar uma inteira e dividir as outras em 2, 4, 8 e 3 partes iguais, com a régua. Colocar uma embaixo da outra e achar 3 pares de frações equivalentes.", mat: "Papel, régua, tesoura sem ponta, lápis de cor", seg: "Tesoura sem ponta." } },
+        m: { t: "Régua das frações", txt: "Desenhe cinco retângulos iguais no papel e divida em 1,2,4,8 e 3 partes usando régua; compare frações equivalentes sem recortar.", mat: "Papel, régua e lápis de cor", seg: "Somente papel e lápis, sem objetos pequenos, alimentos, lâminas, pontas, ferramentas ou equipamentos." } },
       { id: "j4.3", t: "Comparar frações", ideia: "Com o mesmo denominador, é maior a que tem o maior numerador: 5/8 > 3/8. Com o mesmo numerador, é maior a de menor denominador, porque as partes são maiores: 1/3 > 1/5. Nos outros casos, transforme em frações equivalentes com o mesmo denominador: 2/3 = 8/12 e 3/4 = 9/12, então 3/4 é maior.",
         q: [["mc", "Qual é maior?", ["5/8", "3/8", "1/8", "2/8"], 0, "Mesmo denominador: maior numerador."],
           ["mc", "Qual é maior?", ["1/3", "1/5", "1/8", "1/10"], 0, "Mesmo numerador: partes maiores."],
@@ -49,7 +49,7 @@ export default {
           ["num", "Uma receita pede 1/2 xícara de açúcar e 3/4 de farinha. Quantas xícaras ao todo? (fração simplificada)", "5/4", "2/4 + 3/4 = 5/4, que é 1 xícara e 1/4."],
           ["mc", "Para somar 2/3 + 1/4, o melhor denominador comum é:", ["12", "7", "3", "4"], 0, "12 é o MMC de 3 e 4."],
           ["num", "2/3 + 1/4 = (simplificada)", "11/12", "8/12 + 3/12 = 11/12."]],
-        m: { t: "Frações na cozinha", txt: "Com o pai ou a mãe, escolher uma receita com medidas em xícaras (1/2, 1/3, 3/4). Calcular quanto daria a receita pela metade e em dobro. Fazer a receita em uma das versões, medindo com as xícaras.", mat: "Receita, xícaras e colheres medidoras, caderno", seg: "Fogão e forno só com um adulto." } },
+        m: { t: "Frações na cozinha", txt: "Escreva uma receita fictícia com medidas fracionárias de xícaras (1/2, 1/3, 3/4). Calcule metade e dobro, conferindo denominadores.", mat: "Papel e lápis", seg: "Somente papel e lápis, sem objetos pequenos, alimentos, lâminas, pontas, ferramentas ou equipamentos." } },
     ] },
   },
 };

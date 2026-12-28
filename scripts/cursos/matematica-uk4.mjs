@@ -25,7 +25,7 @@ export default {
           ["num", "O filme começou às 3 horas e durou 2 horas. Terminou às quantas horas?", "5", "3 + 2 = 5."],
           ["num", "Quantos dias tem uma semana?", "7", "De domingo a sábado."],
           ["mc", "Qual vem depois de terça-feira?", ["Quarta-feira", "Segunda-feira"], 0, "Segunda, terça, quarta..."]],
-        m: { t: "Relógio de papel", txt: "Fazer um relógio com um prato de papel e dois ponteiros presos com um colchete. O pai diz uma hora e você coloca os ponteiros. Depois troca: você diz e o pai coloca.", mat: "Prato de papel, cartolina, colchete, canetinha", seg: "O pai fura o centro do prato." } },
+        m: { t: "Relógio de papel", txt: "Desenhe seis relógios no papel. Marque os ponteiros com lápis para as horas escolhidas pelo orientador; depois leia as horas.", mat: "Papel e lápis", seg: "Somente papel e lápis, sem objetos pequenos, alimentos, lâminas, pontas, ferramentas ou equipamentos." } },
       { id: "k4.3", t: "Medir com a régua", ideia: "Para medir, encoste o zero da régua na ponta da coisa e veja onde termina. Cada número da régua é um centímetro (cm). 100 centímetros fazem 1 metro (m). O metro serve para medir coisas grandes, como a porta ou a altura de uma pessoa.",
         q: [["mc", "Para medir, o zero da régua fica:", ["Na ponta da coisa", "No meio da coisa"], 0, "Começa no zero."],
           ["num", "Quantos centímetros tem 1 metro?", "100", "100 cm = 1 m."],
@@ -38,7 +38,7 @@ export default {
           ["num", "Uma fita de 20 cm cortada em 4 pedaços iguais. Quanto mede cada pedaço?", "5", "20 ÷ 4 = 5.", "cm"],
           ["mc", "Na régua, o tracinho grande entre os números marca:", ["Meio centímetro", "Um metro"], 0, "Fica no meio de dois números."]],
         m: { t: "Detetive das medidas", txt: "Primeiro chutar e depois medir com a régua 5 coisas da casa: lápis, livro, colher, sapato e controle remoto. Anotar o chute e a medida de verdade. Ver qual chute chegou mais perto.", mat: "Régua de 30 cm, papel", seg: "Nenhum cuidado especial." } },
-      { id: "k4.4", t: "Litro, quilo e a receita", boss: true, ideia: "Chefão: a receita. O que é líquido se mede em litros (L) e mililitros (ml): 1 litro tem 1000 ml. O peso se mede em quilos (kg) e gramas (g): 1 quilo tem 1000 gramas. Na cozinha, com o pai, você mede tudo da receita: farinha na balança, leite no copo medidor.",
+      { id: "k4.4", t: "Litro, quilo e a receita", boss: true, ideia: "Chefão: a receita. O que é líquido se mede em litros (L) e mililitros (ml): 1 litro tem 1000 ml. A massa se mede em quilogramas (kg) e gramas (g): 1 kg tem 1000 g. Em papel, simule as medidas de uma receita fictícia, sem preparar alimentos.",
         q: [["mc", "Leite se mede em:", ["Litros", "Metros"], 0, "Líquido em litro."],
           ["mc", "Farinha na balança se mede em:", ["Gramas ou quilos", "Litros"], 0, "Peso em grama e quilo."],
           ["num", "Quantos mililitros tem 1 litro?", "1000", "1 L = 1000 ml."],
@@ -49,12 +49,12 @@ export default {
           ["num", "Uma garrafa de 2 litros enche quantos copos de meio litro?", "4", "Cada litro dá 2 copos de meio."],
           ["mc", "Quem liga o fogão e o forno?", ["Um adulto", "A criança sozinha"], 0, "Fogo só com adulto."],
           ["num", "A receita leva 3 ovos e a mãe tem 12. Dá para fazer quantas receitas?", "4", "12 ÷ 3 = 4."]],
-        m: { t: "Bolo medido", txt: "Fazer um bolo com o pai ou a mãe. Você mede cada ingrediente (farinha na balança, leite no copo medidor) e lê em voz alta quanto pôs. O adulto cuida do forno.", mat: "Receita simples de bolo, balança de cozinha, copo medidor", seg: "Forno e fogão só o adulto mexe. Faca só com o adulto." } },
+        m: { t: "Bolo medido", txt: "Em papel, use uma receita fictícia com 200 g de farinha e 100 mL de leite. Leia as unidades e dobre os valores; desenhe a escala de uma balança e de um copo.", mat: "Papel e lápis", seg: "Somente papel e lápis, sem objetos pequenos, alimentos, lâminas, pontas, ferramentas ou equipamentos." } },
     ] },
   },
   projetos: {
     "6-8": [
-      { n: 2, lib: "k4.4", n4: 1, t: "Receita em dobro", obj: "Fazer uma receita de biscoito ou bolo em dobro, calculando e medindo cada ingrediente.", mat: "Receita, balança de cozinha, copo medidor, papel", pas: ["Copiar a receita no papel.", "Escrever ao lado o dobro de cada ingrediente.", "O pai confere as contas.", "Medir tudo na balança e no copo medidor.", "Assar com o adulto e repartir com a família."], seg: "Forno e fogão só o adulto mexe.", des: "Calcular a receita pela metade, sem fazer." },
+      { n: 2, lib: "k4.4", n4: 1, t: "Receita em dobro", obj: "Dobrar medidas de uma receita fictícia sem preparar alimentos.", mat: "Papel e lápis", pas: ["Escrever receita fictícia com massas e volumes.", "Calcular dobro de cada ingrediente.", "Conferir as contas com orientador.", "Desenhar escalas de balança e copo.", "Comparar unidades e valores originais e duplicados."], seg: "Somente papel e lápis, sem objetos pequenos, alimentos, lâminas, pontas, ferramentas ou equipamentos.", des: "Calcular a receita pela metade, sem fazer." },
     ],
   },
 };

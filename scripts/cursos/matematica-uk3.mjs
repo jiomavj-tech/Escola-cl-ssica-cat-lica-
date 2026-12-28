@@ -13,7 +13,7 @@ export default {
           ["num", "3 × 3 =", "9", "3 + 3 + 3."],
           ["num", "6 caixas com 2 ovos. Quantos ovos?", "12", "6 × 2 = 12."],
           ["num", "Qualquer número vezes 1 dá ele mesmo. 7 × 1 =", "7", "Um grupo de 7."]],
-        m: { t: "Grupos na mesa", txt: "Com feijões, montar 3 grupos de 4, depois 4 grupos de 3. Contar e ver que dá o mesmo. Desenhar os grupos e escrever a conta de vezes.", mat: "Feijões, pratinhos, papel", seg: "Feijão não vai na boca nem no nariz." } },
+        m: { t: "Grupos na mesa", txt: "Desenhe três grupos de quatro bolinhas e quatro grupos de três. Conte, compare e escreva as duas multiplicações.", mat: "Papel e lápis", seg: "Somente papel e lápis, sem objetos pequenos, alimentos, lâminas, pontas, ferramentas ou equipamentos." } },
       { id: "k3.2", t: "Tabuada do 2, 5 e 10", ideia: "A tabuada do 2 é contar de 2 em 2 (2, 4, 6, 8...). A do 5 termina sempre em 5 ou em 0 (5, 10, 15, 20...). A do 10 é só pôr um zero no final (10, 20, 30...). Saber a tabuada de cor deixa as contas muito mais rápidas.",
         q: [["num", "2 × 7 =", "14", "De 2 em 2, sete vezes."],
           ["num", "5 × 6 =", "30", "5, 10, 15, 20, 25, 30."],
@@ -37,7 +37,7 @@ export default {
           ["mc", "O que sobra numa divisão se chama:", ["Resto", "Dobro"], 0, "Resto é o que não deu para repartir."],
           ["num", "30 ÷ 10 =", "3", "10 × 3 = 30."],
           ["num", "18 lápis em caixas de 6. Quantas caixas?", "3", "18 ÷ 6 = 3."]],
-        m: { t: "Lanche repartido", txt: "Na hora do lanche, repartir com a família um pacote de biscoitos em partes iguais. Contar antes, dividir, e ver se sobrou resto. O resto vai para quem você escolher.", mat: "Um pacote de biscoitos, pratinhos", seg: "Mãos lavadas antes do lanche." } },
+        m: { t: "Lanche repartido", txt: "Desenhe 13 biscoitos fictícios e quatro pratos. Distribua igualmente no desenho, conte a quantidade por prato e o resto. Repita com 12.", mat: "Papel e lápis", seg: "Somente papel e lápis, sem objetos pequenos, alimentos, lâminas, pontas, ferramentas ou equipamentos." } },
       { id: "k3.4", t: "Dobro e metade", boss: true, ideia: "Chefão: dobro e metade. Dobro é duas vezes o número: o dobro de 6 é 12. Metade é dividir por 2: a metade de 12 é 6. Uma desfaz a outra. Na cozinha, quando a receita é dobrada, tudo vai em dobro.",
         q: [["num", "O dobro de 6 é:", "12", "6 + 6."],
           ["num", "A metade de 10 é:", "5", "10 ÷ 2."],
@@ -49,12 +49,12 @@ export default {
           ["mc", "O dobro de 40 é:", ["80", "20", "42"], 0, "40 + 40."],
           ["num", "4 × 5 =", "20", "Tabuada do 5."],
           ["num", "24 ÷ 4 =", "6", "4 × 6 = 24."]],
-        m: { t: "Tabuada de parede", txt: "Fazer uma tabela grande da tabuada do 2, do 5 e do 10 numa cartolina, com uma cor para cada uma. Pendurar no quarto e, toda noite, o pai pergunta três contas.", mat: "Cartolina, régua, canetinhas", seg: "Nenhum cuidado especial." } },
+        m: { t: "Tabuada de parede", txt: "Desenhe uma tabela das tabuadas de 2, 5 e 10 em folhas de papel. Use uma cor por tabuada e pratique três contas por dia.", mat: "Papel, régua e lápis de cor", seg: "Somente papel e lápis, sem objetos pequenos, alimentos, lâminas, pontas, ferramentas ou equipamentos." } },
     ] },
   },
   projetos: {
     "6-8": [
-      { n: 1, lib: "k3.4", t: "Tabuada de parede", obj: "Fazer um quadro grande da tabuada do 1 ao 10, colorindo cada tabuada de uma cor, e usar todo dia por um mês.", mat: "Cartolina, régua de 30 cm, canetinhas, fita", pas: ["Desenhar a grade de 10 por 10 com a régua, com o pai.", "Escrever os números de 1 a 10 na primeira linha e na primeira coluna.", "Completar a tabuada do 2, do 5 e do 10 primeiro.", "Completar o resto aos poucos, conferindo com o pai.", "Pendurar e marcar com um X as contas que já sabe de cor."], seg: "Nenhum cuidado especial.", des: "Descobrir quais números aparecem mais vezes no quadro, e por quê." },
+      { n: 1, lib: "k3.4", t: "Tabuada de parede", obj: "Registrar e praticar a tabuada em folhas de papel.", mat: "Papel, régua e lápis de cor", pas: ["Desenhar a grade 10 por 10.", "Escrever números de 1 a 10 na primeira linha e primeira coluna.", "Completar tabuadas de 2, 5 e 10.", "Completar o resto gradualmente.", "Marcar contas dominadas na folha."], seg: "Somente papel e lápis, sem objetos pequenos, alimentos, lâminas, pontas, ferramentas ou equipamentos.", des: "Descobrir quais números aparecem mais vezes no quadro, e por quê." },
     ],
   },
 };

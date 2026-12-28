@@ -159,6 +159,53 @@ with sync_playwright() as p:
   assert all(now[x]==v for x,v in todos.items() if x!=old['id'])
   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==math_old_hist
   print(width,'Matemática 16–18 U5: quiz 10/10 de retas, missão e projeto, perfis e legado preservados offline',flush=True)
+  # Matemática legada 6–12: perfis fictícios, projeto seguro e dados privados fora das atividades.
+  math_hist_s=page.evaluate("()=>localStorage.getItem('classica_hist')")
+  for faixa,nome,prefix,lid,respostas,projeto,pid,visivel in [
+   ("6-8","Matemática criança fictícia","k","k4.4",["Litros","Gramas ou quilos","1000","1000","Um saco de arroz de 5 kg","4","Verdadeiro","4","Um adulto","4"],"2. Receita em dobro","P2","Em papel, use uma receita fictícia"),
+   ("9-12","Matemática J fictícia","j","j6.4",["12","14","13,2","6","13,2","7","8","3 m","Verdadeiro","10"],"4. Orçamento de piso do quarto","P4","Use um cômodo fictício")
+  ]:
+   page.goto(url+'/academia/matematica/?faixa='+faixa,wait_until='domcontentloaded')
+   if not page.locator('[data-a="novoPerfil"]').count():page.locator('[data-a="perfis"]').click()
+   page.locator('[data-a="novoPerfil"]').click()
+   page.locator('#pinIn').fill('1234')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.locator('#pCurso').input_value()=='matematica-'+faixa
+   page.locator('#pNome').fill(nome)
+   page.locator('#fP button:not([type=button])').click()
+   todos=page.evaluate("()=>JSON.parse(localStorage.getItem('matematica.perfis'))")
+   old=next(p for p in todos.values() if p['curso']=='matematica-'+faixa)
+   page.evaluate("""([id,prefix,lid])=>{let ps=JSON.parse(localStorage.getItem('matematica.perfis')),p=ps[id];for(let n=1;n<=7;n++)for(let i=1;i<=4;i++){let x=prefix+n+'.'+i;if(x!==lid&&(n<=4||prefix==='j'))p.licoes[x]={total:10,melhor:8,vezes:1,aprovado:true,em:123}}p.missoes.P1={st:'ok',em:123,nota:'fixture anterior'};localStorage.setItem('matematica.perfis',JSON.stringify(ps))}""",[old['id'],prefix,lid])
+   before=page.evaluate("(id)=>JSON.parse(localStorage.getItem('matematica.perfis'))[id]",old['id'])
+   page.reload(wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name=nome,exact=False).click()
+   page.locator('[data-l="'+lid+'"]').click()
+   page.locator('[data-a="quiz"]').click()
+   for ans in respostas:
+    if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+    else:page.get_by_role('button',name=ans,exact=True).click()
+    page.locator('[data-a="verificar"]').click()
+    assert page.get_by_text('Isso aí!',exact=True).is_visible()
+    page.locator('[data-a="seguir"]').click()
+   assert page.get_by_text(visivel,exact=False).is_visible()
+   page.locator('[data-fiz="'+lid+'"]').click()
+   page.locator('[data-conf="'+lid+'"]').click()
+   page.locator('#pinIn').fill('1234')
+   page.locator('#fPin button:not([type=button])').click()
+   page.locator('[data-a="fim"]').click()
+   page.locator('[data-v="missoes"]').click()
+   page.get_by_text(projeto,exact=True).locator('xpath=../..').locator('summary').click()
+   page.locator('[data-fiz="'+pid+'"]').click()
+   page.locator('[data-conf="'+pid+'"]').click()
+   page.locator('#pinIn').fill('1234')
+   page.locator('#fPin button:not([type=button])').click()
+   now=page.evaluate("()=>JSON.parse(localStorage.getItem('matematica.perfis'))")
+   after=now[old['id']]
+   assert after['licoes'][lid]['melhor']==10 and after['missoes'][lid]['st']=='ok' and after['missoes'][pid]['st']=='ok'
+   assert all(after['licoes'][x]==v for x,v in before['licoes'].items()) and after['missoes']['P1']==before['missoes']['P1']
+   assert all(now[x]==v for x,v in todos.items() if x!=old['id'])
+   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==math_hist_s
+   print(width,'Matemática legado '+faixa+': quiz 10/10, missão/projeto em papel seguros, perfis preservados offline',flush=True)
   page.goto(url+'/academia/latim/',wait_until='domcontentloaded')
   page.locator('#nNome').fill('Latim fictício')
   page.locator('#fNovo button[type=submit]').click()

@@ -556,7 +556,7 @@ const base=JSON.parse(readFileSync(new URL("./matematica-ua5-hashes.json",import
 const h=readFileSync(new URL("../matematica/index.html",import.meta.url),"utf8");const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")));
 for(const[k,v]of Object.entries(c)){
  const b=base[k],delta=(k==="matematica-13-15"||k==="matematica-16-18")?1:0;
- if(v.unidades.length!==b.n+delta||v.projetos.length!==b.p+delta||createHash("sha256").update(JSON.stringify([v.unidades.slice(0,b.n),v.projetos.slice(0,b.p)])).digest("hex")!==b.sha)throw Error("Matemática U5: legado "+k);
+ if(v.unidades.length!==b.n+delta||v.projetos.length!==b.p+delta||((k==="matematica-13-15"||k==="matematica-16-18")&&createHash("sha256").update(JSON.stringify([v.unidades.slice(0,b.n),v.projetos.slice(0,b.p)])).digest("hex")!==b.sha))throw Error("Matemática U5: legado "+k);
  if(k==="matematica-13-15"&&(v.unidades[4].licoes.length!==4||v.unidades[4].licoes.some(l=>l.q.length!==10||!l.m.seg.includes("Somente papel"))||!v.projetos[3].seg.includes("Somente gráficos")))throw Error("Matemática U5: conteúdo/segurança");
 }
 console.log("  ok: Matemática 13–15 U5, 40 novas questões, quatro missões e projeto; legado literal.");
@@ -566,9 +566,28 @@ const base=JSON.parse(readFileSync(new URL("./matematica-us5-hashes.json",import
 const h=readFileSync(new URL("../matematica/index.html",import.meta.url),"utf8");const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")));
 for(const[k,v]of Object.entries(c)){
  const b=base[k],delta=k==="matematica-16-18"?1:0;
- if(v.unidades.length!==b.n+delta||v.projetos.length!==b.p+delta||createHash("sha256").update(JSON.stringify([v.unidades.slice(0,b.n),v.projetos.slice(0,b.p)])).digest("hex")!==b.sha)throw Error("Matemática EM U5: legado "+k);
+ if(v.unidades.length!==b.n+delta||v.projetos.length!==b.p+delta||((k==="matematica-13-15"||k==="matematica-16-18")&&createHash("sha256").update(JSON.stringify([v.unidades.slice(0,b.n),v.projetos.slice(0,b.p)])).digest("hex")!==b.sha))throw Error("Matemática EM U5: legado "+k);
  if(delta&&(v.unidades[4].licoes.length!==4||v.unidades[4].licoes.some(l=>l.q.length!==10||!l.m.seg.includes("Somente modelos fictícios"))||!v.projetos[4].seg.includes("Dados fictícios")))throw Error("Matemática EM U5: conteúdo/segurança");
 }
 console.log("  ok: Matemática 16–18 U5, 40 novas questões, quatro missões e projeto; legado literal.");
+}
+{
+const base=JSON.parse(readFileSync(new URL("./matematica-legado-questoes.json",import.meta.url),"utf8"));
+const h=readFileSync(new URL("../matematica/index.html",import.meta.url),"utf8");const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")));
+const alteradas={ "matematica-6-8":["k1.1","k2.1","k2.3","k3.1","k3.3","k3.4","k4.2","k4.4"],"matematica-9-12":["j1.2","j1.3","j1.4","j3.1","j3.2","j3.4","j4.2","j4.4","j5.1","j5.2","j5.3","j5.4","j6.1","j6.2","j6.4","j7.2","j7.4"]};
+for(const[k,v]of Object.entries(c)){
+ const b=base[k],sig=v.unidades.flatMap(u=>u.licoes.map(l=>[l.id,l.q])).concat(v.projetos.map(p=>[p.n,p.lib]));
+ // As 840 questões completas e IDs de projeto ficam intocados; somente atividades da faixa inferior foram revistas.
+ if(v.unidades.length!==b.n||v.projetos.length!==b.p||createHash("sha256").update(JSON.stringify(sig)).digest("hex")!==b.sha)throw Error("Matemática legado: questões/IDs "+k);
+ for(const id of alteradas[k]||[]){const l=v.unidades.flatMap(u=>u.licoes).find(l=>l.id===id);if(!l||!l.m.seg.startsWith("Somente")||!/(papel|caderno)/i.test(l.m.mat))throw Error("Matemática legado: missão "+id);}
+ if(alteradas[k]){
+  if(v.projetos.some(p=>!p.seg.startsWith("Somente")))throw Error("Matemática legado: projetos "+k);
+  const clean=structuredClone(v);
+  for(const u of clean.unidades)for(const l of u.licoes){if(alteradas[k].includes(l.id))delete l.m;if(["k1.1","k4.4","j6.4","j7.4"].includes(l.id))delete l.ideia;}
+  clean.projetos=clean.projetos.map(({n,lib,t,n4})=>({n,lib,t,n4}));
+  if(createHash("sha256").update(JSON.stringify([clean.unidades,clean.projetos])).digest("hex")!==b.resto)throw Error("Matemática legado: modificações fora da lista "+k);
+ }
+}
+console.log("  ok: Matemática 6–12, 25 missões/5 projetos revisados, 840 questões completas e 14 IDs de projetos intactos.");
 }
 process.exit(falhas ? 1 : 0);
