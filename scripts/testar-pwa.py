@@ -162,8 +162,8 @@ with sync_playwright() as p:
   # Matemática legada 6–12: perfis fictícios, projeto seguro e dados privados fora das atividades.
   math_hist_s=page.evaluate("()=>localStorage.getItem('classica_hist')")
   for faixa,nome,prefix,lid,respostas,projeto,pid,visivel in [
-   ("6-8","Matemática criança fictícia","k","k4.4",["Litros","Gramas ou quilos","1000","1000","Um saco de arroz de 5 kg","4","Verdadeiro","4","Um adulto","4"],"2. Receita em dobro","P2","Em papel, use uma receita fictícia"),
-   ("9-12","Matemática J fictícia","j","j6.4",["12","14","13,2","6","13,2","7","8","3 m","Verdadeiro","10"],"4. Orçamento de piso do quarto","P4","Use um cômodo fictício")
+   ("6-8","Mat 6-8 fictício","k","k4.4",["Litros","Gramas ou quilos","1000","1000","Um saco de arroz de 5 kg","4","Verdadeiro","4","Um adulto","4"],"2. Receita em dobro","P2","Em papel, use uma receita fictícia"),
+   ("9-12","Mat 9-12 fictício","j","j6.4",["12","14","13,2","6","13,2","7","8","3 m","Verdadeiro","10"],"4. Orçamento de piso do quarto","P4","Use um cômodo fictício")
   ]:
    page.goto(url+'/academia/matematica/?faixa='+faixa,wait_until='domcontentloaded')
    if not page.locator('[data-a="novoPerfil"]').count():page.locator('[data-a="perfis"]').click()
@@ -175,10 +175,11 @@ with sync_playwright() as p:
    page.locator('#fP button:not([type=button])').click()
    todos=page.evaluate("()=>JSON.parse(localStorage.getItem('matematica.perfis'))")
    old=next(p for p in todos.values() if p['curso']=='matematica-'+faixa)
+   assert old['nome']==nome
    page.evaluate("""([id,prefix,lid])=>{let ps=JSON.parse(localStorage.getItem('matematica.perfis')),p=ps[id];for(let n=1;n<=7;n++)for(let i=1;i<=4;i++){let x=prefix+n+'.'+i;if(x!==lid&&(n<=4||prefix==='j'))p.licoes[x]={total:10,melhor:8,vezes:1,aprovado:true,em:123}}p.missoes.P1={st:'ok',em:123,nota:'fixture anterior'};localStorage.setItem('matematica.perfis',JSON.stringify(ps))}""",[old['id'],prefix,lid])
    before=page.evaluate("(id)=>JSON.parse(localStorage.getItem('matematica.perfis'))[id]",old['id'])
    page.reload(wait_until='domcontentloaded')
-   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name=nome,exact=False).click()
+   if page.locator('[data-l="'+lid+'"]').count()==0:page.locator('[data-usar="'+old['id']+'"]').click()
    page.locator('[data-l="'+lid+'"]').click()
    page.locator('[data-a="quiz"]').click()
    for ans in respostas:
