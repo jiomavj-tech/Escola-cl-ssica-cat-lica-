@@ -256,6 +256,7 @@ with sync_playwright() as p:
   page.locator('[data-a="abrirPai"]').click()
   page.locator('#pinIn').fill('2468')
   page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_role('link',name='VIM 2012 — Inmetro',exact=True).get_attribute('href').endswith('vim_2012.pdf')
   page.locator('#cLib').check()
   page.locator('[data-a="fecharPai"]').click()
   page.locator('[data-l="s3.3"]').click()

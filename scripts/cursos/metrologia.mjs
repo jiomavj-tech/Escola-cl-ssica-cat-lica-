@@ -17,6 +17,16 @@ export default {
   niveis: [[0, "Aprendiz"], [1200, "Medidor"], [2800, "Conferente"], [4800, "Inspetor Mirim"], [8000, "Metrologista Júnior"], [12000, "Mestre da Medida"]],
   meta: ["Meta cumprida!", "Faça a medida de hoje"],
   link: { t: "Apostila de metrologia (IFSC)", txt: "Apostila gratuita do antigo CEFET/SC, hoje IFSC, com régua, paquímetro, micrômetro, relógio comparador e tolerâncias. Boa para o pai preparar a aula.", url: "https://wiki.ifsc.edu.br/images/a/af/Apostila_metrologia.pdf", a: "Abrir a apostila (PDF)" },
+  fontes: [
+    {t:"VIM 2012 — Inmetro",url:"https://www.gov.br/inmetro/pt-br/assuntos/metrologia-cientifica/documentos-tecnicos-em-metrologia/vim_2012.pdf"},
+    {t:"Sistema Internacional de Unidades — Inmetro",url:"https://www.gov.br/inmetro/pt-br/assuntos/metrologia-cientifica/documentos-tecnicos-em-metrologia/si_versao_final.pdf"},
+    {t:"ISO 1101:2017 — tolerância geométrica (resumo oficial)",url:"https://www.iso.org/standard/66777.html"},
+    {t:"ISO 21920-1:2021 — indicação de textura (resumo oficial)",url:"https://www.iso.org/standard/72196.html"},
+    {t:"ISO 21920-2:2021 — parâmetros (resumo oficial)",url:"https://www.iso.org/standard/72226.html"},
+    {t:"GUM JCGM 100:2008 — BIPM",url:"https://www.bipm.org/en/doi/10.59161/JCGM100-2008E"},
+    {t:"JCGM 106:2012 — incerteza na avaliação de conformidade",url:"https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf/fe9537d2-e7d7-e146-5abb-2649c3450b25"},
+    {t:"Cartas de controle — NIST",url:"https://itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm"}
+  ],
   regras: [
     "Instrumento de medir não é ferramenta: paquímetro não risca, não bate, não aperta e não serve de chave.",
     "Só se mede peça parada: nunca encostar o instrumento em roda, broca ou eixo girando.",
