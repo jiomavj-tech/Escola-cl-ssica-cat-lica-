@@ -227,6 +227,7 @@ export default{
  {t:"Vaticano — São Bento, audiência de 2008",url:"https://www.vatican.va/content/benedict-xvi/pt/audiences/2008/documents/hf_ben-xvi_aud_20080409.html"},
  {t:"Library of Congress — manuscritos monásticos",url:"https://guides.loc.gov/monaster-manuscripts/digitized-manuscripts"},
  {t:"IBGE — Brasil Indígena",url:"https://www.ibge.gov.br/brasil-indigena/"},
+ {t:"Funai — livro Awapô, saberes e histórias indígenas (p. 84)",url:"https://www.gov.br/funai/pt-br/centrais-de-conteudo/publicacoes/Livro_Awapo_2025__amp__9878__amp__65039_PDF.pdf#page=84"},
  {t:"Museu da Língua Portuguesa — Carta de Caminha",url:"https://acervo.museudalinguaportuguesa.org.br/acervos/museologico/2187/-"},
  {t:"BN Digital — Independência do Brasil",url:"https://bndigital.bn.gov.br/dossies/rede-da-memoria-virtual-brasileira/politica/a-independencia-do-brasil/"},
  {t:"Planalto — Constituição de 1824",url:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao24.htm"},

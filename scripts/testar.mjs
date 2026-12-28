@@ -140,4 +140,23 @@ for(const [f,c] of Object.entries(ciencias.cursos)){
 }
 if(cs.size!==160||ci.size!==16)throw Error("Ciências: total errado");
 console.log("  ok: Ciências, "+cn+" numéricas, "+cm+" MC, "+cv+" V/F; 160 questões/16 lições, IDs, projetos e segurança.");
+const {default: historia}=await import("./cursos/historia.mjs");
+const hs=new Set(),hi=new Set();let hn=0,hm=0,hv=0;
+for(const [f,c] of Object.entries(historia.cursos)){
+  const ls=c.unidades.flatMap(u=>u.licoes);
+  for(const l of ls){
+    if(hi.has(l.id)||l.q.length!==10||!l.m.seg.includes("documentos públicos"))throw Error("História: lição ou privacidade inválida "+l.id);
+    hi.add(l.id);
+    for(const q of l.q){
+      if(hs.has(q[1]))throw Error("História: questão repetida "+q[1]);hs.add(q[1]);
+      if(q[0]==="num"){hn++;if(!Number.isFinite(Number(q[2].replace(",",".")))||!q[3]||!q[4])throw Error("História: número ou unidade inválida");}
+      else if(q[0]==="mc"){hm++;if(q[2].length!==4||new Set(q[2]).size!==4||q[3]!==0||!q[4])throw Error("História: múltipla escolha inválida");}
+      else if(q[0]==="vf"){hv++;if(typeof q[2]!=="boolean"||!q[3])throw Error("História: V/F inválido");}
+      else throw Error("História: tipo desconhecido");
+    }
+  }
+  for(const p of historia.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("Não publique dados pessoais"))throw Error("História: projeto inválido");
+}
+if(hs.size!==160||hi.size!==16)throw Error("História: total errado");
+console.log("  ok: História, "+hn+" numéricas, "+hm+" MC, "+hv+" V/F; 160 questões/16 lições, IDs, projetos e privacidade.");
 process.exit(falhas ? 1 : 0);
