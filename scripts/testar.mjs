@@ -339,4 +339,19 @@ for(const [key,q] of Object.entries(Q18)){const [id,i]=key.split(":");const arr=
 const sig18=u18.map(u=>[u.n,u.ins.id,u.licoes.map(l=>[l.id,l.boss??null,l.sorteio??null,l.q.map(sig9),(fsapp.EXTRA[l.id]||[]).map(sig9)])]);
 if(createHash("sha256").update(JSON.stringify(sig18)).digest("hex")!=="63eea7d147e3463d10abbbf533796b4393a6ce6c34de04dbd9d54a69b4b66a87")throw Error("Faísca 16–18: assinatura legado alterada");
 console.log("  ok: Faísca 16–18: 12 missões legadas só papel, "+Object.keys(Q18).length+" questões revisadas, IDs/tipos/índices do gabarito preservados, CLP e F220 intactos.");
+const {SEGF,OF}=new Function(readFileSync(new URL("./cursos/oficina-f-seg.js",import.meta.url),"utf8")+"return {SEGF,OF};")();
+const fHashes={marcenaria:"4aeb97464ffa348bf4acc4dcb60c4d952b8674aaba5f347782621a5b2351e578",mecanica:"0fb0c048c08a0ad7d74812c406959ab60225407ec04d7f77cd868bd65bfc4f35"};
+for(const k of Object.keys(OF)){
+ const src=(await import("./cursos/"+k+"-uF.mjs")).default;
+ const html=readFileSync(new URL("../"+k+"/index.html",import.meta.url),"utf8");
+ const cs=JSON.parse(html.slice(html.indexOf("const CURSOS=")+13,html.indexOf(";\n/* Faixa")));
+ const sig=Object.entries(src.unidades).map(([a,u])=>[a,u.n,u.ins.id,u.f220,u.licoes.map(l=>[l.id,l.boss??null,l.q.map(q=>[q[0],q[0]==="mc"?q[3]:q[2]])])]);
+ if(createHash("sha256").update(JSON.stringify(sig)).digest("hex")!==fHashes[k])throw Error(k+": F assinatura antiga alterada");
+ for(const [a,u] of Object.entries(src.unidades)){
+  if(JSON.stringify(u)!==JSON.stringify(cs[k+"-"+a].unidades.find(u=>u.f220))||u.licoes.length!==5)throw Error(k+" F offline divergente");
+  for(const l of u.licoes){const v=OF[k][l.id];if(!v||l.t!==v[0]||l.ideia!==v[1]||l.m.t!==v[2]||l.m.txt!==v[3]||l.m.mat!=="Papel e lápis"||l.m.seg!==SEGF||JSON.stringify(l.q)!==JSON.stringify(v[4]))throw Error(k+" F fonte divergente "+l.id);}
+ }
+ if(!html.includes("Ferramentas elétricas: estudo teórico")||!html.includes("Não é autorização de uso.")||!html.includes("Decreto 6.481/2008"))throw Error(k+" F interface");
+}
+console.log("  ok: Oficina F: 20 lições, 200 posições de questões, 20 missões em papel, assinaturas legadas e interface somente teórica.");
 process.exit(falhas ? 1 : 0);

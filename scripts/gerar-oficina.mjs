@@ -170,6 +170,16 @@ document.addEventListener("keydown",e=>{`);
   troca(/confirma\(`Liberar a Fase 220 para \$\{p\.nome\}\?[^`]*`/, "confirma(`Liberar as ferramentas elétricas para ${p.nome}? Você confirma que vai estar do lado em toda prática, com a peça presa, óculos e protetor auricular, e que a ferramenta fica guardada fora do alcance quando você não estiver.`");
   troca('toast("Fase 220 liberada")', 'toast("Ferramentas elétricas liberadas")');
   troca("24 V: só com o pai na bancada", "Só com o pai na bancada");
+  if (C.fTeoria) {
+    troca('(p.fase220?esc(u.t)+" · sempre com o pai":"Trancada: só o pai libera, quando o aluno estiver pronto")', '(p.fase220?esc(u.t)+" · somente papel ou simulação":"Trancada: responsável libera apenas o estudo teórico")');
+    troca("<b>Ferramentas elétricas</b>", "<b>Ferramentas elétricas: estudo teórico</b>");
+    troca("Toda prática é com você do lado, peça presa, óculos e protetor auricular.", "Somente estudo em papel ou simulação. Não operar ou demonstrar ferramentas reais.");
+    troca("teoria primeiro, depois a prática sempre com você. Serra de bancada, tupia, torno e esmeril de bancada ficam fora em todas as idades.", "somente para estudar conceitos. Não é autorização de operação ou certificação.");
+    troca(">Liberar ferramentas elétricas<", ">Liberar estudo teórico<");
+    troca(/confirma\(`Liberar as ferramentas elétricas para \$\{p\.nome\}\?[^`]*`/, "confirma(`Liberar o estudo teórico para ${p.nome}? Você confirma: só papel ou simulação, sem operar, ajustar, montar, testar ou demonstrar ferramentas reais. Não é autorização de uso.`");
+    troca('toast("Ferramentas elétricas liberadas")', 'toast("Estudo teórico liberado")');
+  }
+
 
   // ── Área do pai e treino ─────────────────────────────────────────────────
   troca(/<div class="card"><h3>Simulador de circuitos<\/h3>[\s\S]*?<\/a><\/div>/, `<div class="card"><h3>${escH(C.link.t)}</h3><p>${escH(C.link.txt)}</p><a href="\${PHET}" target="_blank" rel="noopener">${escH(C.link.a)}</a></div>`);
