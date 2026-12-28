@@ -252,3 +252,6 @@ O conteúdo veio de fontes oficiais, não do GitHub: Caderno de Educação Finan
 ## Educação financeira — revisão 16–18
 - 16 missões, dois projetos e exemplos em papel ou planilha offline. Sem indicação de produto, compra/venda, abertura de conta, investimento, dados familiares ou doação real. Risco e liquidez, FGC por CPF/CNPJ e conglomerado, fonte oficial de impostos 2026 e limites de locação; consulta de regras do período.
 - 64 missões/8 projetos das quatro faixas agora fictícios, preservando IDs, tipos e respostas das 640 posições e todos os históricos.
+
+## Artes — unidade 2
+- Quatro faixas, 16 lições, 160 questões, 16 missões, quatro projetos novos, somente papel. Padrões, espaço, narrativa, design, patrimônio, luz, manuscritos, arquitetura em esquema, storyboard, análise visual, iconografia, conservação, proveniência e curadoria acessível. Fontes Getty, NGA, Iphan, Met e Library of Congress; nenhuma reprodução de música, obra ou edição protegida. Unidades e projetos anteriores literalmente preservados.

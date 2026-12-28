@@ -1132,8 +1132,8 @@ with sync_playwright() as p:
    assert page.locator('#nCurso').input_value()=='artes-'+faixa
   page.locator('#nNome').fill('Artes fictício')
   page.locator('#fNovo button[type=submit]').click()
-  assert page.locator('.unit:not(.soon)').count()==1
-  assert page.locator('[data-l]').count()==4
+  assert page.locator('.unit:not(.soon)').count()==2
+  assert page.locator('[data-l]').count()==8
   page.locator('[data-l="ara1.1"]').click()
   diagram=page.locator('svg[role="img"][aria-label^="Perspectiva simplificada"]')
   assert diagram.is_visible() and diagram.bounding_box()['width']<=width
@@ -1203,6 +1203,50 @@ with sync_playwright() as p:
   assert ar_after['licoes']==ar_old['licoes'] and ar_after['xp']==ar_old['xp']
   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==ar_legacy
   print(width,'Artes: quatro idades, quatro provas 10/10, fontes, perspectiva, patrimônio e teoria musical, legado e perfis separados offline',flush=True)
+  for curso,nome,prefix,lid,respostas,projeto in [
+   ("artes-13-15","Artes fictício","ara","ara2.4",["plano visual de cenas","ambiente e relações","detalhe","mudança de cena ou tempo","Verdadeiro","ser identificada como reconstrução","personagens inventados","o que cada quadro comunica","legenda ou mudança de quadro","Falso"],"2. Revista de arte em papel"),
+   ("artes-16-18","Artes EM fictício","ars","ars2.4",["contextualizar seleção","localizar ficha","critérios e diferenças","elementos relevantes","Verdadeiro","A cor pode sugerir solenidade.","usar referência e link","distinguir fato e leitura","clareza e acessibilidade","Verdadeiro"],"2. Catálogo crítico fictício")
+  ]:
+   page.goto(url+'/academia/artes/?faixa='+curso.removeprefix('artes-'),wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()>0:page.locator('[data-a="perfis"]').click()
+   page.get_by_role('button',name=nome,exact=False).click()
+   todos=page.evaluate("()=>JSON.parse(localStorage.getItem('artes.perfis'))")
+   old=next(p for p in todos.values() if p['curso']==curso)
+   assert old['licoes'][prefix+'1.1']['melhor']==10
+   page.evaluate("""([prefix,lid,id])=>{let ps=JSON.parse(localStorage.getItem('artes.perfis')),p=ps[id];for(let n=1;n<=2;n++)for(let i=1;i<=4;i++){let id=prefix+n+'.'+i;if(id!==lid&&!p.licoes[id])p.licoes[id]={total:10,melhor:8,vezes:1,aprovado:true,em:123}}p.missoes.P1={st:'ok',em:123,nota:'fixture anterior'};localStorage.setItem('artes.perfis',JSON.stringify(ps))}""",[prefix,lid,old['id']])
+   before=page.evaluate("(id)=>JSON.parse(localStorage.getItem('artes.perfis'))[id]",old['id'])
+   page.reload(wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name=nome,exact=False).click()
+   assert page.locator('[data-l="'+lid+'"]').is_enabled()
+   page.locator('[data-l="'+lid+'"]').click()
+   page.locator('[data-a="quiz"]').click()
+   for ans in respostas:
+    if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+    else:page.get_by_role('button',name=ans,exact=True).click()
+    page.locator('[data-a="verificar"]').click()
+    assert page.get_by_text('Isso aí!',exact=True).is_visible()
+    page.locator('[data-a="seguir"]').click()
+   assert page.get_by_text('Lição completa!',exact=True).is_visible()
+   page.locator('[data-fiz="'+lid+'"]').click()
+   page.locator('[data-conf="'+lid+'"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.get_by_text('Já confirmada',exact=True).is_visible()
+   page.locator('[data-a="fim"]').click()
+   page.locator('[data-v="missoes"]').click()
+   p=page.get_by_text(projeto,exact=True).locator('xpath=../..')
+   p.locator('summary').click()
+   page.locator('[data-fiz="P2"]').click()
+   page.locator('[data-conf="P2"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   now=page.evaluate("()=>JSON.parse(localStorage.getItem('artes.perfis'))")
+   after=now[old['id']]
+   assert all(after['licoes'][x]==v for x,v in before['licoes'].items())
+   assert after['missoes']['P1']==before['missoes']['P1'] and after['licoes'][lid]['melhor']==10 and after['missoes'][lid]['st']=='ok' and after['missoes']['P2']['st']=='ok' and after['xp']>before['xp']
+   assert all(now[x]==v for x,v in todos.items() if x!=old['id'])
+   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==ar_legacy
+   print(width,curso,'unidade 2: quiz 10/10 de análise e curadoria, missão/projeto e histórico anterior preservados offline',flush=True)
   # Catequese: quatro idades, duas faixas, referências e doutrina.
   page.goto(url+'/academia/',wait_until='domcontentloaded')
   page.evaluate("()=>{const h=JSON.parse(localStorage.getItem('classica_hist')||'[]');h.push({data:'27/12/2026',mat:'Catequese',acertos:6,total:10,nota:'6,0',vEstadoAtual:1});localStorage.setItem('classica_hist',JSON.stringify(h))}")

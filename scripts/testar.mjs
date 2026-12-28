@@ -250,8 +250,8 @@ for(const [f,c] of Object.entries(artes.cursos)){
  }
  for(const p of artes.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("sem copiar música/imagem protegida"))throw Error("Artes: projeto inválido");
 }
-if(arQ.size!==160||arI.size!==16||arF.size!==6||Object.values(artes.projetos).flat().length!==4)throw Error("Artes: total/faixas errados");
-console.log("  ok: Artes, "+arm+" MC, "+arv+" VF, 160 questões/16 lições, seis SVGs, projetos, direitos e segurança.");
+if(arQ.size!==320||arI.size!==32||arF.size!==6||Object.values(artes.projetos).flat().length!==8)throw Error("Artes: total/faixas errados");
+console.log("  ok: Artes, "+arm+" MC, "+arv+" VF, 320 questões/32 lições, seis SVGs, projetos, direitos e segurança.");
 const {default: catequese}=await import("./cursos/catequese.mjs");
 const ctQ=new Set(),ctI=new Set();let ctm=0,ctv=0;
 for(const [f,c] of Object.entries(catequese.cursos)){
@@ -534,5 +534,11 @@ const h=readFileSync(new URL("../financas/index.html",import.meta.url),"utf8");
 const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")))["financas-16-18"];
 const ls=c.unidades.flatMap(u=>u.licoes);if(ls.length!==16||c.projetos.length!==2||ls.some(l=>!l.m.seg.includes("Somente papel ou planilha offline com valores fictícios")||!l.m.mat.includes("Papel"))||c.projetos.some(p=>!p.seg.includes("Somente papel ou planilha offline com valores fictícios")))throw Error("Finanças 16-18: segurança");
 console.log("  ok: Finanças 16-18 — 16 missões e dois projetos somente papel/simulação, valores fictícios.");
+}
+{
+const base=JSON.parse(readFileSync(new URL("./artes-unidade1-hashes.json",import.meta.url),"utf8"));
+const h=readFileSync(new URL("../artes/index.html",import.meta.url),"utf8");const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")));
+for(const[k,v]of Object.entries(c))if(v.unidades.length!==2||v.projetos.length!==2||createHash("sha256").update(JSON.stringify([v.unidades[0],v.projetos[0]])).digest("hex")!==base[k]||v.unidades[1].licoes.some(l=>!l.m.seg.includes("Somente papel e lápis")))throw Error("Artes: legado ou segurança "+k);
+console.log("  ok: Artes unidade 2, 160 novas questões, 16 lições, 16 missões, 4 projetos; legado literal.");
 }
 process.exit(falhas ? 1 : 0);
