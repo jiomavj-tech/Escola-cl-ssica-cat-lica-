@@ -401,4 +401,19 @@ for(const k of Object.keys(R13)){
 }
 console.log("  ok: Oficina 13–15: 24 lições, 24 missões/8 projetos só papel; 240 posições de questões, F e gabaritos preservados.");
 }
+{
+const {SEG16,R16,P16}=new Function(readFileSync(new URL("./cursos/oficina-16-18-seg.js",import.meta.url),"utf8")+"return {SEG16,R16,P16};")();
+const hashes={marcenaria:"3d4abcf8c740bf6c9f3742bd8be0224b5cd3db1d80e0bab9934f69eb241b2532",mecanica:"ae8f4266444a97b4ba55a082597e604b92a2147cdeb3fa0936bd3e240ef5eaab"};
+for(const k of Object.keys(R16)){
+ const h=readFileSync(new URL("../"+k+"/index.html",import.meta.url),"utf8");
+ const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")))[k+"-16-18"];
+ const ls=c.unidades.filter(u=>!u.f220).flatMap(u=>u.licoes);
+ const sig=[c.unidades.map(u=>[u.n,u.ins.id,u.licoes.map(l=>[l.id,l.boss??null,l.q.map(q=>[q[0],q[0]==="mc"?q[3]:q[2]])])]),c.projetos.map(p=>[p.n,p.lib,p.n4??null])];
+ if(createHash("sha256").update(JSON.stringify(sig)).digest("hex")!==hashes[k]||ls.length!==12||c.projetos.length!==4||c.unidades.filter(u=>u.f220).length!==1)throw Error(k+" 16–18 assinatura");
+ for(const l of ls){const a=R16[k][l.id];if(!a||l.t!==a[0]||l.ideia!==a[1]||l.m.t!==a[2]||l.m.txt!==a[3]||l.m.mat!=="Papel e lápis"||l.m.seg!==SEG16)throw Error("16–18 fonte "+l.id);
+  for(const [i,q] of Object.entries(a[4]))if(JSON.stringify(l.q[i])!==JSON.stringify(q))throw Error("16–18 questão "+l.id+"/"+i);}
+ for(const p of c.projetos){if(JSON.stringify([p.t,p.obj,p.pas.join("; "),p.des])!==JSON.stringify(P16[k][p.n])||p.mat!=="Papel e lápis"||p.seg!==SEG16)throw Error("16–18 projeto "+p.n);}
+}
+console.log("  ok: Oficina 16–18: 24 lições, 24 missões/8 projetos só papel; 240 posições de questões, F e gabaritos preservados.");
+}
 process.exit(falhas ? 1 : 0);
