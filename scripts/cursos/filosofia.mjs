@@ -1,3 +1,4 @@
+import etapa3 from "./filosofia-expansao.mjs";
 /** Introdução à filosofia aristotélico-tomista e à ética; não currículo integral. */
 const Q=(q,a,b,c,d,e)=>["mc",q,[a,b,c,d],0,e];
 const V=(q,a,e)=>["vf",q,a,e];
@@ -127,10 +128,15 @@ export default{
  {t:"São Tomás — Suma I-II, q.94: lei natural",url:"https://www.corpusthomisticum.org/sth2094.html"},
  {t:"São Tomás — Suma I-II, q.95–97: lei humana",url:"https://www.corpusthomisticum.org/sth2095.html"},
  {t:"São Tomás — Suma I, q.3–14: simplicidade e ser",url:"https://www.corpusthomisticum.org/sth1003.html"},
+ {t:"São Tomás — Suma I, q.15–27, verdade na q.16",url:"https://www.corpusthomisticum.org/sth1015.html"},
+ {t:"São Tomás — Suma I, q.75–76: pessoa e alma",url:"https://www.corpusthomisticum.org/sth1075.html"},
+ {t:"São Tomás — Suma I, q.84–89: conhecimento",url:"https://www.corpusthomisticum.org/sth1084.html"},
+ {t:"São Tomás — Suma I-II, q.6–21: atos humanos, q.18 moralidade",url:"https://www.corpusthomisticum.org/sth2006.html"},
+ {t:"São Tomás — Suma II-II, q.47–56: prudência",url:"https://www.corpusthomisticum.org/sth3047.html"},
  {t:"São João Paulo II — Fides et ratio (1998)",url:"https://www.vatican.va/content/john-paul-ii/pt/encyclicals/documents/hf_jp-ii_enc_14091998_fides-et-ratio.html"},
  {t:"Catecismo — virtudes humanas e teologais",url:"https://www.vatican.va/archive/cathechism_po/index_new/p3s1cap1_1699-1876_po.html"},
  {t:"BNCC — Ciências Humanas no Ensino Médio",url:"https://www.gov.br/mec/pt-br/cne/bncc_ensino_medio.pdf#page=134"}
  ],
- cursos:{"16-18":{faixa:"16 a 18 anos",unidades:[u1,u2]}},
- projetos:{"16-18":[P(1,"ft1.4","Caderno de conceitos","Distinguir noções e explicações filosóficas.",["Classificar questões por método.","Distinguir essência e existência.","Identificar ato e potência.","Aplicar quatro causas a artefato fictício."]),P(2,"ft2.4","Disputatio de iniciação","Investigar questão com rigor e respeito.",["Formular questão e duas objeções.","Consultar fonte primária.","Elaborar resposta e responder objeções.","Aplicar rubrica e indicar limites."])]}
+ cursos:{"16-18":{faixa:"16 a 18 anos",unidades:[u1,u2,etapa3.unidade]}},
+ projetos:{"16-18":[P(1,"ft1.4","Caderno de conceitos","Distinguir noções e explicações filosóficas.",["Classificar questões por método.","Distinguir essência e existência.","Identificar ato e potência.","Aplicar quatro causas a artefato fictício."]),P(2,"ft2.4","Disputatio de iniciação","Investigar questão com rigor e respeito.",["Formular questão e duas objeções.","Consultar fonte primária.","Elaborar resposta e responder objeções.","Aplicar rubrica e indicar limites."]),etapa3.projeto]}
 };

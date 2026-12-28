@@ -231,8 +231,8 @@ for(const [f,c] of Object.entries(filosofia.cursos)){
  }
  for(const p of filosofia.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("Casos fictícios")||!p.des.includes("máximo 10"))throw Error("Filosofia: projeto inválido");
 }
-if(fiQ.size!==80||fiI.size!==8||Object.keys(filosofia.cursos).join(",")!=="16-18"||filosofia.projetos["16-18"].length!==2)throw Error("Filosofia: total/faixas errados");
-console.log("  ok: Filosofia, "+fim+" MC, "+fiv+" VF, 80 questões/8 lições, projetos, rubrica e privacidade.");
+if(fiQ.size!==120||fiI.size!==12||Object.keys(filosofia.cursos).join(",")!=="16-18"||filosofia.projetos["16-18"].length!==3)throw Error("Filosofia: total/faixas errados");
+console.log("  ok: Filosofia, "+fim+" MC, "+fiv+" VF, 120 questões/12 lições, projetos, rubrica e privacidade.");
 const {default: artes}=await import("./cursos/artes.mjs");
 const arQ=new Set(),arI=new Set(),arF=new Set();let arm=0,arv=0;
 for(const [f,c] of Object.entries(artes.cursos)){
@@ -480,5 +480,15 @@ for(const [k,v] of Object.entries(c)){
  const u=v.unidades[2];if(u.n!==3||u.licoes.length!==4||u.licoes.some(l=>!l.m.seg.includes("Não publique nomes"))||!v.projetos[2].des.includes("máximo 10"))throw Error("Retórica: privacidade e rubrica "+k);
 }
 console.log("  ok: Retórica unidade 3: 40 questões, 4 lições, 4 missões, um projeto; legado literal.");
+}
+{
+const baseHashes=JSON.parse(readFileSync(new URL("./filosofia-unidades1-2-hashes.json",import.meta.url),"utf8"));
+const h=readFileSync(new URL("../filosofia/index.html",import.meta.url),"utf8");
+const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")));
+for(const [k,v] of Object.entries(c)){
+ if(v.unidades.length!==3||v.projetos.length!==3||createHash("sha256").update(JSON.stringify([v.unidades.slice(0,2),v.projetos.slice(0,2)])).digest("hex")!==baseHashes[k])throw Error("Filosofia: legado ou expansão "+k);
+ const u=v.unidades[2];if(u.n!==3||u.licoes.length!==4||u.licoes.some(l=>!l.m.seg.includes("não julgue pessoas"))||!v.projetos[2].des.includes("máximo 10"))throw Error("Filosofia: privacidade e rubrica "+k);
+}
+console.log("  ok: Filosofia unidade 3: 40 questões, 4 lições, 4 missões, um projeto; legado literal.");
 }
 process.exit(falhas ? 1 : 0);
