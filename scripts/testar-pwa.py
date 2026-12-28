@@ -22,7 +22,7 @@ with sync_playwright() as p:
   page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=30000)
   assert page.evaluate("async()=> (await caches.keys()).includes('outro-app-v7')")
   ctx.set_offline(True)
-  for course in ['','eletrica','latim','mecanica','marcenaria','metrologia','desenho','financas','matematica','portugues','ciencias','historia']:
+  for course in ['','eletrica','latim','mecanica','marcenaria','metrologia','desenho','financas','matematica','portugues','ciencias','historia','geografia']:
    path='/academia/'+(course+'/' if course else '')
    page.goto(url+path,wait_until='domcontentloaded')
    print(width,course or 'home',page.title(), flush=True)
@@ -500,5 +500,80 @@ with sync_playwright() as p:
   assert h_after['licoes']==h_old['licoes'] and h_after['xp']==h_old['xp']
   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==hist_legacy
   print(width,'História: quatro idades, quatro provas 10/10, fontes, cronologia e fé, legado e perfis separados offline',flush=True)
+  # Geografia: quatro idades, duas faixas, cartografia e indicadores.
+  page.goto(url+'/academia/',wait_until='domcontentloaded')
+  page.evaluate("()=>{const h=JSON.parse(localStorage.getItem('classica_hist')||'[]');h.push({data:'27/12/2026',mat:'Geografia',acertos:6,total:10,nota:'6,0',vEstadoAtual:1});localStorage.setItem('classica_hist',JSON.stringify(h))}")
+  geo_legacy=page.evaluate("()=>localStorage.getItem('classica_hist')")
+  for age,faixa in [(7,'6-8'),(11,'9-12'),(17,'16-18'),(14,'13-15')]:
+   page.goto(url+'/academia/',wait_until='domcontentloaded')
+   if page.locator('#homeIdadeChips button.trocar').count():page.locator('#homeIdadeChips button.trocar').click()
+   page.locator('#homeIdadeChips').get_by_role('button',name=str(age),exact=True).click()
+   page.locator('[data-curso="geografia"]').click()
+   page.wait_for_url('**/geografia/?faixa='+faixa)
+   assert page.locator('#nCurso').input_value()=='geografia-'+faixa
+  page.locator('#nNome').fill('Geografia fictício')
+  page.locator('#fNovo button[type=submit]').click()
+  assert page.locator('.unit:not(.soon)').count()==1
+  assert page.locator('[data-l]').count()==4
+  page.locator('[data-l="ga1.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['Linha do Equador', 'Greenwich', 'sul', 'oeste de Greenwich', '0°', '90°', 'Verdadeiro', '10', 'coordenadas geográficas', 'Falso']:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  assert page.locator('[data-l="ga1.2"]').is_enabled()
+  g_old=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('geografia.perfis')))[0]")
+  page.goto(url+'/academia/geografia/?faixa=16-18',wait_until='domcontentloaded')
+  page.locator('[data-a="perfis"]').click()
+  page.locator('[data-a="novoPerfil"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.locator('#pCurso').input_value()=='geografia-16-18'
+  page.locator('#pNome').fill('Geografia EM fictício')
+  page.locator('#fP button:not([type=button])').click()
+  page.locator('[data-l="gs1.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['2,5', '20', '3', 'equivalente', 'ângulos locais', 'Falso', 'legenda e fonte', '1:10.000', 'hab/km²', 'Verdadeiro']:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-l="gs1.2"]').count()==0:page.get_by_role('button',name='Geografia EM fictício',exact=False).click()
+  assert page.locator('[data-l="gs1.2"]').is_enabled()
+  page.locator('[data-l="gs1.2"]').click()
+  diagram=page.locator('svg[role="img"][aria-label^="Mapa temático fictício"]')
+  assert diagram.is_visible() and diagram.bounding_box()['width']<=width
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['150', '80', '15', 'fontes metodologicamente distintas', 'ausente, não zero', 'Verdadeiro', '14000', 'ano e método', '10', 'Falso']:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.locator('[data-v="pai"]').click()
+  page.locator('[data-a="abrirPai"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_role('link',name='IBGE — Noções Básicas de Cartografia',exact=True).get_attribute('href').startswith('https://biblioteca.ibge.gov.br/')
+  assert page.get_by_role('link',name='ANA — regiões hidrográficas do Brasil',exact=True).get_attribute('href').startswith('https://www.gov.br/ana/')
+  page.locator('#cLib').check()
+  page.locator('[data-a="fecharPai"]').click()
+  g_new=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('geografia.perfis'))).find(p=>p.curso==='geografia-16-18')")
+  g_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('geografia.perfis'))[id]",g_old['id'])
+  assert g_new['licoes']['gs1.1']['aprovado'] and g_new['licoes']['gs1.2']['aprovado']
+  assert g_after['licoes']==g_old['licoes'] and g_after['xp']==g_old['xp']
+  assert page.evaluate("()=>localStorage.getItem('classica_hist')")==geo_legacy
+  print(width,'Geografia: quatro idades, três provas 10/10, fontes, cartografia e indicadores, legado e perfis separados offline',flush=True)
   ctx.close()
  browser.close()
