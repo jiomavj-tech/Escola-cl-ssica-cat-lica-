@@ -1239,5 +1239,49 @@ with sync_playwright() as p:
   assert page.get_by_role('link',name='PhET — Kit para Montar Circuito DC',exact=True).is_visible()
   assert page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",f_after['id'])==f_after
   print(width,'Faísca 9–12: missão choque 10/10, projetos papel e confirmação, legado e outros perfis preservados offline',flush=True)
+  # Perfil 13–15 tem F220 liberada; simula histórico escolar antigo sem dados reais.
+  page.evaluate("""()=>{const ps=JSON.parse(localStorage.getItem('faisca.perfis')),p=Object.values(ps).find(x=>x.curso==='eletrica-13-15');p.xp=1400;for(let n=1;n<=2;n++)for(let i=1;i<=4;i++)p.licoes['a'+n+'.'+i]={total:10,melhor:8,vezes:1,aprovado:true,em:123};for(let i=2;i<=3;i++)p.licoes['a3.'+i]={total:10,melhor:8,vezes:1,aprovado:true,em:123};p.missoes['a2.4']={st:'ok',em:123,nota:'fixture missão antiga'};localStorage.setItem('faisca.perfis',JSON.stringify(ps))}""")
+  j13_before=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('faisca.perfis'))).find(p=>p.curso==='eletrica-13-15')")
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name='Faísca juvenil fictício',exact=False).click()
+  page.locator('[data-a="perfis"]').click()
+  page.get_by_role('button',name='Faísca F220 fictício',exact=False).click()
+  for lid,answers in [["a3.1",["0,5 a 0,6 V","A corrente","Verdadeiro","A tensão da placa sem carga","A corrente com os terminais em curto","18 V","99 W","Verdadeiro","Ler ficha fictícia","Energia elétrica"]],["a3.4",["Controlador de carga","Sobrecorrente","Funções gerais","Verdadeiro","2 A","84 Wh","1,75 h","100 Wh por dia","Afastar-se e avisar","Verdadeiro"]]]:
+   page.locator('[data-l="'+lid+'"]').click()
+   if lid=='a3.1':assert page.locator('.play').get_by_text('Ler valores não autoriza produzir curto',exact=False).is_visible()
+   page.locator('[data-a="quiz"]').click()
+   for ans in answers:
+    page.get_by_role('button',name=ans,exact=True).click()
+    page.locator('[data-a="verificar"]').click()
+    assert page.get_by_text('Isso aí!',exact=True).is_visible()
+    page.locator('[data-a="seguir"]').click()
+   assert page.get_by_text('Lição completa!',exact=True).is_visible()
+   if lid=='a3.4':
+    page.locator('[data-fiz="a3.4"]').click()
+    page.locator('[data-conf="a3.4"]').click()
+    page.locator('#pinIn').fill('2468')
+    page.locator('#fPin button:not([type=button])').click()
+    assert page.get_by_text('Já confirmada',exact=True).is_visible()
+   page.locator('[data-a="fim"]').click()
+  j13_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",j13_before['id'])
+  assert all(j13_after['licoes'][k]==v for k,v in j13_before['licoes'].items())
+  assert j13_after['missoes']['a2.4']==j13_before['missoes']['a2.4'] and j13_after['missoes']['a3.4']['st']=='ok'
+  assert j13_after['xp']>j13_before['xp'] and j13_after['fase220']==j13_before['fase220']
+  assert j13_after['licoes']['a3.1']['melhor']==10 and j13_after['licoes']['a3.4']['melhor']==10
+  page.locator('[data-v="missoes"]').click()
+  assert page.get_by_text('Só papel ou simulação com adulto. Nenhuma bancada física.',exact=False).is_visible()
+  assert page.get_by_text('Leitura de ficha solar fictícia',exact=True).is_visible()
+  assert page.get_by_text('Contato e calor no papel',exact=True).is_visible()
+  assert page.get_by_text('Somente papel ou simulação digital com adulto',exact=False).count()==16
+  page.locator('[data-v="pai"]').click()
+  page.locator('[data-a="abrirPai"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_text('Regras da faixa 13–15',exact=True).is_visible()
+  assert page.get_by_text('Regras fixas de segurança',exact=True).count()==0
+  assert page.get_by_role('link',name='DOE — células fotovoltaicas',exact=True).is_visible()
+  assert page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",j9_after['id'])==j9_after
+  assert page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",f_after['id'])==f_after
+  print(width,'Faísca 13–15: duas provas fotovoltaicas 10/10, 16 missões teóricas, confirmação e histórico legado/perfis preservados offline',flush=True)
   ctx.close()
  browser.close()

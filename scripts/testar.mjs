@@ -323,4 +323,12 @@ const signature9=[ju.map(u=>[u.n,u.ins.id,u.licoes.map(l=>[l.id,l.boss??null,l.s
 const {createHash}=await import("node:crypto");
 if(createHash("sha256").update(JSON.stringify(signature9)).digest("hex")!=="1c2d248d292b2e381a9db136c63b238295b2e80864057dace8f6df96e0a9d01e")throw Error("Faísca 9–12: assinatura legado alterada");
 console.log("  ok: Faísca 9–12: 32 missões e 16 projetos só papel, "+Object.keys(Q9).length+" questões revisadas, assinatura de IDs, tipos e índices de respostas igual ao legado.");
+const {SEG13,M13,I13,Q13}=new Function(readFileSync(new URL("./cursos/eletrica-13-15-seg.js",import.meta.url),"utf8")+"return {SEG13,M13,I13,Q13};")();
+const j13=fsapp.CURSOS["eletrica-13-15"],u13=j13.unidades.filter(u=>!u.f220),l13=u13.flatMap(u=>u.licoes);
+if(l13.length!==16)throw Error("Faísca 13–15: total");
+for(const l of l13){const m=M13[l.id];if(!m||l.m.t!==m[0]||l.m.txt!==m[1]||l.m.seg!==SEG13||l.m.mat!=="Papel e lápis"||l.ideia!==I13[l.id])throw Error("Faísca 13–15: missão/ideia "+l.id);}
+for(const [key,q] of Object.entries(Q13)){const [id,pool,i]=key.split(":");const arr=pool==="b"?l13.find(l=>l.id===id).q:fsapp.EXTRA[id];if(JSON.stringify(arr[+i])!==JSON.stringify(q))throw Error("Faísca 13–15: revisão "+key);}
+const sig13=u13.map(u=>[u.n,u.ins.id,u.licoes.map(l=>[l.id,l.boss??null,l.sorteio??null,l.q.map(sig9),(fsapp.EXTRA[l.id]||[]).map(sig9)])]);
+if(createHash("sha256").update(JSON.stringify(sig13)).digest("hex")!=="448463f72db516163116b6241342e42a577402acf7235dde9e4f0790f8fe09ad")throw Error("Faísca 13–15: assinatura legado alterada");
+console.log("  ok: Faísca 13–15: 16 missões só papel, "+Object.keys(Q13).length+" questões revisadas, IDs/tipos/índices do gabarito preservados.");
 process.exit(falhas ? 1 : 0);
