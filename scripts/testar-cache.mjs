@@ -25,11 +25,11 @@ await lifecycle("install");await lifecycle("activate");
 assert(stores.has("outro-app-v7"));assert(!stores.has("academia-classica-v123"));
 offline=true;
 assert.equal(await (await request("./")).text(),"./index.html");
-for(const course of ["eletrica","latim","mecanica","marcenaria","metrologia","desenho","financas","matematica","portugues","ciencias","historia","geografia","logica","retorica","filosofia"]){
+for(const course of ["eletrica","latim","mecanica","marcenaria","metrologia","desenho","financas","matematica","portugues","ciencias","historia","geografia","logica","retorica","filosofia","artes"]){
  assert.equal(await (await request(course+"/?offline=1")).text(),"./"+course+"/index.html");
 }
 assert.equal(await (await request("version.json","cors")).text(),"./version.json");
 assert.equal(request("https://example.test/outro/"),undefined);
 assert.equal(request("inexistente/"),undefined);
 assert.equal(request("https://other.example.test/"),undefined);
-console.log("  ok: cache isolado, quinze cursos offline, URLs com consulta, sem fallback incorreto.");
+console.log("  ok: cache isolado, dezesseis cursos offline, URLs com consulta, sem fallback incorreto.");

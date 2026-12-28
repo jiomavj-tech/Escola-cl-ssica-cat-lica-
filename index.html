@@ -402,6 +402,8 @@ body.v64-noscroll{overflow:hidden}
 #menu .curso-btn.portugues .cb-ic{background:#eab308}
 #menu .curso-btn.ciencias{background:linear-gradient(180deg,#0f766e,#115e59);color:#fff;box-shadow:0 7px 0 #134e4a,0 12px 22px rgba(15,118,110,.28)}
 #menu .curso-btn.ciencias .cb-ic{background:#eab308}
+#menu .curso-btn.artes{background:linear-gradient(180deg,#b45309,#92400e);color:#fff;box-shadow:0 7px 0 #78350f,0 12px 22px rgba(146,64,14,.28)}
+#menu .curso-btn.artes .cb-ic{background:#f59e0b}
 #menu .curso-btn.filosofia{background:linear-gradient(180deg,#4338ca,#3730a3);color:#fff;box-shadow:0 7px 0 #312e81,0 12px 22px rgba(55,48,163,.28)}
 #menu .curso-btn.filosofia .cb-ic{background:#818cf8}
 #menu .curso-btn.retorica{background:linear-gradient(180deg,#9d174d,#831843);color:#fff;box-shadow:0 7px 0 #701a39,0 12px 22px rgba(131,24,67,.28)}
@@ -587,6 +589,10 @@ body.v64-noscroll{overflow:hidden}
     <span class="cb-ic">🪙</span>
     <span class="cb-tx"><b>Educação financeira</b><small>6 a 18 anos</small></span>
   </button>
+  <button class="curso-btn artes" data-curso="artes" onclick="abrirCurso('artes')">
+    <span class="cb-ic">🎨</span>
+    <span class="cb-tx"><b>Artes</b><small>6 a 18 anos</small></span>
+  </button>
   <button class="curso-btn filosofia" data-curso="filosofia" onclick="abrirCurso('filosofia')">
     <span class="cb-ic">📚</span>
     <span class="cb-tx"><b>Filosofia e Tomismo</b><small>16 a 18 anos</small></span>
@@ -632,6 +638,7 @@ const HOME_CURSOS={
   metrologia:{faixas:[[9,12],[13,15],[16,18]],aberto:[[9,12],[13,15],[16,18]]},
   desenho:{faixas:[[9,12],[13,15],[16,18]],aberto:[[9,12],[13,15],[16,18]]},
   financas:{faixas:[[6,8],[9,12],[13,15],[16,18]],aberto:[[6,8],[9,12],[13,15],[16,18]]},
+  artes:{faixas:[[6,8],[9,12],[13,15],[16,18]],aberto:[[6,8],[9,12],[13,15],[16,18]]},
   filosofia:{faixas:[[16,18]],aberto:[[16,18]]},
   retorica:{faixas:[[16,18]],aberto:[[16,18]]},
   logica:{faixas:[[13,15],[16,18]],aberto:[[13,15],[16,18]]},
