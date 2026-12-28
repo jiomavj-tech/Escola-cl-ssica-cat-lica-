@@ -274,5 +274,80 @@ with sync_playwright() as p:
   assert metro_new['licoes']['s1.1']['aprovado'] and metro_new['licoes']['s3.3']['aprovado']
   assert metro_after['licoes']==metro_old['licoes'] and metro_after['xp']==metro_old['xp']
   print(width,'Metrologia: base 9–12 e nova faixa 16–18, três provas 10/10, progresso separado offline',flush=True)
+  # Desenho: faixa antiga, nova faixa pela home, figuras SVG e cálculos.
+  page.goto(url+'/academia/desenho/?faixa=9-12',wait_until='domcontentloaded')
+  assert page.locator('#nCurso').input_value()=='desenho-9-12'
+  page.locator('#nNome').fill('Desenho base fictício')
+  page.locator('#fNovo button[type=submit]').click()
+  page.locator('[data-l="j1.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['Passar a forma e as medidas exatas de uma peça','ABNT','Verdadeiro','Segue regras e tem medidas','Marceneiro, mecânico, eletricista e engenheiro','Verdadeiro','Um tipo de desenho técnico','De cima, como se cortada na altura das janelas','Verdadeiro','Para qualquer pessoa ler o desenho do mesmo jeito']:
+   page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  draw_old=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('desenho.perfis')))[0]")
+  page.goto(url+'/academia/',wait_until='domcontentloaded')
+  page.locator('#homeIdadeChips button.trocar').click()
+  page.locator('#homeIdadeChips').get_by_role('button',name='18',exact=True).click()
+  page.locator('[data-curso="desenho"]').click()
+  page.wait_for_url('**/desenho/?faixa=16-18')
+  page.locator('[data-a="perfis"]').click()
+  page.locator('[data-a="novoPerfil"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.locator('#pCurso').input_value()=='desenho-16-18'
+  assert not page.locator('#pCurso option[value="desenho-16-18"]').is_disabled()
+  page.locator('#pNome').fill('Desenho EM fictício')
+  page.locator('#fP button:not([type=button])').click()
+  assert page.locator('.unit:not(.soon)').count()==4
+  assert page.locator('[data-l]').count()==16
+  assert not page.locator('[data-l="s1.2"]').is_enabled()
+  page.locator('[data-l="s1.1"]').click()
+  fig=page.locator('svg[role="img"][aria-label^="Primeiro diedro didático"]')
+  assert fig.is_visible() and fig.bounding_box()['width']<=width
+  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['conjunto','detalhe','abaixo da frontal','à esquerda da frontal','30','12,5','método de projeção','Verdadeiro','frontal','Falso']:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-l="s1.2"]').count()==0:page.get_by_role('button',name='Desenho EM fictício',exact=False).click()
+  assert page.locator('[data-l="s1.2"]').is_enabled()
+  page.locator('[data-v="pai"]').click()
+  page.locator('[data-a="abrirPai"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_role('link',name='FreeCAD — documentação oficial',exact=True).get_attribute('href')=='https://www.freecad.org/docs/'
+  page.locator('#cLib').check()
+  page.locator('[data-a="fecharPai"]').click()
+  page.locator('[data-l="s2.1"]').click()
+  assert page.locator('svg[role="img"][aria-label^="Faixa fictícia"]').is_visible()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['20,20','19,90','0,30','49,85','0.30','20 mm','Falso','20,21 mm','0,06','cota e escala']:
+   if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+   else:page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  for lesson,label in [('s3.3','Mapa conceitual'),('s4.1','Esboço bidimensional')]:
+   page.locator('[data-l="'+lesson+'"]').click()
+   f=page.locator('svg[role="img"][aria-label^="'+label+'"]')
+   assert f.is_visible() and f.bounding_box()['width']<=width
+   page.locator('[data-a="sair"]').click()
+  draw_new=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('desenho.perfis'))).find(p=>p.curso==='desenho-16-18')")
+  draw_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('desenho.perfis'))[id]",draw_old['id'])
+  assert draw_new['licoes']['s1.1']['aprovado'] and draw_new['licoes']['s2.1']['aprovado']
+  assert draw_after['licoes']==draw_old['licoes'] and draw_after['xp']==draw_old['xp']
+  print(width,'Desenho técnico: três provas 10/10, quatro figuras acessíveis, fontes, duas faixas/progresso separado offline',flush=True)
   ctx.close()
  browser.close()

@@ -120,6 +120,8 @@ document.addEventListener("keydown",e=>{`);
   troca('"Lâmpada acesa!":"Acenda a lâmpada de hoje"', `${JSON.stringify(C.meta[0])}:${JSON.stringify(C.meta[1])}`);
   troca(/<h1>Faísca<\/h1><p>Curso de elétrica com lições curtas[^<]*<\/p>/, `<h1>${C.titulo}</h1><p>${escH(C.subtitulo)}</p>`);
 
+  // Figuras SVG originais do conteúdo versionado; não vêm de dados importados.
+  if (C.ilustracoes) troca('<p class="ideia">${esc(l.ideia)}</p>', '<p class="ideia">${esc(l.ideia)}</p>${l.fig?`<div class="card" style="padding:8px">${l.fig}</div>`:""}');
   // ── Insígnias: uma por unidade + extras ──────────────────────────────────
   troca(/const INS=\[[\s\S]*?\n\];/, `const INS=[
 {id:"seq7",t:"Sete Dias Seguidos",d:"Sequência de 7 dias",cor:"#e2470b",i:"flame",ok:p=>melhorSeq(p)>=7},
