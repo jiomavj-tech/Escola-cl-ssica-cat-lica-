@@ -197,4 +197,22 @@ for(const [f,c] of Object.entries(logica.cursos)){
 }
 if(lsQ.size!==80||liQ.size!==8||Object.keys(logica.cursos).join(",")!=="13-15,16-18")throw Error("Lógica: total/faixas errados");
 console.log("  ok: Lógica, "+lm+" MC, "+lv+" VF, 80 questões/8 lições, projetos e privacidade.");
+const {default: retorica}=await import("./cursos/retorica.mjs");
+const rtQ=new Set(),rtI=new Set();let rtm=0,rtv=0;
+for(const [f,c] of Object.entries(retorica.cursos)){
+ const ls=c.unidades.flatMap(u=>u.licoes);
+ for(const l of ls){
+  if(rtI.has(l.id)||l.q.length!==10||!l.m.seg.includes("Não publique nomes"))throw Error("Retórica: lição inválida "+l.id);
+  rtI.add(l.id);
+  for(const q of l.q){
+   if(rtQ.has(q[1]))throw Error("Retórica: questão repetida "+q[1]);rtQ.add(q[1]);
+   if(q[0]==="mc"){rtm++;if(q[2].length!==4||new Set(q[2]).size!==4||q[3]!==0||!q[4])throw Error("Retórica: MC inválida");}
+   else if(q[0]==="vf"){rtv++;if(typeof q[2]!=="boolean"||!q[3])throw Error("Retórica: VF inválida");}
+   else throw Error("Retórica: tipo inesperado");
+  }
+ }
+ for(const p of retorica.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("simulação escolar")||!p.des.includes("máximo 10"))throw Error("Retórica: projeto inválido");
+}
+if(rtQ.size!==80||rtI.size!==8||Object.keys(retorica.cursos).join(",")!=="16-18"||retorica.projetos["16-18"].length!==2)throw Error("Retórica: total/faixas errados");
+console.log("  ok: Retórica, "+rtm+" MC, "+rtv+" VF, 80 questões/8 lições, projetos, rubrica e privacidade.");
 process.exit(falhas ? 1 : 0);

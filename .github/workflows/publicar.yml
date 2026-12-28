@@ -20,6 +20,7 @@ on:
       - "matematica/**"
       - "portugues/**"
       - "ciencias/**"
+      - "retorica/**"
       - "logica/**"
       - "geografia/**"
       - "historia/**"
