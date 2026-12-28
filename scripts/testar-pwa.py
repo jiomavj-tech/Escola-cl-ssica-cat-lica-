@@ -1283,5 +1283,49 @@ with sync_playwright() as p:
   assert page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",j9_after['id'])==j9_after
   assert page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",f_after['id'])==f_after
   print(width,'Faísca 13–15: duas provas fotovoltaicas 10/10, 16 missões teóricas, confirmação e histórico legado/perfis preservados offline',flush=True)
+  # Retomar perfil CLP existente. Reprovar/retestar não apaga provas, F220 ou missões confirmadas.
+  page.locator('[data-a="perfis"]').click()
+  page.get_by_role('button',name='Faísca CLP fictício',exact=False).click()
+  j18_before=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('faisca.perfis'))).find(p=>p.curso==='eletrica-16-18')")
+  for lid,answers in [["b1.3",["Corrente diferencial","30 mA","Falso","Não","Trabalhador autorizado"]],["b3.4",["1/4","18 A","DPS","DR","Corrente subir","Verdadeiro","Profissional autorizado","650 kWh","Verdadeiro","Afastar-se e avisar"]]]:
+   page.locator('[data-l="'+lid+'"]').click()
+   if lid=='b1.3':assert page.locator('.play').get_by_text('Nenhuma delas isolada garante segurança',exact=False).is_visible()
+   page.locator('[data-a="quiz"]').click()
+   for ans in answers:
+    page.get_by_role('button',name=ans,exact=True).click()
+    page.locator('[data-a="verificar"]').click()
+    assert page.get_by_text('Isso aí!',exact=True).is_visible()
+    page.locator('[data-a="seguir"]').click()
+   assert page.get_by_text('Lição completa!',exact=True).is_visible()
+   if lid=='b3.4':
+    page.locator('[data-fiz="b3.4"]').click()
+    page.locator('[data-conf="b3.4"]').click()
+    page.locator('#pinIn').fill('2468')
+    page.locator('#fPin button:not([type=button])').click()
+    assert page.get_by_text('Já confirmada',exact=True).is_visible()
+   page.locator('[data-a="fim"]').click()
+  j18_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",j18_before['id'])
+  assert all(j18_after['licoes'][k]==v for k,v in j18_before['licoes'].items() if k not in ['b1.3','b3.4'])
+  assert j18_after['licoes']['b1.3']['melhor']==5 and j18_after['licoes']['b3.4']['melhor']==10
+  assert all(j18_after['missoes'][k]==v for k,v in j18_before['missoes'].items())
+  assert j18_after['missoes']['b3.4']['st']=='ok' and j18_after['xp']>j18_before['xp']
+  assert j18_after['fase220']==j18_before['fase220']
+  page.locator('[data-v="missoes"]').click()
+  assert page.get_by_text('Só papel ou simulação com adulto. Nenhuma bancada física.',exact=False).is_visible()
+  assert page.get_by_text('Proteções e seus limites',exact=True).is_visible()
+  assert page.get_by_text('Leitura de limites de um modelo',exact=True).is_visible()
+  assert page.get_by_text('Somente papel ou simulação digital sem equipamento conectado',exact=False).count()==12
+  page.locator('[data-v="pai"]').click()
+  page.locator('[data-a="abrirPai"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.get_by_text('Regras da faixa 16–18',exact=True).is_visible()
+  assert page.get_by_text('Regras fixas de segurança',exact=True).count()==0
+  assert page.get_by_role('link',name='ABNT — catálogo oficial de normas',exact=True).is_visible()
+  assert page.get_by_text('Automação e CLP: somente simulação',exact=True).is_visible()
+  assert page.get_by_text('Fase 220 (segurança e teoria)',exact=True).is_visible()
+  assert page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",j9_after['id'])==j9_after
+  assert page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",j13_after['id'])==j13_after
+  print(width,'Faísca 16–18: provas 5/5 e 10/10, 12 missões teóricas, missão confirmada, CLP/F220 e perfis anteriores preservados offline',flush=True)
   ctx.close()
  browser.close()
