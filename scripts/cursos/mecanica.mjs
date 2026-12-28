@@ -15,17 +15,25 @@ export default {
   niveis: [[0, "Aprendiz"], [1200, "Ajudante"], [2800, "Montador"], [4800, "Mecânico Mirim"], [8000, "Mecânico Júnior"], [12000, "Mestre da Bancada"]],
   meta: ["Meta cumprida!", "Gire a engrenagem de hoje"],
   link: { t: "Simulador de alavanca", txt: "Equilibre a gangorra com pesos na tela antes de montar na bancada. Grátis e em português.", url: "https://phet.colorado.edu/pt_BR/simulations/balancing-act", a: "Abrir o PhET: Equilibrando" },
+  fTeoria: true,
+  fontesTitulo: "Referências de segurança — ferramentas",
+  fontes: [
+    {t:"MTE — NR-12, segurança de máquinas",url:"https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12/"},
+    {t:"MTE — NR-6, equipamento de proteção individual",url:"https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-6-nr-6"},
+    {t:"MTE — NR-15, exposição ocupacional",url:"https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-15-nr-15"},
+    {t:"Planalto — Decreto 6.481/2008, Lista TIP",url:"https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6481.htm"}
+  ],
   regras: [
     "Óculos de proteção em toda tarefa com mola, martelo, lima, serra ou ar comprimido. Óculos com CA, como pede a NR-6.",
     "Cabelo preso, sem pulseira, anel ou cordão, e manga curta ou justa perto de qualquer coisa que gira. Luva nunca perto de peça girando: ela enrosca e puxa a mão.",
     "Máquina só se mexe parada: motor desligado, chave fora, roda da bicicleta parada. Na manutenção, energia bloqueada, como pede a NR-12.",
     "Peça presa na morsa para limar, serrar ou furar. A chave certa para cada parafuso; alicate não é chave.",
     "6 a 12 anos: ferramentas manuais (chaves, alicate, arco de serra, lima) com o pai do lado.",
-    "13 a 18 anos: ferramentas elétricas só depois que o pai libera na Área do pai, uma faixa por vez, sempre com ele presente.",
-    "Nunca, em nenhuma idade: torno, fresadora, esmeril de bancada e prensa. Só aparecem como teoria e demonstração feita pelo pai.",
+    "Unidade F (13 a 18): SOMENTE estudo teórico em papel ou simulação sem equipamento. A liberação pelo responsável não autoriza operação, ajuste, montagem, corte, medição ou demonstração real.",
+    "Nunca, em nenhuma idade: torno, fresadora, esmeril de bancada e prensa. Só aparecem como teoria, sem demonstração real nesta unidade.",
     "Nada de carro levantado só no macaco: cavalete sempre. Combustível, solvente e bateria de carro ficam com o pai.",
   ],
-  base: "Base: NR-12 (máquinas: proteções em partes móveis e manutenção com energia bloqueada, usada aqui como referência para casa), NR-6 (EPI com Certificado de Aprovação), NR-15 Anexo 1 (ruído) e o Decreto 6.481/2008, Lista TIP, que proíbe menores de 18 anos em trabalho com tornos, prensas e máquinas de usinagem. Ele vale para trabalho, não para casa, mas serve de régua. Catálogos de fabricante (rolamentos, correias, parafusos) mandam nos valores. Conferir o item exato na sua cópia da norma antes de citar para terceiros.",
+  base: "Base: NR-12 (máquinas: proteções em partes móveis e manutenção com energia bloqueada, usada aqui como referência para casa), NR-6 (EPI com Certificado de Aprovação), NR-15 Anexo 1 (ruído) e o Decreto 6.481/2008, Lista TIP, que proíbe menores de 18 anos em trabalho com tornos, prensas e máquinas de usinagem. A Lista TIP se refere à proteção no trabalho; não constitui autorização para práticas domésticas. A unidade F é exclusivamente teórica. Catálogos de fabricante (rolamentos, correias, parafusos) mandam nos valores. Conferir o item exato na sua cópia da norma antes de citar para terceiros.",
   material: "Material das Unidades 1: óculos de proteção, régua de 30 cm, lápis, moedas, copinhos e barbante, carretel, 2 engrenagens de brinquedo ou de sucata, jogo de chaves combinadas 8 a 17 mm, chaves Allen, chave de fenda e Phillips, alicate universal, morsa de bancada, paquímetro 150 mm, pente de rosca, parafusos e porcas M6, M8 e M10, rolamento 608 de skate, graxa, a bicicleta da casa.",
   cursos: {
     "6-8": { faixa: "6 a 8 anos", leitor: true, unidades: [

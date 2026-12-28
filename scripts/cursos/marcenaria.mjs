@@ -15,17 +15,25 @@ export default {
   niveis: [[0, "Aprendiz"], [1200, "Ajudante"], [2800, "Lixador"], [4800, "Marceneiro Mirim"], [8000, "Marceneiro Júnior"], [12000, "Mestre da Bancada"]],
   meta: ["Meta cumprida!", "Sua peça de hoje"],
   link: { t: "Livros de marcenaria escolar", txt: "Livros antigos de marcenaria para escolas, de domínio público, com desenhos de ferramentas e encaixes. Em inglês, bom para o pai e para quem tem 13 anos ou mais.", url: "https://www.gutenberg.org/ebooks/search/?query=woodwork", a: "Abrir no Project Gutenberg" },
+  fTeoria: true,
+  fontesTitulo: "Referências de segurança — ferramentas",
+  fontes: [
+    {t:"MTE — NR-12, segurança de máquinas",url:"https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12/"},
+    {t:"MTE — NR-6, equipamento de proteção individual",url:"https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-6-nr-6"},
+    {t:"MTE — NR-15, exposição ocupacional",url:"https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-15-nr-15"},
+    {t:"Planalto — Decreto 6.481/2008, Lista TIP",url:"https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6481.htm"}
+  ],
   regras: [
     "Óculos de proteção em toda tarefa que corta, lixa, prega ou fura. Óculos com CA, como pede a NR-6.",
     "Cabelo preso, sem pulseira, anel ou cordão. Sapato fechado. Luva só para carregar tábua, nunca perto de ferramenta que gira.",
     "A peça sempre presa: morsa, grampo ou sargento. A mão que não trabalha fica atrás da ferramenta de corte.",
-    "6 a 12 anos: só ferramentas manuais e parafusadeira a bateria (a partir dos 9), com o pai do lado.",
-    "13 a 18 anos: ferramentas elétricas só depois que o pai libera na Área do pai, uma faixa por vez, sempre com ele presente.",
-    "Nunca, em nenhuma idade: serra de bancada, tupia, desengrossadeira e serra de esquadria. Só aparecem como teoria e demonstração feita pelo pai.",
+    "A unidade F nunca utiliza ferramenta elétrica, inclusive ferramentas a bateria. Para as demais lições, a prevenção de riscos tem prioridade.",
+    "Unidade F (13 a 18): SOMENTE estudo teórico em papel ou simulação sem equipamento. A liberação pelo responsável não autoriza operação, ajuste, montagem, corte, medição ou demonstração real.",
+    "Nunca, em nenhuma idade: serra de bancada, tupia, desengrossadeira e serra de esquadria. Só aparecem como teoria, sem demonstração real nesta unidade.",
     "MDF e lixamento: máscara PFF2 e ambiente ventilado. Cola de contato e verniz: ao ar livre, longe de chama.",
     "Ferramenta afiada é mais segura que ferramenta cega: cega escorrega. No fim, ferramenta limpa e no lugar.",
   ],
-  base: "Base: NR-6 (EPI com Certificado de Aprovação), NR-12 (proteções e parada de máquinas, usada aqui como referência para casa), NR-15 Anexo 1 (ruído: protetor auricular acima de 85 dB(A)) e o Decreto 6.481/2008, Lista TIP, que proíbe menores de 18 anos em trabalho com serras e máquinas de corte. Ele vale para trabalho, não para casa, mas serve de régua. O manual de cada ferramenta manda na idade mínima. Conferir o item exato na sua cópia da norma antes de citar para terceiros.",
+  base: "Base: NR-6 (EPI com Certificado de Aprovação), NR-12 (proteções e parada de máquinas, usada aqui como referência para casa), NR-15 Anexo 1 (ruído: protetor auricular acima de 85 dB(A)) e o Decreto 6.481/2008, Lista TIP, que proíbe menores de 18 anos em trabalho com serras e máquinas de corte. A Lista TIP se refere à proteção no trabalho; não constitui autorização para práticas domésticas. A unidade F é exclusivamente teórica. O manual de cada ferramenta manda na idade mínima. Conferir o item exato na sua cópia da norma antes de citar para terceiros.",
   material: "Material das Unidades 1: óculos de proteção infantil, lixas 80, 120 e 220, taco de lixar, cola branca PVA, 2 grampos tipo sargento pequenos, trena, régua de aço, esquadro, lápis de carpinteiro, serrote de costas ou serrote japonês pequeno, morsa de bancada ou grampo na mesa, sobras de pinus e de MDF, palitos de sorvete.",
   cursos: {
     "6-8": { faixa: "6 a 8 anos", leitor: true, unidades: [

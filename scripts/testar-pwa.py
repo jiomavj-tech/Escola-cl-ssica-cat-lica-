@@ -1327,5 +1327,81 @@ with sync_playwright() as p:
   assert page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",j9_after['id'])==j9_after
   assert page.evaluate("(id)=>JSON.parse(localStorage.getItem('faisca.perfis'))[id]",j13_after['id'])==j13_after
   print(width,'Faísca 16–18: provas 5/5 e 10/10, 12 missões teóricas, missão confirmada, CLP/F220 e perfis anteriores preservados offline',flush=True)
+  for k,answers13,answers18 in [
+   ("marcenaria",["Papel e lápis","Lesão","Verdadeiro","Audição","Verdadeiro","Afastar-se e avisar","Corrente diferencial","Falso","Estudo no papel","Limites e riscos"],["Desenho e medidas","240.000 mm²","Verdadeiro","2.000 mm","60 mm","Cotas","Verdadeiro","Registro no papel","Controle de exposição","Atividade didática concluída"]),
+   ("mecanica",["Papel","Lesão","Verdadeiro","Falso","Corte","Aprisionamento","Corrente diferencial","Verdadeiro","Apenas estudo","Reconhecer riscos"],["Medidas e requisitos","Profissional qualificado","Verdadeiro","Exposição química","Não","Verdadeiro","Aerossóis e vapores","3,2 m","Não é realizado","Estudo registrado"])
+  ]:
+   page.goto(url+'/academia/'+k+'/?faixa=13-15',wait_until='domcontentloaded')
+   assert page.locator('#nCurso').input_value()==k+'-13-15'
+   name13=k+' 13 fictício'
+   name18=k+' 18 fictício'
+   page.locator('#nNome').fill(name13)
+   page.locator('#fNovo button[type=submit]').click()
+   assert page.locator('[data-l="af.1"]').is_disabled()
+   page.locator('[data-v="pai"]').click()
+   page.locator('[data-a="abrirPai"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.get_by_text('Ferramentas elétricas: estudo teórico',exact=True).is_visible()
+   assert page.get_by_role('link',name='MTE — NR-12, segurança de máquinas',exact=True).is_visible()
+   page.locator('[data-a="libera220"]').click()
+   assert page.get_by_text('Não é autorização de uso.',exact=False).is_visible()
+   page.locator('#simDlg').click()
+   page.locator('[data-a="fecharPai"]').click()
+   page.locator('[data-v="trilha"]').click()
+   assert page.locator('[data-l="af.1"]').is_enabled() and page.locator('[data-l="af.2"]').is_disabled()
+   page.locator('[data-l="af.1"]').click()
+   page.locator('[data-a="quiz"]').click()
+   for ans in answers13:
+    page.get_by_role('button',name=ans,exact=True).click()
+    page.locator('[data-a="verificar"]').click()
+    assert page.get_by_text('Isso aí!',exact=True).is_visible()
+    page.locator('[data-a="seguir"]').click()
+   assert page.get_by_text('Lição completa!',exact=True).is_visible()
+   page.locator('[data-a="fim"]').click()
+   profile13=page.evaluate("(k)=>Object.values(JSON.parse(localStorage.getItem(k+'.perfis')))[0]",k)
+   assert profile13['licoes']['af.1']['melhor']==10
+   page.goto(url+'/academia/'+k+'/?faixa=16-18',wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name=name13,exact=False).click()
+   page.locator('[data-a="perfis"]').click()
+   page.locator('[data-a="novoPerfil"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.locator('#pCurso').input_value()==k+'-16-18'
+   page.locator('#pNome').fill(name18)
+   page.locator('#fP button:not([type=button])').click()
+   assert page.locator('[data-l="sf.1"]').is_disabled()
+   page.evaluate("""(k)=>{const ps=JSON.parse(localStorage.getItem(k+'.perfis')),p=Object.values(ps).find(p=>p.curso===k+'-16-18');p.fase220=123;p.xp=500;p.licoes['s1.1']={total:10,melhor:8,vezes:1,aprovado:true,em:123};for(let i=1;i<=4;i++)p.licoes['sf.'+i]={total:10,melhor:8,vezes:1,aprovado:true,em:123};p.missoes['sf.2']={st:'ok',em:123,nota:'fixture antigo'};localStorage.setItem(k+'.perfis',JSON.stringify(ps))}""",k)
+   profile18=page.evaluate("(k)=>Object.values(JSON.parse(localStorage.getItem(k+'.perfis'))).find(p=>p.curso===k+'-16-18')",k)
+   page.reload(wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name=name18,exact=False).click()
+   assert page.locator('[data-l="sf.5"]').is_enabled()
+   page.locator('[data-l="sf.5"]').click()
+   page.locator('[data-a="quiz"]').click()
+   for ans in answers18:
+    page.get_by_role('button',name=ans,exact=True).click()
+    page.locator('[data-a="verificar"]').click()
+    assert page.get_by_text('Isso aí!',exact=True).is_visible()
+    page.locator('[data-a="seguir"]').click()
+   assert page.get_by_text('Lição completa!',exact=True).is_visible()
+   page.locator('[data-fiz="sf.5"]').click()
+   page.locator('[data-conf="sf.5"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.get_by_text('Já confirmada',exact=True).is_visible()
+   page.locator('[data-a="fim"]').click()
+   p18after=page.evaluate("([k,id])=>JSON.parse(localStorage.getItem(k+'.perfis'))[id]",[k,profile18['id']])
+   assert all(p18after['licoes'][x]==v for x,v in profile18['licoes'].items())
+   assert p18after['missoes']['sf.2']==profile18['missoes']['sf.2'] and p18after['missoes']['sf.5']['st']=='ok'
+   assert p18after['fase220']==profile18['fase220'] and p18after['xp']>profile18['xp'] and p18after['licoes']['sf.5']['melhor']==10
+   assert page.evaluate("([k,id])=>JSON.parse(localStorage.getItem(k+'.perfis'))[id]",[k,profile13['id']])==profile13
+   page.locator('[data-v="missoes"]').click()
+   assert page.get_by_text('Somente papel ou simulação digital com responsável',exact=False).count()==5
+   page.locator('[data-v="pai"]').click()
+   page.locator('[data-a="abrirPai"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.get_by_text('Não operar ou demonstrar ferramentas reais.',exact=False).is_visible()
+   print(width,k,'F: duas provas 10/10, trava somente teórica, missão e histórico/progresso preservados offline',flush=True)
   ctx.close()
  browser.close()
