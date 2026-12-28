@@ -255,3 +255,7 @@ O conteúdo veio de fontes oficiais, não do GitHub: Caderno de Educação Finan
 
 ## Artes — unidade 2
 - Quatro faixas, 16 lições, 160 questões, 16 missões, quatro projetos novos, somente papel. Padrões, espaço, narrativa, design, patrimônio, luz, manuscritos, arquitetura em esquema, storyboard, análise visual, iconografia, conservação, proveniência e curadoria acessível. Fontes Getty, NGA, Iphan, Met e Library of Congress; nenhuma reprodução de música, obra ou edição protegida. Unidades e projetos anteriores literalmente preservados.
+
+## Catequese Católica — unidade 2
+- Quatro faixas, 16 lições, 160 questões próprias, 16 missões e quatro projetos novos: parábolas, Pentecostes, santos; bem-aventuranças, Decálogo, obras de misericórdia, oração; sentidos da Escritura, iniciação sacramental, vocação/serviços e liturgia; revelação pública/particular, princípios sociais, distinção de fé e razão, esperança. Avaliação de conhecimento, sem obrigação de rezar, simular ritos, recolher confissões, práticas ou relatos pessoais.
+- 35 referências oficiais;novos links Catecismo §§2052–2082, 2196–2557, 2650–2696, Atos (Nova Vulgata), Lumen Gentium §§31,40, Sacrosanctum Concilium §§102–111 e Fides et Ratio. Sínteses e questões originais, não substitui formação paroquial. Primeiras unidades/projetos preservados literalmente em hash.
