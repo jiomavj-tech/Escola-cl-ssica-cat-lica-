@@ -11,6 +11,7 @@ const APP_SHELL=[
   "./metrologia/index.html",
   "./desenho/index.html",
   "./financas/index.html",
+  "./portugues/index.html",
   "./matematica/index.html"
 ];
 const SHELL_PATHS=new Set(APP_SHELL.map(p=>new URL(p,SCOPE).pathname));

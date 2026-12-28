@@ -18,6 +18,7 @@ on:
       - "desenho/**"
       - "financas/**"
       - "matematica/**"
+      - "portugues/**"
       - "manifest.webmanifest"
       - "service-worker.js"
       - "icon-*.png"

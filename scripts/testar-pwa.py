@@ -22,7 +22,7 @@ with sync_playwright() as p:
   page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=30000)
   assert page.evaluate("async()=> (await caches.keys()).includes('outro-app-v7')")
   ctx.set_offline(True)
-  for course in ['','eletrica','latim','mecanica','marcenaria','metrologia','desenho','financas','matematica']:
+  for course in ['','eletrica','latim','mecanica','marcenaria','metrologia','desenho','financas','matematica','portugues']:
    path='/academia/'+(course+'/' if course else '')
    page.goto(url+path,wait_until='domcontentloaded')
    print(width,course or 'home',page.title(), flush=True)
@@ -157,5 +157,56 @@ with sync_playwright() as p:
   base_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('latim.perfis'))[id]",lp['id'])
   assert base_after['licoes']==lp['licoes'] and base_after['xp']==lp['xp']
   print(width,'Latim 15–18: home por idade, faixa própria, 30 lições, quiz 5/5 e progresso separado offline',flush=True)
+  # Português: todas as faixas partem da home offline, depois duas provas reais.
+  page.goto(url+'/academia/',wait_until='domcontentloaded')
+  page.evaluate("()=>localStorage.setItem('classica_hist',JSON.stringify([{data:'27/12/2026',mat:'Português',acertos:7,total:10,nota:'7,0',vEstadoAtual:1}]))")
+  history=page.evaluate("()=>localStorage.getItem('classica_hist')")
+  for age,faixa in [(7,'6-8'),(11,'9-12'),(17,'16-18'),(14,'13-15')]:
+   page.goto(url+'/academia/',wait_until='domcontentloaded')
+   if page.locator('#homeIdadeChips button.trocar').count():page.locator('#homeIdadeChips button.trocar').click()
+   page.locator('#homeIdadeChips').get_by_role('button',name=str(age),exact=True).click()
+   page.locator('[data-curso="portugues"]').click()
+   page.wait_for_url('**/portugues/?faixa='+faixa)
+   assert page.locator('#nCurso').input_value()=='portugues-'+faixa
+  page.locator('#nNome').fill('Português fictício')
+  page.locator('#fNovo button[type=submit]').click()
+  assert page.locator('.unit:not(.soon)').count()==1
+  assert page.locator('[data-l]').count()==4
+  page.locator('[data-l="pa1.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['sem sujeito','simples','verbo-nominal','atenta','inexistente','indeterminado','verbal','Verdadeiro','composto','predicativo do objeto']:
+   page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  assert page.locator('[data-l="pa1.2"]').is_enabled()
+  port=page.evaluate("()=>Object.values(JSON.parse(localStorage.getItem('portugues.perfis')))[0]")
+  page.goto(url+'/academia/portugues/?faixa=16-18',wait_until='domcontentloaded')
+  page.locator('[data-a="perfis"]').click()
+  page.locator('[data-a="novoPerfil"]').click()
+  page.locator('#pinIn').fill('2468')
+  page.locator('#fPin button:not([type=button])').click()
+  assert page.locator('#pCurso').input_value()=='portugues-16-18'
+  page.locator('#pNome').fill('Português EM fictício')
+  page.locator('#fP button:not([type=button])').click()
+  page.locator('[data-l="ps1.1"]').click()
+  page.locator('[data-a="quiz"]').click()
+  for ans in ['Havia indícios.','Existiam razões.','objeto indireto','pronome relativo','Assisti ao debate.','agente da passiva','expressão concessiva','Verdadeiro','Alguns alunos faltaram.','Foram aceitas as propostas.']:
+   page.get_by_role('button',name=ans,exact=True).click()
+   page.locator('[data-a="verificar"]').click()
+   assert page.get_by_text('Isso aí!',exact=True).is_visible()
+   page.locator('[data-a="seguir"]').click()
+  assert page.get_by_text('Lição completa!',exact=True).is_visible()
+  page.locator('[data-a="fim"]').click()
+  page.reload(wait_until='domcontentloaded')
+  if page.locator('[data-l="ps1.2"]').count()==0:page.get_by_role('button',name='Português EM fictício',exact=False).click()
+  assert page.locator('[data-l="ps1.2"]').is_enabled()
+  port_after=page.evaluate("(id)=>JSON.parse(localStorage.getItem('portugues.perfis'))[id]",port['id'])
+  assert port_after['licoes']==port['licoes'] and port_after['xp']==port['xp']
+  assert page.evaluate("()=>localStorage.getItem('classica_hist')")==history
+  print(width,'Português: quatro idades, duas provas 10/10, histórico novo e antigo separado offline',flush=True)
   ctx.close()
  browser.close()
