@@ -268,8 +268,8 @@ for(const [f,c] of Object.entries(catequese.cursos)){
  }
  for(const p of catequese.projetos[f])if(!ls.some(l=>l.id===p.lib)||!p.seg.includes("não registrar confissão"))throw Error("Catequese: projeto inválido");
 }
-if(ctQ.size!==160||ctI.size!==16||Object.values(catequese.projetos).flat().length!==4||catequese.fontes.length!==28||catequese.fontes.some(f=>!/^https:\/\/(www|press)\.vatican\.va\//.test(f.url)))throw Error("Catequese: total/faixas/fontes errados");
-console.log("  ok: Catequese, "+ctm+" MC, "+ctv+" VF, 160 questões/16 lições, projetos, 28 fontes oficiais e privacidade.");
+if(ctQ.size!==320||ctI.size!==32||Object.values(catequese.projetos).flat().length!==8||catequese.fontes.length!==35||catequese.fontes.some(f=>!/^https:\/\/(www|press)\.vatican\.va\//.test(f.url)))throw Error("Catequese: total/faixas/fontes errados");
+console.log("  ok: Catequese, "+ctm+" MC, "+ctv+" VF, 320 questões/32 lições, 8 projetos, 35 fontes oficiais e privacidade.");
 const {readFileSync}=await import("node:fs");
 const eh=readFileSync(new URL("../eletrica/index.html",import.meta.url),"utf8");
 const e6=new Function(eh.slice(eh.indexOf("const CURSOS="),eh.indexOf("(function(){const todas="))+"return CURSOS['eletrica-6-8'];")();
@@ -540,5 +540,15 @@ const base=JSON.parse(readFileSync(new URL("./artes-unidade1-hashes.json",import
 const h=readFileSync(new URL("../artes/index.html",import.meta.url),"utf8");const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")));
 for(const[k,v]of Object.entries(c))if(v.unidades.length!==2||v.projetos.length!==2||createHash("sha256").update(JSON.stringify([v.unidades[0],v.projetos[0]])).digest("hex")!==base[k]||v.unidades[1].licoes.some(l=>!l.m.seg.includes("Somente papel e lápis")))throw Error("Artes: legado ou segurança "+k);
 console.log("  ok: Artes unidade 2, 160 novas questões, 16 lições, 16 missões, 4 projetos; legado literal.");
+}
+{
+const base=JSON.parse(readFileSync(new URL("./catequese-unidade1-hashes.json",import.meta.url),"utf8"));
+const h=readFileSync(new URL("../catequese/index.html",import.meta.url),"utf8");const c=JSON.parse(h.slice(h.indexOf("const CURSOS=")+13,h.indexOf(";\n/* Faixa")));
+for(const[k,v]of Object.entries(c)){
+ if(v.unidades.length!==2||v.projetos.length!==2||createHash("sha256").update(JSON.stringify([v.unidades[0],v.projetos[0]])).digest("hex")!==base[k]||v.unidades[1].licoes.some(l=>!l.m.seg.includes("Não registre pecados, confissões"))||!v.projetos[1].seg.includes("não registrar confissão"))throw Error("Catequese U2: preservação/privacidade "+k);
+ const q=catequese.cursos[k.replace("catequese-","")].unidades[1].licoes.flatMap(l=>l.q).filter(q=>q[0]==="mc");
+ if(q.filter(x=>x[2][0].length>Math.max(...x[2].slice(1).map(y=>y.length))).length>q.length*.35)throw Error("Catequese U2: alternativas "+k);
+}
+console.log("  ok: Catequese unidade 2, 160 novas questões, 16 lições, 16 missões, 4 projetos; legado literal, privacidade.");
 }
 process.exit(falhas ? 1 : 0);

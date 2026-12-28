@@ -1260,8 +1260,8 @@ with sync_playwright() as p:
    assert page.locator('#nCurso').input_value()=='catequese-'+faixa
   page.locator('#nNome').fill('Catequese fictício')
   page.locator('#fNovo button[type=submit]').click()
-  assert page.locator('.unit:not(.soon)').count()==1
-  assert page.locator('[data-l]').count()==4
+  assert page.locator('.unit:not(.soon)').count()==2
+  assert page.locator('[data-l]').count()==8
   page.locator('[data-l="cta1.1"]').click()
   page.locator('[data-a="quiz"]').click()
   for ans in ["Jesus Cristo","escrita sob inspiração do Espírito Santo","o depósito recebido dos Apóstolos","interpretar autenticamente a Palavra de Deus","Papa e bispos em comunhão","Tradição apostólica não equivale a todo costume","Falso","documento oficial com referência","§120","Verdadeiro"]:
@@ -1329,6 +1329,50 @@ with sync_playwright() as p:
   assert ct_after['licoes']==ct_old['licoes'] and ct_after['xp']==ct_old['xp']
   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==ct_legacy
   print(width,'Catequese: quatro idades, quatro provas 10/10, fontes, doutrina, disciplina e dignidade, legado e perfis separados offline',flush=True)
+  for curso,nome,prefix,lid,respostas,projeto in [
+   ("catequese-13-15","Catequese fictício","cta","cta2.4",["a celebração do Natal e a espera do Senhor","a ressurreição de Cristo","a celebração pascal","paixão, morte e ressurreição","o dom do Espírito Santo","Falso","ano civil","calendário eclesial","Sacrosanctum Concilium","Verdadeiro"],"2. Mapa da vida litúrgica"),
+   ("catequese-16-18","Catequese EM fictício","cts","cts2.4",["à vida eterna e às promessas de Deus","ao Credo","comunhão definitiva com Deus","purificação final dos que morrem na graça e amizade de Deus e precisam dela","Falso","garantia de sucesso terreno","são virtudes teologais distintas","explicar doutrina com respeito e sem avaliar perdas pessoais","vida eterna","Verdadeiro"],"2. Ensaio de distinções")
+  ]:
+   page.goto(url+'/academia/catequese/?faixa='+curso.removeprefix('catequese-'),wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()>0:page.locator('[data-a="perfis"]').click()
+   page.get_by_role('button',name=nome,exact=False).click()
+   todos=page.evaluate("()=>JSON.parse(localStorage.getItem('catequese.perfis'))")
+   old=next(p for p in todos.values() if p['curso']==curso)
+   assert old['licoes'][prefix+'1.1']['melhor']==10
+   page.evaluate("""([prefix,lid,id])=>{let ps=JSON.parse(localStorage.getItem('catequese.perfis')),p=ps[id];for(let n=1;n<=2;n++)for(let i=1;i<=4;i++){let id=prefix+n+'.'+i;if(id!==lid&&!p.licoes[id])p.licoes[id]={total:10,melhor:8,vezes:1,aprovado:true,em:123}}p.missoes.P1={st:'ok',em:123,nota:'fixture anterior'};localStorage.setItem('catequese.perfis',JSON.stringify(ps))}""",[prefix,lid,old['id']])
+   before=page.evaluate("(id)=>JSON.parse(localStorage.getItem('catequese.perfis'))[id]",old['id'])
+   page.reload(wait_until='domcontentloaded')
+   if page.locator('[data-a="perfis"]').count()==0:page.get_by_role('button',name=nome,exact=False).click()
+   assert page.locator('[data-l="'+lid+'"]').is_enabled()
+   page.locator('[data-l="'+lid+'"]').click()
+   page.locator('[data-a="quiz"]').click()
+   for ans in respostas:
+    if page.locator('#numIn').count():page.locator('#numIn').fill(ans)
+    else:page.get_by_role('button',name=ans,exact=True).click()
+    page.locator('[data-a="verificar"]').click()
+    assert page.get_by_text('Isso aí!',exact=True).is_visible()
+    page.locator('[data-a="seguir"]').click()
+   assert page.get_by_text('Lição completa!',exact=True).is_visible()
+   page.locator('[data-fiz="'+lid+'"]').click()
+   page.locator('[data-conf="'+lid+'"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   assert page.get_by_text('Já confirmada',exact=True).is_visible()
+   page.locator('[data-a="fim"]').click()
+   page.locator('[data-v="missoes"]').click()
+   p=page.get_by_text(projeto,exact=True).locator('xpath=../..')
+   p.locator('summary').click()
+   page.locator('[data-fiz="P2"]').click()
+   page.locator('[data-conf="P2"]').click()
+   page.locator('#pinIn').fill('2468')
+   page.locator('#fPin button:not([type=button])').click()
+   now=page.evaluate("()=>JSON.parse(localStorage.getItem('catequese.perfis'))")
+   after=now[old['id']]
+   assert all(after['licoes'][x]==v for x,v in before['licoes'].items())
+   assert after['missoes']['P1']==before['missoes']['P1'] and after['licoes'][lid]['melhor']==10 and after['missoes'][lid]['st']=='ok' and after['missoes']['P2']['st']=='ok' and after['xp']>before['xp']
+   assert all(now[x]==v for x,v in todos.items() if x!=old['id'])
+   assert page.evaluate("()=>localStorage.getItem('classica_hist')")==ct_legacy
+   print(width,curso,'unidade 2: quiz 10/10 de doutrina e liturgia, missão/projeto e histórico anterior preservados offline',flush=True)
   # Elétrica infantil: fixture antigo, desbloqueio natural, diagramas estáticos, missão confirmada.
   page.goto(url+'/academia/',wait_until='domcontentloaded')
   if page.locator('#homeIdadeChips button.trocar').count():page.locator('#homeIdadeChips button.trocar').click()

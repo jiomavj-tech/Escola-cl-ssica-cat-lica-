@@ -1,3 +1,4 @@
+import etapa2 from "./catequese-expansao.mjs";
 /** Catequese introdutória católica por idade; sínteses e questões próprias, referências oficiais. */
 const Q=(q,a,b,c,d,e)=>["mc",q,[a,b,c,d],0,e];
 const V=(q,a,e)=>["vf",q,a,e];
@@ -241,8 +242,15 @@ export default{
  {t:"Vaticano II — Dei Verbum §§7–10",url:"https://press.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_po.html"},
  {t:"Vaticano II — Dignitatis humanae §2",url:"https://press.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651207_dignitatis-humanae_po.html"},
  {t:"Vaticano II — Unitatis redintegratio",url:"https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decree_19641121_unitatis-redintegratio_po.html"},
- {t:"Código de Direito Canônico latino, cânones 1244–1253 (português)",url:"https://www.vatican.va/archive/cod-iuris-canonici/portuguese/codex-iuris-canonici_po.pdf#page=242"}
+ {t:"Código de Direito Canônico latino, cânones 1244–1253 (português)",url:"https://www.vatican.va/archive/cod-iuris-canonici/portuguese/codex-iuris-canonici_po.pdf#page=242"},
+ {"t": "Catecismo §§2052–2082 — Decálogo", "url": "https://www.vatican.va/archive/cathechism_po/index_new/p3s2-intr_2052-2082_po.html"},
+ {"t": "Catecismo §§2196–2557 — amor ao próximo", "url": "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"},
+ {"t": "Catecismo §§2650–2696 — tradição da oração", "url": "https://www.vatican.va/archive/cathechism_po/index_new/p4s1cap2_2650-2696_po.html"},
+ {"t": "Nova Vulgata — Atos dos Apóstolos", "url": "https://press.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_actus-apostolorum_lt.html"},
+ {"t": "Vaticano II — Lumen Gentium", "url": "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_po.html"},
+ {"t": "Vaticano II — Sacrosanctum Concilium", "url": "https://www.vatican.va/content/dam/wss/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_po.html"},
+ {"t": "João Paulo II — Fides et Ratio (1998)", "url": "https://www.vatican.va/content/john-paul-ii/pt/encyclicals/documents/hf_jp-ii_enc_14091998_fides-et-ratio.html"}
  ],
- cursos:{"6-8":{faixa:"6 a 8 anos",leitor:true,unidades:[k]},"9-12":{faixa:"9 a 12 anos",unidades:[j]},"13-15":{faixa:"13 a 15 anos",unidades:[a]},"16-18":{faixa:"16 a 18 anos",unidades:[s]}},
- projetos:{"6-8":[P("ctk1.4","Caderno de boas histórias","Aprender conceitos básicos de fé e cuidado.",["Nomes das Pessoas divinas.","Cartões de Natal e Páscoa.","Formas de oração.","História fictícia de ajuda segura."])],"9-12":[P("ctj1.4","Mapa da fé","Organizar Credo, sacramentos, calendário e Bíblia.",["Mapa do Credo.","Sete fichas de sacramentos.","Círculo litúrgico.","Referências bíblicas."])],"13-15":[P("cta1.4","Quadro de doutrina","Distinguir fontes, cristologia, sacramentos e virtudes.",["Explicar Escritura/Tradição/Magistério.","Diferenciar Cristo, Maria e santos.","Distinguir sacramentos e sacramentais.","Classificar virtudes em casos fictícios."])],"16-18":[P("cts1.4","Fichário de referências oficiais","Classificar doutrina, história, disciplina e opinião.",["Ler índice do Catecismo.","Criar exemplos de níveis de ensinamento.","Explicar bem comum e liberdade religiosa.","Distinguir oração e diálogo ecumênico."])]}
+ cursos:{"6-8":{faixa:"6 a 8 anos",leitor:true,unidades:[k,etapa2.unidades["6-8"]]},"9-12":{faixa:"9 a 12 anos",unidades:[j,etapa2.unidades["9-12"]]},"13-15":{faixa:"13 a 15 anos",unidades:[a,etapa2.unidades["13-15"]]},"16-18":{faixa:"16 a 18 anos",unidades:[s,etapa2.unidades["16-18"]]}},
+ projetos:{"6-8":[P("ctk1.4","Caderno de boas histórias","Aprender conceitos básicos de fé e cuidado.",["Nomes das Pessoas divinas.","Cartões de Natal e Páscoa.","Formas de oração.","História fictícia de ajuda segura."]),...etapa2.projetos["6-8"]],"9-12":[P("ctj1.4","Mapa da fé","Organizar Credo, sacramentos, calendário e Bíblia.",["Mapa do Credo.","Sete fichas de sacramentos.","Círculo litúrgico.","Referências bíblicas."]),...etapa2.projetos["9-12"]],"13-15":[P("cta1.4","Quadro de doutrina","Distinguir fontes, cristologia, sacramentos e virtudes.",["Explicar Escritura/Tradição/Magistério.","Diferenciar Cristo, Maria e santos.","Distinguir sacramentos e sacramentais.","Classificar virtudes em casos fictícios."]),...etapa2.projetos["13-15"]],"16-18":[P("cts1.4","Fichário de referências oficiais","Classificar doutrina, história, disciplina e opinião.",["Ler índice do Catecismo.","Criar exemplos de níveis de ensinamento.","Explicar bem comum e liberdade religiosa.","Distinguir oração e diálogo ecumênico."]),...etapa2.projetos["16-18"]]}
 };
